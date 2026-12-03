@@ -18,18 +18,15 @@
 .. _sphx_glr_gallery_extras_plot_system.py:
 
 
-Plot system
-===========
+Plot the system across a medium interface
+=========================================
 
-Example Script: Using the `plot_system` Function
+A photodiode in air collects light from a sphere in water. The marginal ray
+bends away from the interface normal as it enters air. The dots show where
+the refracted sampling rays meet the unit sphere centered on the scatterer.
+The finite interface position is schematic.
 
-This script demonstrates how to use the `plot_system` function to create a 3D visualization
-of a system consisting of a light source, a scatterer, and a detector. The function leverages
-PyVista for rendering the 3D scene.
-
-This script is intended to be used in conjunction with the Read the Docs documentation.
-
-.. GENERATED FROM PYTHON SOURCE LINES 13-55
+.. GENERATED FROM PYTHON SOURCE LINES 10-29
 
 
 
@@ -45,52 +42,29 @@ This script is intended to be used in conjunction with the Read the Docs documen
 .. code-block:: Python
 
 
-    from PyMieSim import (
-        ureg,
-        InfiniteCylinder,
-        Gaussian,
-        PolarizationState,
-        CoherentMode,
-        Simulation,
-    )
-
-
-
-    polarization_state = PolarizationState(
-        angle=0 * ureg.degree,
-    )
+    from PyMieSim import Gaussian, Photodiode, PolarizationState, Simulation, Sphere, ureg
 
     source = Gaussian(
-        wavelength=1550 * ureg.nanometer,
-        polarization=polarization_state,
-        optical_power=1 * ureg.watt,
-        numerical_aperture=0.3,
-    )
-
-    scatterer = InfiniteCylinder(
-        diameter=1800 * ureg.nanometer,
-        medium=1.0,
-        material=1.5,
-    )
-
-    detector = CoherentMode(
-        mode_number="LP01",
+        wavelength=633 * ureg.nanometer,
+        polarization=PolarizationState(angle=0 * ureg.degree),
+        optical_power=1 * ureg.milliwatt,
         numerical_aperture=0.2,
-        gamma_offset=0 * ureg.degree,
-        phi_offset=30 * ureg.degree,
-        rotation=0 * ureg.degree,
-        polarization_filter=0 * ureg.degree,
-        medium=1.0,
     )
-
-    setup = Simulation(scatterer=scatterer, source=source, detector=detector)
-
-    _figure = setup.plot_system()
+    scatterer = Sphere(diameter=200 * ureg.nanometer, material=1.59, medium=1.333)
+    detector = Photodiode(
+        numerical_aperture=0.60,
+        sampling=175,
+        phi_offset=0 * ureg.degree,
+        gamma_offset=0 * ureg.degree,
+        medium=1.000,
+    )
+    simulation = Simulation(scatterer=scatterer, source=source, detector=detector)
+    figure = simulation.plot_system()
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.102 seconds)
+   **Total running time of the script:** (0 minutes 0.276 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_plot_system.py:

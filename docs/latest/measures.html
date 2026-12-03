@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Measure reference &#8212; PyMieSim 6.1.7 documentation</title>
+    <title>Measure reference &#8212; PyMieSim 6.2.3 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=be01a494"></script>
+    <script src="_static/documentation_options.js?v=dbc30f03"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.1.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.2.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.1.7" />
+  <meta name="docsearch:version" content="6.2.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -607,7 +607,11 @@ names. For example, <code class="docutils literal notranslate"><span class="pre"
 <section id="cross-sections">
 <h2>Cross sections<a class="headerlink" href="#cross-sections" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">Csca</span></code>, <code class="docutils literal notranslate"><span class="pre">Cext</span></code>, <code class="docutils literal notranslate"><span class="pre">Cabs</span></code>, <code class="docutils literal notranslate"><span class="pre">Cback</span></code>, <code class="docutils literal notranslate"><span class="pre">Cforward</span></code>, <code class="docutils literal notranslate"><span class="pre">Cratio</span></code>, <code class="docutils literal notranslate"><span class="pre">Cpr</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">cross_section</span></code> are area-valued measures in square metres. Results are
+and <code class="docutils literal notranslate"><span class="pre">cross_section</span></code> are areas (m²) for spheres and core–shell particles.
+For an infinite cylinder, cross sections are reported per unit axial length:
+<code class="docutils literal notranslate"><span class="pre">Csca</span></code> is a scattering width (m), and the geometric width is the diameter.
+Starting with 6.2, convert cylinder results with <code class="docutils literal notranslate"><span class="pre">result.to(&quot;micrometer&quot;)</span></code>.
+Earlier versions attached area units to the same numerical widths. Results are
 returned as unit-aware quantities in single simulations and as numerical
 columns with unit metadata in experiment DataFrames.</p>
 </section>
@@ -634,6 +638,16 @@ meaning. See <a class="reference internal" href="workflows/detector_coupling.htm
 </div>
 <p>An invalid request produces an error listing the available names for the
 current geometry and detector configuration.</p>
+</section>
+<section id="inspecting-results-and-sweeps">
+<h2>Inspecting results and sweeps<a class="headerlink" href="#inspecting-results-and-sweeps" title="Link to this heading">#</a></h2>
+<p>In a notebook, display a result directly to see its measure and units. A
+parameter sweep shows its shape and coordinate ranges. Use <code class="docutils literal notranslate"><span class="pre">result.quantity</span></code>
+for arithmetic or <code class="docutils literal notranslate"><span class="pre">result.as_dataframe()</span></code> for the full table.</p>
+<p>Call <code class="docutils literal notranslate"><span class="pre">print(experiment.preview())</span></code> before running a sweep. A Cartesian
+experiment with two wavelengths and three diameters reports six configurations.
+Sets created with <code class="docutils literal notranslate"><span class="pre">build_sequential(target_size=N,</span> <span class="pre">...)</span></code> describe N paired
+configurations for <code class="docutils literal notranslate"><span class="pre">get_sequential()</span></code>. Previewing does not run the solver.</p>
 </section>
 </section>
 
@@ -689,6 +703,7 @@ current geometry and detector configuration.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coefficient-measures">Coefficient measures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#detector-measures">Detector measures</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#discoverability">Discoverability</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inspecting-results-and-sweeps">Inspecting results and sweeps</a></li>
 </ul>
   </nav></div>
 
@@ -696,7 +711,7 @@ current geometry and detector configuration.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.1.7/docs/source/measures.rst">
+    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.2.3/docs/source/measures.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

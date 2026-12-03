@@ -37,7 +37,7 @@ Sphere: Coupling vs numerical aperture
 
     Result dimensions and shape: ('detector:NA', 'detector:gamma_offset') (150, 2)
     Measure units: watt
-    SimulationResult(measure='Qsca', value=<Quantity(1.01615659, 'dimensionless')>, dims=(), coords={}, coordinate_units={}, metadata={})
+    Scattering efficiency (Qsca) = 1.0162
 
 
 
@@ -124,7 +124,7 @@ Sphere: Coupling vs numerical aperture
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.789 seconds)
+   **Total running time of the script:** (0 minutes 1.319 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_coupling_vs_NA.py:

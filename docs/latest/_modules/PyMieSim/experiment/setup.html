@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyMieSim.experiment.setup &#8212; PyMieSim 6.1.7 documentation</title>
+    <title>PyMieSim.experiment.setup &#8212; PyMieSim 6.2.3 documentation</title>
   
   
   
@@ -44,7 +44,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../../_static/documentation_options.js?v=be01a494"></script>
+    <script src="../../../_static/documentation_options.js?v=dbc30f03"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,7 +53,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.1.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.2.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,7 +64,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.1.7" />
+  <meta name="docsearch:version" content="6.2.3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -503,10 +503,11 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.experiment.scatterer_set</span><span class="w"> </span><span class="kn">import</span> <span class="n">InfiniteCylinderSet</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.experiment._setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">Setup</span> <span class="k">as</span> <span class="n">SETUP</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.labeled_array</span><span class="w"> </span><span class="kn">import</span> <span class="n">LabeledArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.distributions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticleSizeDistribution</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationResult</span><span class="p">,</span> <span class="n">SimulationResults</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationResult</span><span class="p">,</span> <span class="n">SimulationResults</span><span class="p">,</span> <span class="n">_axis_summary</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">Measure</span><span class="p">,</span> <span class="n">validate_measures</span>
 
 
@@ -538,12 +539,27 @@
             <span class="n">available</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"coupling"</span><span class="p">)</span>
         <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">available</span><span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">preview</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Describe the configured sweep axes and count without evaluating any measures.</span>
+
+<span class="sd">        Cartesian sets describe the grid evaluated by run(). Sequential sets</span>
+<span class="sd">        describe index-paired rows evaluated by get_sequential().</span>
+<span class="sd">        """</span>
+        <span class="n">paired</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">source_set</span><span class="o">.</span><span class="n">is_sequential</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_sweep</span><span class="p">(</span><span class="n">sequential</span><span class="o">=</span><span class="n">paired</span><span class="p">)</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_iterations</span>
+        <span class="n">mode</span> <span class="o">=</span> <span class="s2">"Paired (get_sequential)"</span> <span class="k">if</span> <span class="n">paired</span> <span class="k">else</span> <span class="s2">"Cartesian (run)"</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2"> — </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2"> configuration</span><span class="si">{</span><span class="s1">'s'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">''</span><span class="si">}</span><span class="s2">"</span><span class="p">]</span>
+        <span class="n">values</span><span class="p">,</span> <span class="n">units</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_separate_units_and_values</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_collect_parameter_mappings</span><span class="p">())</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">coordinates</span> <span class="ow">in</span> <span class="n">values</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">axis</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">coordinates</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">axis</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="n">paired</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span> <span class="o">==</span> <span class="n">axis</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+                <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_axis_summary</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="n">axis</span><span class="p">,</span> <span class="n">unit</span><span class="o">=</span><span class="n">units</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">get_sequential</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">measure</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Compute a measure once using the current parameter sets.</span>
-
-<span class="sd">        Unlike :func:`get`, this method does not construct a parameter</span>
-<span class="sd">        grid and simply returns the raw output of the simulation.</span>
+<span class="sd">        Compute one value per paired source, scatterer, and optional detector row.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
@@ -553,9 +569,19 @@
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        numpy.ndarray</span>
-<span class="sd">            Computed values.</span>
+<span class="sd">            One-dimensional array in configuration order.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If any component is Cartesian or the paired components have different row counts.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        If multiple rows fail during computation, the exception from the lowest</span>
+<span class="sd">        row index is raised after all workers finish.</span>
 <span class="sd">        """</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="n">validate_measures</span><span class="p">((</span><span class="n">measure</span><span class="p">,),</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_measures</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">validate_measures</span><span class="p">((</span><span class="n">measure</span><span class="p">,),</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_measures</span><span class="p">,</span> <span class="n">experiment</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"get_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_sequential"</span><span class="p">)()</span>
 
     <span class="c1"># ------------------------------------------------------------------</span>
@@ -574,7 +600,7 @@
 <span class="sd">        Singleton axes are removed by default; pass ``drop_unique_level=False``</span>
 <span class="sd">        to retain every configured parameter axis.</span>
 <span class="sd">        """</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="n">validate_measures</span><span class="p">(</span><span class="n">measures</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_measures</span><span class="p">)</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">validate_measures</span><span class="p">(</span><span class="n">measures</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_measures</span><span class="p">,</span> <span class="n">experiment</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">labeled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_labeled_array</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">SimulationResult</span><span class="o">.</span><span class="n">from_labeled_array</span><span class="p">(</span><span class="n">labeled</span><span class="p">)</span>
@@ -661,6 +687,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_build_labeled_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">measures</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabeledArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Build a native labeled array while preserving the experiment grid."""</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_sweep</span><span class="p">(</span><span class="n">sequential</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">mappings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_collect_parameter_mappings</span><span class="p">()</span>
         <span class="n">values</span><span class="p">,</span> <span class="n">coordinate_units</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_separate_units_and_values</span><span class="p">(</span><span class="n">mappings</span><span class="p">)</span>
         <span class="n">parameter_names</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
@@ -780,6 +807,8 @@
         <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
             <span class="c1"># Native multipole coefficients (a1, b1, ...) are dimensionless.</span>
             <span class="n">kind</span> <span class="o">=</span> <span class="s2">"dimensionless"</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"area"</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">scatterer_set</span><span class="p">,</span> <span class="n">InfiniteCylinderSet</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"area"</span><span class="p">:</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"power"</span><span class="p">:</span> <span class="n">ureg</span><span class="o">.</span><span class="n">watt</span><span class="p">,</span> <span class="s2">"dimensionless"</span><span class="p">:</span> <span class="n">ureg</span><span class="o">.</span><span class="n">dimensionless</span><span class="p">}[</span><span class="n">kind</span><span class="p">]</span>
 </pre></div>
 

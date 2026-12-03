@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Inspect scalar scattering properties &#8212; PyMieSim 6.1.7 documentation</title>
+    <title>Inspect scalar scattering properties &#8212; PyMieSim 6.2.3 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=be01a494"></script>
+    <script src="../../_static/documentation_options.js?v=dbc30f03"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.1.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.2.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.1.7" />
+  <meta name="docsearch:version" content="6.2.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -564,7 +564,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../extras/integrating_sphere.html">Integrating sphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/photodiode.html">Photodiode Detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/photodiode_angular_weights.html">Photodiode Angular Weights</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../extras/plot_system.html">Plot system</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../extras/plot_system.html">Plot the system across a medium interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/properties_cylinder.html">Print cylinder properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../extras/properties_sphere.html">Print sphere properties</a></li>
 </ul>
@@ -680,18 +680,18 @@ carry area units. The real refractive index gives negligible absorption, so
 </span>    <span class="n">value</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">measure</span><span class="p">)</span><span class="w">
 </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">measure</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Qext: SimulationResult(measure='Qext', value=&lt;Quantity(4.0459502, 'dimensionless')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-Qsca: SimulationResult(measure='Qsca', value=&lt;Quantity(4.0459502, 'dimensionless')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-Qabs: SimulationResult(measure='Qabs', value=&lt;Quantity(0.0, 'dimensionless')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-Qback: SimulationResult(measure='Qback', value=&lt;Quantity(0.706181112, 'dimensionless')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-g: SimulationResult(measure='g', value=&lt;Quantity(0.808329362, 'dimensionless')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-Cext: SimulationResult(measure='Cext', value=&lt;Quantity(7.14978418e-12, 'meter ** 2')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-Csca: SimulationResult(measure='Csca', value=&lt;Quantity(7.14978418e-12, 'meter ** 2')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-Cabs: SimulationResult(measure='Cabs', value=&lt;Quantity(0.0, 'meter ** 2')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
-Cback: SimulationResult(measure='Cback', value=&lt;Quantity(1.24792503e-12, 'meter ** 2')&gt;, dims=(), coords={}, coordinate_units={}, metadata={})
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>Qext: Extinction efficiency (Qext) = 4.046
+Qsca: Scattering efficiency (Qsca) = 4.046
+Qabs: Absorption efficiency (Qabs) = 0
+Qback: Backscattering efficiency (Qback) = 0.70618
+g: Asymmetry parameter (g) = 0.80833
+Cext: Extinction cross section (Cext) = 7.1498×10⁻¹² m²
+Csca: Scattering cross section (Csca) = 7.1498×10⁻¹² m²
+Cabs: Absorption cross section (Cabs) = 0 m²
+Cback: Backscattering cross section (Cback) = 1.2479×10⁻¹² m²
 </pre></div>
 </div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.002 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.004 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-single-properties-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/8d13f02e980094edefa0e6c2c14d7db7/properties.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">properties.ipynb</span></code></a></p>
@@ -749,7 +749,7 @@ Cback: SimulationResult(measure='Cback', value=&lt;Quantity(1.24792503e-12, 'met
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.1.7/docs/source/gallery/single/properties.rst">
+    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.2.3/docs/source/gallery/single/properties.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

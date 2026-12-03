@@ -39,10 +39,10 @@ extension; use an operating-system profiler for complete process memory.
 
  .. code-block:: none
 
-      10 diameters | 0.015 MiB peak Python memory
+      10 diameters | 0.014 MiB peak Python memory
       25 diameters | 0.015 MiB peak Python memory
-      50 diameters | 0.017 MiB peak Python memory
-     100 diameters | 0.020 MiB peak Python memory
+      50 diameters | 0.016 MiB peak Python memory
+     100 diameters | 0.019 MiB peak Python memory
      200 diameters | 0.022 MiB peak Python memory
      400 diameters | 0.029 MiB peak Python memory
 
@@ -107,7 +107,7 @@ extension; use an operating-system profiler for complete process memory.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.235 seconds)
+   **Total running time of the script:** (0 minutes 0.550 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_memory_scaling.py:

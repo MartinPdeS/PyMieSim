@@ -79,15 +79,15 @@ Importing the package: PyMieSim
 
  .. code-block:: none
 
-    Qext: SimulationResult(measure='Qext', value=<Quantity(4.0459502, 'dimensionless')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    Qsca: SimulationResult(measure='Qsca', value=<Quantity(4.0459502, 'dimensionless')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    Qabs: SimulationResult(measure='Qabs', value=<Quantity(0.0, 'dimensionless')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    Qback: SimulationResult(measure='Qback', value=<Quantity(0.706181112, 'dimensionless')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    g: SimulationResult(measure='g', value=<Quantity(0.808329362, 'dimensionless')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    Cext: SimulationResult(measure='Cext', value=<Quantity(7.14978418e-12, 'meter ** 2')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    Csca: SimulationResult(measure='Csca', value=<Quantity(7.14978418e-12, 'meter ** 2')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    Cabs: SimulationResult(measure='Cabs', value=<Quantity(0.0, 'meter ** 2')>, dims=(), coords={}, coordinate_units={}, metadata={})
-    Cback: SimulationResult(measure='Cback', value=<Quantity(1.24792503e-12, 'meter ** 2')>, dims=(), coords={}, coordinate_units={}, metadata={})
+    Qext: Extinction efficiency (Qext) = 4.046
+    Qsca: Scattering efficiency (Qsca) = 4.046
+    Qabs: Absorption efficiency (Qabs) = 0
+    Qback: Backscattering efficiency (Qback) = 0.70618
+    g: Asymmetry parameter (g) = 0.80833
+    Cext: Extinction cross section (Cext) = 7.1498×10⁻¹² m²
+    Csca: Scattering cross section (Csca) = 7.1498×10⁻¹² m²
+    Cabs: Absorption cross section (Cabs) = 0 m²
+    Cback: Backscattering cross section (Cback) = 1.2479×10⁻¹² m²
 
 
 
@@ -95,7 +95,7 @@ Importing the package: PyMieSim
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.002 seconds)
+   **Total running time of the script:** (0 minutes 0.004 seconds)
 
 
 .. _sphx_glr_download_gallery_single_properties.py:

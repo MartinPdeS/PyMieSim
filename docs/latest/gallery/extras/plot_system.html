@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Plot system &#8212; PyMieSim 6.1.7 documentation</title>
+    <title>Plot the system across a medium interface &#8212; PyMieSim 6.2.3 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=be01a494"></script>
+    <script src="../../_static/documentation_options.js?v=dbc30f03"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.1.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.2.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.1.7" />
+  <meta name="docsearch:version" content="6.2.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -564,7 +564,7 @@
 <li class="toctree-l2"><a class="reference internal" href="integrating_sphere.html">Integrating sphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="photodiode.html">Photodiode Detector</a></li>
 <li class="toctree-l2"><a class="reference internal" href="photodiode_angular_weights.html">Photodiode Angular Weights</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Plot system</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Plot the system across a medium interface</a></li>
 <li class="toctree-l2"><a class="reference internal" href="properties_cylinder.html">Print cylinder properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="properties_sphere.html">Print sphere properties</a></li>
 </ul>
@@ -615,7 +615,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">Extra Examples</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Plot system</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Plot the system across a medium interface</span></li>
   </ul>
 </nav>
 </div>
@@ -637,56 +637,32 @@
 <p><a class="reference internal" href="#sphx-glr-download-gallery-extras-plot-system-py"><span class="std std-ref">Go to the end</span></a>
 to download the full example code.</p>
 </div>
-<section class="sphx-glr-example-title" id="plot-system">
-<span id="sphx-glr-gallery-extras-plot-system-py"></span><h1>Plot system<a class="headerlink" href="#plot-system" title="Link to this heading">#</a></h1>
-<p>Example Script: Using the <cite>plot_system</cite> Function</p>
-<p>This script demonstrates how to use the <cite>plot_system</cite> function to create a 3D visualization
-of a system consisting of a light source, a scatterer, and a detector. The function leverages
-PyVista for rendering the 3D scene.</p>
-<p>This script is intended to be used in conjunction with the Read the Docs documentation.</p>
-<img src="../../_images/sphx_glr_plot_system_001.png" srcset="../../_images/sphx_glr_plot_system_001.png" alt="plot system" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
-</span>    <span class="n">ureg</span><span class="p">,</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">InfiniteCylinder</span></a><span class="p">,</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">Gaussian</span></a><span class="p">,</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class reference internal" href="../../code/polarization.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">PolarizationState</span></a><span class="p">,</span><span class="w">
-</span>    <a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.detector.CoherentMode" title="PyMieSim.single.detector.CoherentMode"><span class="n">CoherentMode</span></a><span class="p">,</span><span class="w">
-</span>    <span class="n">Simulation</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/polarization.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">polarization_state</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class reference internal" href="../../code/polarization.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">PolarizationState</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">angle</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
+<section class="sphx-glr-example-title" id="plot-the-system-across-a-medium-interface">
+<span id="sphx-glr-gallery-extras-plot-system-py"></span><h1>Plot the system across a medium interface<a class="headerlink" href="#plot-the-system-across-a-medium-interface" title="Link to this heading">#</a></h1>
+<p>A photodiode in air collects light from a sphere in water. The marginal ray
+bends away from the interface normal as it enters air. The dots show where
+the refracted sampling rays meet the unit sphere centered on the scatterer.
+The finite interface position is schematic.</p>
+<img src="../../_images/sphx_glr_plot_system_001.png" srcset="../../_images/sphx_glr_plot_system_001.png" alt="plot system" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">Gaussian</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.detector.Photodiode" title="PyMieSim.single.detector.Photodiode"><span class="n">Photodiode</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class reference internal" href="../../code/polarization.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">PolarizationState</span></a><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.scatterer.Sphere" title="PyMieSim.single.scatterer.Sphere"><span class="n">Sphere</span></a><span class="p">,</span> <span class="n">ureg</span><span class="w">
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">source</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">Gaussian</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">wavelength</span><span class="o">=</span><span class="mi">1550</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
-</span>    <span class="n">polarization</span><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/polarization.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">polarization_state</span></a><span class="p">,</span><span class="w">
-</span>    <span class="n">optical_power</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">watt</span><span class="p">,</span><span class="w">
-</span>    <span class="n">numerical_aperture</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">scatterer</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">InfiniteCylinder</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">diameter</span><span class="o">=</span><span class="mi">1800</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
-</span>    <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w">
-</span>    <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span><span class="w">
-</span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.detector.CoherentMode" title="PyMieSim.single.detector.CoherentMode"><span class="n">detector</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.detector.CoherentMode" title="PyMieSim.single.detector.CoherentMode"><span class="n">CoherentMode</span></a><span class="p">(</span><span class="w">
-</span>    <span class="n">mode_number</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">LP01</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">wavelength</span><span class="o">=</span><span class="mi">633</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
+</span>    <span class="n">polarization</span><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class reference internal" href="../../code/polarization.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">PolarizationState</span></a><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">optical_power</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">milliwatt</span><span class="p">,</span><span class="w">
 </span>    <span class="n">numerical_aperture</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span><span class="w">
-</span>    <span class="n">gamma_offset</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
-</span>    <span class="n">phi_offset</span><span class="o">=</span><span class="mi">30</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
-</span>    <span class="n">rotation</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
-</span>    <span class="n">polarization_filter</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
-</span>    <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">setup</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">scatterer</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">scatterer</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">source</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">source</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.detector.CoherentMode" title="PyMieSim.single.detector.CoherentMode"><span class="n">detector</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.detector.CoherentMode" title="PyMieSim.single.detector.CoherentMode"><span class="n">detector</span></a><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">_figure</span> <span class="o">=</span> <span class="n">setup</span><span class="o">.</span><span class="n">plot_system</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.scatterer.Sphere" title="PyMieSim.single.scatterer.Sphere"><span class="n">scatterer</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.scatterer.Sphere" title="PyMieSim.single.scatterer.Sphere"><span class="n">Sphere</span></a><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.59</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.333</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.detector.Photodiode" title="PyMieSim.single.detector.Photodiode"><span class="n">detector</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class reference internal" href="../../code/single.html#PyMieSim.single.detector.Photodiode" title="PyMieSim.single.detector.Photodiode"><span class="n">Photodiode</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">numerical_aperture</span><span class="o">=</span><span class="mf">0.60</span><span class="p">,</span><span class="w">
+</span>    <span class="n">sampling</span><span class="o">=</span><span class="mi">175</span><span class="p">,</span><span class="w">
+</span>    <span class="n">phi_offset</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
+</span>    <span class="n">gamma_offset</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
+</span>    <span class="n">medium</span><span class="o">=</span><span class="mf">1.000</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.scatterer.Sphere" title="PyMieSim.single.scatterer.Sphere"><span class="n">scatterer</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.scatterer.Sphere" title="PyMieSim.single.scatterer.Sphere"><span class="n">scatterer</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">source</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><span class="n">source</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.detector.Photodiode" title="PyMieSim.single.detector.Photodiode"><span class="n">detector</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-single-detector sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/single.html#PyMieSim.single.detector.Photodiode" title="PyMieSim.single.detector.Photodiode"><span class="n">detector</span></a><span class="p">)</span><span class="w">
+</span><span class="n">figure</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">plot_system</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.102 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.276 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-extras-plot-system-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/4baee953b6846dba1d8d46138496c41f/plot_system.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_system.ipynb</span></code></a></p>
@@ -744,7 +720,7 @@ PyVista for rendering the 3D scene.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.1.7/docs/source/gallery/extras/plot_system.rst">
+    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.2.3/docs/source/gallery/extras/plot_system.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

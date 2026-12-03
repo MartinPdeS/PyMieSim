@@ -270,7 +270,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="Example Script: Using the plot_system Function">
+    <div class="sphx-glr-thumbcontainer" tooltip="A photodiode in air collects light from a sphere in water. The marginal ray bends away from the interface normal as it enters air. The dots show where the refracted sampling rays meet the unit sphere centered on the scatterer. The finite interface position is schematic.">
 
 .. only:: html
 
@@ -281,7 +281,7 @@ Contents
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">Plot system</div>
+      <div class="sphx-glr-thumbnail-title">Plot the system across a medium interface</div>
     </div>
 
 

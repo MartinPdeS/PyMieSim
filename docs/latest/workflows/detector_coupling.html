@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Detector coupling &#8212; PyMieSim 6.1.7 documentation</title>
+    <title>Detector coupling &#8212; PyMieSim 6.2.3 documentation</title>
   
   
   
@@ -45,16 +45,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=be01a494"></script>
+    <script src="../_static/documentation_options.js?v=dbc30f03"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'workflows/detector_coupling';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.1.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.2.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.1.7" />
+  <meta name="docsearch:version" content="6.2.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -578,6 +579,15 @@ is collected or coupled power rather than only a scatterer property.</p>
 <p>The output is a scalar quantity in watts. It is power collected within the
 detector cone for the specified source power. Repeat with larger <code class="docutils literal notranslate"><span class="pre">sampling</span></code>
 to check angular integration convergence before comparing small differences.</p>
+<p>For a Gaussian source, <code class="docutils literal notranslate"><span class="pre">optical_power</span></code> specifies the beam power in the
+scatterer’s host medium. The simulated peak field is
+<span class="math notranslate nohighlight">\(E_0 = \sqrt{2 I_0/(n\epsilon_0 c)}\)</span>, where <span class="math notranslate nohighlight">\(I_0\)</span> is
+<code class="docutils literal notranslate"><span class="pre">source.peak_intensity</span></code> and <span class="math notranslate nohighlight">\(n\)</span> is the host index at the source
+wavelength. The standalone <code class="docutils literal notranslate"><span class="pre">source.amplitude</span></code> is the vacuum reference.
+For a plane wave, the supplied amplitude is already the peak field in the host.</p>
+<p>For a photodiode with a <code class="docutils literal notranslate"><span class="pre">polarization_filter</span></code>, the analyzer projects the
+complex electric field at each angular sample onto its Jones state. The
+photodiode sums the resulting intensities over the collection cone.</p>
 <p>For angularly varying detector parameters, use <code class="docutils literal notranslate"><span class="pre">PhotodiodeSet</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Experiment</span></code>.  See the <a class="reference internal" href="../gallery/single/coupling.html#sphx-glr-gallery-single-coupling-py"><span class="std std-ref">coupling examples</span></a> and experiment gallery.</p>
 </section>
@@ -625,7 +635,7 @@ to check angular integration convergence before comparing small differences.</p>
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.1.7/docs/source/workflows/detector_coupling.rst">
+    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.2.3/docs/source/workflows/detector_coupling.rst">
       <i class="fa-solid fa-pencil"></i>
       
       

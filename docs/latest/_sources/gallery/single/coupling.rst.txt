@@ -32,9 +32,9 @@ This example demonstrates the process of computing the coupling efficiency of a 
 
  .. code-block:: none
 
-    Side coupling: SimulationResult(measure='coupling', value=<Quantity(0.00656520886, 'watt')>, dims=(), coords={}, coordinate_units={}, metadata={}) 
-     Forward coupling: SimulationResult(measure='coupling', value=<Quantity(2.25865629, 'watt')>, dims=(), coords={}, coordinate_units={}, metadata={})  
-     Ratio: 0.29066878813762315 dimensionless %
+    Side coupling: Collected power (coupling) = 0.003955 W 
+     Forward coupling: Collected power (coupling) = 1.1293 W  
+     Ratio: 0.3502134951766022 dimensionless %
 
 
 
@@ -112,7 +112,7 @@ This example demonstrates the process of computing the coupling efficiency of a 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.005 seconds)
+   **Total running time of the script:** (0 minutes 0.006 seconds)
 
 
 .. _sphx_glr_download_gallery_single_coupling.py:

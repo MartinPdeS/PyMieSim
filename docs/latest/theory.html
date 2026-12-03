@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Theory &#8212; PyMieSim 6.1.7 documentation</title>
+    <title>Theory &#8212; PyMieSim 6.2.3 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="_static/documentation_options.js?v=be01a494"></script>
+    <script src="_static/documentation_options.js?v=dbc30f03"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.1.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.2.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.1.7" />
+  <meta name="docsearch:version" content="6.2.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -613,6 +613,11 @@ scattering angle. In the native <code class="docutils literal notranslate"><span
 \[x_c=r\cos\phi\cos\theta,\qquad
 y_c=r\cos\phi\sin\theta,\qquad z_c=r\sin\phi.\]</div>
 <p>Thus the polar angle from positive z is <span class="math notranslate nohighlight">\(\alpha=\pi/2-\phi\)</span>.
+For a sphere, <span class="math notranslate nohighlight">\(S_2\)</span> multiplies the incident polarization parallel to
+the scattering plane (the elevation field), and <span class="math notranslate nohighlight">\(S_1\)</span> multiplies the
+perpendicular polarization (the azimuth field). The outgoing radial factor
+is <span class="math notranslate nohighlight">\(e^{ik_m r}/(ik_m r)\)</span>, where <span class="math notranslate nohighlight">\(k_m=2\pi n_m/\lambda_0\)</span> and the
+time dependence is <span class="math notranslate nohighlight">\(e^{-i\omega t}\)</span>.
 Use the returned mesh for structured field arrays: plotting helpers and
 structured meshes can use their own angular layout. Do not substitute a
 <code class="docutils literal notranslate"><span class="pre">get_s1s2</span></code> scattering-angle vector directly for a field mesh coordinate.
@@ -625,7 +630,9 @@ use <code class="docutils literal notranslate"><span class="pre">simulation.plot
 not fractions of incident source power and can exceed one. Cross sections
 carry area units. Infinite-cylinder cross sections use the backend’s cylinder
 normalization; do not apply the sphere projected-area formula to them.
-<code class="docutils literal notranslate"><span class="pre">coupling</span></code> is detector-collected power in watts for the configured source.</p>
+<code class="docutils literal notranslate"><span class="pre">coupling</span></code> is detector-collected power in watts for the configured source.
+The detector converts peak electric-field amplitudes to cycle-averaged
+irradiance using <span class="math notranslate nohighlight">\(n_m \epsilon_0 c |E|^2 / 2\)</span> in a lossless medium.</p>
 <p>A plot of field magnitude, squared field magnitude, or a normalized angular
 pattern has different units and normalization. In particular, the SPF surface
 representation is not automatically a probability density whose solid-angle
@@ -658,7 +665,8 @@ V &amp;= 2 \operatorname{Im}(E_x E_y^*)\end{split}\]</div>
 <li><p>Extinction efficiency</p></li>
 <li><p>Absorption efficiency</p></li>
 <li><p>Back-scattering efficiency</p></li>
-<li><p>Forward-to-back scattering ratio</p></li>
+<li><p>Forward scattering efficiency</p></li>
+<li><p>Backscattering-to-scattering efficiency ratio</p></li>
 <li><p>Radiation pressure efficiency</p></li>
 <li><p>Anisotropy factor <span class="math notranslate nohighlight">\(g\)</span></p></li>
 </ul>
@@ -668,9 +676,13 @@ V &amp;= 2 \operatorname{Im}(E_x E_y^*)\end{split}\]</div>
 &amp;Q_{\text{ext}} = \frac{2}{x^2} \sum_{n=1}^{n_{\text{max}}} (2n+1) \operatorname{Re}(a_n + b_n) \\[1.1em]
 &amp;Q_{\text{abs}} = Q_{\text{ext}} - Q_{\text{sca}} \\[1.1em]
 &amp;Q_{\text{back}} = \frac{1}{x^2} \left| \sum_{n=1}^{n_{\text{max}}} (2n+1)(-1)^n (a_n - b_n) \right|^2 \\[1.1em]
+&amp;Q_{\text{forward}} = \frac{1}{x^2} \left| \sum_{n=1}^{n_{\text{max}}} (2n+1)(a_n + b_n) \right|^2 \\[1.1em]
 &amp;Q_{\text{ratio}} = \frac{Q_{\text{back}}}{Q_{\text{sca}}} \\[1.1em]
 &amp;Q_{\text{pr}} = Q_{\text{ext}} - g \cdot Q_{\text{sca}} \\[1.1em]
-&amp;g = \frac{4}{Q_{\text{sca}} x^2} \left[ \sum_{n=1}^{n_{\text{max}}} \frac{n(n+2)}{n+1} \operatorname{Re}(a_n a_{n+1}^* + b_n b_{n+1}^*) + \sum_{n=1}^{n_{\text{max}}} \frac{2n+1}{n(n+1)} \operatorname{Re}(a_n b_n^*) \right]\end{split}\]</div>
+&amp;g = \frac{4}{Q_{\text{sca}} x^2} \left[ \sum_{n=1}^{n_{\text{max}}-1} \frac{n(n+2)}{n+1} \operatorname{Re}(a_n a_{n+1}^* + b_n b_{n+1}^*) + \sum_{n=1}^{n_{\text{max}}} \frac{2n+1}{n(n+1)} \operatorname{Re}(a_n b_n^*) \right]\end{split}\]</div>
+<p>For a sphere, <span class="math notranslate nohighlight">\(g\)</span> is the signed average of <span class="math notranslate nohighlight">\(\cos\alpha\)</span>
+weighted by scattered intensity, with <span class="math notranslate nohighlight">\(\alpha\)</span> measured from the
+forward direction. It is negative for backward-biased scattering.</p>
 <p>The cross-sectional areas can be computed as:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}A_s &amp;= \pi r^2 \\[1.1em]
@@ -699,14 +711,18 @@ b_n &amp;= \frac{\mu M \Psi_n(x) \Psi_n'(Mx) - \mu_{\text{sp}} \Psi_n'(x) \Psi_n
 </section>
 <section id="cylinder">
 <h3>Cylinder<a class="headerlink" href="#cylinder" title="Link to this heading">#</a></h3>
-<p>For cylindrical scatterers, the coefficients are:</p>
+<p>For a normally illuminated infinite cylinder of diameter <span class="math notranslate nohighlight">\(d\)</span>, let
+<span class="math notranslate nohighlight">\(x=\pi d n_m/\lambda_0\)</span> and <span class="math notranslate nohighlight">\(m=n_p/n_m\)</span>, where <span class="math notranslate nohighlight">\(n_m\)</span>
+is the host refractive index, <span class="math notranslate nohighlight">\(n_p\)</span> is the cylinder refractive index,
+and <span class="math notranslate nohighlight">\(\lambda_0\)</span> is the vacuum wavelength supplied to the source.
+The exterior and interior radial arguments at the boundary are <span class="math notranslate nohighlight">\(x\)</span>
+and <span class="math notranslate nohighlight">\(mx\)</span>, respectively. The coefficients for electric fields
+perpendicular and parallel to the cylinder axis are</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}a_n &amp;= \frac{M J_n(Mx) J_n'(mx) - m J_n'(Mx) J_n(mx)}{m J_n(Mx) H_n'(mx) - m J_n'(Mx) H_n(mx)} \\[1.1em]
-b_n &amp;= \frac{m J_n(Mx) J_n'(mx) - M J_n'(Mx) J_n(mx)}{M J_n(Mx) H_n'(mx) - m J_n'(Mx) H_n(mx)}\end{split}\]</div>
-<p>Where:
-- <span class="math notranslate nohighlight">\(M\)</span> is the refractive index of the scatterer.
-- <span class="math notranslate nohighlight">\(m\)</span> is the refractive index of the medium.
-- <span class="math notranslate nohighlight">\(H_n\)</span> is the Hankel function of the first kind of order <span class="math notranslate nohighlight">\(n\)</span>.</p>
+\[\begin{split}a_n &amp;= \frac{m J_n(mx) J_n'(x) - J_n'(mx) J_n(x)}{m J_n(mx) H_n'(x) - J_n'(mx) H_n(x)} \\[1.1em]
+b_n &amp;= \frac{J_n(mx) J_n'(x) - m J_n'(mx) J_n(x)}{J_n(mx) H_n'(x) - m J_n'(mx) H_n(x)}\end{split}\]</div>
+<p>Here <span class="math notranslate nohighlight">\(J_n\)</span> and <span class="math notranslate nohighlight">\(H_n\)</span> are the cylindrical Bessel and first-kind
+Hankel functions, respectively, and primes denote argument derivatives.</p>
 </section>
 <section id="core-shell-sphere">
 <h3>Core/Shell Sphere<a class="headerlink" href="#core-shell-sphere" title="Link to this heading">#</a></h3>
@@ -716,6 +732,10 @@ b_n &amp;= \frac{m J_n(Mx) J_n'(mx) - M J_n'(Mx) J_n(mx)}{M J_n(Mx) H_n'(mx) - m
 <p>With:
 - <span class="math notranslate nohighlight">\(x = \frac{2\pi R_{\text{core}}}{\lambda}\)</span> and <span class="math notranslate nohighlight">\(y = \frac{2\pi R_{\text{shell}}}{\lambda}\)</span>
 - <span class="math notranslate nohighlight">\(m_1 = \frac{n_{\text{core}}}{n_{\text{medium}}}\)</span> and <span class="math notranslate nohighlight">\(m_2 = \frac{n_{\text{shell}}}{n_{\text{medium}}}\)</span></p>
+<p>At the center of a sphere or a core-shell sphere, the total electric field
+is <span class="math notranslate nohighlight">\(d_1(E_{0x}, E_{0y}, 0)\)</span>, where <span class="math notranslate nohighlight">\(d_1\)</span> is the internal electric
+dipole coefficient for the region containing the center. For a core-shell
+sphere, this coefficient includes the effect of the shell.</p>
 </section>
 </section>
 <section id="generalized-lorenz-mie-theory-glmt">
@@ -810,7 +830,7 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 
   
   <div class="tocsection editthispage">
-    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.1.7/docs/source/theory.rst">
+    <a href="https://github.com/MartinPdeS/PyMieSim/edit/v6.2.3/docs/source/theory.rst">
       <i class="fa-solid fa-pencil"></i>
       
       
