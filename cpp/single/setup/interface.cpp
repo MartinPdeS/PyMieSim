@@ -711,7 +711,7 @@ PYBIND11_MODULE(setup, module)
                         py::arg("show_detector_cone") = show_detector_cone,
                         py::arg("show_unit_sphere") = show_unit_sphere, py::arg("figure_size") = figure_size);
             },
-            py::arg("show_axes") = false, py::arg("show_colorbar") = true, py::arg("show_detector_cone") = py::none(),
+            py::arg("show_axes") = false, py::arg("show_colorbar") = false, py::arg("show_detector_cone") = py::none(),
             py::arg("show_unit_sphere") = true, py::arg("figure_size") = 7.0,
             R"pbdoc(
             Plot the full single-scatterer optical system using Matplotlib.
@@ -730,10 +730,9 @@ PYBIND11_MODULE(setup, module)
                 the plotting limits.
             show_colorbar : bool, optional
                 If ``True``, show the detector colorbar when the detector supports
-                field-colored plotting, such as ``CoherentMode``.
+                field-colored plotting, such as ``CoherentMode``. Defaults to ``False``.
             show_detector_cone : bool or None, optional
-                Draw the collection cone. By default it is shown for directional
-                detectors when the two media have different refractive indices.
+                Draw the collection cone. Shown by default for directional detectors.
             show_unit_sphere : bool, optional
                 If ``True``, draw the transparent unit sphere for scatterer
                 angular reference when supported.

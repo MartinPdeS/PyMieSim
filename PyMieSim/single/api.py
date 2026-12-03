@@ -107,26 +107,25 @@ class Simulation:
     def plot_system(
         self,
         show_axes: bool = False,
-        show_colorbar: bool = True,
+        show_colorbar: bool = False,
         show_detector_cone: bool | None = None,
         show_unit_sphere: bool = True,
         figure_size: float = 7.0,
     ) -> Figure:
         """Plot the configured system as a rotatable Matplotlib figure.
 
-        A directional detector in a different refractive index shows a finite
-        interface perpendicular to its axis. Refracted rays end on the unit
-        sphere. Interface placement and component sizes are schematic.
+        Directional detectors show a finite interface perpendicular to their axis.
+        Rays cross it in a straight line for matched indices and refract for
+        different indices. Interface placement and component sizes are schematic.
 
         Parameters
         ----------
         show_axes : bool
             Show Cartesian axes.
         show_colorbar : bool
-            Show the collecting-field colorbar for coherent detectors.
+            Show the collecting-field colorbar for coherent detectors. Defaults to False.
         show_detector_cone : bool or None
-            Draw the collection cone. By default, draw it for a directional
-            detector when its medium and the scatterer medium differ in index.
+            Draw the collection cone. Shown by default for directional detectors.
         show_unit_sphere : bool
             Draw the semi-transparent angular reference surface.
         figure_size : float

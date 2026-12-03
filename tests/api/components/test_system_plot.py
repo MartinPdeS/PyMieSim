@@ -183,5 +183,42 @@ def test_refracted_coherent_mode_display_options(show_colorbar):
         plt.close(figure)
 
 
+def test_matched_media_use_the_same_scene_as_refracted_media():
+    """Changing the surrounding index changes the ray path while preserving the labeled view."""
+    source = Gaussian(wavelength=1550 * ureg.nanometer, polarization=PolarizationState(angle=0 * ureg.degree),
+                      optical_power=1 * ureg.watt, numerical_aperture=.3)
+    detector = CoherentMode(mode_number="LP01", numerical_aperture=.2, phi_offset=30 * ureg.degree,
+                            gamma_offset=0 * ureg.degree, rotation=0 * ureg.degree, medium=1.)
+    views = []
+    with patch("matplotlib.pyplot.show"):
+        for index in (1., 1.333):
+            scatterer = Sphere(diameter=1800 * ureg.nanometer, material=1.5, medium=index)
+            figure = Simulation(source=source, scatterer=scatterer, detector=detector).plot_system()
+            try:
+                figure.canvas.draw()
+                ax = figure.axes[0]
+                labels = {text.get_text() for text in ax.texts}
+                assert {"Sphere", "Detector samples", "Incident light", "Polarization (E)"} <= labels
+                assert len(figure.axes) == 1
+                assert "Interface" in labels
+                assert any(surface.get_label() == "Interface" for surface in ax.collections)
+                views.append(ax.get_proj())
+                if index == 1.:
+                    sides = ax.lines[1:3]
+                    assert len(sides) == 2
+                    for side in sides:
+                        start, end = np.asarray(side.get_data_3d()).T
+                        np.testing.assert_array_equal(start, [0., 0., 0.])
+                        np.testing.assert_allclose(np.linalg.norm(end), 1.)
+                    points = next(c for c in ax.collections if isinstance(c, Path3DCollection))
+                    mesh = detector.mesh.cartesian
+                    np.testing.assert_allclose(np.column_stack(points._offsets3d),
+                                               np.column_stack([v.magnitude for v in (mesh.x, mesh.y, mesh.z)]),
+                                               atol=1e-14)
+            finally:
+                plt.close(figure)
+    np.testing.assert_allclose(*views)
+
+
 if __name__ == "__main__":
     pytest.main(["-W error", __file__])
