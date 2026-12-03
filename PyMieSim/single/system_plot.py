@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.text import Annotation
 from mpl_toolkits.mplot3d import proj3d
-from scipy.spatial.transform import Rotation
 from .detector import CoherentMode, IntegratingSphere
 
 
@@ -68,12 +67,19 @@ def _draw_interface(*, ax, setup, scatterer_index, detector_index, electric_fiel
     azimuth = np.arctan2(y[propagating], x[propagating])
 
     # The native mesh tilts about x then y, and rolls around its first sampled ray.
-    frame = Rotation.from_euler("xy", [mesh.gamma_offset.magnitude, mesh.phi_offset.magnitude])
-    if mesh.rotation.magnitude:
-        roll_axis = frame.apply([x[0], y[0], z[0]])
-        frame = Rotation.from_rotvec(mesh.rotation.magnitude * roll_axis) * frame
+    gamma, phi = mesh.gamma_offset.magnitude, mesh.phi_offset.magnitude
+    cg, sg = np.cos(gamma), np.sin(gamma)
+    cp, sp = np.cos(phi), np.sin(phi)
+    # Rows are the detector-local x, y and z basis vectors in scene coordinates.
+    basis = np.array([[cp, 0, -sp], [sp * sg, cg, cp * sg], [sp * cg, -sg, cp * cg]])
+    roll = mesh.rotation.magnitude
+    if roll:
+        axis = np.array([x[0], y[0], z[0]]) @ basis
+        # Rodrigues rotation of each basis vector about the native roll axis.
+        basis = (np.cos(roll) * basis + np.sin(roll) * np.cross(axis, basis)
+                 + (1 - np.cos(roll)) * np.outer(basis @ axis, axis))
 
-    samples = np.column_stack((radius * np.cos(azimuth), radius * np.sin(azimuth), axial)) @ frame.as_matrix().T
+    samples = np.column_stack((radius * np.cos(azimuth), radius * np.sin(azimuth), axial)) @ basis
     if isinstance(detector, CoherentMode):
         from MPSPlots.colormaps import blue_black_red
 
@@ -88,7 +94,7 @@ def _draw_interface(*, ax, setup, scatterer_index, detector_index, electric_fiel
         ax.scatter(*samples.T, color="#273739", s=5, linewidths=0, depthshade=False)
 
     grid_x, grid_y = np.meshgrid(np.linspace(-1.5, 1.5, 13), np.linspace(-1.5, 1.5, 13))
-    plane = frame.apply(np.column_stack((grid_x.ravel(), grid_y.ravel(), np.full(grid_x.size, height))))
+    plane = np.column_stack((grid_x.ravel(), grid_y.ravel(), np.full(grid_x.size, height))) @ basis
     ax.plot_surface(
         *plane.T.reshape(3, *grid_x.shape),
         color="#b4d7d4",
@@ -114,7 +120,7 @@ def _draw_interface(*, ax, setup, scatterer_index, detector_index, electric_fiel
                 ),
                 axis=-1,
             )
-            surface = frame.apply(rings.reshape(-1, 3)).reshape(rings.shape)
+            surface = rings @ basis
             ax.plot_surface(
                 *np.moveaxis(surface, -1, 0),
                 color=color,
@@ -132,14 +138,14 @@ def _draw_interface(*, ax, setup, scatterer_index, detector_index, electric_fiel
     incident_medium = getattr(setup.scatterer.medium, "name", f"n = {scatterer_index:.3f}")
     transmitted_medium = getattr(detector.medium, "name", f"n = {detector_index:.3f}")
     for point, text, offset in [
-        (frame.apply([-1.25, 0.35, height]), "Interface", (-12, 16)),
+        ([-1.25, 0.35, height] @ basis, "Interface", (-12, 16)),
         (
-            frame.apply([-crossing / 2, 0, height / 2]),
+            [-crossing / 2, 0, height / 2] @ basis,
             f"{incident_medium}  ·  {np.degrees(angle):.1f}°",
             (-34, -2),
         ),
         (
-            frame.apply([(crossing + rim) / 2, 0, (height + rim_z) / 2]),
+            [(crossing + rim) / 2, 0, (height + rim_z) / 2] @ basis,
             f"{transmitted_medium}  ·  {np.degrees(transmitted_angle):.1f}°",
             (32, -2),
         ),
@@ -154,7 +160,8 @@ def _draw_interface(*, ax, setup, scatterer_index, detector_index, electric_fiel
     _SceneLabel(ax=ax, point=(0.44 * ex, 0.44 * ey, -0.72), text="Polarization (E)", offset=(18, -8))
 
     # Look across the local interface even when the detector is tilted sideways.
-    camera = frame.apply(Rotation.from_euler("yz", [-15, -71], degrees=True).apply([1, 0, 0]))
+    elevation, azimuth = np.deg2rad([15, -71])
+    camera = [np.cos(elevation) * np.cos(azimuth), np.cos(elevation) * np.sin(azimuth), np.sin(elevation)] @ basis
     ax.view_init(
         elev=np.degrees(np.arcsin(np.clip(camera[2], -1, 1))), azim=np.degrees(np.arctan2(camera[1], camera[0]))
     )
