@@ -85,12 +85,12 @@ keywords = [
 ]
 
 [project.optional-dependencies]
-release = ["martinpdes-maintenance==0.2.3"]
-testing = ["scipy", "martinpdes-maintenance[testing]==0.2.3", "pytest-json-report==1.5.0", "coverage==7.16.2"]
+release = ["martinpdes-maintenance==0.2.4"]
+testing = ["scipy", "martinpdes-maintenance[testing]==0.2.4"]
 documentation = [
     "MartinPdeS-docs>=0.4.0,<0.5",
 ]
-dev = ["martinpdes-maintenance[quality]==0.2.3", "flake8==7.4.1"]
+dev = ["martinpdes-maintenance[quality]==0.2.4", "flake8==7.4.1"]
 [tool.ruff]
 target-version = "py310"
 line-length = 300
