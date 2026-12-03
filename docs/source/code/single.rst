@@ -1,48 +1,34 @@
-Single module
-=============
-
+Single simulation
+=================
 
 Sources
 -------
 
-.. automodule:: PyMieSim.single.source
-    :exclude-members: BaseSource
-    :member-order: bysource
-    :special-members: __init__
+.. toctree::
+   :maxdepth: 2
+
+   single/sources
 
 Scatterers
 ----------
 
-.. automodule:: PyMieSim.single.scatterer
-    :exclude-members: BaseScatterer
-    :member-order: bysource
-    :special-members: __init__
+.. toctree::
+   :maxdepth: 2
+
+   single/scatterers
 
 Detectors
 ---------
 
-.. automodule:: PyMieSim.single.detector
-    :exclude-members: BaseDetector
-    :member-order: bysource
-    :special-members: __init__
+.. toctree::
+   :maxdepth: 2
+
+   single/detectors
 
 Representations
 ---------------
 
-.. autoclass:: PyMieSim.single.representations.FarFields
-    :inherited-members:
+.. toctree::
+   :maxdepth: 2
 
-.. autoclass:: PyMieSim.single.representations.Stokes
-    :inherited-members:
-
-.. autoclass:: PyMieSim.single.representations.SPF
-    :inherited-members:
-
-.. autoclass:: PyMieSim.single.representations.S1S2
-    :inherited-members:
-
-.. autoclass:: PyMieSim.single.representations.Footprint
-    :inherited-members:
-
-.. autoclass:: PyMieSim.single.representations.NearFields
-    :inherited-members:
+   single/representations

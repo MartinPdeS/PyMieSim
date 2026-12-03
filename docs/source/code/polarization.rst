@@ -1,9 +1,13 @@
 Polarization
 ============
 
-.. automodule:: PyMieSim.polarization
-    :member-order: bysource
-    :special-members: __init__
+.. currentmodule:: PyMieSim.polarization
 
+.. autosummary::
+   :nosignatures:
+   :template: api-class.rst
+   :toctree: generated
 
-
+   PolarizationState
+   RightCircular
+   LeftCircular

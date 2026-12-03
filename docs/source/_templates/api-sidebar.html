@@ -1,0 +1,7 @@
+<nav class="bd-docs-nav bd-links" aria-label="{{ _('API reference') }}">
+  <p class="bd-links__title"><a href="{{ pathto('code/index') }}">{{ _('API reference') }}</a></p>
+  <div class="bd-toc-item navbar-nav">
+    {{ generate_toctree_html("sidebar", startdepth=2, show_nav_level=1,
+                             collapse=False, includehidden=True, titles_only=True) }}
+  </div>
+</nav>

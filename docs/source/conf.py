@@ -44,3 +44,15 @@ globals().update(
         html_css_files=["layout.css"],
     )
 )
+
+html_sidebars = {"code/generated/*": ["api-sidebar.html"]}
+
+
+def add_api_anchor_redirect(app, pagename, templatename, context, doctree):
+    """Forward bookmarks from the former module pages to their class pages."""
+    if pagename in {"code/single", "code/experiment", "code/material", "code/polarization"}:
+        app.add_js_file("api-bookmarks.js", defer="defer")
+
+
+def setup(app):
+    app.connect("html-page-context", add_api_anchor_redirect)
