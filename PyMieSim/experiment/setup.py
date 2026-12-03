@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from math import prod
 from typing import List, Dict, Iterable, Literal, overload, cast
 from pint import Quantity, Unit
 import numpy as np
@@ -49,17 +48,9 @@ class Experiment(SETUP):
         Cartesian sets describe the grid evaluated by run(). Sequential sets
         describe index-paired rows evaluated by get_sequential().
         """
-        components = [self.source_set, self.scatterer_set]
-        if self.detector_set is not None:
-            components.append(self.detector_set)
-        modes = {component.is_sequential for component in components}
-        if len(modes) != 1:
-            raise ValueError("Use either sequential sets throughout or Cartesian sets throughout.")
-        paired = modes.pop()
-        counts = [component.total_combinations for component in components]
-        if paired and len(set(counts)) != 1:
-            raise ValueError(f"Paired parameter sets must have equal lengths. Got {counts}.")
-        count = counts[0] if paired else prod(counts)
+        paired = self.source_set.is_sequential
+        self._prepare_sweep(sequential=paired)
+        count = self.total_iterations
         mode = "Paired (get_sequential)" if paired else "Cartesian (run)"
         lines = [f"{mode} — {count} configuration{'s' if count != 1 else ''}"]
         values, units = self._separate_units_and_values(self._collect_parameter_mappings())
@@ -71,10 +62,7 @@ class Experiment(SETUP):
 
     def get_sequential(self, measure: MeasureLike) -> np.ndarray:
         """
-        Compute a measure once using the current parameter sets.
-
-        Unlike :func:`get`, this method does not construct a parameter
-        grid and simply returns the raw output of the simulation.
+        Compute one value per paired source, scatterer, and optional detector row.
 
         Parameters
         ----------
@@ -84,7 +72,17 @@ class Experiment(SETUP):
         Returns
         -------
         numpy.ndarray
-            Computed values.
+            One-dimensional array in configuration order.
+
+        Raises
+        ------
+        ValueError
+            If any component is Cartesian or the paired components have different row counts.
+
+        Notes
+        -----
+        If multiple rows fail during computation, the exception from the lowest
+        row index is raised after all workers finish.
         """
         name = validate_measures((measure,), self.available_measures, experiment=True)[0]
         return getattr(self, f"get_{name}_sequential")()
@@ -189,6 +187,7 @@ class Experiment(SETUP):
 
     def _build_labeled_array(self, measures: List[str], drop_unique_level: bool) -> LabeledArray:
         """Build a native labeled array while preserving the experiment grid."""
+        self._prepare_sweep(sequential=False)
         mappings = self._collect_parameter_mappings()
         values, coordinate_units = self._separate_units_and_values(mappings)
         parameter_names = list(values)

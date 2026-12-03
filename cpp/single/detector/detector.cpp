@@ -26,6 +26,24 @@ project_farfields(const FibonacciMesh &mesh, const std::vector<complex128> &elev
 }
 } // namespace
 
+void BaseDetector::prepare_mesh(const std::shared_ptr<BaseScatterer> &scatterer, double wavelength) {
+    if (!medium) {
+        throw std::invalid_argument("A detector medium is required to prepare the mesh.");
+    }
+    const double scatterer_index = scatterer->medium->get_refractive_index();
+    if (prepared_medium == medium && prepared_wavelength == wavelength && prepared_scatterer_index == scatterer_index) {
+        // Angular weights are also exposed as a writable NumPy view.
+        refresh_scalar_field();
+        return;
+    }
+    prepared_medium.reset();
+    medium->initialize(wavelength);
+    initialize_mesh(scatterer);
+    prepared_medium = medium;
+    prepared_wavelength = wavelength;
+    prepared_scatterer_index = scatterer_index;
+}
+
 std::vector<double> BaseDetector::get_poynting_field(
     std::shared_ptr<BaseScatterer> scatterer,
     std::shared_ptr<BaseSource> source,
@@ -197,6 +215,7 @@ void BaseDetector::apply_interface_transmission_to_fields(
 // ------------------------- Photodiode -------------------------
 // --------------------------------------------------------------
 void Photodiode::initialize_mesh(const std::shared_ptr<BaseScatterer> scatterer) {
+    prepared_medium.reset();
     // this->apply_interface_transmission_to_fields(theta_field, phi_field);
 
     this->snell_interface.set_media(
@@ -288,7 +307,7 @@ double Photodiode::get_coupling(
     std::shared_ptr<BaseSource> source
 ) {
 
-    this->initialize_mesh(scatterer);
+    prepare_mesh(scatterer, source->wavelength);
 
     auto [elevation_field, azimuth_field] = scatterer->get_unstructured_farfields(this->fibonacci_mesh, 1.0, source);
     auto [horizontal_projection, vertical_projection] =
@@ -368,6 +387,7 @@ double Photodiode::get_coupling(
 // ------------------------- Coherent Mode ----------------------
 // --------------------------------------------------------------
 void CoherentMode::initialize_mesh(const std::shared_ptr<BaseScatterer> scatterer) {
+    prepared_medium.reset();
 
     // this->apply_interface_transmission_to_fields(theta_field, phi_field);
 
@@ -472,7 +492,7 @@ std::vector<complex128> CoherentMode::get_structured_scalarfield(const size_t sa
 
 // ------------------------- Coupling Function -------------------------
 double CoherentMode::get_coupling(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source) {
-    this->initialize_mesh(scatterer);
+    prepare_mesh(scatterer, source->wavelength);
 
     return this->mean_coupling ? this->get_coupling_mean(scatterer, source) : this->get_coupling_point(scatterer, source);
 }
@@ -534,6 +554,7 @@ double CoherentMode::get_coupling_point(std::shared_ptr<BaseScatterer> scatterer
 // ----------------------------------------------------------------------
 void IntegratingSphere::initialize_mesh(const std::shared_ptr<BaseScatterer> scatterer)
 {
+    prepared_medium.reset();
     // this->apply_interface_transmission_to_fields(theta_field, phi_field);
 
     // 4π acceptance: theta in [0, pi]
@@ -575,7 +596,7 @@ std::vector<complex128> IntegratingSphere::get_structured_scalarfield(const size
 
 double IntegratingSphere::get_coupling(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source)
 {
-    this->initialize_mesh(scatterer);
+    prepare_mesh(scatterer, source->wavelength);
 
     auto [theta_field, phi_field] = scatterer->get_unstructured_farfields(this->fibonacci_mesh, 1.0, source);
 

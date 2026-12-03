@@ -118,7 +118,14 @@ public:
         this->refresh_scalar_field();
     }
 
+private:
+    double prepared_wavelength = 0.0;
+    double prepared_scatterer_index = 0.0;
+
 protected:
+    // Explicit mesh rebuilds invalidate the wavelength used by prepare_mesh.
+    std::shared_ptr<BaseMedium> prepared_medium;
+
     void set_intrinsic_scalar_field(std::vector<complex128> field) {
         if (field.size() != this->sampling) {
             throw std::invalid_argument(
@@ -160,6 +167,9 @@ public:
      *                  quantities.
      */
     virtual void initialize_mesh(const std::shared_ptr<BaseScatterer> scatterer) = 0;
+
+    // Reuse the resolved optics while the source wavelength and both media match.
+    void prepare_mesh(const std::shared_ptr<BaseScatterer> &scatterer, double wavelength);
 
     /**
      * @brief Computes the optical power coupled from a scatterer into the detector.

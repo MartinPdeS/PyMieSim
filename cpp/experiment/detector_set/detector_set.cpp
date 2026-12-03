@@ -73,7 +73,7 @@ PhotodiodeSet::get_detector_by_index(long long flat_index) const {
         this->phi_offset[indices[3]],
         this->gamma_offset[indices[4]],
         this->polarization_filter_set.polarization_states[indices[5]],
-        this->medium[indices[6]]
+        this->medium[indices[6]]->clone()
     );
 
     if (this->has_angular_weights) {
@@ -96,7 +96,7 @@ PhotodiodeSet::get_detector_by_index_sequential(size_t index) const {
         this->phi_offset[index],
         this->gamma_offset[index],
         this->polarization_filter_set.polarization_states[index],
-        this->medium[index]
+        this->medium[index]->clone()
     );
 
     if (this->has_angular_weights) {
@@ -174,7 +174,7 @@ CoherentModeSet::get_detector_by_index(long long flat_index) const {
         this->polarization_filter_set.polarization_states[indices[6]],
         this->rotation[indices[7]],
         this->mean_coupling,
-        this->medium[indices[8]]
+        this->medium[indices[8]]->clone()
     );
 
     detector->indices = indices;
@@ -194,7 +194,7 @@ CoherentModeSet::get_detector_by_index_sequential(size_t index) const {
         this->polarization_filter_set.polarization_states[index],
         this->rotation[index],
         this->mean_coupling,
-        this->medium[index]
+        this->medium[index]->clone()
     );
 
     detector->indices = {index};

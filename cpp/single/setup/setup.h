@@ -37,8 +37,7 @@ class Setup
         {
             scatterer->init(source, 0);  // max_order = 0 for automatic selection
             if (detector) {
-                detector->initialize_mesh(scatterer);
-                detector->medium->initialize(source->wavelength);
+                detector->prepare_mesh(scatterer, source->wavelength);
             }
 
         }
@@ -89,6 +88,7 @@ class Setup
                 throw std::logic_error("Detector is not defined in the setup. Poynting field cannot be computed.");
             }
 
+            detector->prepare_mesh(scatterer, source->wavelength);
             return this->detector->get_poynting_field(this->scatterer, this->source, distance);
         }
 

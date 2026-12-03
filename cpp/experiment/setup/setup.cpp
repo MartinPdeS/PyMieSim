@@ -1,6 +1,74 @@
 #include "setup.h"
+#include <algorithm>
 #include <exception>
 #include <sstream>
+
+void Setup::for_each_configuration(size_t count, const std::function<void(size_t)> &evaluate) {
+    std::exception_ptr error;
+    size_t failed_index = count;
+    #pragma omp parallel for
+    for (long long index = 0; index < static_cast<long long>(count); ++index) {
+        try {
+            evaluate(static_cast<size_t>(index));
+        } catch (...) {
+            // Rethrow the lowest failing row on the calling thread, independent of scheduling.
+            #pragma omp critical(pymiesim_sweep_error)
+            {
+                if (static_cast<size_t>(index) < failed_index) {
+                    failed_index = static_cast<size_t>(index);
+                    error = std::current_exception();
+                }
+            }
+        }
+    }
+    if (error) {
+        std::rethrow_exception(error);
+    }
+}
+
+void Setup::pre_get() {
+    if (!source_set || !scatterer_set) {
+        throw std::invalid_argument("A source set and a scatterer set are required.");
+    }
+    if (source_set->is_sequential && scatterer_set->is_sequential && (!detector_set || detector_set->is_sequential)) {
+        total_iterations = source_set->total_combinations;
+        array_shape = {total_iterations};
+    } else {
+        array_shape = concatenate_vector(source_set->shape, scatterer_set->shape);
+        total_iterations = source_set->total_combinations * scatterer_set->total_combinations;
+        if (detector_set) {
+            array_shape.insert(array_shape.end(), detector_set->shape.begin(), detector_set->shape.end());
+            total_iterations *= detector_set->total_combinations;
+        }
+    }
+}
+
+void Setup::prepare_sweep(bool sequential) {
+    pre_get();
+    if (source_set->is_sequential != sequential || scatterer_set->is_sequential != sequential ||
+        (detector_set && detector_set->is_sequential != sequential)) {
+        throw std::invalid_argument(sequential ? "get_sequential requires sequential sets throughout."
+                                               : "Cartesian execution requires Cartesian sets throughout.");
+    }
+    if (sequential) {
+        const auto check_lengths = [this](const BaseSet &component) {
+            for (const size_t length : component.shape) {
+                if (length != total_iterations) {
+                    throw std::invalid_argument("Paired parameter sets must have equal lengths. Expected " +
+                                                std::to_string(total_iterations) + ", got " + std::to_string(length) + ".");
+                }
+            }
+        };
+        check_lengths(*source_set);
+        check_lengths(*scatterer_set);
+        if (detector_set) {
+            check_lengths(*detector_set);
+        }
+    }
+    if (debug_mode) {
+        debug_print_state();
+    }
+}
 
 void Setup::debug_printf(const char* format, ...) const {
     if (!debug_mode) return;
@@ -48,11 +116,10 @@ Setup::get_coupling() {
         throw std::runtime_error("A detector_set is required for coupling computations.");
     }
 
-    this->pre_get();
+    prepare_sweep(false);
     std::vector<double> output_array(total_iterations);
 
-    #pragma omp parallel for
-    for (long long idx_flat = 0; idx_flat < static_cast<long long>(total_iterations); ++idx_flat) {
+    for_each_configuration(total_iterations, [&](size_t idx_flat) {
         size_t i = idx_flat / (scatterer_set->total_combinations * detector_set->total_combinations);
         size_t j = (idx_flat / detector_set->total_combinations) % scatterer_set->total_combinations;
         size_t k = idx_flat % detector_set->total_combinations;
@@ -64,7 +131,6 @@ Setup::get_coupling() {
         std::shared_ptr<BaseScatterer> scatterer_ptr = scatterer_set->get_scatterer_by_index(j);
 
         scatterer_ptr->init(source_ptr);
-        detector_ptr->medium->initialize(source_ptr->wavelength);
 
         size_t idx = flatten_multi_index(
             this->array_shape,
@@ -74,7 +140,7 @@ Setup::get_coupling() {
         );
 
         output_array[idx] = detector_ptr->get_coupling(scatterer_ptr, source_ptr);
-    }
+    });
     debug_printf("get_scatterer_coupling: finished computation\n");
 
     return std::make_tuple(std::move(output_array), this->array_shape);
@@ -86,14 +152,9 @@ Setup::get_coupling_sequential() {
         throw std::runtime_error("A detector_set is required for coupling computations.");
     }
 
-    this->array_shape = {this->source_set->wavelength.size()};
-    size_t full_size = this->source_set->wavelength.size();
-
-    std::vector<double> output_array(full_size);
-
-    #pragma omp parallel for
-    for (long long idx = 0; idx < static_cast<long long>(full_size); ++idx) {
-
+    prepare_sweep(true);
+    std::vector<double> output_array(total_iterations);
+    for_each_configuration(total_iterations, [&](size_t idx) {
         std::shared_ptr<BaseSource> source_ptr = this->source_set->get_source_by_index_sequential(idx);
 
         std::shared_ptr<BaseScatterer> scatterer_ptr = this->scatterer_set->get_scatterer_by_index_sequential(idx);
@@ -102,10 +163,8 @@ Setup::get_coupling_sequential() {
 
         scatterer_ptr->init(source_ptr);
 
-        detector_ptr->medium->initialize(source_ptr->wavelength);
-
         output_array[idx] = detector_ptr->get_coupling(scatterer_ptr, source_ptr);
-    }
+    });
 
     return output_array;
 }
@@ -117,6 +176,7 @@ Setup::get_farfields(
     const double distance
 )
 {
+    prepare_sweep(false);
     // Head shape for indexing the source and scatterer grid only
     std::vector<size_t> head_shape = concatenate_vector(
         this->source_set->shape,
@@ -141,60 +201,40 @@ Setup::get_farfields(
 
     debug_printf("get_scatterer_farfields: total_iterations = %zu\n", total_iterations);
 
-    std::exception_ptr worker_error;
-    size_t failed_index = total_iterations;
+    for_each_configuration(total_iterations, [&](size_t idx_flat) {
+        size_t i = idx_flat / this->scatterer_set->total_combinations;  // source index
+        size_t j = idx_flat % this->scatterer_set->total_combinations;  // scatterer index
 
-    #pragma omp parallel for
-    for (long long idx_flat = 0; idx_flat < static_cast<long long>(total_iterations); ++idx_flat) {
-        try {
-            size_t i = idx_flat / this->scatterer_set->total_combinations;  // source index
-            size_t j = idx_flat % this->scatterer_set->total_combinations;  // scatterer index
+        std::shared_ptr<BaseSource> source_ptr = this->source_set->get_source_by_index(i);
+        std::shared_ptr<BaseScatterer> scatterer_ptr = this->scatterer_set->get_scatterer_by_index(j);
 
-            std::shared_ptr<BaseSource> source_ptr = this->source_set->get_source_by_index(i);
-            std::shared_ptr<BaseScatterer> scatterer_ptr = this->scatterer_set->get_scatterer_by_index(j);
+        scatterer_ptr->init(source_ptr);
 
-            scatterer_ptr->init(source_ptr);
+        // Linear index over the head shape only
+        size_t idx_head = flatten_multi_index(
+            head_shape,
+            source_ptr->indices,
+            scatterer_ptr->indices
+        );
 
-            // Linear index over the head shape only
-            size_t idx_head = flatten_multi_index(
-                head_shape,
-                source_ptr->indices,
-                scatterer_ptr->indices
-            );
+        // Compute fields
+        auto [phi_field, theta_field] = scatterer_ptr->get_unstructured_farfields(mesh, distance, source_ptr);
 
-            // Compute fields
-            auto [phi_field, theta_field] = scatterer_ptr->get_unstructured_farfields(mesh, distance, source_ptr);
-
-            if (phi_field.size() != stride_channel || theta_field.size() != stride_channel) {
-                std::ostringstream message;
-                message << "Far-field size mismatch at configuration " << idx_flat
-                        << ": expected " << stride_channel << " samples per component, got "
-                        << phi_field.size() << " phi and " << theta_field.size() << " theta samples.";
-                throw std::runtime_error(message.str());
-            }
-
-            // Write into the last two axes
-            size_t base = idx_head * stride_block;
-
-            std::copy(theta_field.begin(), theta_field.end(), output_array.begin() + base + 0 * stride_channel);
-
-            std::copy(phi_field.begin(),   phi_field.end(), output_array.begin() + base + 1 * stride_channel);
-        } catch (...) {
-            // Exceptions must not escape an OpenMP worker. Report the lowest
-            // failing configuration deterministically after all workers finish.
-            #pragma omp critical(pymiesim_farfield_error)
-            {
-                if (static_cast<size_t>(idx_flat) < failed_index) {
-                    failed_index = static_cast<size_t>(idx_flat);
-                    worker_error = std::current_exception();
-                }
-            }
+        if (phi_field.size() != stride_channel || theta_field.size() != stride_channel) {
+            std::ostringstream message;
+            message << "Far-field size mismatch at configuration " << idx_flat
+                    << ": expected " << stride_channel << " samples per component, got "
+                    << phi_field.size() << " phi and " << theta_field.size() << " theta samples.";
+            throw std::runtime_error(message.str());
         }
-    }
 
-    if (worker_error) {
-        std::rethrow_exception(worker_error);
-    }
+        // Write into the last two axes
+        size_t base = idx_head * stride_block;
+
+        std::copy(theta_field.begin(), theta_field.end(), output_array.begin() + base + 0 * stride_channel);
+
+        std::copy(phi_field.begin(),   phi_field.end(), output_array.begin() + base + 1 * stride_channel);
+    });
 
     debug_printf("get_scatterer_farfields: finished computation\n");
     return std::make_tuple(std::move(output_array), std::move(array_shape));

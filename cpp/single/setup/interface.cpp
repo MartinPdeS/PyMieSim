@@ -691,56 +691,27 @@ PYBIND11_MODULE(setup, module)
             py::arg("representation_type"))
         .def(
             "plot_system",
-            [](const Setup &self, const bool show_axes, const bool show_colorbar, const bool show_detector_cone,
+            [](const Setup &self, const bool show_axes, const bool show_colorbar, const py::object &show_detector_cone,
                const bool show_unit_sphere, const double figure_size) {
-                py::module_ pyplot = py::module_::import("matplotlib.pyplot");
-
-                py::object figure =
-                    pyplot.attr("figure")(py::arg("figsize") = py::make_tuple(figure_size, figure_size));
-
-                py::object ax = figure.attr("add_subplot")(py::int_(111), py::arg("projection") = py::str("3d"));
-
-                py::cast(self.source).attr("_add_to_ax")(ax, py::arg("show_axes") = show_axes);
-
                 self.scatterer->init(self.source);
-
-                py::cast(self.scatterer)
-                    .attr("_add_to_ax")(ax, py::arg("show_axes") = show_axes,
-                                        py::arg("show_unit_sphere") = show_unit_sphere);
-
+                const double scatterer_index = self.scatterer->medium->get_refractive_index();
+                double detector_index = scatterer_index;
                 if (self.detector) {
-                    self.detector->medium->initialize(self.source->wavelength);
-                    self.detector->initialize_mesh(self.scatterer);
-
-                    py::object detector_object = py::cast(self.detector);
-
-                    if (py::hasattr(detector_object, "_add_to_ax")) {
-                        py::dict detector_kwargs;
-                        detector_kwargs["show_axes"] = py::bool_(show_axes);
-
-                        // ``mode_field`` is exposed by BaseDetector, including for
-                        // detectors that do not use a coloured mode-field plot.
-                        // Only CoherentMode accepts the ``show_colorbar`` keyword.
-                        const std::string detector_type =
-                            py::str(detector_object.attr("__class__").attr("__name__")).cast<std::string>();
-
-                        if (detector_type == "CoherentMode") {
-                            detector_kwargs["show_colorbar"] = py::bool_(show_colorbar);
-                            detector_kwargs["show_cone"] = py::bool_(show_detector_cone);
-                        } else {
-                            detector_kwargs["show_cone"] = py::bool_(show_detector_cone);
-                        }
-
-                        detector_object.attr("_add_to_ax")(ax, **detector_kwargs);
-                    }
+                    self.detector->prepare_mesh(self.scatterer, self.source->wavelength);
+                    detector_index = self.detector->medium->get_refractive_index();
                 }
 
-                figure.attr("tight_layout")();
-                pyplot.attr("show")();
-
-                return figure;
+                const auto &field = self.source->polarization.jones_vector;
+                return py::module_::import("PyMieSim.single.system_plot")
+                    .attr("plot_system")(
+                        py::arg("setup") = py::cast(self), py::arg("scatterer_index") = scatterer_index,
+                        py::arg("detector_index") = detector_index,
+                        py::arg("electric_field") = py::make_tuple(field[0].real(), field[1].real()),
+                        py::arg("show_axes") = show_axes, py::arg("show_colorbar") = show_colorbar,
+                        py::arg("show_detector_cone") = show_detector_cone,
+                        py::arg("show_unit_sphere") = show_unit_sphere, py::arg("figure_size") = figure_size);
             },
-            py::arg("show_axes") = false, py::arg("show_colorbar") = true, py::arg("show_detector_cone") = false,
+            py::arg("show_axes") = false, py::arg("show_colorbar") = true, py::arg("show_detector_cone") = py::none(),
             py::arg("show_unit_sphere") = true, py::arg("figure_size") = 7.0,
             R"pbdoc(
             Plot the full single-scatterer optical system using Matplotlib.
@@ -760,8 +731,9 @@ PYBIND11_MODULE(setup, module)
             show_colorbar : bool, optional
                 If ``True``, show the detector colorbar when the detector supports
                 field-colored plotting, such as ``CoherentMode``.
-            show_detector_cone : bool, optional
-                If ``True``, draw the detector collection cone when supported.
+            show_detector_cone : bool or None, optional
+                Draw the collection cone. By default it is shown for directional
+                detectors when the two media have different refractive indices.
             show_unit_sphere : bool, optional
                 If ``True``, draw the transparent unit sphere for scatterer
                 angular reference when supported.

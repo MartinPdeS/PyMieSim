@@ -125,3 +125,23 @@ def test_unsupported_model_and_range_policy_are_rejected():
     source = PyOptik.TabulatedMaterial.from_arrays(name="sample", wavelength=[0.5, 0.6], n=[1.5, 1.6])
     with pytest.raises(ValueError, match="extrapolation"):
         from_pyoptik(source, extrapolation="clip")
+
+
+@pytest.mark.parametrize(("formula", "coefficients"), [
+    (1, [0.25, 1.3, 0.1, 0.2, 0.15]),
+    (2, [0.25, 1.3, 0.01, 0.2, 0.0225]),
+    (5, [1.5, 0.1, 1.0, 0.02, -2.0]),
+    (6, [0.0001, 0.02, 100, 0.04, 120]),
+])
+@pytest.mark.parametrize("medium", [False, True])
+def test_formula_conversion_preserves_dispersion(formula, coefficients, medium):
+    """Preserve the constant term and every coefficient pair during native conversion."""
+    source = PyOptik.SellmeierMaterial.from_coefficients(
+        name="dispersion", formula_type=formula, coefficients=coefficients,
+        wavelength_range=[500, 800] * ureg.nanometer,
+    )
+    wavelengths = [510, 600, 790] * ureg.nanometer
+    native = from_pyoptik(source, medium=medium)
+    expected = source.compute_refractive_index(wavelength=wavelengths)
+    actual = [native.get_refractive_index(wavelength=wavelength) for wavelength in wavelengths]
+    np.testing.assert_allclose(actual, expected, rtol=2e-14, atol=0)

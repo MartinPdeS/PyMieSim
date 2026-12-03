@@ -117,7 +117,7 @@ private:
     }
 
     double compute_formula_1(const double wavelength_squared) const {
-        double refractive_index_squared = 1.0;
+        double refractive_index_squared = 1.0 + coefficients[0];
 
         for (std::size_t coefficient_index = 1; coefficient_index + 1 < coefficients.size(); coefficient_index += 2) {
             const double numerator_coefficient = coefficients[coefficient_index];
@@ -171,7 +171,7 @@ private:
     }
 
     double compute_formula_5(const double wavelength_in_micrometer) const {
-        double refractive_index = 1.0 + coefficients[0];
+        double refractive_index = coefficients[0];
 
         for (std::size_t coefficient_index = 1; coefficient_index + 1 < coefficients.size(); coefficient_index += 2) {
             const double amplitude_coefficient = coefficients[coefficient_index];
@@ -201,7 +201,7 @@ private:
                 );
             }
 
-            refractive_index = numerator_coefficient / denominator;
+            refractive_index += numerator_coefficient / denominator;
         }
 
         return refractive_index;

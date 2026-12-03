@@ -109,6 +109,7 @@ PYBIND11_MODULE(_setup, module) {
                     If set to True, enables debug printing for tracing computations. Default is True.
             )pbdoc"
         )
+        .def("_prepare_sweep", &Setup::prepare_sweep, py::arg("sequential"))
         .def_readwrite("scatterer_set", &Setup::scatterer_set)
         .def_readwrite("source_set", &Setup::source_set)
         .def_readwrite("detector_set", &Setup::detector_set)

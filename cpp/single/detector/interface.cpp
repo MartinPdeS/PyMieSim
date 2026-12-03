@@ -387,6 +387,7 @@ PYBIND11_MODULE(detector, module) {
                                                   .attr("magnitude")
                                                   .cast<double>();
 
+                self.prepare_mesh(scatterer, source->wavelength);
                 std::vector<double> vector = self.get_poynting_field(
                     scatterer,
                     source,
@@ -422,6 +423,7 @@ PYBIND11_MODULE(detector, module) {
         .def(
             "get_energy_flow",
             [ureg](BaseDetector &self, std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source) {
+                self.prepare_mesh(scatterer, source->wavelength);
                 const double energy_flow = self.get_energy_flow(scatterer, source);
                 return (py::float_(energy_flow) * ureg.attr("watt")).attr("to_compact")();
             },

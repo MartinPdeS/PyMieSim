@@ -137,31 +137,14 @@ class Setup
             return output_vector;
         }
 
-        void pre_get() {
-            if (debug_mode)
-                this->debug_print_state();
+        void prepare_sweep(bool sequential);
 
-            const bool sequential =
-                this->source_set->is_sequential &&
-                this->scatterer_set->is_sequential &&
-                this->detector_set &&
-                this->detector_set->is_sequential;
+    private:
+        void pre_get();
 
-            if (sequential) {
-                this->array_shape = {this->source_set->total_combinations};
-                this->total_iterations = this->source_set->total_combinations;
-            } else if (!this->detector_set) {
-                this->array_shape = this->concatenate_vector(this->source_set->shape, this->scatterer_set->shape);
-                this->total_iterations = this->source_set->total_combinations * this->scatterer_set->total_combinations;
-            }
-            else {
-                this->array_shape = this->concatenate_vector(this->source_set->shape, this->scatterer_set->shape, this->detector_set->shape);
-                this->total_iterations = this->source_set->total_combinations * this->scatterer_set->total_combinations * this->detector_set->total_combinations;
-            }
+        static void for_each_configuration(size_t count, const std::function<void(size_t)> &evaluate);
 
-            debug_printf("get_scatterer_data: total_iterations = %zu\n", this->total_iterations);
-        }
-
+    public:
         /**
          * @brief Generic method to get scatterer data by invoking a member function.
          * @tparam function Pointer to the member function of BaseScatterer to invoke.
@@ -172,11 +155,10 @@ class Setup
          */
         template<double (BaseScatterer::*function)() const>
         std::tuple<std::vector<double>, std::vector<std::size_t>> get_data() {
-            this->pre_get();
+            prepare_sweep(false);
             std::vector<double> output_array(this->total_iterations);
 
-            #pragma omp parallel for
-            for (long long flat_index = 0; flat_index < static_cast<long long>(this->total_iterations); ++flat_index) {
+            for_each_configuration(total_iterations, [&](size_t flat_index) {
                 size_t idx; // Declare idx locally so each iteration has its own copy
 
                 if (!this->detector_set) {
@@ -213,7 +195,7 @@ class Setup
 
                     output_array[idx] = std::invoke(function, *scatterer_ptr);
                 }
-            }
+            });
 
             debug_printf("get_scatterer_data: finished computation\n");
             return std::make_tuple(std::move(output_array), this->array_shape);
@@ -231,18 +213,9 @@ class Setup
         template<double (BaseScatterer::*function)() const> std::vector<double>
         get_data_sequential() {
 
-            if (debug_mode)
-                this->debug_print_state();
-
-            this->array_shape = {this->source_set->wavelength.size()};
-            size_t full_size = this->source_set->wavelength.size();
-
-            debug_printf("get_scatterer_data_sequential: full_size = %zu\n", full_size);
-
-            std::vector<double> output_array(full_size);
-
-            #pragma omp parallel for
-            for (long long idx = 0; idx < static_cast<long long>(full_size); ++idx) {
+            prepare_sweep(true);
+            std::vector<double> output_array(total_iterations);
+            for_each_configuration(total_iterations, [&](size_t idx) {
                 std::shared_ptr<BaseSource> source_ptr = this->source_set->get_source_by_index_sequential(idx);
 
                 std::shared_ptr<BaseScatterer> scatterer_ptr = this->scatterer_set->get_scatterer_by_index_sequential(idx);
@@ -251,7 +224,7 @@ class Setup
 
                 output_array[idx] = std::invoke(function, *scatterer_ptr);
 
-            }
+            });
             debug_printf("get_scatterer_data_sequential: finished computation\n");
             return output_array;
         }
