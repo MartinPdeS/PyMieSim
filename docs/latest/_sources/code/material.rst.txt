@@ -82,7 +82,18 @@ API
 
 .. autofunction:: PyMieSim.from_pyoptik
 
-.. automodule:: PyMieSim.material
-    :members:
-    :undoc-members:
-    :show-inheritance:
+.. currentmodule:: PyMieSim.material
+
+.. autosummary::
+   :nosignatures:
+   :template: api-class.rst
+   :toctree: generated
+
+   BaseMaterial
+   ConstantMaterial
+   TabulatedMaterial
+   SellmeierMaterial
+   BaseMedium
+   ConstantMedium
+   TabulatedMedium
+   SellmeierMedium

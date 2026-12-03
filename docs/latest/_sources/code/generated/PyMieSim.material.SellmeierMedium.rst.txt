@@ -1,0 +1,13 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+SellmeierMedium
+===============
+
+.. currentmodule:: PyMieSim.material
+
+
+.. autoclass:: SellmeierMedium
+   :member-order: bysource
+   :undoc-members:

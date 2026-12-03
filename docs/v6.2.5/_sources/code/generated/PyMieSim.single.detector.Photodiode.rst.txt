@@ -1,0 +1,13 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+Photodiode
+==========
+
+.. currentmodule:: PyMieSim.single.detector
+
+
+.. autoclass:: Photodiode
+   :member-order: bysource
+   :special-members: __init__

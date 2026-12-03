@@ -1,30 +1,34 @@
-Experiment module
-=================
+Experiment
+==========
 
+Source sets
+-----------
 
-Sources
--------
+.. toctree::
+   :maxdepth: 2
 
-.. automodule:: PyMieSim.experiment.source_set
-    :exclude-members: BaseSourceSet
-    :member-order: bysource
+   experiment/source-sets
 
-Scatterers
-----------
+Scatterer sets
+--------------
 
-.. automodule:: PyMieSim.experiment.scatterer_set
-    :exclude-members: BaseScattererSet
-    :member-order: bysource
+.. toctree::
+   :maxdepth: 2
 
-Detectors
----------
+   experiment/scatterer-sets
 
-.. automodule:: PyMieSim.experiment.detector_set
-    :exclude-members: BaseDetectorSet
-    :member-order: bysource
+Detector sets
+-------------
 
-Polarization
-------------
+.. toctree::
+   :maxdepth: 2
 
-.. automodule:: PyMieSim.experiment.polarization_set
-    :member-order: bysource
+   experiment/detector-sets
+
+Polarization sets
+-----------------
+
+.. toctree::
+   :maxdepth: 2
+
+   experiment/polarization-sets
