@@ -13,13 +13,13 @@ evaluated as a parameter grid.
    from PyMieSim import (
        Measure,
        Experiment,
-       GaussianSet,
+       GaussianPlaneWaveSet,
        PolarizationSet,
        SphereSet,
        ureg,
    )
 
-   source = GaussianSet(
+   source = GaussianPlaneWaveSet(
        wavelength=np.linspace(400, 800, 5) * ureg.nanometer,
        polarization=PolarizationSet(angles=[0] * ureg.degree),
        optical_power=[1e-3] * ureg.watt,

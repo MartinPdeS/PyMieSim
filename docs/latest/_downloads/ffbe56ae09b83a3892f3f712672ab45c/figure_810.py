@@ -9,7 +9,7 @@ InfiniteCylinder Scatterer Bohren-Huffman figure 8.10
 import numpy
 import matplotlib.pyplot as plt
 from PyMieSim import (
-    Gaussian,
+    GaussianPlaneWave,
     InfiniteCylinder,
     PolarizationState,
     Simulation,
@@ -27,7 +27,7 @@ y = theoretical[:, 1]
 
 polarization_state = PolarizationState(angle=90 * ureg.degree)
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=470 * ureg.nanometer,
     polarization=polarization_state,
     optical_power=1e-3 * ureg.watt,

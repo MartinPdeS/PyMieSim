@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:03.397** total execution time for 3 files **from gallery/interpretation**:
+**00:02.045** total execution time for 4 files **from gallery/interpretation**:
 
 .. container::
 
@@ -33,11 +33,14 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_interpretation_inverse_spectrum_diagnostics.py` (``inverse_spectrum_diagnostics.py``)
-     - 00:02.952
+     - 00:01.624
      - 0.0
    * - :ref:`sphx_glr_gallery_interpretation_scattering_absorption_resonances.py` (``scattering_absorption_resonances.py``)
-     - 00:00.283
+     - 00:00.163
+     - 0.0
+   * - :ref:`sphx_glr_gallery_interpretation_focused_gaussian_phase_function.py` (``focused_gaussian_phase_function.py``)
+     - 00:00.154
      - 0.0
    * - :ref:`sphx_glr_gallery_interpretation_phase_function_size_regimes.py` (``phase_function_size_regimes.py``)
-     - 00:00.162
+     - 00:00.105
      - 0.0

@@ -8,8 +8,8 @@ import matplotlib.pyplot as plt
 from PyMieSim import (
     Measure,
     Experiment,
-    Gaussian,
-    GaussianSet,
+    GaussianPlaneWave,
+    GaussianPlaneWaveSet,
     PhotodiodeSet,
     PolarizationSet,
     PolarizationState,
@@ -24,7 +24,7 @@ scatterer_diameter = 0.3 * ureg.micrometer  # Diameter of the scatterer in meter
 scatterer_index = 1.4  # Refractive index of the scatterer
 source_wavelength = 1.2 * ureg.micrometer  # Wavelength of the source in meters
 
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=[1.2] * ureg.micrometer,
     polarization=PolarizationSet(angles=[0, 90] * ureg.degree),
     optical_power=[1] * ureg.watt,
@@ -53,7 +53,7 @@ data_experiment = experiment.run(Measure.COUPLING).as_numpy()
 data_experiment /= data_experiment.max()  # Normalize data
 
 # Single scatterer simulation for S1 and S2
-single_source = Gaussian(
+single_source = GaussianPlaneWave(
     wavelength=source_wavelength,
     polarization=PolarizationState(angle=90 * ureg.degree),
     optical_power=1 * ureg.watt,

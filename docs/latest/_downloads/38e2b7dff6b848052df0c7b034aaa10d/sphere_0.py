@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from PyMieSim import (
     ureg,
     SphereSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -32,7 +32,7 @@ diameters = (
 )  # Geometric space for diameters
 
 # Setup source
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=[632.8] * ureg.nanometer,
     polarization=polarization,
     optical_power=[1e-3] * ureg.watt,

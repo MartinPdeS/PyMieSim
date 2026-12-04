@@ -11,7 +11,7 @@ import matplotlib.pyplot as plt
 from PyMieSim import (
     ureg,
     CoreShellSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -31,7 +31,7 @@ shell_thickness = 600 * ureg.nanometer
 core_diameters = np.geomspace(10, 500, 400) * ureg.nanometer
 
 # Configure the Gaussian source
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=[600] * ureg.nanometer,
     polarization=polarization,
     optical_power=[1] * ureg.watt,

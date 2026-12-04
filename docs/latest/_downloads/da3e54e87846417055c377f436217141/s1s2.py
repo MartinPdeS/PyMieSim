@@ -11,7 +11,7 @@ from PyMieSim import from_pyoptik
 from PyMieSim import (
     ureg,
     InfiniteCylinder,
-    Gaussian,
+    GaussianPlaneWave,
     PolarizationState,
     Simulation,
 )
@@ -20,7 +20,7 @@ bk7 = from_pyoptik(PyOptik.load_material(name="specs/SCHOTT-optical/P-BK7"))
 
 polarization_state = PolarizationState(angle=0 * ureg.degree)
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=450 * ureg.nanometer,
     polarization=polarization_state,
     optical_power=1 * ureg.watt,

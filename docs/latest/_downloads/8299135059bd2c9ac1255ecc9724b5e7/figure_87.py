@@ -12,7 +12,7 @@ from PyMieSim import (
     Measure,
     ureg,
     InfiniteCylinderSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -27,7 +27,7 @@ theoretical = numpy.genfromtxt(
 diameter = numpy.geomspace(10, 6000, 800) * ureg.nanometer
 volume = numpy.pi * (diameter.to_base_units().magnitude / 2) ** 2
 
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=[632.8] * ureg.nanometer,
     polarization=PolarizationSet(angles=[0, 90] * ureg.degree),
     optical_power=[1e-3] * ureg.watt,

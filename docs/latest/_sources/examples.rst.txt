@@ -53,6 +53,14 @@ result names and table column names remain strings such as ``"Qsca"``.
 
       Explore detector weights, mode profiles, and additional plots.
 
+Focused Gaussian illumination
+-----------------------------
+
+Start with :ref:`side-scattered power from a sphere at the beam waist
+<sphx_glr_gallery_single_focused_gaussian_coupling.py>`. To see how the waist
+affects the angular distribution, :ref:`compare the Gaussian and plane-wave
+phase functions <sphx_glr_gallery_interpretation_focused_gaussian_phase_function.py>`.
+
 .. toctree::
    :hidden:
    :maxdepth: 2

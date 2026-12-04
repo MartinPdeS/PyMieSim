@@ -8,7 +8,7 @@ This example demonstrates the process of computing the coupling efficiency of a 
 from PyMieSim import (
     Measure,
     ureg,
-    Gaussian,
+    GaussianPlaneWave,
     PolarizationState,
     Sphere,
     Photodiode,
@@ -19,7 +19,7 @@ from PyMieSim import (
 
 polarization = PolarizationState(angle=30 * ureg.degree)
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=polarization,
     optical_power=1 * ureg.watt,

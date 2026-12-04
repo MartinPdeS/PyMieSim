@@ -13,11 +13,11 @@ import time
 
 import numpy as np
 
-from PyMieSim import Measure, Experiment, GaussianSet, PolarizationSet, SphereSet, ureg
+from PyMieSim import Measure, Experiment, GaussianPlaneWaveSet, PolarizationSet, SphereSet, ureg
 
 
 def build_experiment(size: int = 100) -> Experiment:
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=[600] * ureg.nanometer,
         polarization=PolarizationSet(angles=[0] * ureg.degree),
         optical_power=[1e-3] * ureg.watt,

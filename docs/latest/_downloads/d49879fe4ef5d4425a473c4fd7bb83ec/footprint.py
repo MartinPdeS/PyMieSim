@@ -8,7 +8,7 @@ from PyMieSim import (
     ureg,
     Sphere,
     CoherentMode,
-    Gaussian,
+    GaussianPlaneWave,
     PolarizationState,
     Simulation,
 )
@@ -16,7 +16,7 @@ from PyMieSim import (
 
 polarization_state = PolarizationState(angle=0 * ureg.degree)
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=1 * ureg.micrometer,
     polarization=polarization_state,
     optical_power=1 * ureg.watt,

@@ -10,7 +10,7 @@ question you want to investigate.
 .. code-block:: python
 
    from PyMieSim import (
-       Gaussian,
+       GaussianPlaneWave,
        PolarizationState,
        Simulation,
        Sphere,
@@ -23,7 +23,7 @@ question you want to investigate.
            material=1.5,
            medium=1.0,
        ),
-       source=Gaussian(
+       source=GaussianPlaneWave(
            wavelength=700 * ureg.nanometer,
            polarization=PolarizationState(angle=0 * ureg.degree),
            optical_power=1e-3 * ureg.watt,

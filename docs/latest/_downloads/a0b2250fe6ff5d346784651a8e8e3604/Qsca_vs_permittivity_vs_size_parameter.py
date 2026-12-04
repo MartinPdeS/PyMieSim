@@ -13,7 +13,7 @@ from PyMieSim import (
     Measure,
     ureg,
     SphereSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -30,7 +30,7 @@ index = numpy.sqrt(permitivity.astype(complex))
 
 diameter = numpy.linspace(1, 200, 400) * ureg.nanometer
 
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=[400] * ureg.nanometer,
     polarization=polarization_state,
     optical_power=[1e-3] * ureg.watt,

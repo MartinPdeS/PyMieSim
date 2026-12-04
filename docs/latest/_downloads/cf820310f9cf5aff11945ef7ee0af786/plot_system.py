@@ -8,9 +8,9 @@ the refracted sampling rays meet the unit sphere centered on the scatterer.
 The finite interface position is schematic.
 """
 
-from PyMieSim import Gaussian, Photodiode, PolarizationState, Simulation, Sphere, ureg
+from PyMieSim import GaussianPlaneWave, Photodiode, PolarizationState, Simulation, Sphere, ureg
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=633 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
     optical_power=1 * ureg.milliwatt,

@@ -10,14 +10,14 @@ of plotting and can be reused as a compact regression example.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from PyMieSim import Gaussian, Measure, PolarizationState, Simulation, Sphere, ureg
+from PyMieSim import GaussianPlaneWave, Measure, PolarizationState, Simulation, Sphere, ureg
 
 
 wavelengths = np.linspace(450, 750, 25) * ureg.nanometer
 residuals = []
 
 for wavelength in wavelengths:
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=wavelength,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1e-3 * ureg.watt,

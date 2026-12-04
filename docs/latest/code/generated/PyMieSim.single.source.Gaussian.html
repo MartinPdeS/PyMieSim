@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Gaussian &#8212; PyMieSim 6.2.5 documentation</title>
+    <title>Gaussian &#8212; PyMieSim 6.3.0 documentation</title>
   
   
   
@@ -36,8 +36,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=a8cc01cd" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=88725273" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=795ac4a3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=a0095c48" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9aa03ad5"></script>
+    <script src="../../_static/documentation_options.js?v=9fbd45ac"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.2.5';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -62,12 +62,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Scatterers" href="../single/scatterers.html" />
+    <link rel="next" title="GaussianPlaneWave" href="PyMieSim.single.source.GaussianPlaneWave.html" />
     <link rel="prev" title="PlaneWave" href="PyMieSim.single.source.PlaneWave.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.2.5" />
+  <meta name="docsearch:version" content="6.3.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -448,6 +448,7 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../single/sources.html">Sources</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="PyMieSim.single.source.PlaneWave.html">PlaneWave</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Gaussian</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PyMieSim.single.source.GaussianPlaneWave.html">GaussianPlaneWave</a></li>
 </ul>
 </details></li>
 </ul>
@@ -546,73 +547,17 @@
                   
   <section class="reference-page" id="gaussian">
 <h1>Gaussian<a class="headerlink" href="#gaussian" title="Link to this heading">#</a></h1>
-<p>Monochromatic, diffraction-limited Gaussian beam.</p>
+<p>Centered, unclipped Gaussian beam for single-particle GLMT far fields and detector coupling.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="PyMieSim.single.source.Gaussian">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Gaussian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polarization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">numerical_aperture</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optical_power</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyMieSim.single.source.Gaussian" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Gaussian</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">wavelength</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">polarization</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">waist</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optical_power</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PyMieSim.single.source.Gaussian" title="Link to this definition">#</a></dt>
+<dd><p>Place a homogeneous sphere at the beam waist. Supply the vacuum wavelength,
+a polarization angle or Jones state, the Gaussian envelope radius (the
+paraxial 1/e field radius), and the total incident power in the host.</p>
+<p>See <a class="reference internal" href="../../gallery/single/focused_gaussian_coupling.html#sphx-glr-gallery-single-focused-gaussian-coupling-py"><span class="std std-ref">the detector example</span></a>
+for a calculation with physical units.</p>
+</dd></dl>
 
-<section id="parameters">
-<span id="PyMieSim.single.source.Gaussian.__init__"></span><h2>Parameters<a class="headerlink" href="#parameters" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="api-fields table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Accepted quantity</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wavelength</span></code></p></td>
-<td><p>Wavelength in vacuum.</p></td>
-<td><p>Length (e.g. nm)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">polarization</span></code></p></td>
-<td><p><a class="reference internal" href="PyMieSim.polarization.PolarizationState.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.polarization.PolarizationState"><code class="xref py py-class docutils literal notranslate"><span class="pre">PolarizationState</span></code></a>, Jones vector, or linear polarization angle.</p></td>
-<td><p>State or angle</p></td>
-</tr>
-<tr class="row-even"><td><p id="PyMieSim.single.source.Gaussian.numerical_aperture"><code class="docutils literal notranslate"><span class="pre">numerical_aperture</span></code></p>
-</td>
-<td><p>Numerical aperture of the incident beam.</p></td>
-<td><p>Dimensionless</p></td>
-</tr>
-<tr class="row-odd"><td><p id="PyMieSim.single.source.Gaussian.optical_power"><code class="docutils literal notranslate"><span class="pre">optical_power</span></code></p>
-</td>
-<td><p>Optical power carried by the beam.</p></td>
-<td><p>Power (e.g. W)</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="derived-properties">
-<h2>Derived properties<a class="headerlink" href="#derived-properties" title="Link to this heading">#</a></h2>
-<div class="pst-scrollable-table-container"><table class="api-fields table">
-<thead>
-<tr class="row-odd"><th class="head"><p>Property</p></th>
-<th class="head"><p>Description</p></th>
-<th class="head"><p>Returned quantity</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p id="PyMieSim.single.source.Gaussian.waist"><code class="docutils literal notranslate"><span class="pre">waist</span></code></p>
-</td>
-<td><p>Beam waist radius.</p></td>
-<td><p>Length</p></td>
-</tr>
-<tr class="row-odd"><td><p id="PyMieSim.single.source.Gaussian.area"><code class="docutils literal notranslate"><span class="pre">area</span></code></p>
-</td>
-<td><p>Effective beam area.</p></td>
-<td><p>Area</p></td>
-</tr>
-<tr class="row-even"><td><p id="PyMieSim.single.source.Gaussian.peak_intensity"><code class="docutils literal notranslate"><span class="pre">peak_intensity</span></code></p>
-</td>
-<td><p>Peak on-axis intensity.</p></td>
-<td><p>Power per area</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
 </section>
 
 
@@ -621,30 +566,6 @@
               
               
               
-              
-                <footer class="prev-next-footer d-print-none">
-                  
-<div class="prev-next-area">
-    <a class="left-prev"
-       href="PyMieSim.single.source.PlaneWave.html"
-       title="previous page">
-      <i class="fa-solid fa-angle-left"></i>
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">PlaneWave</p>
-      </div>
-    </a>
-    <a class="right-next"
-       href="../single/scatterers.html"
-       title="next page">
-      <div class="prev-next-info">
-        <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Scatterers</p>
-      </div>
-      <i class="fa-solid fa-angle-right"></i>
-    </a>
-</div>
-                </footer>
               
             </div>
             
@@ -667,7 +588,8 @@
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
   
-    <div class="footer-items__start">
+  
+    <div class="footer-items__center">
       
         <div class="footer-item">
 
@@ -680,7 +602,6 @@
 </div>
       
     </div>
-  
   
   
 </div>
