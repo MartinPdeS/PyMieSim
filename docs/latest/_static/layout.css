@@ -68,6 +68,10 @@ html {
     }
 }
 
+.bd-header .navbar-brand img.logo__image {
+    filter: none;
+}
+
 @media (min-width: 1200px) {
     #pst-header .navbar-brand {
         box-sizing: border-box;

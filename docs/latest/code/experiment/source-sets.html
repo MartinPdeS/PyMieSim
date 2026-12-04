@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Source sets &#8212; PyMieSim 6.3.0 documentation</title>
+    <title>Source sets &#8212; PyMieSim 6.3.1 documentation</title>
   
   
   
@@ -36,8 +36,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=795ac4a3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=a0095c48" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ea10b876" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../../_static/documentation_options.js?v=9fbd45ac"></script>
+    <script src="../../_static/documentation_options.js?v=36fd31ca"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.0" />
+  <meta name="docsearch:version" content="6.3.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -137,7 +137,7 @@
     
     
     
-    <img src="../../_static/logo.png" class="logo__image only-dark" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-dark.png" class="logo__image only-dark" alt="PyMieSim light-scattering logo"/>
     <img src="../../_static/logo.png" class="logo__image only-light pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
@@ -448,18 +448,92 @@
   <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
   <span class="pst-expand-sidebar-label">Expand Sidebar</span>
 </button></div>
-        <div class="sidebar-primary-item"><nav class="bd-docs-nav bd-links" aria-label="API reference">
-  <p class="bd-links__title">API reference</p>
-  <div class="bd-toc-item navbar-nav">
-    <ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="../public_api.html">Stable Python API</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../single.html">Single simulation</a></li>
-<li class="toctree-l1 current active"><a class="reference internal" href="../experiment.html">Experiment</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../material.html">Materials</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../polarization.html">Polarization</a></li>
-</ul>
+        <div class="sidebar-primary-item">
 
-  </div>
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="API reference">
+  <p class="bd-links__title">
+    
+    <a href="../index.html">API Reference</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../public_api.html">Stable Python API</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../single.html">Single simulation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../single/sources.html">Sources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.source.PlaneWave.html">PlaneWave</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.source.Gaussian.html">Gaussian</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.source.GaussianPlaneWave.html">GaussianPlaneWave</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../single/scatterers.html">Scatterers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.Sphere.html">Sphere</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.CoreShell.html">CoreShell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.InfiniteCylinder.html">InfiniteCylinder</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../single/detectors.html">Detectors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.detector.Photodiode.html">Photodiode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.detector.CoherentMode.html">CoherentMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.detector.IntegratingSphere.html">IntegratingSphere</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../single/representations.html">Representations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.representations.FarFields.html">FarFields</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.representations.Stokes.html">Stokes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.representations.SPF.html">SPF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.representations.S1S2.html">S1S2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.representations.Footprint.html">Footprint</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.representations.NearFields.html">NearFields</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../experiment.html">Experiment</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">Source sets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.source_set.PlaneWaveSet.html">PlaneWaveSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.source_set.GaussianPlaneWaveSet.html">GaussianPlaneWaveSet</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="scatterer-sets.html">Scatterer sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.SphereSet.html">SphereSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html">CoreShellSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html">InfiniteCylinderSet</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="detector-sets.html">Detector sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.detector_set.PhotodiodeSet.html">PhotodiodeSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.detector_set.CoherentModeSet.html">CoherentModeSet</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="polarization-sets.html">Polarization sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.polarization_set.PolarizationSet.html">PolarizationSet</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../material.html">Materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.BaseMaterial.html">BaseMaterial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.ConstantMaterial.html">ConstantMaterial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.TabulatedMaterial.html">TabulatedMaterial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.SellmeierMaterial.html">SellmeierMaterial</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.BaseMedium.html">BaseMedium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.ConstantMedium.html">ConstantMedium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.TabulatedMedium.html">TabulatedMedium</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.material.SellmeierMedium.html">SellmeierMedium</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../polarization.html">Polarization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.polarization.PolarizationState.html">PolarizationState</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.polarization.RightCircular.html">RightCircular</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../generated/PyMieSim.polarization.LeftCircular.html">LeftCircular</a></li>
+</ul>
+</details></li>
+</ul></div>
   
 </nav></div>
     </div>

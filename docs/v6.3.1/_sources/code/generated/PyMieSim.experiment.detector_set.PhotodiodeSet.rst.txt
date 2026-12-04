@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+PhotodiodeSet
+=============
+
+.. currentmodule:: PyMieSim.experiment.detector_set
+
+
+.. autoclass:: PhotodiodeSet
+   :member-order: bysource

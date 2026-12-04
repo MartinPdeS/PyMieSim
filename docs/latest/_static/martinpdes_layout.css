@@ -22,15 +22,24 @@
   .sphx-glr-thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* Class reference pages share the site's theme and its responsive navigation. */
-body:has(.reference-page) .bd-sidebar-primary {
+.bd-sidebar-primary {
     background: var(--pst-color-surface);
 }
-body:has(.reference-page) .bd-links .current.active > a {
+.bd-sidebar-primary .bd-links .current.active > a {
     color: var(--pst-color-primary);
     background: color-mix(in srgb, var(--pst-color-primary) 12%, transparent);
     border-radius: .25rem;
 }
+
+@media (min-width: 992px) {
+    .bd-sidebar-primary:not(.pst-squeeze) {
+        --pst-sidebar-primary-width: var(--documentation-sidebar-width, 16rem);
+        flex: 0 0 var(--pst-sidebar-primary-width);
+        width: var(--pst-sidebar-primary-width);
+    }
+}
+
+/* Compact class reference content. */
 .bd-article section.reference-page > h1 {
     font-size: clamp(2.15rem, 3.8vw, 3.4rem);
     letter-spacing: -.045em;

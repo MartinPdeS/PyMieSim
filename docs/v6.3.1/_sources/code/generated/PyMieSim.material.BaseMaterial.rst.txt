@@ -1,0 +1,13 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+BaseMaterial
+============
+
+.. currentmodule:: PyMieSim.material
+
+
+.. autoclass:: BaseMaterial
+   :member-order: bysource
+   :undoc-members:

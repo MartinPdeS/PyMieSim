@@ -1,0 +1,11 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+GaussianPlaneWave
+=================
+
+.. currentmodule:: PyMieSim.single.source
+
+
+.. include:: /code/sources/GaussianPlaneWave.inc

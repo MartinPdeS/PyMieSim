@@ -1,0 +1,13 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+TabulatedMedium
+===============
+
+.. currentmodule:: PyMieSim.material
+
+
+.. autoclass:: TabulatedMedium
+   :member-order: bysource
+   :undoc-members:

@@ -1,0 +1,129 @@
+.bd-page-width { max-width: none; }
+.bd-container .bd-container__inner { width: 100%; }
+.bd-main .bd-content .bd-article-container { flex: 1 1 0; min-width: 0; max-width: none; padding: clamp(1rem, 2.5vw, 3rem); }
+.bd-main .bd-content .bd-article-container .bd-article { max-width: 78rem; margin-inline: auto; padding: 0; line-height: 1.65; overflow-wrap: break-word; }
+.admonition.sphx-glr-download-link-note,
+.sphx-glr-footer-example .sphx-glr-download-python,
+.sphx-glr-footer-example .sphx-glr-download-zip,
+.search-button-field > .search-button__kbd-shortcut,
+.bd-search .search-button__kbd-shortcut {
+    display: none;
+}
+
+@media (min-width: 768px) {
+  .bd-header .navbar-nav { align-items: center; gap: 1.2rem; }
+  .bd-header .navbar-nav > .nav-item { position: relative; }
+  .bd-header .navbar-nav > .nav-item:not(:last-child)::after { position: absolute; right: -0.6rem; top: 50%; width: 1px; height: 1.15rem; background: color-mix(in srgb, var(--pst-color-text-base) 35%, transparent); content: ""; transform: translateY(-50%); }
+  .bd-header .navbar-nav .nav-link { padding: .65rem .9rem; border-radius: .4rem; font-size: 1.05rem; font-weight: 600; }
+}
+
+@media (min-width: 1200px) {
+  .bd-header .navbar-brand img.logo__image { width: 14rem !important; max-width: 14rem !important; height: auto !important; max-height: 5.5rem !important; filter: grayscale(1) brightness(0) invert(1); object-fit: contain; }
+  .sphx-glr-thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.bd-sidebar-primary {
+    background: var(--pst-color-surface);
+}
+.bd-sidebar-primary .bd-links .current.active > a {
+    color: var(--pst-color-primary);
+    background: color-mix(in srgb, var(--pst-color-primary) 12%, transparent);
+    border-radius: .25rem;
+}
+
+@media (min-width: 992px) {
+    .bd-sidebar-primary:not(.pst-squeeze) {
+        --pst-sidebar-primary-width: var(--documentation-sidebar-width, 16rem);
+        flex: 0 0 var(--pst-sidebar-primary-width);
+        width: var(--pst-sidebar-primary-width);
+    }
+}
+
+/* Compact class reference content. */
+.bd-article section.reference-page > h1 {
+    font-size: clamp(2.15rem, 3.8vw, 3.4rem);
+    letter-spacing: -.045em;
+    margin-bottom: .4rem;
+}
+.bd-article section.reference-page > p:first-of-type {
+    font-size: 1.15rem;
+    color: var(--pst-color-text-muted);
+}
+.bd-article .reference-page > dl.py.class > dt.sig {
+    display: block;
+    padding: .8rem 1rem;
+    margin: 1rem 0;
+    border: 0;
+    border-radius: .3rem;
+    background: var(--pst-color-surface);
+    color: var(--pst-color-text-base);
+    font-size: .99rem;
+    overflow-wrap: anywhere;
+}
+.reference-page > dl.py.class > dt.sig em { font-style: normal; }
+.bd-article .reference-page h2, .bd-article .reference-page .rubric {
+    border: 0;
+    margin: 1.5rem 0 .45rem;
+    padding: 0;
+    font-weight: 650;
+    letter-spacing: -.025em;
+}
+.bd-article .reference-page .api-fields { width: 100%; }
+.bd-article .reference-page .api-fields :is(td, th) {
+    padding: .45rem .7rem .45rem 0;
+    text-align: left;
+    vertical-align: top;
+    background: transparent;
+    border-width: 0 0 1px;
+    box-shadow: none;
+}
+.bd-article .reference-page .api-fields th { font-size: .85rem; color: var(--pst-color-text-muted); }
+.bd-article .reference-page .api-fields td:first-child { width: 26%; }
+.bd-article .reference-page .api-fields td:nth-child(2) { width: 48%; }
+.bd-article .reference-page .api-fields td code {
+    color: var(--pst-color-text-base);
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+/* Autodoc supplies the parameter and return fields for the other class pages. */
+.reference-page dl.py dd { margin-inline-start: 0; }
+.reference-page dl.field-list > dt {
+    background: transparent;
+    font-weight: 600;
+    padding-inline: 0;
+}
+.reference-page dl.field-list > dd { margin-inline-start: 0; }
+.reference-page dl.field-list ul.simple {
+    list-style: none;
+    padding-inline-start: 0;
+}
+.reference-page dl.field-list ul.simple > li {
+    padding-block: .4rem;
+    border-bottom: 1px solid var(--pst-color-border);
+}
+.reference-page dl.py.property {
+    border-top: 1px solid var(--pst-color-border);
+    margin-block: 0;
+    padding-block: .65rem;
+}
+.reference-page dl.py.property > dd > p { margin-bottom: .35rem; }
+.reference-page dl.py.property .field-list {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: .8rem;
+    margin: 0;
+    font-size: .9rem;
+}
+.reference-page dl.py.property .field-list > :is(dt, dd) { margin: 0; padding: 0; }
+@media (min-width: 900px) {
+    .reference-page dl.py.property {
+        display: grid;
+        grid-template-columns: minmax(12rem, 26%) 1fr;
+        column-gap: 1rem;
+    }
+}
+
+.compact-api-links { border-top: 1px solid var(--pst-color-border); margin-top: .75rem; padding-top: .5rem; }
+.compact-api-links .nav-link { overflow-wrap: anywhere; padding-block: .2rem; }
