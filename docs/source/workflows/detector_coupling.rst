@@ -10,7 +10,7 @@ is collected or coupled power rather than only a scatterer property.
 
    from PyMieSim import (
        Measure,
-       Gaussian,
+       GaussianPlaneWave,
        Photodiode,
        PolarizationState,
        Simulation,
@@ -18,7 +18,7 @@ is collected or coupled power rather than only a scatterer property.
        ureg,
    )
 
-   source = Gaussian(
+   source = GaussianPlaneWave(
        wavelength=1000 * ureg.nanometer,
        polarization=PolarizationState(angle=30 * ureg.degree),
        optical_power=1 * ureg.watt,
@@ -50,7 +50,7 @@ The output is a scalar quantity in watts. It is power collected within the
 detector cone for the specified source power. Repeat with larger ``sampling``
 to check angular integration convergence before comparing small differences.
 
-For a Gaussian source, ``optical_power`` specifies the beam power in the
+For a GaussianPlaneWave source, ``optical_power`` specifies the beam power in the
 scatterer's host medium. The simulated peak field is
 :math:`E_0 = \sqrt{2 I_0/(n\epsilon_0 c)}`, where :math:`I_0` is
 ``source.peak_intensity`` and :math:`n` is the host index at the source

@@ -11,7 +11,7 @@ from PyMieSim import LabeledArray, Measure
 from PyMieSim import Experiment
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim.experiment.scatterer_set import SphereSet
-from PyMieSim.experiment.source_set import GaussianSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
 from PyMieSim.units import ureg
 from PyMieSim.single.setup import Setup
 from PyMieSim.single.scatterer import Sphere
@@ -21,7 +21,7 @@ from PyMieSim.polarization import PolarizationState
 
 
 def _setup():
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=[600, 700] * ureg.nanometer,
         polarization=PolarizationSet(angles=0 * ureg.degree),
         optical_power=[1e-3] * ureg.watt,

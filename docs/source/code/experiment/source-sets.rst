@@ -9,4 +9,4 @@ Source sets
    :toctree: ../generated
 
    PlaneWaveSet
-   GaussianSet
+   GaussianPlaneWaveSet

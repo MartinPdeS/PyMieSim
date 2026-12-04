@@ -5,7 +5,7 @@ from unittest.mock import patch
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import InfiniteCylinder
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import IntegratingSphere, Photodiode
 from PyMieSim import CoherentMode, Simulation, Sphere, TabulatedMedium
@@ -18,7 +18,7 @@ def test_plot_system(mock_show):
     without calling the actual show method from PyVista.
 
     """
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=1550 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -59,7 +59,7 @@ def test_plot_system(mock_show):
 @patch("matplotlib.pyplot.show")
 def test_plot_system_with_coherent_mode(mock_show):
     """A coherent detector's ModeField binding is available to plot_system."""
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=1550 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -88,7 +88,7 @@ def test_plot_system_with_coherent_mode(mock_show):
 @pytest.mark.parametrize("detector", ["photodiode", "integrating_sphere"])
 def test_plot_system_with_non_colored_detector(mock_show, detector):
     """Detectors without colored mode fields use their own plot signature."""
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=1550 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -122,7 +122,7 @@ def test_plot_system_with_non_colored_detector(mock_show, detector):
 @pytest.mark.parametrize("detector_index", [1.0, 1.52])
 def test_refracted_samples_on_unit_sphere(detector_index):
     """Tilted detector samples follow Snell refraction to the unit-sphere surface."""
-    source = Gaussian(wavelength=633 * ureg.nanometer, polarization=PolarizationState(angle=37 * ureg.degree),
+    source = GaussianPlaneWave(wavelength=633 * ureg.nanometer, polarization=PolarizationState(angle=37 * ureg.degree),
                       optical_power=1 * ureg.milliwatt, numerical_aperture=.2)
     scatterer = Sphere(diameter=200 * ureg.nanometer, material=1.59, medium=1.333)
     detector_medium = TabulatedMedium(name="Detector medium", wavelengths=[600, 666] * ureg.nanometer,
@@ -160,7 +160,7 @@ def test_refracted_samples_on_unit_sphere(detector_index):
 @pytest.mark.parametrize("show_colorbar", [True, False])
 def test_refracted_coherent_mode_display_options(show_colorbar):
     """Cone and sphere visibility are independent of sample geometry and field colors."""
-    source = Gaussian(wavelength=633 * ureg.nanometer, polarization=PolarizationState(angle=0 * ureg.degree),
+    source = GaussianPlaneWave(wavelength=633 * ureg.nanometer, polarization=PolarizationState(angle=0 * ureg.degree),
                       optical_power=1 * ureg.milliwatt, numerical_aperture=.2)
     detector = CoherentMode(mode_number="LP02", numerical_aperture=.60, cache_numerical_aperture=.20,
                             sampling=150, phi_offset=45 * ureg.degree, gamma_offset=30 * ureg.degree,
@@ -185,7 +185,7 @@ def test_refracted_coherent_mode_display_options(show_colorbar):
 
 def test_matched_media_use_the_same_scene_as_refracted_media():
     """Changing the surrounding index changes the ray path while preserving the labeled view."""
-    source = Gaussian(wavelength=1550 * ureg.nanometer, polarization=PolarizationState(angle=0 * ureg.degree),
+    source = GaussianPlaneWave(wavelength=1550 * ureg.nanometer, polarization=PolarizationState(angle=0 * ureg.degree),
                       optical_power=1 * ureg.watt, numerical_aperture=.3)
     detector = CoherentMode(mode_number="LP01", numerical_aperture=.2, phi_offset=30 * ureg.degree,
                             gamma_offset=0 * ureg.degree, rotation=0 * ureg.degree, medium=1.)

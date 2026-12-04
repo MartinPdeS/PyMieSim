@@ -27,7 +27,7 @@ from .experiment.detector_set import CoherentModeSet, PhotodiodeSet
 from .experiment.material_set import MaterialSet, MediumSet
 from .experiment.polarization_set import PolarizationSet
 from .experiment.scatterer_set import CoreShellSet, InfiniteCylinderSet, SphereSet
-from .experiment.source_set import GaussianSet, PlaneWaveSet
+from .experiment.source_set import GaussianPlaneWaveSet, GaussianSet, PlaneWaveSet
 from .experiment.setup import Experiment
 from .material import (
     ConstantMaterial,
@@ -43,7 +43,7 @@ from .labeled_array import LabeledArray
 from .polarization import LeftCircular, PolarizationState, RightCircular
 from .single.detector import CoherentMode, IntegratingSphere, Photodiode
 from .single.scatterer import CoreShell, InfiniteCylinder, Sphere
-from .single.source import Gaussian, PlaneWave
+from .single.source import FocusedGaussian, Gaussian, GaussianPlaneWave, PlaneWave
 from .units import ureg
 
 __all__ = [
@@ -74,6 +74,8 @@ __all__ = [
     "FibonacciMesh",
     "FullMesh",
     "Gaussian",
+    "GaussianPlaneWave",
+    "FocusedGaussian",
     "InfiniteCylinder",
     "IntegratingSphere",
     "LeftCircular",
@@ -112,6 +114,7 @@ __all__ = [
     "g",
     "g_with_farfields",
     "size_parameter",
+    "GaussianPlaneWaveSet",
     "GaussianSet",
     "InfiniteCylinderSet",
     "PlaneWaveSet",

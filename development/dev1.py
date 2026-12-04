@@ -5,7 +5,7 @@ from PyMieSim.units import ureg
 from PyMieSim import single
 
 # Fixed source
-source = single.source.Gaussian(
+source = single.source.GaussianPlaneWave(
     wavelength=750 * ureg.nanometer,
     polarization=30 * ureg.degree,
     optical_power=1 * ureg.watt,

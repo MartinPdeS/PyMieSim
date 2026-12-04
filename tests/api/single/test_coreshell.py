@@ -8,7 +8,7 @@ import pytest
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import CoreShell
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import Photodiode
 from PyMieSim.single.setup import Setup
@@ -26,7 +26,7 @@ medium_refractive_index = [1.3, water]
 # Reusable fixture for Gaussian source
 @pytest.fixture()
 def source():
-    return Gaussian(
+    return GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,

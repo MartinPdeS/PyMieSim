@@ -6,7 +6,7 @@ import numpy
 from PyMieSim.units import ureg
 
 from PyMieSim.experiment.scatterer_set import SphereSet
-from PyMieSim.experiment.source_set import GaussianSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim.experiment.detector_set import PhotodiodeSet
 from PyMieSim import Experiment
@@ -34,7 +34,7 @@ ROTATION = 0 * ureg.degree
 
 def test_sequential_vs_standard_no_detector():
     polarization_set = PolarizationSet(angles=0 * ureg.degree)
-    source_standard = GaussianSet(
+    source_standard = GaussianPlaneWaveSet(
         wavelength=WAVELENGTH,
         polarization=polarization_set,
         optical_power=OPTICAL_POWER,
@@ -56,7 +56,7 @@ def test_sequential_vs_standard_no_detector():
 
     assert setup_standard is not None, "Error while running the standard get function."
 
-    source_sequential = GaussianSet.build_sequential(
+    source_sequential = GaussianPlaneWaveSet.build_sequential(
         target_size=SIZE,
         wavelength=WAVELENGTH,
         polarization=PolarizationSet(angles=ONES * ureg.degree),
@@ -96,7 +96,7 @@ def test_sequential_photodiode_angular_weights_reduce_coupling():
     size = 2
     sampling = 128
 
-    source_sequential = GaussianSet.build_sequential(
+    source_sequential = GaussianPlaneWaveSet.build_sequential(
         target_size=size,
         wavelength=[1000, 1000] * ureg.nanometer,
         polarization=PolarizationSet(angles=[0, 0] * ureg.degree),
@@ -138,7 +138,7 @@ def test_sequential_photodiode_angular_weights_reduce_coupling():
     assert numpy.isclose(coupling[1], 0.0, atol=1e-20)
 
 def test_sequential_vs_standard_detector():
-    source_standard = GaussianSet(
+    source_standard = GaussianPlaneWaveSet(
         wavelength=WAVELENGTH,
         polarization=0 * ureg.degree,
         optical_power=OPTICAL_POWER,
@@ -171,7 +171,7 @@ def test_sequential_vs_standard_detector():
     assert data_standard is not None, "Error while running the standard get function."
 
 
-    source_sequential = GaussianSet.build_sequential(
+    source_sequential = GaussianPlaneWaveSet.build_sequential(
         target_size=SIZE,
         wavelength=WAVELENGTH,
         polarization=PolarizationSet(angles=POLARIZATION * ONES * ureg.degree),

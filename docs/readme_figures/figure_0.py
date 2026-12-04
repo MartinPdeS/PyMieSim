@@ -5,10 +5,10 @@ import os
 dir_path = os.path.dirname(os.path.realpath(__file__))
 
 from PyMieSim.experiment.scatterer import Sphere
-from PyMieSim.experiment.source import Gaussian
+from PyMieSim.experiment.source import GaussianPlaneWave
 from PyMieSim.experiment import Setup
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=np.linspace(400, 1000, 500) * ureg.nanometer,
     polarization=0 * ureg.degree,
     optical_power=1e-3 * ureg.watt,

@@ -17,8 +17,8 @@ import matplotlib.pyplot as plt
 from PyMieSim import (
     Measure,
     Experiment,
-    Gaussian as SingleGaussian,
-    GaussianSet,
+    GaussianPlaneWave as SingleGaussian,
+    GaussianPlaneWaveSet,
     Photodiode as SinglePhotodiode,
     PhotodiodeSet,
     PolarizationSet,
@@ -89,7 +89,7 @@ mirror_kept_side = np.zeros(sampling, dtype=np.complex128)
 mirror_kept_side[local_vertical_coordinates >= 0.0] = 1.0
 blocked_weights = np.zeros(sampling, dtype=np.complex128)
 
-source_set = GaussianSet.build_sequential(
+source_set = GaussianPlaneWaveSet.build_sequential(
     target_size=3,
     wavelength=[1000, 1000, 1000] * ureg.nanometer,
     polarization=PolarizationSet(angles=[0, 0, 0] * ureg.degree),

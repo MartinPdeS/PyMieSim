@@ -8,7 +8,7 @@ from PyMieSim import (
     Measure,
     ureg,
     InfiniteCylinderSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -18,7 +18,7 @@ polarization_set = PolarizationSet(
     angles=[0.0] * ureg.degree,
 )
 
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=np.linspace(200, 1800, 300) * ureg.nanometer,
     polarization=polarization_set,
     optical_power=[1] * ureg.watt,

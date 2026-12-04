@@ -6,7 +6,7 @@ from pint import Quantity
 from matplotlib.figure import Figure
 
 from .scatterer import BaseScatterer
-from .source import BaseSource
+from .source import BaseSource, Gaussian
 from .detector import BaseDetector
 
 from ..mesh import FullMesh
@@ -37,6 +37,8 @@ class Simulation:
         """Measures supported by this simulation configuration."""
 
         names = tuple(getattr(self._setup.scatterer, "property_names", ()))
+        if isinstance(self._setup.source, Gaussian):
+            names = tuple(name for name in names if name in {"size_parameter", "cross_section", "g_with_farfields"})
         if self._setup.detector is not None and "coupling" not in names:
             names += ("coupling",)
         return names

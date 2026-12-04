@@ -5,7 +5,7 @@ import pint
 import pytest
 import TypedUnit
 from PyMieSim import ConstantMaterial, ConstantMedium, PlaneWave, PolarizationState, Simulation, Sphere, ureg
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 
 
 def test_registry_and_equivalent_units_preserve_scattering():
@@ -58,7 +58,7 @@ def test_polarization_requires_explicit_finite_angles(angle):
 def test_gaussian_aperture_is_a_plain_finite_scalar(numerical_aperture):
     """Apertures are checked before casting to native doubles."""
     with pytest.raises(ValueError, match="numerical_aperture"):
-        Gaussian(
+        GaussianPlaneWave(
             wavelength=532 * ureg.nanometer,
             polarization=PolarizationState(angle=0 * ureg.degree),
             optical_power=1 * ureg.watt,

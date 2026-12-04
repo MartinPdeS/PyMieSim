@@ -123,6 +123,8 @@ public:
      */
     std::pair<std::vector<complex128>, std::vector<complex128>>
     compute_s1s2(const std::vector<double> &phi) const override;
+    std::pair<std::vector<complex128>, std::vector<complex128>>
+    compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const override;
 
     /**
      * @brief Computes the near-field electromagnetic fields for a sphere.

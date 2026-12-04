@@ -9,7 +9,7 @@ from PyMieSim.units import ureg
 # PyMieSim imports
 from PyMieSim.directories import validation_data_path
 from PyMieSim.experiment.scatterer_set import InfiniteCylinderSet
-from PyMieSim.experiment.source_set import GaussianSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim import Experiment
 
@@ -31,7 +31,7 @@ def test_validation():
 
     geometric_areas = np.pi * (diameters / 2) ** 2
 
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=vacuum_wavelength,
         polarization=polarization_values,
         optical_power=optical_power,

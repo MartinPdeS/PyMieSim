@@ -28,7 +28,7 @@ public:
 };
 
 
-class GaussianSourceSet : public BaseSourceSet
+class GaussianPlaneWaveSourceSet : public BaseSourceSet
 {
 public:
     std::vector<std::string> attributes = {
@@ -37,9 +37,9 @@ public:
         "numerical_aperture",
         "optical_power"
     };
-    GaussianSourceSet() = default;
+    GaussianPlaneWaveSourceSet() = default;
 
-    GaussianSourceSet(
+    GaussianPlaneWaveSourceSet(
         const std::vector<double>& wavelength,
         const PolarizationSet& polarization,
         const std::vector<double>& numerical_aperture,

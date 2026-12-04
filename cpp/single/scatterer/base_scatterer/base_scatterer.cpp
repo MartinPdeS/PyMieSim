@@ -19,6 +19,13 @@ std::vector<double> BaseScatterer::get_prefactor() const {
     return output;
 }
 
+std::pair<std::vector<complex128>, std::vector<complex128>>
+BaseScatterer::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
+    if (dynamic_cast<const Gaussian *>(illumination))
+        throw std::invalid_argument("Gaussian requires a homogeneous Sphere.");
+    return compute_s1s2(phi);
+}
+
 std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian>
 BaseScatterer::get_structured_farfields(const size_t &sampling, const double &radius,
                                         const std::shared_ptr<BaseSource> &source) const {
@@ -29,7 +36,8 @@ BaseScatterer::get_structured_farfields(const size_t &sampling, const double &ra
     phi_field.reserve(mesh.total_size);
     theta_field.reserve(mesh.total_size);
 
-    std::pair<std::vector<complex128>, std::vector<complex128>> s1s2 = this->compute_s1s2(mesh.spherical.phi);
+    std::pair<std::vector<complex128>, std::vector<complex128>> s1s2 =
+        this->compute_illuminated_s1s2(mesh.spherical.phi, source.get());
 
     complex128 propagator = this->get_propagator(radius, source);
 
@@ -57,7 +65,7 @@ BaseScatterer::get_structured_farfields(const size_t &sampling, const double &ra
 std::pair<std::vector<complex128>, std::vector<complex128>>
 BaseScatterer::get_unstructured_farfields(const std::vector<double> &phi, const std::vector<double> &theta,
                                           const double radius, const std::shared_ptr<BaseSource> &source) const {
-    auto [S1, S2] = this->compute_s1s2(phi);
+    auto [S1, S2] = this->compute_illuminated_s1s2(phi, source.get());
 
     std::vector<complex128> phi_field, theta_field;
 

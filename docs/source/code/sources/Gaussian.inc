@@ -1,64 +1,10 @@
-Monochromatic, diffraction-limited Gaussian beam.
+Centered, unclipped Gaussian beam for single-particle GLMT far fields and detector coupling.
 
-.. py:class:: Gaussian(wavelength, polarization, numerical_aperture, optical_power)
+.. py:class:: Gaussian(*, wavelength, polarization, waist, optical_power)
 
-.. py:method:: Gaussian.__init__
-   :no-typesetting:
+   Place a homogeneous sphere at the beam waist. Supply the vacuum wavelength,
+   a polarization angle or Jones state, the Gaussian envelope radius (the
+   paraxial 1/e field radius), and the total incident power in the host.
 
-Parameters
-----------
-
-.. list-table::
-   :class: api-fields
-   :header-rows: 1
-
-   * - Parameter
-     - Description
-     - Accepted quantity
-   * - ``wavelength``
-     - Wavelength in vacuum.
-     - Length (e.g. nm)
-   * - ``polarization``
-     - :class:`~PyMieSim.polarization.PolarizationState`, Jones vector, or linear polarization angle.
-     - State or angle
-   * - .. py:attribute:: Gaussian.numerical_aperture
-          :no-typesetting:
-
-       ``numerical_aperture``
-     - Numerical aperture of the incident beam.
-     - Dimensionless
-   * - .. py:attribute:: Gaussian.optical_power
-          :no-typesetting:
-
-       ``optical_power``
-     - Optical power carried by the beam.
-     - Power (e.g. W)
-
-Derived properties
-------------------
-
-.. list-table::
-   :class: api-fields
-   :header-rows: 1
-
-   * - Property
-     - Description
-     - Returned quantity
-   * - .. py:attribute:: Gaussian.waist
-          :no-typesetting:
-
-       ``waist``
-     - Beam waist radius.
-     - Length
-   * - .. py:attribute:: Gaussian.area
-          :no-typesetting:
-
-       ``area``
-     - Effective beam area.
-     - Area
-   * - .. py:attribute:: Gaussian.peak_intensity
-          :no-typesetting:
-
-       ``peak_intensity``
-     - Peak on-axis intensity.
-     - Power per area
+   See :ref:`the detector example <sphx_glr_gallery_single_focused_gaussian_coupling.py>`
+   for a calculation with physical units.

@@ -6,7 +6,7 @@ import pytest
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import Sphere, CoreShell
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import IntegratingSphere
 from PyMieSim.single.setup import Setup
@@ -17,7 +17,7 @@ def test_Qsca_cross_section():
     from the sphere object and the one calculated from Qsca and sphere area.
     """
     # Define a spherical scatterer
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -50,7 +50,7 @@ def test_energy_flow_coupling():
     Test the consistency between the energy flow and coupling values obtained
     from a photodiode detector with a spherical scatterer.
     """
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -83,7 +83,7 @@ def test_compare_sphere_coreshell_0(parameter: str):
     Compare scattering parameters between a solid sphere and a CoreShell object
     with a zero-thickness shell to verify consistency.
     """
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,

@@ -8,7 +8,7 @@ import pytest
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import InfiniteCylinder
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import Photodiode
 from PyMieSim.single.setup import Setup
@@ -22,7 +22,7 @@ mediums = [1.3, water]
 
 @pytest.fixture()
 def source():
-    return Gaussian(
+    return GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -43,7 +43,7 @@ def test_cylinder_coupling(attribute, material, medium, source):
         medium=medium
     )
 
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,

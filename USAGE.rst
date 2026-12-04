@@ -11,14 +11,14 @@ dimensionless real or complex values.
 .. code-block:: python
 
     from PyMieSim import (
-        Gaussian,
+        GaussianPlaneWave,
         PolarizationState,
         Simulation,
         Sphere,
         ureg,
     )
 
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=633 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1e-3 * ureg.watt,
@@ -54,6 +54,43 @@ For explicit measure and unit metadata, request a typed result:
    result = simulation.run("Qsca")
    print(result.measure, result.quantity, result.units)
 
+Focused Gaussian illumination
+-----------------------------
+
+Use ``Gaussian(waist=...)`` for the centered GLMT beam. Existing single-particle
+scripts using ``Gaussian(numerical_aperture=...)`` should change the source name
+to ``GaussianPlaneWave`` to retain their plane-wave scattering calculation.
+The corresponding experiment source is ``GaussianPlaneWaveSet``.
+
+Place a homogeneous sphere at the waist of an unclipped beam and collect
+the scattered power through a detector. The single-particle GLMT solver
+also returns complex fields through the usual far-field methods.
+
+.. code-block:: python
+
+    from PyMieSim import Gaussian, IntegratingSphere, Simulation, Sphere, ureg
+
+    source = Gaussian(
+        wavelength=532 * ureg.nanometer,
+        waist=2 * ureg.micrometer,
+        optical_power=5 * ureg.milliwatt,
+        polarization=0 * ureg.degree,
+    )
+    simulation = Simulation(
+        scatterer=Sphere(diameter=600 * ureg.nanometer, material=1.59, medium=1.33),
+        source=source,
+        detector=IntegratingSphere(sampling=2000),
+    )
+    power = simulation.run("coupling").quantity
+
+The forward angular spectrum per transverse wavevector area is proportional
+to exp[-(waist * transverse_wavenumber)^2 / 4] for propagating waves in the
+host. Each plane wave carries the input polarization rotated along its
+meridian. The solver normalizes axial power to the specified optical power.
+The waist is the Gaussian envelope radius (the paraxial 1/e field radius).
+For tight focusing the vector intensity profile can depart from a Gaussian.
+The amplitude property gives the paraxial vacuum reference field.
+
 Units and material conventions
 ------------------------------
 
@@ -84,13 +121,13 @@ coordinates, and can be converted to NumPy or pandas explicitly.
    import numpy as np
    from PyMieSim import (
        Experiment,
-       GaussianSet,
+       GaussianPlaneWaveSet,
        PolarizationSet,
        SphereSet,
        ureg,
    )
 
-   source = GaussianSet(
+   source = GaussianPlaneWaveSet(
        wavelength=np.linspace(500, 700, 5) * ureg.nanometer,
        polarization=PolarizationSet(angles=0 * ureg.degree),
        optical_power=1e-3 * ureg.watt,
@@ -121,7 +158,7 @@ scatterer property:
 .. code-block:: python
 
    from PyMieSim import (
-       Gaussian,
+       GaussianPlaneWave,
        Photodiode,
        PolarizationState,
        Simulation,
@@ -129,7 +166,7 @@ scatterer property:
        ureg,
    )
 
-   single_source = Gaussian(
+   single_source = GaussianPlaneWave(
        wavelength=633 * ureg.nanometer,
        polarization=PolarizationState(angle=0 * ureg.degree),
        optical_power=1e-3 * ureg.watt,

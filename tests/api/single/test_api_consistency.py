@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from PyMieSim import (
-    Experiment, Gaussian, GaussianSet, InfiniteCylinder, InfiniteCylinderSet, Measure, PolarizationState, PolarizationSet,
+    Experiment, GaussianPlaneWave, GaussianPlaneWaveSet, InfiniteCylinder, InfiniteCylinderSet, Measure, PolarizationState, PolarizationSet,
     Simulation, SimulationResult, SimulationResults, Sphere, SphereSet, ureg,
 )
 
@@ -11,13 +11,13 @@ from PyMieSim import (
 def configurations():
     simulation = Simulation(
         scatterer=Sphere(diameter=100 * ureg.nanometer, material=1.4, medium=1.0),
-        source=Gaussian(wavelength=600 * ureg.nanometer,
+        source=GaussianPlaneWave(wavelength=600 * ureg.nanometer,
                         polarization=PolarizationState(angle=0 * ureg.degree),
                         optical_power=1e-3 * ureg.watt, numerical_aperture=0.2),
     )
     experiment = Experiment(
         scatterer_set=SphereSet(diameter=[100, 200] * ureg.nanometer, material=[1.4], medium=[1.0]),
-        source_set=GaussianSet(wavelength=[600, 700] * ureg.nanometer,
+        source_set=GaussianPlaneWaveSet(wavelength=[600, 700] * ureg.nanometer,
                               polarization=PolarizationSet(angles=0 * ureg.degree),
                               optical_power=[1e-3] * ureg.watt, numerical_aperture=[0.2]),
     )

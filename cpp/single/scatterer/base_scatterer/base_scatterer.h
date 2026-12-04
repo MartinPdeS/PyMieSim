@@ -34,6 +34,8 @@ public:
 
     virtual std::pair<std::vector<complex128>, std::vector<complex128>>
     compute_s1s2(const std::vector<double> &phi) const = 0;
+    virtual std::pair<std::vector<complex128>, std::vector<complex128>>
+    compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const;
     virtual double get_Qsca() const {
         throw std::logic_error{"Function not implementend!"};
     };

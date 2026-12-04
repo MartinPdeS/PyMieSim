@@ -2,10 +2,10 @@
 
 
 std::shared_ptr<BaseSource>
-GaussianSourceSet::get_source_by_index(const size_t flat_index) const {
+GaussianPlaneWaveSourceSet::get_source_by_index(const size_t flat_index) const {
     std::vector<size_t> indices = calculate_indices(flat_index);
 
-    std::shared_ptr<BaseSource> source = std::make_shared<Gaussian>(
+    std::shared_ptr<BaseSource> source = std::make_shared<GaussianPlaneWave>(
         this->wavelength[indices[0]],
         this->polarization.polarization_states[indices[1]],
         this->numerical_aperture[indices[2]],
@@ -18,8 +18,8 @@ GaussianSourceSet::get_source_by_index(const size_t flat_index) const {
     return source;
 }
 
-std::shared_ptr<BaseSource> GaussianSourceSet::get_source_by_index_sequential(const size_t index) const {
-    std::shared_ptr<BaseSource> source = std::make_shared<Gaussian>(
+std::shared_ptr<BaseSource> GaussianPlaneWaveSourceSet::get_source_by_index_sequential(const size_t index) const {
+    std::shared_ptr<BaseSource> source = std::make_shared<GaussianPlaneWave>(
         this->wavelength[index],
         this->polarization.polarization_states[index],
         this->numerical_aperture[index],

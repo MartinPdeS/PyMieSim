@@ -2,7 +2,7 @@ import pytest
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import Sphere
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import Photodiode
 
@@ -17,7 +17,7 @@ from PyMieSim.single.detector import Photodiode
 )
 def test_invalid_gaussian_initialization(optical_power, numerical_aperture, polarization, wavelength):
     with pytest.raises(Exception):
-        Gaussian(
+        GaussianPlaneWave(
             optical_power=optical_power,
             numerical_aperture=numerical_aperture,
             polarization=PolarizationState(angle=polarization),

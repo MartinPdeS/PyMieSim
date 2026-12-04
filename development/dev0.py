@@ -6,11 +6,11 @@ Near-Field Computation and Visualization
 from PyMieSim.units import ureg
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.scatterer import InfiniteCylinder
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.single.setup import Setup
 
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=100 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
     optical_power=1 * ureg.watt,

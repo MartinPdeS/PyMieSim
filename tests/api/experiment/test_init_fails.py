@@ -10,14 +10,14 @@ from PyMieSim.units import ureg
 
 from PyMieSim.experiment.detector_set import CoherentModeSet
 from PyMieSim.experiment.scatterer_set import SphereSet
-from PyMieSim.experiment.source_set import GaussianSet, PlaneWaveSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet, PlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 
 
 
 def test_gaussian_rejects_invalid_wavelength_type():
     with pytest.raises(ValueError):
-        GaussianSet(
+        GaussianPlaneWaveSet(
             wavelength=100,  # must carry units
             polarization=PolarizationSet(angles=0 * ureg.degree),
             optical_power=1e-3 * ureg.watt,
@@ -27,7 +27,7 @@ def test_gaussian_rejects_invalid_wavelength_type():
 
 def test_gaussian_rejects_invalid_optical_power_units():
     with pytest.raises(ValueError):
-        GaussianSet(
+        GaussianPlaneWaveSet(
             wavelength=100 * ureg.nanometer,
             polarization=PolarizationSet(angles=0 * ureg.degree),
             optical_power=1e-3,  # must carry watt
@@ -36,7 +36,7 @@ def test_gaussian_rejects_invalid_optical_power_units():
 
 def test_gaussian_rejects_invalid_polarization_type():
     with pytest.raises(ValueError):
-        GaussianSet(
+        GaussianPlaneWaveSet(
             wavelength=100 * ureg.nanometer,
             polarization=0,  # must carry degree
             optical_power=1e-3 * ureg.watt,

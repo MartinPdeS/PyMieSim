@@ -22,7 +22,7 @@ For a homogeneous sphere in a real-index surrounding medium, use:
      - API argument or output
    * - :math:`\lambda_0`
      - Vacuum wavelength, with length units
-     - ``PlaneWave(wavelength=...)`` or ``Gaussian(wavelength=...)``
+     - ``PlaneWave(wavelength=...)`` or ``GaussianPlaneWave(wavelength=...)``
    * - :math:`d=2r`
      - Sphere diameter, with length units
      - ``Sphere(diameter=...)``

@@ -435,16 +435,60 @@ PYBIND11_MODULE(source, module)
                 Return a concise representation of the plane-wave parameters.
             )pbdoc");
 
-    py::class_<Gaussian, BaseSource, std::shared_ptr<Gaussian>>(module, "Gaussian",
+    py::class_<Gaussian, BaseSource, std::shared_ptr<Gaussian>>(
+        module, "Gaussian", R"pbdoc(
+            Center an unclipped Gaussian angular spectrum on a homogeneous sphere.
+
+            Parameters
+            ----------
+            wavelength : pint.Quantity
+                Vacuum wavelength.
+            polarization : pint.Quantity or PolarizationState
+                Linear polarization angle or a Jones state. Optical power sets the field normalization.
+            waist : pint.Quantity
+                Gaussian envelope radius in the focal plane (paraxial 1/e field radius).
+            optical_power : pint.Quantity
+                Total forward power through a transverse plane in the host medium.
+
+            Notes
+            -----
+            Polarization is transported along each meridian of the propagating angular spectrum.
+            Use the single-particle far-field or detector methods. The inherited amplitude is
+            the paraxial vacuum reference field in volts per meter.
+        )pbdoc")
+        .def(py::init([](py::object wavelength, py::object polarization, py::object waist, py::object optical_power) {
+                 auto magnitude = [](py::object value, const char *unit, const char *name) {
+                     return validated_quantity(value, unit, name, true)
+                         .attr("to")(unit)
+                         .attr("magnitude")
+                         .cast<double>();
+                 };
+                 return std::make_shared<Gaussian>(
+                     magnitude(wavelength, "meter", "wavelength"),
+                     Casting::Polarization::cast_py_to_polarization_state(polarization),
+                     magnitude(waist, "meter", "waist"), magnitude(optical_power, "watt", "optical_power"));
+             }),
+             py::kw_only(), py::arg("wavelength"), py::arg("polarization"), py::arg("waist"), py::arg("optical_power"))
+        .def_property_readonly(
+            "waist", [ureg](const Gaussian &beam) { return py::float_(beam.waist) * ureg.attr("meter"); })
+        .def_property_readonly("optical_power", [ureg](const Gaussian &beam) {
+            return py::float_(beam.optical_power) * ureg.attr("watt");
+        })
+        .def("__repr__", [format_base_source_repr](const Gaussian &self) {
+            return format_base_source_repr("Gaussian", self);
+        });
+    module.attr("FocusedGaussian") = module.attr("Gaussian");
+
+    py::class_<GaussianPlaneWave, BaseSource, std::shared_ptr<GaussianPlaneWave>>(module, "GaussianPlaneWave",
                                                                 R"pbdoc(
-            Monochromatic Gaussian beam source.
+            Plane-wave scattering at the peak irradiance of a Gaussian beam.
 
             This source models a diffraction limited Gaussian beam characterized
             by wavelength, polarization, numerical aperture, and optical power.
         )pbdoc")
         .def(py::init([](const py::object &wavelength, const py::object &polarization,
                          const py::object &numerical_aperture, const py::object &optical_power) {
-                 return std::make_shared<Gaussian>(
+                 return std::make_shared<GaussianPlaneWave>(
                      validated_quantity(wavelength, "meter", "wavelength", true)
                          .attr("to")("meter")
                          .attr("magnitude")
@@ -475,7 +519,7 @@ PYBIND11_MODULE(source, module)
             )pbdoc")
         .def_property_readonly(
             "waist",
-            [ureg](const Gaussian &self) { return (py::float_(self.waist) * ureg.attr("meter")).attr("to_compact")(); },
+            [ureg](const GaussianPlaneWave &self) { return (py::float_(self.waist) * ureg.attr("meter")).attr("to_compact")(); },
             R"pbdoc(
                 Beam waist radius.
 
@@ -486,7 +530,7 @@ PYBIND11_MODULE(source, module)
             )pbdoc")
         .def_property_readonly(
             "peak_intensity",
-            [ureg](const Gaussian &self) {
+            [ureg](const GaussianPlaneWave &self) {
                 return (py::float_(self.peak_intensity) * ureg.attr("watt/meter**2")).attr("to_compact")();
             },
             R"pbdoc(
@@ -499,7 +543,7 @@ PYBIND11_MODULE(source, module)
             )pbdoc")
         .def_property_readonly(
             "area",
-            [ureg](const Gaussian &self) {
+            [ureg](const GaussianPlaneWave &self) {
                 return (py::float_(self.area) * ureg.attr("meter**2")).attr("to_compact")();
             },
             R"pbdoc(
@@ -511,7 +555,7 @@ PYBIND11_MODULE(source, module)
                     Area with units of square length.
             )pbdoc")
         .def_property_readonly(
-            "numerical_aperture", [](const Gaussian &self) { return py::float_(self.numerical_aperture); },
+            "numerical_aperture", [](const GaussianPlaneWave &self) { return py::float_(self.numerical_aperture); },
             R"pbdoc(
                 Numerical aperture.
 
@@ -522,7 +566,7 @@ PYBIND11_MODULE(source, module)
             )pbdoc")
         .def_property_readonly(
             "optical_power",
-            [ureg](const Gaussian &self) {
+            [ureg](const GaussianPlaneWave &self) {
                 return (py::float_(self.optical_power) * ureg.attr("watt")).attr("to_compact")();
             },
             R"pbdoc(
@@ -535,9 +579,9 @@ PYBIND11_MODULE(source, module)
             )pbdoc")
         .def(
             "__repr__",
-            [format_base_source_repr](const Gaussian &self) {
+            [format_base_source_repr](const GaussianPlaneWave &self) {
                 std::ostringstream stream;
-                stream << format_base_source_repr("Gaussian", self);
+                stream << format_base_source_repr("GaussianPlaneWave", self);
                 std::string repr = stream.str();
                 repr.pop_back();
                 std::ostringstream extended;

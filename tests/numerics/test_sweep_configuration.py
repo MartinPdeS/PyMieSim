@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 from PyMieSim import (
-    CoherentMode, CoherentModeSet, Experiment, Gaussian, GaussianSet, Photodiode,
+    CoherentMode, CoherentModeSet, Experiment, GaussianPlaneWave, GaussianPlaneWaveSet, Photodiode,
     PhotodiodeSet, PolarizationState, Simulation, Sphere, SphereSet, TabulatedMaterial,
     TabulatedMedium, ureg,
 )
@@ -14,8 +14,8 @@ def source_set(*, wavelengths, paired):
     options = dict(wavelength=np.asarray(wavelengths) * ureg.nanometer, numerical_aperture=0.2,
                    polarization=0 * ureg.degree, optical_power=1 * ureg.milliwatt)
     if paired:
-        return GaussianSet.build_sequential(target_size=len(wavelengths), **options)
-    return GaussianSet(**options)
+        return GaussianPlaneWaveSet.build_sequential(target_size=len(wavelengths), **options)
+    return GaussianPlaneWaveSet(**options)
 
 
 def sphere_set(*, size=None, material=1.5):
@@ -43,7 +43,7 @@ def test_dispersive_detector_coupling(paired, detector_type, set_type):
     actual = experiment.get_sequential("coupling") if paired else experiment.run("coupling").to("watt").as_numpy()
     expected = []
     for wavelength in wavelengths:
-        source = Gaussian(wavelength=wavelength * ureg.nanometer, numerical_aperture=0.2,
+        source = GaussianPlaneWave(wavelength=wavelength * ureg.nanometer, numerical_aperture=0.2,
                           polarization=PolarizationState(angle=0 * ureg.degree), optical_power=1 * ureg.milliwatt)
         powers = []
         for detector_medium in (1.0 + 0.002 * (wavelength - 500), medium):

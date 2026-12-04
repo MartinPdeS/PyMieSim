@@ -1,5 +1,5 @@
 from PyMieSim.experiment.scatterer_set import SphereSet
-from PyMieSim.experiment.source_set import GaussianSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim.experiment import Setup
 from PyMieSim.units import ureg
@@ -9,7 +9,7 @@ polarization = PolarizationSet(
     angles=[0] * ureg.degree
 )
 
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=np.linspace(400, 2000, 500) * ureg.nanometer,
     polarization=polarization,
     optical_power=1e-3 * ureg.watt,

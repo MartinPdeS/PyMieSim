@@ -13,14 +13,14 @@ their units in the table. This example produces text rather than a plot.
 from PyMieSim import (
     ureg,
     Sphere,
-    Gaussian,
+    GaussianPlaneWave,
     PolarizationState,
 )
 
 
 polarization_state = PolarizationState(angle=0 * ureg.degree)
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=polarization_state,
     optical_power=1 * ureg.watt,

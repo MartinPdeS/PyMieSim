@@ -9,7 +9,7 @@ Sphere: Qsca vs diameter
 import numpy as np
 
 from PyMieSim.single.scatterer import Sphere, CoreShell
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 
 
 from PyMieSim import units
@@ -20,7 +20,7 @@ print_available()
 
 # %%
 # Defining the source to be employed.
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=[405] * nanometer,
     polarization=0 * degree,
     optical_power=1e-3 * watt,

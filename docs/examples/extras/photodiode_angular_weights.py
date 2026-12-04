@@ -13,14 +13,14 @@ from PyMieSim import (
     Measure,
     ureg,
     PolarizationState,
-    Gaussian,
+    GaussianPlaneWave,
     Sphere,
     Photodiode,
     Simulation,
 )
 
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=1064 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
     optical_power=1 * ureg.watt,

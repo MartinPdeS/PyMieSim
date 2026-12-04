@@ -7,12 +7,12 @@ from PyMieSim import (
     ureg,
     PolarizationState,
     CoreShell,
-    Gaussian,
+    GaussianPlaneWave,
     Simulation,
 )
 
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=100 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
     optical_power=1 * ureg.watt,

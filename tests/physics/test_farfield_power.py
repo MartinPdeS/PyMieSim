@@ -11,13 +11,13 @@ from PyMieSim import Experiment
 from PyMieSim.experiment.detector_set import PhotodiodeSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim.experiment.scatterer_set import SphereSet
-from PyMieSim.experiment.source_set import GaussianSet, PlaneWaveSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet, PlaneWaveSet
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single import Simulation
 from PyMieSim.single.detector import CoherentMode, IntegratingSphere, Photodiode
 from PyMieSim.single.scatterer import CoreShell, InfiniteCylinder, Sphere
 from PyMieSim.single.setup import Setup
-from PyMieSim.single.source import Gaussian, PlaneWave
+from PyMieSim.single.source import GaussianPlaneWave, PlaneWave
 from PyMieSim.units import ureg
 
 
@@ -153,7 +153,7 @@ def test_experiment_photodiode_power_matches_differential_cross_section(polariza
     detector_aperture = 0.005
     simulation = Simulation(
         scatterer=Sphere(diameter=diameter, material=1.6, medium=medium_index),
-        source=Gaussian(
+        source=GaussianPlaneWave(
             wavelength=wavelength,
             polarization=PolarizationState(angle=angle),
             optical_power=optical_power,
@@ -166,7 +166,7 @@ def test_experiment_photodiode_power_matches_differential_cross_section(polariza
     # The detector is in the x-z plane, so x polarization selects S2 and y selects S1.
     scattering_amplitude = parallel_amplitude if polarization_angle == 0 else perpendicular_amplitude
 
-    source_set = GaussianSet(
+    source_set = GaussianPlaneWaveSet(
         wavelength=wavelength,
         polarization=PolarizationSet(angles=angle),
         optical_power=optical_power,
@@ -316,7 +316,7 @@ def test_coherent_mode_power_uses_host_irradiance(mean_coupling):
 
 def test_reused_gaussian_scattered_power_equals_irradiance_times_cross_section():
     """A fixed beam power gives the same incident irradiance when the host changes."""
-    source = Gaussian(wavelength=850 * ureg.nanometer, polarization=PolarizationState(angle=0 * ureg.degree),
+    source = GaussianPlaneWave(wavelength=850 * ureg.nanometer, polarization=PolarizationState(angle=0 * ureg.degree),
                       optical_power=1 * ureg.watt, numerical_aperture=0.1)
     for host in (1.0, 1.33, 1.5, 1.0):
         sphere = Sphere(diameter=500 * ureg.nanometer, material=1.59, medium=host)
@@ -333,7 +333,7 @@ def test_gaussian_nearfields_match_host_normalized_plane_wave(geometry):
     host = 1.33
     wavelength = 850 * ureg.nanometer
     polarization = PolarizationState(angle=35 * ureg.degree)
-    gaussian = Gaussian(wavelength=wavelength, polarization=polarization,
+    gaussian = GaussianPlaneWave(wavelength=wavelength, polarization=polarization,
                         numerical_aperture=0.1, optical_power=1 * ureg.watt)
     irradiance = gaussian.peak_intensity.to("W/m**2").magnitude
     amplitude = np.sqrt(2 * irradiance / (host * VACUUM_PERMITTIVITY * SPEED_OF_LIGHT))

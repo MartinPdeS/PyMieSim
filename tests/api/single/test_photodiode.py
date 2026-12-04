@@ -2,7 +2,7 @@ import pytest
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import Sphere
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import Photodiode
 from PyMieSim.single.setup import Setup
@@ -11,7 +11,7 @@ from PyMieSim.single.setup import Setup
 @pytest.fixture
 def source():
     """Fixture to create a Gaussian source that can be reused in different tests."""
-    return Gaussian(
+    return GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,  # Wavelength of the source in meters
         polarization=PolarizationState(angle=0 * ureg.degree),  # Polarization value
         optical_power=1 * ureg.watt,  # Optical power in ureg.watts

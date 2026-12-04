@@ -9,7 +9,7 @@ from PyMieSim import (
     ureg,
     CoherentModeSet,
     SphereSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -20,7 +20,7 @@ polarization_set = PolarizationSet(
     angles=[90.0] * ureg.degree,
 )
 
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=[700] * ureg.nanometer,
     polarization=polarization_set,
     optical_power=[1e-3] * ureg.watt,

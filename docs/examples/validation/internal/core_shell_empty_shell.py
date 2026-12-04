@@ -11,7 +11,7 @@ from PyMieSim import (
     Measure,
     ureg,
     CoreShellSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -28,7 +28,7 @@ polarization_set = PolarizationSet(
 )
 
 # Experiment source and scatterer setup
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=[1200] * ureg.nanometer,
     polarization=polarization_set,
     optical_power=[1] * ureg.watt,

@@ -1,4 +1,5 @@
 #pragma once
+#include <utils/gauss_legendre.h>
 
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
@@ -37,6 +38,5 @@ private:
     static std::pair<std::vector<double>, std::vector<double>> legendre_unit(size_t sampling);
 };
 
-std::pair<std::vector<double>, std::vector<double>> legendre(size_t order);
 std::pair<std::vector<double>, std::vector<double>> hermite(size_t order);
 size_t parse_sampling(py::object value);

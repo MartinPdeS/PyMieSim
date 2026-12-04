@@ -48,7 +48,7 @@ supported.
 .. code-block:: python
 
    from PyMieSim import (
-       Gaussian,
+       GaussianPlaneWave,
        Measure,
        PolarizationState,
        Simulation,
@@ -56,7 +56,7 @@ supported.
        ureg,
    )
 
-   source = Gaussian(
+   source = GaussianPlaneWave(
        wavelength=633 * ureg.nanometer,
        polarization=PolarizationState(angle=0 * ureg.degree),
        optical_power=1e-3 * ureg.watt,
@@ -96,12 +96,12 @@ parameters are broadcast over the grid, and the result has named dimensions, coo
    import numpy as np
    from PyMieSim import (
        Experiment,
-       GaussianSet,
+       GaussianPlaneWaveSet,
        PolarizationSet,
        SphereSet,
    )
 
-   sweep_source = GaussianSet(
+   sweep_source = GaussianPlaneWaveSet(
        wavelength=np.linspace(500, 700, 5) * ureg.nanometer,
        polarization=PolarizationSet(angles=0 * ureg.degree),
        optical_power=1e-3 * ureg.watt,

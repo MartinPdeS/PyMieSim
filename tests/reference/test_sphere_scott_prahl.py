@@ -7,7 +7,7 @@ from PyMieSim.units import ureg
 
 
 from PyMieSim.single.scatterer import Sphere
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.setup import Setup
 
@@ -33,7 +33,7 @@ def test_validation_scott_prahl(measure_str):
     """
     polarization_state = PolarizationState(angle=0 * ureg.degree)
 
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=polarization_state,
         optical_power=1 * ureg.watt,

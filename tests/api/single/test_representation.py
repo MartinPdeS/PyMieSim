@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 
 from PyMieSim.single.scatterer import Sphere
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import Photodiode
 from PyMieSim.single.setup import Setup
@@ -20,7 +20,7 @@ representation_list = ["farfields", "stokes", "spf", "s1s2", "footprint"]
 @pytest.mark.parametrize("representation", representation_list)
 def test_plottings(mock_show_plt, representation):
 
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,

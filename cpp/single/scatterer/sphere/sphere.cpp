@@ -160,6 +160,11 @@ double Sphere::get_g() const {
 }
 
 std::pair<std::vector<complex128>, std::vector<complex128>> Sphere::compute_s1s2(const std::vector<double> &phi) const {
+    return compute_illuminated_s1s2(phi, nullptr);
+}
+
+std::pair<std::vector<complex128>, std::vector<complex128>>
+Sphere::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
     std::vector<complex128> S1, S2;
 
     S1.reserve(phi.size());
@@ -167,6 +172,11 @@ std::pair<std::vector<complex128>, std::vector<complex128>> Sphere::compute_s1s2
 
     std::vector<double> mu, prefactor = get_prefactor();
 
+    if (const auto *beam = dynamic_cast<const Gaussian *>(illumination)) {
+        auto coefficients = beam->beam_shape_coefficients(medium->get_refractive_index(), max_order);
+        for (size_t order = 0; order < max_order; ++order)
+            prefactor[order] *= coefficients[order];
+    }
     mu.reserve(phi.size());
 
     for (const double phi : phi)

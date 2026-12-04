@@ -10,3 +10,4 @@ Sources
 
    PlaneWave
    Gaussian
+   GaussianPlaneWave

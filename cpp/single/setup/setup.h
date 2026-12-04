@@ -35,6 +35,8 @@ class Setup
             bool _debug_mode = false)
             : source(_source), scatterer(_scatterer), detector(_detector), debug_mode(_debug_mode)
         {
+            if (dynamic_cast<Gaussian *>(source.get()) && !dynamic_cast<Sphere *>(scatterer.get()))
+                throw std::invalid_argument("Gaussian requires a homogeneous Sphere.");
             scatterer->init(source, 0);  // max_order = 0 for automatic selection
             if (detector) {
                 detector->prepare_mesh(scatterer, source->wavelength);
@@ -54,6 +56,12 @@ class Setup
             RETURN_IF_MATCH(cross_section)
 
             RETURN_IF_MATCH(size_parameter)
+
+            if (data_name == "g_with_farfields")
+                return scatterer->get_g_with_farfields(source, 1000);
+            if (dynamic_cast<Gaussian *>(source.get()))
+                throw std::invalid_argument(
+                    "Plane-wave efficiencies and cross sections are undefined for Gaussian.");
 
             RETURN_IF_MATCH(Qsca)
             RETURN_IF_MATCH(Csca)
@@ -77,7 +85,6 @@ class Setup
             RETURN_IF_MATCH(Cpr)
 
             RETURN_IF_MATCH(g)
-            if (data_name == "g_with_farfields") return scatterer->get_g_with_farfields(this->source, 1000);
 
             throw std::invalid_argument("Unknown data name: " + data_name);
         }
@@ -100,6 +107,9 @@ class Setup
         for (size_t i = 0; i < phi_values.size(); ++i)
             phi_values[i] += Constants::PI / 2.0;
 
+        if (dynamic_cast<Gaussian *>(source.get()))
+            throw std::invalid_argument(
+                "Use get_farfields for Gaussian. S1 and S2 describe plane-wave scattering.");
         return scatterer->compute_s1s2(phi_values);
     }
 
@@ -134,6 +144,11 @@ class Setup
         );
     }
 
+    void require_plane_wave_nearfields() const {
+        if (dynamic_cast<Gaussian *>(source.get()))
+            throw std::invalid_argument("Gaussian supports far fields and detector coupling only.");
+    }
+
     //------------------------ NEARFIELDS --------------------------
     std::vector<complex128>
     get_scattered_nearfields(
@@ -142,6 +157,7 @@ class Setup
         const std::vector<double>& z,
         const std::string& field_type
     ) const {
+        require_plane_wave_nearfields();
         if (auto coreshell = std::dynamic_pointer_cast<CoreShell>(this->scatterer)) {
             return coreshell->get_scattered_nearfields(x, y, z, field_type, this->source);
         }
@@ -161,6 +177,7 @@ class Setup
         const std::vector<double>& z,
         const std::string& field_type
     ) const {
+        require_plane_wave_nearfields();
         return this->scatterer->compute_incident_nearfields(
             x,
             y,
@@ -177,6 +194,7 @@ class Setup
         const std::vector<double>& z,
         const std::string& field_type
     ) const {
+        require_plane_wave_nearfields();
         if (auto coreshell = std::dynamic_pointer_cast<CoreShell>(this->scatterer)) {
             return coreshell->get_total_nearfields(x, y, z, field_type, this->source);
         }

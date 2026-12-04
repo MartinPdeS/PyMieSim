@@ -2,7 +2,7 @@ import pytest
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import Sphere
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import CoherentMode
 from PyMieSim.single.setup import Setup
@@ -15,7 +15,7 @@ mode_numbers = ["LP01", "LP11", "LP21", "LG01", "LG11", "LG21", "HG01", "HG11", 
 def test_lp_modes(mode_number):
     """Test different LP, LG, and HG modes with varying rotations."""
 
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,

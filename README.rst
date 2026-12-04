@@ -78,7 +78,7 @@ Sweep sphere diameter
        Measure,
        ureg,
        SphereSet,
-       GaussianSet,
+       GaussianPlaneWaveSet,
        PolarizationSet,
        MaterialSet,
        MediumSet,
@@ -90,7 +90,7 @@ Sweep sphere diameter
        angles=[0.0] * ureg.degree,
    )
 
-   source = GaussianSet(
+   source = GaussianPlaneWaveSet(
        wavelength=[405] * ureg.nanometer,
        polarization=polarization_set,
        optical_power=[1e-3] * ureg.watt,

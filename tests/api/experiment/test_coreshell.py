@@ -10,7 +10,7 @@ import numpy as np
 from PyMieSim.units import ureg
 from PyMieSim.experiment.detector_set import PhotodiodeSet
 from PyMieSim.experiment.scatterer_set import CoreShellSet
-from PyMieSim.experiment.source_set import GaussianSet, PlaneWaveSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet, PlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim import Experiment
 
@@ -35,7 +35,7 @@ polarization_set = PolarizationSet(
 )
 
 
-gaussian_source = GaussianSet(
+gaussian_source = GaussianPlaneWaveSet(
     wavelength=np.linspace(600, 1000, 15) * ureg.nanometer,
     polarization=polarization_set,
     optical_power=[1e-3] * ureg.watt,

@@ -11,7 +11,7 @@ from PyMieSim import (
     Measure,
     ureg,
     InfiniteCylinderSet,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -38,7 +38,7 @@ index = 1.55  # Refractive index of the cylinder
 geometric_areas = np.pi * (diameters / 2) ** 2
 
 # Configure the Gaussian source
-source = GaussianSet(
+source = GaussianPlaneWaveSet(
     wavelength=vacuum_wavelength,
     polarization=polarization_set,
     optical_power=[1e-3] * ureg.watt,

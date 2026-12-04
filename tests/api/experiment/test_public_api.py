@@ -3,7 +3,7 @@
 from PyMieSim import (
     CoreShellSet,
     Experiment,
-    GaussianSet,
+    GaussianPlaneWaveSet,
     PhotodiodeSet,
     PolarizationSet,
     SellmeierMaterial,
@@ -18,7 +18,7 @@ def test_experiment_components_are_public():
         component is not None
         for component in (
             CoreShellSet,
-            GaussianSet,
+            GaussianPlaneWaveSet,
             PhotodiodeSet,
             PolarizationSet,
             SellmeierMaterial,

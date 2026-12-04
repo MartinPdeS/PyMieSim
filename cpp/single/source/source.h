@@ -1,9 +1,10 @@
 #pragma once
 
 #include <array>
-#include <complex>
 #include <cmath>
+#include <complex>
 #include <cstddef>
+#include <mutex>
 #include <stdexcept>
 #include <utility>
 #include <vector>
@@ -74,7 +75,7 @@ public:
 
 };
 
-class Gaussian : public BaseSource {
+class GaussianPlaneWave : public BaseSource {
 public:
     double numerical_aperture = 0.0;
     double optical_power = 0.0;
@@ -82,11 +83,11 @@ public:
     double peak_intensity = 0.0;
     double area = 0.0;
 
-    Gaussian() = default;
+    GaussianPlaneWave() = default;
 
     double amplitude_in_medium(double medium_index) const override;
 
-    Gaussian(
+    GaussianPlaneWave(
         double wavelength_meter,
         PolarizationState polarization_state,
         double numerical_aperture_value,
@@ -102,4 +103,20 @@ public:
     @throws std::invalid_argument if any parameter is non-positive.
     */
     double compute_amplitude_from_power(double wavelength_meter, double numerical_aperture_value, double optical_power_watt);
+};
+
+// Centered, forward-propagating Gaussian angular spectrum.
+class Gaussian : public BaseSource {
+public:
+    const double waist;
+    const double optical_power;
+
+    Gaussian(double wavelength, PolarizationState polarization, double waist, double optical_power);
+    double amplitude_in_medium(double medium_index) const override;
+    std::vector<double> beam_shape_coefficients(double medium_index, size_t max_order) const;
+
+private:
+    mutable std::mutex coefficient_mutex;
+    mutable double cached_medium_index = 0;
+    mutable std::vector<double> cached_coefficients;
 };

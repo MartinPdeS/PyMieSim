@@ -12,7 +12,7 @@ from PyMieSim.units import ureg
 
 from PyMieSim.experiment.detector_set import CoherentModeSet
 from PyMieSim.experiment.scatterer_set import SphereSet
-from PyMieSim.experiment.source_set import GaussianSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim import Experiment
 
@@ -29,7 +29,7 @@ def test_valid_experiment(mock_show):
     parameters, then runs the experiment. It is expected that no error is raised.
     """
     polarization_set = PolarizationSet(angles=[0] * TOTAL_SIZE * ureg.degree)
-    source = GaussianSet.build_sequential(
+    source = GaussianPlaneWaveSet.build_sequential(
         target_size=TOTAL_SIZE,
         wavelength=np.linspace(600, 1000, TOTAL_SIZE) * ureg.nanometer,
         polarization=polarization_set,

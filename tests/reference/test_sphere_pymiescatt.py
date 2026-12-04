@@ -7,7 +7,7 @@ import pandas as pd
 from PyMieSim.units import ureg
 
 from PyMieSim.experiment.scatterer_set import SphereSet
-from PyMieSim.experiment.source_set import GaussianSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim import Experiment
 from PyMieSim.directories import validation_data_path
@@ -15,7 +15,7 @@ from PyMieSim.directories import validation_data_path
 
 @pytest.fixture
 def gaussian_source():
-    return GaussianSet(
+    return GaussianPlaneWaveSet(
         wavelength=[1000] * ureg.nanometer,
         polarization=PolarizationSet(angles=0 * ureg.degree),
         optical_power=[1] * ureg.watt,

@@ -3,7 +3,7 @@ import numpy
 from PyMieSim.units import ureg
 
 from PyMieSim.experiment.scatterer_set import SphereSet, CoreShellSet
-from PyMieSim.experiment.source_set import GaussianSet
+from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
 from PyMieSim.experiment.polarization_set import PolarizationSet
 from PyMieSim import Experiment
 
@@ -26,7 +26,7 @@ def test_no_shell(metric):
         medium=1.33,
     )
 
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=[750] * ureg.nanometer,
         polarization=PolarizationSet(angles=30 * ureg.degree),
         optical_power=[1] * ureg.watt,
@@ -49,7 +49,7 @@ def test_shell_equal_core(metric):
     diameter_sphere = numpy.linspace(200, 1_000, 20) * ureg.nanometer
     diameter_core = numpy.linspace(100, 900, 20) * ureg.nanometer
 
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=[750] * ureg.nanometer,
         polarization=PolarizationSet(angles=30 * ureg.degree),
         optical_power=[1] * ureg.watt,
@@ -87,7 +87,7 @@ def test_only_shell(metric):
     diameter_sphere = numpy.linspace(200, 1_000, 20) * ureg.nanometer
     shell_thickness = numpy.linspace(50, 450, 20) * ureg.nanometer
 
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=[750] * ureg.nanometer,
         polarization=PolarizationSet(angles=30 * ureg.degree),
         optical_power=[1] * ureg.watt,
@@ -123,7 +123,7 @@ def test_only_shell(metric):
 
 @pytest.mark.parametrize("metric", ["Csca", "Cext", "Csca"])
 def test_shell_is_medium(metric):
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=[750] * ureg.nanometer,
         polarization=PolarizationSet(angles=30 * ureg.degree),
         optical_power=[1] * ureg.watt,

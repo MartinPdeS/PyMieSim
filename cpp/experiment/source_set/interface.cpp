@@ -75,7 +75,7 @@ PYBIND11_MODULE(source_set, module) {
             }
         );
 
-    py::class_<GaussianSourceSet, BaseSourceSet, std::shared_ptr<GaussianSourceSet>>(module, "GaussianSet")
+    py::class_<GaussianPlaneWaveSourceSet, BaseSourceSet, std::shared_ptr<GaussianPlaneWaveSourceSet>>(module, "GaussianPlaneWaveSet")
         .def(
             py::init(
                 [ureg](
@@ -84,7 +84,7 @@ PYBIND11_MODULE(source_set, module) {
                     const py::object& numerical_aperture,
                     const py::object& optical_power
                 ) {
-                    return std::make_shared<GaussianSourceSet>(
+                    return std::make_shared<GaussianPlaneWaveSourceSet>(
                         Casting::cast_py_to_vector<double>(wavelength, "meter"),
                         Casting::Polarization::cast_py_to_polarization_set(polarization),
                         Casting::cast_py_to_vector<double>(numerical_aperture),
@@ -114,12 +114,12 @@ PYBIND11_MODULE(source_set, module) {
         )
         .def_readonly(
             "attributes",
-            &GaussianSourceSet::attributes
+            &GaussianPlaneWaveSourceSet::attributes
         )
         .def(
             "__repr__",
-            [format_source_set_repr](const GaussianSourceSet& self) {
-                return format_source_set_repr("GaussianSet", self);
+            [format_source_set_repr](const GaussianPlaneWaveSourceSet& self) {
+                return format_source_set_repr("GaussianPlaneWaveSet", self);
             },
             R"pdoc(
                 Return a concise representation showing the number of generated
@@ -128,28 +128,28 @@ PYBIND11_MODULE(source_set, module) {
         )
         .def_property_readonly(
             "wavelength",
-            [ureg](const GaussianSourceSet& self) {
+            [ureg](const GaussianPlaneWaveSourceSet& self) {
                 return (py::cast(self.wavelength) * ureg.attr("meter"));
             },
             "Returns the wavelengths of the Gaussian source set as a NumPy array with appropriate units."
         )
         .def_property_readonly(
             "numerical_aperture",
-            [ureg](const GaussianSourceSet& self) {
+            [ureg](const GaussianPlaneWaveSourceSet& self) {
                 return (py::cast(self.numerical_aperture));
             },
             "Returns the numerical apertures of the Gaussian source set as a NumPy array with appropriate units."
         )
         .def_property_readonly(
             "optical_power",
-            [ureg](const GaussianSourceSet& self) {
+            [ureg](const GaussianPlaneWaveSourceSet& self) {
                 return (py::cast(self.optical_power) * ureg.attr("watt"));
             },
             "Returns the optical powers of the Gaussian source set as a NumPy array with appropriate units."
         )
         .def(
             "get_mapping",
-            [ureg](const GaussianSourceSet& self) {
+            [ureg](const GaussianPlaneWaveSourceSet& self) {
                 py::dict mapping;
                 mapping["source:wavelength"] = py::cast(self.wavelength) * ureg.attr("meter");
                 mapping["source:polarization"] = get_polarizationset_representation(self.polarization);
@@ -158,7 +158,7 @@ PYBIND11_MODULE(source_set, module) {
                 return mapping;
             },
             R"pdoc(
-                Generates a mapping of source attributes to their corresponding values for the GaussianSourceSet instance.
+                Generates a mapping of source attributes to their corresponding values for the GaussianPlaneWaveSourceSet instance.
                 The mapping includes keys such as 'source:wavelength', 'source:polarization', 'source:numerical_aperture', and 'source:optical_power'.
             )pdoc"
         )
@@ -200,7 +200,7 @@ PYBIND11_MODULE(source_set, module) {
                         target_size
                     );
 
-                return std::make_shared<GaussianSourceSet>(
+                return std::make_shared<GaussianPlaneWaveSourceSet>(
                     wavelength_value,
                     polarization_set,
                     numerical_aperture_values,
@@ -214,7 +214,7 @@ PYBIND11_MODULE(source_set, module) {
             py::arg("numerical_aperture"),
             py::arg("optical_power"),
             R"pdoc(
-                Construct a sequential GaussianSourceSet by broadcasting scalar or single element inputs.
+                Construct a sequential GaussianPlaneWaveSourceSet by broadcasting scalar or single element inputs.
 
                 Parameters
                 ----------
@@ -231,11 +231,13 @@ PYBIND11_MODULE(source_set, module) {
 
                 Returns
                 -------
-                GaussianSourceSet
+                GaussianPlaneWaveSourceSet
                     Instance with is_sequential = True.
             )pdoc"
         )
         ;
+
+    module.attr("GaussianSet") = module.attr("GaussianPlaneWaveSet");
 
     py::class_<PlaneWaveSourceSet, BaseSourceSet, std::shared_ptr<PlaneWaveSourceSet>>(
         module,

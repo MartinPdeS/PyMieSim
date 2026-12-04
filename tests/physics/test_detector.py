@@ -17,7 +17,7 @@ def source_experiment():
     Returns:
         experiment.source.Gaussian: Gaussian light source for experiment-based scattering.
     """
-    return experiment.source_set.GaussianSet(
+    return experiment.source_set.GaussianPlaneWaveSet(
         wavelength=[1000] * ureg.nanometer,
         polarization=experiment.polarization_set.PolarizationSet(angles=0 * ureg.degree),
         optical_power=[1] * ureg.watt,
@@ -31,7 +31,7 @@ def scatterer_single():
     Fixture to create a spherical scatterer for single scattering simulation.
 
     Parameters:
-        source_single (single.source.Gaussian): Light source for single scattering.
+        source_single (single.source.GaussianPlaneWave): Light source for single scattering.
 
     Returns:
         single.scatterer.Sphere: Scatterer object for single scattering.
@@ -51,7 +51,7 @@ def source_single():
     Returns:
         single.source.Gaussian: Gaussian light source for single scattering.
     """
-    return single.source.Gaussian(
+    return single.source.GaussianPlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -65,7 +65,7 @@ def scatterer_experiment():
     Fixture to create a spherical scatterer for experiment-based scattering.
 
     Parameters:
-        source_experiment (experiment.source.GaussianSet): Light source for the experiment.
+        source_experiment (experiment.source.GaussianPlaneWaveSet): Light source for the experiment.
 
     Returns:
         experiment.scatterer.SphereSet: Scatterer object for experiment-based scattering.
@@ -82,7 +82,7 @@ def test_detector_single_polarization_filter():
     Test the effect of a 0-ureg.degree and 180-ureg.degree polarization filter on a photodiode detector.
 
     Parameters:
-        source_single (single.source.Gaussian): Gaussian light source for single scattering.
+        source_single (single.source.GaussianPlaneWave): Gaussian light source for single scattering.
         scatterer_single (single.scatterer.Sphere): Spherical scatterer.
     """
     scatterer_single = single.scatterer.Sphere(
@@ -91,7 +91,7 @@ def test_detector_single_polarization_filter():
         medium=1,
     )
 
-    source_single = single.source.Gaussian(
+    source_single = single.source.GaussianPlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,
@@ -143,7 +143,7 @@ def test_detector_single_rotation():
     Test the effect of 0-ureg.degree and 180-ureg.degree rotation on a coherent mode detector.
 
     Parameters:
-        source_single (single.source.Gaussian): Gaussian light source for single scattering.
+        source_single (single.source.GaussianPlaneWave): Gaussian light source for single scattering.
         scatterer_single (single.scatterer.Sphere): Spherical scatterer.
     """
     # Create two coherent mode detectors with different rotation angles (0° and 180°)
@@ -153,7 +153,7 @@ def test_detector_single_rotation():
         medium=1,
     )
 
-    source_single = single.source.Gaussian(
+    source_single = single.source.GaussianPlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,

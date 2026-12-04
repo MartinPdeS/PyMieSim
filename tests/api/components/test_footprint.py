@@ -7,7 +7,7 @@ from unittest.mock import patch
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import Sphere
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import Photodiode
 from PyMieSim.single.setup import Setup
@@ -22,7 +22,7 @@ def test_sphere_plottings(mock_show_plt):
         mock_show_plt (Mock): Mock object for 'matplotlib.pyplot.show' to suppress plot display.
     """
     # Create a Gaussian light source
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
         optical_power=1 * ureg.watt,

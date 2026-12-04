@@ -2,7 +2,7 @@ import pytest
 from PyMieSim.units import ureg
 
 from PyMieSim.single.scatterer import Sphere
-from PyMieSim.single.source import Gaussian
+from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import IntegratingSphere
 from PyMieSim.single.setup import Setup
@@ -15,7 +15,7 @@ samplings = [100, 200]
 def test_photodiode_with_sampling(sampling):
     """Test the Integrating Sphere detector with different sampling rates."""
 
-    source = Gaussian(
+    source = GaussianPlaneWave(
         wavelength=750 * ureg.nanometer,  # Wavelength of the source in meters
         polarization=PolarizationState(angle=0 * ureg.degree),  # Polarization value
         optical_power=1 * ureg.watt,  # Optical power in watts

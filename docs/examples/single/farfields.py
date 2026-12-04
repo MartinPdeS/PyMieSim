@@ -7,7 +7,7 @@ This example demonstrates the process of computing and visualizing the far-field
 
 from PyMieSim import (
     ureg,
-    Gaussian,
+    GaussianPlaneWave,
     PolarizationState,
     Sphere,
     Simulation,
@@ -15,7 +15,7 @@ from PyMieSim import (
 
 polarization = PolarizationState(angle=30 * ureg.degree)
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=polarization,
     optical_power=1 * ureg.watt,

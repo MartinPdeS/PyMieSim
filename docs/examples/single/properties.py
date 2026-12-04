@@ -13,7 +13,7 @@ carry area units. The real refractive index gives negligible absorption, so
 from PyMieSim import (
     Measure,
     ureg,
-    Gaussian,
+    GaussianPlaneWave,
     PolarizationState,
     Sphere,
     Simulation,
@@ -21,7 +21,7 @@ from PyMieSim import (
 
 polarization = PolarizationState(angle=30 * ureg.degree)
 
-source = Gaussian(
+source = GaussianPlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=polarization,
     optical_power=1 * ureg.watt,

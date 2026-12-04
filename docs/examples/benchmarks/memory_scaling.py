@@ -13,14 +13,14 @@ import tracemalloc
 import matplotlib.pyplot as plt
 import numpy as np
 
-from PyMieSim import Measure, Experiment, GaussianSet, PolarizationSet, SphereSet, ureg
+from PyMieSim import Measure, Experiment, GaussianPlaneWaveSet, PolarizationSet, SphereSet, ureg
 
 
 def peak_memory(number_of_diameters: int) -> float:
     gc.collect()
     tracemalloc.start()
 
-    source = GaussianSet(
+    source = GaussianPlaneWaveSet(
         wavelength=[600] * ureg.nanometer,
         polarization=PolarizationSet(angles=[0] * ureg.degree),
         optical_power=[1e-3] * ureg.watt,
