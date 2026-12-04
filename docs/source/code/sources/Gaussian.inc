@@ -7,4 +7,5 @@ Centered, unclipped Gaussian beam for single-particle GLMT far fields and detect
    paraxial 1/e field radius), and the total incident power in the host.
 
    See :ref:`the detector example <sphx_glr_gallery_single_focused_gaussian_coupling.py>`
-   for a calculation with physical units.
+   for a calculation with physical units and :ref:`gaussian-glmt` for the beam
+   expansion and power normalization.

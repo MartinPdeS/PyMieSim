@@ -22,7 +22,7 @@ For a homogeneous sphere in a real-index surrounding medium, use:
      - API argument or output
    * - :math:`\lambda_0`
      - Vacuum wavelength, with length units
-     - ``PlaneWave(wavelength=...)`` or ``GaussianPlaneWave(wavelength=...)``
+     - ``wavelength`` on the incident source
    * - :math:`d=2r`
      - Sphere diameter, with length units
      - ``Sphere(diameter=...)``
@@ -103,6 +103,107 @@ normalizes its unpolarized angular intensity by its solid-angle integral,
 so its curves have units of inverse steradians. Consult :doc:`measures` for
 integrated observables and the relevant API docstring for field units.
 
+.. _gaussian-glmt:
+
+Generalized Lorenz–Mie theory for a Gaussian beam
+-------------------------------------------------
+
+Generalized Lorenz–Mie theory (GLMT) expands the incident field in vector
+spherical waves about the particle center. The expansion specifies how
+strongly the beam drives each electric or magnetic multipole. For a
+homogeneous sphere, the response is diagonal in this basis. The ordinary
+Mie coefficients :math:`a_n` and :math:`b_n` still govern the particle response
+at each order :math:`n`. See `the vector spherical wave expansion by Moreira et al. <https://arxiv.org/abs/1003.2392>`__.
+
+In PyMieSim, :class:`~PyMieSim.single.source.Gaussian` places the sphere
+center at the waist of an unclipped beam propagating along :math:`+z` in a
+lossless host. Use ``waist`` for the Gaussian envelope radius :math:`w_0`
+(the paraxial :math:`1/e` field radius) and ``optical_power`` for the total
+forward power :math:`P`. At tight focus the vector intensity profile can
+depart from a Gaussian. :class:`~PyMieSim.single.source.GaussianPlaneWave`
+uses a Gaussian peak irradiance to set the amplitude of a single incident
+plane wave.
+
+Incident angular spectrum
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Let :math:`\beta` be the angle between a constituent plane wave and
+:math:`+z`. Its transverse wavenumber is :math:`k_\perp=k_m\sin\beta`,
+where :math:`k_m=2\pi n_m/\lambda_0`. The Gaussian spectrum per unit
+transverse-wavevector area is proportional to
+:math:`\exp[-(w_0 k_\perp)^2/4]`. In the propagating forward hemisphere,
+:math:`d^2k_\perp=k_m^2\cos\beta\,d\Omega`. With
+:math:`\mu=\cos\beta`, the dimensionless spectral shape per unit solid
+angle is therefore
+
+.. math::
+
+   A(\mu)=\mu\exp\!\left[-\frac{(k_m w_0)^2}{4}(1-\mu^2)\right],
+   \qquad 0\leq\mu\leq1.
+
+The input Jones vector is normalized to unit norm and rotated along each
+direction's meridian to keep its electric field transverse to its wavevector.
+The plane waves add coherently, with a common phase at the origin.
+
+Beam-shape coefficients and power
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Rotational symmetry of the spectrum and the transported transverse
+polarization leave only azimuthal orders :math:`m=\pm1`. Averaging over the
+incident azimuth gives the same real weight for both Mie channels at each
+order. In the angular-function convention
+:math:`\pi_n(\mu)=P_n'(\mu)` and
+:math:`\tau_n(\mu)=\mu P_n'(\mu)-(1-\mu^2)P_n''(\mu)`, with
+:math:`P_n` the Legendre polynomial, the projection factor and beam weight are
+
+.. math::
+
+   d^n_{1,1}(\beta) &= \frac{\pi_n(\mu)+\tau_n(\mu)}{n(n+1)}, \\
+   g_n &= \frac{k_m w_0}{2}
+          \frac{\displaystyle\int_0^1 A(\mu)d^n_{1,1}(\arccos\mu)\,d\mu}
+               {\displaystyle\left[\int_0^1 A(\mu)^2\,d\mu\right]^{1/2}}.
+
+The denominator follows from Parseval's identity for axial power. For a
+unit Jones vector and electric field written as a solid-angle integral
+with scalar spectrum :math:`C A(\mu)`, the integrated axial Poynting flux is
+
+.. math::
+
+   P=\left(\frac{2\pi}{k_m}\right)^2\frac{n_m\epsilon_0 c}{2}
+     C^2\,2\pi\int_0^1 A(\mu)^2\,d\mu.
+
+Writing the scattered fields relative to the paraxial reference field
+:math:`E_{\mathrm{ref}}=\sqrt{4P/(\pi w_0^2 n_m\epsilon_0 c)}` gives the
+prefactor :math:`k_m w_0/2` in :math:`g_n`. The source's public
+``amplitude`` reports this reference with :math:`n_m=1`. At tight focus,
+the actual on-axis field follows from the full angular spectrum.
+
+Far fields and detector power
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the two sphere amplitude sums below, the Gaussian calculation replaces
+:math:`a_n,b_n` by :math:`g_n a_n,g_n b_n`. Evaluate the angular functions at
+:math:`\cos\alpha`, where :math:`\alpha` is the observation angle from
+:math:`+z`. Apply the Jones projections and the common radial factor
+:math:`E_{\mathrm{ref}}e^{ik_m r}/(ik_m r)` to obtain the complex transverse
+fields in volts per meter. Detectors use these fields for coupling in watts.
+The implementation evaluates the beam projection by Gauss–Legendre
+quadrature and reuses the weights for the same source and host up to the
+cached multipole order.
+
+For a fixed multipole order, :math:`g_n\to1` as :math:`k_m w_0\to\infty`.
+At equal reference field this gives the plane-wave angular pattern. At
+fixed optical power the reference field also falls as :math:`1/w_0`.
+
+Use ``Simulation.get_farfields()``, ``Simulation.spf()``, or a detector with
+``simulation.run(Measure.COUPLING)``. The Gaussian model covers centered
+far fields and their derived observables. The plane-wave ``get_s1s2()``
+interface, plane-wave efficiencies, and near fields are outside this model's
+supported API. See the :ref:`side-detector example
+<sphx_glr_gallery_single_focused_gaussian_coupling.py>` and the
+:ref:`normalized phase-function comparison
+<sphx_glr_gallery_interpretation_focused_gaussian_phase_function.py>`.
+
 Key Relations Governing PyMieSim
 --------------------------------
 
@@ -112,7 +213,7 @@ The following are some of the core relations used in PyMieSim to compute the sca
    S_1 &= \sum\limits_{n=1}^{n_{\text{max}}} \frac{2n+1}{n(n+1)} \left( a_n \pi_n + b_n \tau_n \right) \\[1.1em]
    S_2 &= \sum\limits_{n=1}^{n_{\text{max}}} \frac{2n+1}{n(n+1)} \left( a_n \tau_n + b_n \pi_n \right) \\[1.1em]
    \text{Fields} &= E_{\theta}(\phi, \theta) \hat{\theta} + E_{\phi}(\phi, \theta) \hat{\phi} \\[1.1em]
-   \text{SPF} &= \sqrt{|E_{\parallel}(\phi, \theta)|^2 + |E_{\perp}(\phi, \theta)|^2}
+   \text{SPF} &= |E_{\parallel}(\phi, \theta)|^2 + |E_{\perp}(\phi, \theta)|^2
 
 **Stokes Parameters:**
 
