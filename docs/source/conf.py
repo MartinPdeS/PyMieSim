@@ -41,6 +41,7 @@ globals().update(
         gallery_options={"capture_repr": ()},
         logo_text="",
         logo_alt_text=f"{package_name} light-scattering logo",
+        html_theme_options={"logo": {"image_dark": "_static/logo-dark.png"}},
         html_css_files=["layout.css"],
     )
 )

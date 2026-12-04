@@ -1,22 +1,17 @@
 # Documentation logo
 
-The documentation uses a cyan particle, an incident wave, and a blue scattering
-lobe as its shared logo and favicon. The theme renders the PyMieSim wordmark as
-text so it stays sharp in both light and dark modes.
+The documentation logo pairs the blue scattering lobes with the PyMieSim
+wordmark. Both header variants have transparent backgrounds. The dark variant
+uses lighter lettering for contrast.
 
 Assets live in `docs/source/_static/`:
 
-- `logo.png`: transparent 512 × 512 header mark.
-- `favicon.png`: transparent 256 × 256 icon.
-- `favicon.ico`: 16, 32, 48, 64, 128, and 256 pixel browser icons.
-- `gallery-default.svg`: editable layout for gallery examples without plots,
-  reusing the logo on a slate-blue background.
-- `gallery-default.png`: 600 × 600 browser-rendered export used by Sphinx-Gallery.
+- `logo.png`: light-mode logo, also available at `docs/images/logo.png` for the README.
+- `logo-dark.png`: dark-mode logo.
+- `favicon.png` and `favicon.ico`: browser icons.
+- `gallery-default.svg` and `gallery-default.png`: the layout and export used for gallery examples without plots.
 
-The mark was generated with the built-in image-generation tool. PNG resizing
-and ICO encoding use the same selected artwork without changing its design.
-
-## Generation prompt
+## Original favicon prompt
 
 ```text
 Use case: logo-brand.
