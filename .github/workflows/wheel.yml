@@ -30,6 +30,6 @@ jobs:
         uses: MartinPdeS/MPSActions/actions/setup-python@v2
         with:
           python-version: ${{ matrix.python-version }}
-          install-command: python -m pip install --upgrade pip build
+          install-command: python -m pip install --upgrade pip "martinpdes-maintenance[packaging]"
       - run: python -m build --wheel
       - run: python tools/check_wheel.py dist/*.whl

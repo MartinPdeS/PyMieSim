@@ -90,7 +90,7 @@ testing = ["scipy", "martinpdes-maintenance[testing]"]
 documentation = [
     "MartinPdeS-docs",
 ]
-dev = ["martinpdes-maintenance[quality]", "flake8==7.4.1"]
+dev = ["martinpdes-maintenance[dev]"]
 [tool.cibuildwheel]
 build-frontend = "build"
 test-extras = ["testing"]
