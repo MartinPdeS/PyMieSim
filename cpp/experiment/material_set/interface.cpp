@@ -1,18 +1,17 @@
+#include <pybind11/complex.h>
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h> // For binding std::vector and similar STL containers
 #include <sstream>
-#include <pybind11/complex.h>
 
-#include <pint/pint.h>
 #include "./material_set.h"
+#include <pint/pint.h>
 
 namespace py = pybind11;
-
 
 PYBIND11_MODULE(material_set, module) {
     py::object ureg = get_shared_ureg();
 
-    auto format_material_like_repr = [](const std::string& name, size_t size) {
+    auto format_material_like_repr = [](const std::string &name, size_t size) {
         std::ostringstream stream;
         stream << "<" << name << " elements=" << size << ">";
         return stream.str();
@@ -31,7 +30,7 @@ PYBIND11_MODULE(material_set, module) {
     )
         .def(py::init<>())
         .def(
-            py::init<const std::vector<std::shared_ptr<BaseMaterial>>&>(),
+            py::init<const std::vector<std::shared_ptr<BaseMaterial>> &>(),
             py::arg("materials"),
             R"pdoc(
                 Initialize a material set from existing material objects.
@@ -43,7 +42,7 @@ PYBIND11_MODULE(material_set, module) {
             )pdoc"
         )
         .def(
-            py::init<const std::vector<std::complex<double>>&>(),
+            py::init<const std::vector<std::complex<double>> &>(),
             py::arg("refractive_indices"),
             R"pdoc(
                 Initialize a material set from complex refractive index values.
@@ -55,21 +54,22 @@ PYBIND11_MODULE(material_set, module) {
                     objects.
             )pdoc"
         )
-        .def("__len__", [](const MaterialSet& self){return self.size();}, "Return the number of stored materials.")
-        .def("__getitem__", [](const MaterialSet& self, std::size_t index) {
-            if (index >= self.size()) {
-                throw py::index_error();
-            }
-            return self[index];
-        }, py::arg("index"), "Return the material at the given index.")
         .def(
-            "__repr__",
-            [format_material_like_repr](const MaterialSet& self) {
-                return format_material_like_repr("MaterialSet", self.size());
-            },
-            "Return a compact representation showing the number of stored materials."
+            "__len__",
+            [](const MaterialSet &self) { return self.size(); },
+            "Return the number of stored materials."
         )
-        ;
+        .def(
+            "__getitem__",
+            [](const MaterialSet &self, std::size_t index) {
+                if (index >= self.size())
+                    throw py::index_error();
+                return self[index];
+            },
+            py::arg("index"),
+            "Return the material at the given index."
+        )
+        .def("__repr__", [format_material_like_repr](const MaterialSet &self) { return format_material_like_repr("MaterialSet", self.size()); }, "Return a compact representation showing the number of stored materials.");
 
     py::class_<MediumSet, std::shared_ptr<MediumSet>>(
         module,
@@ -84,7 +84,7 @@ PYBIND11_MODULE(material_set, module) {
     )
         .def(py::init<>())
         .def(
-            py::init<const std::vector<std::shared_ptr<BaseMedium>>&>(),
+            py::init<const std::vector<std::shared_ptr<BaseMedium>> &>(),
             py::arg("mediums"),
             R"pdoc(
                 Initialize a medium set from existing medium objects.
@@ -96,7 +96,7 @@ PYBIND11_MODULE(material_set, module) {
             )pdoc"
         )
         .def(
-            py::init<const std::vector<double>&>(),
+            py::init<const std::vector<double> &>(),
             py::arg("refractive_indices"),
             R"pdoc(
                 Initialize a medium set from refractive index values.
@@ -107,21 +107,22 @@ PYBIND11_MODULE(material_set, module) {
                     Refractive indices converted into constant medium objects.
             )pdoc"
         )
-        .def("__len__", [](const MediumSet& self){return self.size();}, "Return the number of stored media.")
-        .def("__getitem__", [](const MediumSet& self, std::size_t index) {
-            if (index >= self.size()) {
-                throw py::index_error();
-            }
-            return self[index];
-        }, py::arg("index"), "Return the medium at the given index.")
         .def(
-            "__repr__",
-            [format_material_like_repr](const MediumSet& self) {
-                return format_material_like_repr("MediumSet", self.size());
-            },
-            "Return a compact representation showing the number of stored media."
+            "__len__",
+            [](const MediumSet &self) { return self.size(); },
+            "Return the number of stored media."
         )
-        ;
+        .def(
+            "__getitem__",
+            [](const MediumSet &self, std::size_t index) {
+                if (index >= self.size())
+                    throw py::index_error();
+                return self[index];
+            },
+            py::arg("index"),
+            "Return the medium at the given index."
+        )
+        .def("__repr__", [format_material_like_repr](const MediumSet &self) { return format_material_like_repr("MediumSet", self.size()); }, "Return a compact representation showing the number of stored media.");
 }
 
 // -

@@ -25,7 +25,7 @@ public:
     {
         this->materials.reserve(refractive_indices.size());
 
-        for (const auto& refractive_index : refractive_indices) {
+        for (const complex128& refractive_index : refractive_indices) {
             this->materials.push_back(
                 std::make_shared<ConstantMaterial>(refractive_index)
             );
@@ -64,7 +64,7 @@ public:
     {
         this->mediums.reserve(refractive_indices.size());
 
-        for (const auto& refractive_index : refractive_indices) {
+        for (const double& refractive_index : refractive_indices) {
             this->mediums.push_back(
                 std::make_shared<ConstantMedium>(refractive_index)
             );

@@ -12,6 +12,7 @@ add_library(
 )
 
 target_link_libraries("${LIB_NAME}" PUBLIC OpenMP::OpenMP_CXX coordinates_lib mode_field_lib mesh_lib source_lib)
+target_link_libraries("${LIB_NAME}" PRIVATE gauss_legendre)
 
 add_library(scatterer_binding_utils STATIC utils.cpp)
 target_link_libraries(scatterer_binding_utils PRIVATE pybind11::pybind11)

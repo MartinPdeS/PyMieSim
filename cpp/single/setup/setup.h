@@ -158,7 +158,7 @@ class Setup
         const std::string& field_type
     ) const {
         require_plane_wave_nearfields();
-        if (auto coreshell = std::dynamic_pointer_cast<CoreShell>(this->scatterer)) {
+        if (std::shared_ptr<CoreShell> coreshell = std::dynamic_pointer_cast<CoreShell>(this->scatterer)) {
             return coreshell->get_scattered_nearfields(x, y, z, field_type, this->source);
         }
         return this->scatterer->get_scattered_nearfields(
@@ -195,7 +195,7 @@ class Setup
         const std::string& field_type
     ) const {
         require_plane_wave_nearfields();
-        if (auto coreshell = std::dynamic_pointer_cast<CoreShell>(this->scatterer)) {
+        if (std::shared_ptr<CoreShell> coreshell = std::dynamic_pointer_cast<CoreShell>(this->scatterer)) {
             return coreshell->get_total_nearfields(x, y, z, field_type, this->source);
         }
         return this->scatterer->get_total_nearfields(

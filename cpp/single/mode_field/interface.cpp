@@ -1,17 +1,14 @@
+#include "mode_field.h"
 #include <pybind11/pybind11.h>
 #include <string>
-#include "mode_field.h"
 #include <utils/numpy_interface.h>
 
-
-PYBIND11_MODULE(mode_field, module)
-{
+PYBIND11_MODULE(mode_field, module) {
     // ------------------ Bindings for ModeField ------------------
     pybind11::class_<ModeField>(module, "MODEFIELD")
-        .def("__repr__", [](const ModeField&) {
-            return std::string("<MODEFIELD>");
-        })
-        .def("_cpp_get_unstructured",
+        .def("__repr__", [](const ModeField &) { return std::string("<MODEFIELD>"); })
+        .def(
+            "_cpp_get_unstructured",
             &ModeField::get_unstructured,
             pybind11::arg("x_coords"),
             pybind11::arg("y_coords"),
@@ -29,6 +26,5 @@ PYBIND11_MODULE(mode_field, module)
                 numpy.ndarray
                     A 2D array representing the structured scalar field.
             )pbdoc"
-        )
-    ;
+        );
 }

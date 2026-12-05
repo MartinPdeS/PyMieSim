@@ -35,8 +35,10 @@ void CoreShell::compute_cross_section() {
 }
 
 void CoreShell::apply_medium() {
-    throw std::runtime_error("CoreShell::apply_medium should not be used. "
-                             "Relative refractive indices are computed locally in compute_an_bn.");
+    throw std::runtime_error(
+        "CoreShell::apply_medium should not be used. "
+        "Relative refractive indices are computed locally in compute_an_bn."
+    );
 }
 
 void CoreShell::compute_an_bn(const size_t max_order) {
@@ -59,9 +61,7 @@ void CoreShell::compute_an_bn(const size_t max_order) {
     const complex128 sqrt_half_pi_w = std::sqrt(0.5 * Constants::PI * w);
     const complex128 sqrt_half_pi_x_shell = std::sqrt(0.5 * Constants::PI * this->x_shell);
 
-    const size_t max_argument_index =
-        static_cast<size_t>(std::max(std::abs(core_relative_refractive_index * this->x_shell),
-                                     std::abs(shell_relative_refractive_index * this->x_shell)));
+    const size_t max_argument_index = static_cast<size_t>(std::max(std::abs(core_relative_refractive_index * this->x_shell), std::abs(shell_relative_refractive_index * this->x_shell)));
 
     const size_t number_of_downward_terms = std::max(max_order, max_argument_index) + 16;
 
@@ -129,13 +129,9 @@ void CoreShell::compute_an_bn(const size_t max_order) {
         vv[order] = Du[order] / shell_to_core_relative_index - Dv[order];
         fv[order] = pv[order] / chv[order];
 
-        dns[order] = ((uu[order] * fv[order] / pw[order]) /
-                      (uu[order] * (pw[order] - chw[order] * fv[order]) + pw[order] / pv[order] / chv[order])) +
-                     Dw[order];
+        dns[order] = ((uu[order] * fv[order] / pw[order]) / (uu[order] * (pw[order] - chw[order] * fv[order]) + pw[order] / pv[order] / chv[order])) + Dw[order];
 
-        gns[order] = ((vv[order] * fv[order] / pw[order]) /
-                      (vv[order] * (pw[order] - chw[order] * fv[order]) + pw[order] / pv[order] / chv[order])) +
-                     Dw[order];
+        gns[order] = ((vv[order] * fv[order] / pw[order]) / (vv[order] * (pw[order] - chw[order] * fv[order]) + pw[order] / pv[order] / chv[order])) + Dw[order];
 
         a1[order] = dns[order] / shell_relative_refractive_index + idx / this->x_shell;
         b1[order] = shell_relative_refractive_index * gns[order] + idx / this->x_shell;
@@ -195,8 +191,7 @@ double CoreShell::get_g() const {
     return this->get_spherical_asymmetry_factor();
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>>
-CoreShell::compute_s1s2(const std::vector<double> &phi) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> CoreShell::compute_s1s2(const std::vector<double> &phi) const {
     std::vector<complex128> S1;
     std::vector<complex128> S2;
 
@@ -208,9 +203,8 @@ CoreShell::compute_s1s2(const std::vector<double> &phi) const {
 
     const std::vector<double> prefactor = this->get_prefactor();
 
-    for (const double angle : phi) {
+    for (const double angle : phi)
         mu.push_back(std::cos(angle - Constants::PI / 2.0));
-    }
 
     for (size_t index = 0; index < phi.size(); ++index) {
         auto [pin, taun] = this->get_pi_tau(mu[index], this->max_order);
@@ -281,59 +275,40 @@ void CoreShell::compute_cn_dn(const size_t requested_order) {
     // three radial regions explicitly.
     for (size_t index = 0; index < order_count; ++index) {
         const size_t n = index + 1;
-        const auto shell_j = radial_functions(n, shell_outer_argument);
-        const auto shell_i = radial_functions(n, shell_inner_argument);
-        const auto outer_j = radial_functions(n, outer_argument);
-        const auto outer_h = outgoing_functions(n, outer_argument);
+        const RadialFunctions shell_j = radial_functions(n, shell_outer_argument);
+        const RadialFunctions shell_i = radial_functions(n, shell_inner_argument);
+        const RadialFunctions outer_j = radial_functions(n, outer_argument);
+        const RadialFunctions outer_h = outgoing_functions(n, outer_argument);
 
         const C outer_m = outer_j.z - this->bn[index] * outer_h.z;
         const C outer_m_h = outer_j.derivative - this->bn[index] * outer_h.derivative;
-        const auto shell_m = solve_two_by_two(
+        const std::array<C, 2> shell_m = solve_two_by_two(
             shell_j.z, Spherical_::yn(static_cast<double>(n), shell_outer_argument), shell_index * shell_j.derivative,
-            shell_index *
-                (shell_outer_argument * Spherical_::yn(static_cast<double>(n - 1), shell_outer_argument) -
-                 static_cast<double>(n) * Spherical_::yn(static_cast<double>(n), shell_outer_argument)) /
-                shell_outer_argument,
-            outer_m, outer_m_h);
+            shell_index * (shell_outer_argument * Spherical_::yn(static_cast<double>(n - 1), shell_outer_argument) - static_cast<double>(n) * Spherical_::yn(static_cast<double>(n), shell_outer_argument)) / shell_outer_argument, outer_m, outer_m_h
+        );
 
         const C outer_n = outer_j.derivative - this->an[index] * outer_h.derivative;
         const C outer_n_h = outer_j.z - this->an[index] * outer_h.z;
-        const auto shell_n = solve_two_by_two(
-            shell_j.derivative,
-            (shell_outer_argument * Spherical_::yn(static_cast<double>(n - 1), shell_outer_argument) -
-             static_cast<double>(n) * Spherical_::yn(static_cast<double>(n), shell_outer_argument)) /
-                shell_outer_argument,
-            shell_index * shell_j.z, shell_index * Spherical_::yn(static_cast<double>(n), shell_outer_argument),
-            outer_n, outer_n_h);
+        const std::array<C, 2> shell_n = solve_two_by_two(
+            shell_j.derivative, (shell_outer_argument * Spherical_::yn(static_cast<double>(n - 1), shell_outer_argument) - static_cast<double>(n) * Spherical_::yn(static_cast<double>(n), shell_outer_argument)) / shell_outer_argument, shell_index * shell_j.z,
+            shell_index * Spherical_::yn(static_cast<double>(n), shell_outer_argument), outer_n, outer_n_h
+        );
 
         this->shell_m_regular[index] = shell_m[0];
         this->shell_m_irregular[index] = shell_m[1];
         this->shell_n_regular[index] = shell_n[0];
         this->shell_n_irregular[index] = shell_n[1];
 
-        const C core_m_boundary =
-            shell_m[0] * shell_i.z + shell_m[1] * Spherical_::yn(static_cast<double>(n), shell_inner_argument);
-        const C core_n_boundary =
-            shell_n[0] * shell_i.derivative +
-            shell_n[1] *
-                (shell_inner_argument * Spherical_::yn(static_cast<double>(n - 1), shell_inner_argument) -
-                 static_cast<double>(n) * Spherical_::yn(static_cast<double>(n), shell_inner_argument)) /
-                shell_inner_argument;
+        const C core_m_boundary = shell_m[0] * shell_i.z + shell_m[1] * Spherical_::yn(static_cast<double>(n), shell_inner_argument);
+        const C core_n_boundary = shell_n[0] * shell_i.derivative + shell_n[1] * (shell_inner_argument * Spherical_::yn(static_cast<double>(n - 1), shell_inner_argument) - static_cast<double>(n) * Spherical_::yn(static_cast<double>(n), shell_inner_argument)) / shell_inner_argument;
 
         this->cn[index] = core_m_boundary / Spherical_::jn(static_cast<double>(n), core_radius_argument);
-        this->dn[index] = core_n_boundary /
-                          ((core_radius_argument * Spherical_::jn(static_cast<double>(n - 1), core_radius_argument) -
-                            static_cast<double>(n) * Spherical_::jn(static_cast<double>(n), core_radius_argument)) /
-                           core_radius_argument);
+        this->dn[index] = core_n_boundary / ((core_radius_argument * Spherical_::jn(static_cast<double>(n - 1), core_radius_argument) - static_cast<double>(n) * Spherical_::jn(static_cast<double>(n), core_radius_argument)) / core_radius_argument);
     }
 }
 
 namespace {
-std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, const std::vector<double> &x,
-                                                  const std::vector<double> &y, const std::vector<double> &z,
-                                                  const std::string &field_type,
-                                                  const std::shared_ptr<BaseSource> &source,
-                                                  const bool scattered_only) {
+std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source, const bool scattered_only) {
     if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
         throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
     if (x.size() != y.size() || x.size() != z.size())
@@ -355,12 +330,10 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
     auto radial = [](size_t n, const C &argument, int kind) {
         if (kind == 2)
             return outgoing_functions(n, argument);
-        auto result = radial_functions(n, argument);
+        RadialFunctions result = radial_functions(n, argument);
         if (kind == 1) {
             result.z = result.y;
-            result.derivative =
-                (argument * Spherical_::yn(static_cast<double>(n - 1), argument) - static_cast<double>(n) * result.z) /
-                argument;
+            result.derivative = (argument * Spherical_::yn(static_cast<double>(n - 1), argument) - static_cast<double>(n) * result.z) / argument;
         }
         return result;
     };
@@ -372,9 +345,7 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
 
         const bool in_core = radius < core_radius;
         const bool in_shell = radius >= core_radius && radius < outer_radius;
-        const C argument = in_core ? source->wavenumber_vacuum * core_index * radius
-                                   : source->wavenumber_vacuum *
-                                         (in_shell ? shell_index : scatterer.medium->get_refractive_index()) * radius;
+        const C argument = in_core ? source->wavenumber_vacuum * core_index * radius : source->wavenumber_vacuum * (in_shell ? shell_index : scatterer.medium->get_refractive_index()) * radius;
         if (in_core && std::abs(argument) < 1e-15) {
             // The electric dipole coefficient in the core determines the regular field at the origin.
             const C center_x = scatterer.dn.front() * e0x;
@@ -398,13 +369,12 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
         for (size_t index = 0; index < scatterer.max_order; ++index) {
             const size_t n = index + 1;
             const double nd = static_cast<double>(n);
-            const C en = C{std::cos(Constants::PI * n / 2.0), std::sin(Constants::PI * n / 2.0)} * (2.0 * nd + 1.0) /
-                         (nd * (nd + 1.0));
+            const C en = C{std::cos(Constants::PI * n / 2.0), std::sin(Constants::PI * n / 2.0)} * (2.0 * nd + 1.0) / (nd * (nd + 1.0));
             const C nn1 = nd * (nd + 1.0);
             const C p1 = pi[index] * st;
             C mx, nx, my, ny, md, ndv;
             if (scattered_only) {
-                const auto f = radial(n, C{k_medium * radius, 0.0}, 2);
+                const RadialFunctions f = radial(n, C{k_medium * radius, 0.0}, 2);
                 mx = -scatterer.bn[index] * f.z;
                 nx = -scatterer.an[index] * f.z;
                 md = -scatterer.bn[index] * f.derivative;
@@ -412,7 +382,7 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
                 my = mx;
                 ny = nx;
             } else if (in_core) {
-                const auto f = radial(n, argument, 0);
+                const RadialFunctions f = radial(n, argument, 0);
                 mx = scatterer.cn[index] * f.z;
                 nx = scatterer.dn[index] * f.z;
                 md = scatterer.cn[index] * f.derivative;
@@ -420,19 +390,17 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
                 my = mx;
                 ny = nx;
             } else if (in_shell) {
-                const auto f = radial(n, argument, 0);
-                const auto fy = radial(n, argument, 1);
+                const RadialFunctions f = radial(n, argument, 0);
+                const RadialFunctions fy = radial(n, argument, 1);
                 mx = scatterer.shell_m_regular[index] * f.z + scatterer.shell_m_irregular[index] * fy.z;
                 nx = scatterer.shell_n_regular[index] * f.z + scatterer.shell_n_irregular[index] * fy.z;
-                md = scatterer.shell_m_regular[index] * f.derivative +
-                     scatterer.shell_m_irregular[index] * fy.derivative;
-                ndv = scatterer.shell_n_regular[index] * f.derivative +
-                      scatterer.shell_n_irregular[index] * fy.derivative;
+                md = scatterer.shell_m_regular[index] * f.derivative + scatterer.shell_m_irregular[index] * fy.derivative;
+                ndv = scatterer.shell_n_regular[index] * f.derivative + scatterer.shell_n_irregular[index] * fy.derivative;
                 my = mx;
                 ny = nx;
             } else {
-                const auto fj = radial(n, C{k_medium * radius, 0.0}, 0);
-                const auto fh = radial(n, C{k_medium * radius, 0.0}, 2);
+                const RadialFunctions fj = radial(n, C{k_medium * radius, 0.0}, 0);
+                const RadialFunctions fh = radial(n, C{k_medium * radius, 0.0}, 2);
                 mx = fj.z - scatterer.bn[index] * fh.z;
                 nx = fj.z - scatterer.an[index] * fh.z;
                 md = fj.derivative - scatterer.bn[index] * fh.derivative;
@@ -470,16 +438,12 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
 }
 } // namespace
 
-std::vector<complex128> CoreShell::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y,
-                                                        const std::vector<double> &z, const std::string &field_type,
-                                                        const std::shared_ptr<BaseSource> &source) {
+std::vector<complex128> CoreShell::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_cn_dn(this->max_order);
     return evaluate_core_shell_field(*this, x, y, z, field_type, source, false);
 }
 
-std::vector<complex128> CoreShell::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y,
-                                                            const std::vector<double> &z, const std::string &field_type,
-                                                            const std::shared_ptr<BaseSource> &source) {
+std::vector<complex128> CoreShell::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_an_bn(this->max_order);
     return evaluate_core_shell_field(*this, x, y, z, field_type, source, true);
 }
@@ -494,58 +458,37 @@ std::string CoreShell::properties_table(int precision) const {
     append_property_format(output, "+-------------------+------------------------------+-----------+\n");
 
     // Geometry and indices (these are CoreShell members)
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "core_diameter", precision,
-                           this->core_diameter, "m");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "shell_thickness", precision,
-                           this->shell_thickness, "m");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "total_diameter", precision,
-                           this->total_diameter, "m");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "core_diameter", precision, this->core_diameter, "m");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "shell_thickness", precision, this->shell_thickness, "m");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "total_diameter", precision, this->total_diameter, "m");
 
-    append_property_format(output, "| %-17s | %14.*e + %14.*ei | %-9s |\n", "core_n", precision,
-                           std::real(this->core_material->get_refractive_index()), precision,
-                           std::imag(this->core_material->get_refractive_index()), "RIU");
+    append_property_format(output, "| %-17s | %14.*e + %14.*ei | %-9s |\n", "core_n", precision, std::real(this->core_material->get_refractive_index()), precision, std::imag(this->core_material->get_refractive_index()), "RIU");
 
-    append_property_format(output, "| %-17s | %14.*e + %14.*ei | %-9s |\n", "shell_n", precision,
-                           std::real(this->shell_material->get_refractive_index()), precision,
-                           std::imag(this->shell_material->get_refractive_index()), "RIU");
+    append_property_format(output, "| %-17s | %14.*e + %14.*ei | %-9s |\n", "shell_n", precision, std::real(this->shell_material->get_refractive_index()), precision, std::imag(this->shell_material->get_refractive_index()), "RIU");
 
     double radius = 0.5 * this->total_diameter;
     double volume = (4.0 / 3.0) * Constants::PI * std::pow(radius, 3);
 
     // BaseScatterer computed properties (assumed to exist as members)
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "size_parameter", precision,
-                           this->size_parameter, "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "size_parameter", precision, this->size_parameter, "1");
     append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "radius", precision, radius, "m");
     append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "volume", precision, volume, "m^3");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "cross_section", precision,
-                           this->cross_section, "m^2");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "cross_section", precision, this->cross_section, "m^2");
 
     append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "g", precision, this->get_g(), "1");
 
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qsca", precision, this->get_Qsca(),
-                           "1");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qext", precision, this->get_Qext(),
-                           "1");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qabs", precision, this->get_Qabs(),
-                           "1");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qback", precision,
-                           this->get_Qback(), "1");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qratio", precision,
-                           this->get_Qratio(), "1");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qpr", precision, this->get_Qpr(),
-                           "1");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Csca", precision, this->get_Csca(),
-                           "m^2");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cext", precision, this->get_Cext(),
-                           "m^2");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cabs", precision, this->get_Cabs(),
-                           "m^2");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cback", precision,
-                           this->get_Cback(), "m^2");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cratio", precision,
-                           this->get_Cratio(), "1");
-    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cpr", precision, this->get_Cpr(),
-                           "m^2");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qsca", precision, this->get_Qsca(), "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qext", precision, this->get_Qext(), "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qabs", precision, this->get_Qabs(), "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qback", precision, this->get_Qback(), "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qratio", precision, this->get_Qratio(), "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Qpr", precision, this->get_Qpr(), "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Csca", precision, this->get_Csca(), "m^2");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cext", precision, this->get_Cext(), "m^2");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cabs", precision, this->get_Cabs(), "m^2");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cback", precision, this->get_Cback(), "m^2");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cratio", precision, this->get_Cratio(), "1");
+    append_property_format(output, "| %-17s | %14.*e                   | %-9s |\n", "Cpr", precision, this->get_Cpr(), "m^2");
 
     append_property_format(output, "+-------------------+------------------------------+-----------+\n");
     append_property_format(output, "\n");

@@ -2,54 +2,66 @@
 
 #include <sstream>
 
-#include <utils/numpy_interface.h>
-#include <utils/constants.h>
 #include "./setup.h"
 #include <pint/pint.h>
+#include <utils/constants.h>
+#include <utils/numpy_interface.h>
 
 namespace py = pybind11;
 
-PYBIND11_MODULE(setup, module)
-{
+PYBIND11_MODULE(setup, module) {
     py::object ureg = get_shared_ureg();
     py::module_::import("PyMieSim.single.detector");
     py::module_::import("PyMieSim.single.source");
     py::module_::import("PyMieSim.single.scatterer");
     py::module_::import("PyMieSim.mesh");
 
-    auto object_repr_or_none = [](const py::handle& object) {
-        if (object.is_none()) {
+    auto object_repr_or_none = [](const py::handle &object) {
+        if (object.is_none())
             return std::string("None");
-        }
 
         return py::repr(object).cast<std::string>();
     };
 
-    py::class_<Setup, std::shared_ptr<Setup>>(module, "Setup", py::module_local(),
-                                              R"pbdoc(
+    py::class_<Setup, std::shared_ptr<Setup>>(
+        module,
+        "Setup",
+        py::module_local(),
+        R"pbdoc(
                 Setup for single scatterer Lorenz-Mie simulations.
 
                 This class encapsulates the scatterer, source, and detector
                 configurations for a single scattering simulation.
-            )pbdoc")
-        .def_readonly("source", &Setup::source,
-                      R"pbdoc(
+            )pbdoc"
+    )
+        .def_readonly(
+            "source",
+            &Setup::source,
+            R"pbdoc(
                 The source configuration for the simulation.
-            )pbdoc")
-        .def_readonly("scatterer", &Setup::scatterer,
-                      R"pbdoc(
+            )pbdoc"
+        )
+        .def_readonly(
+            "scatterer",
+            &Setup::scatterer,
+            R"pbdoc(
                 The scatterer configuration for the simulation.
-            )pbdoc")
-        .def_readonly("detector", &Setup::detector,
-                      R"pbdoc(
+            )pbdoc"
+        )
+        .def_readonly(
+            "detector",
+            &Setup::detector,
+            R"pbdoc(
                 The detector configuration for the simulation.
-            )pbdoc")
-        .def(py::init([](std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source,
-                         std::shared_ptr<BaseDetector> detector = nullptr, bool debug_mode = false) {
-                 return std::make_shared<Setup>(scatterer, source, detector, debug_mode);
-             }),
-             py::arg("scatterer"), py::arg("source"), py::arg("detector") = nullptr, py::arg("debug_mode") = false,
-             R"pbdoc(
+            )pbdoc"
+        )
+        .def(
+            py::init([](std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source, std::shared_ptr<BaseDetector> detector = nullptr, bool debug_mode = false) { return std::make_shared<Setup>(scatterer, source, detector, debug_mode); }),
+            py::arg("scatterer"),
+            py::arg("source"),
+            py::arg("detector") = nullptr,
+            py::arg("debug_mode") = false,
+            R"pbdoc(
                 Initializes a Setup instance for single scatterer simulations.
                 Parameters
                 ----------
@@ -61,31 +73,29 @@ PYBIND11_MODULE(setup, module)
                     The detector configuration.
                 debug_mode : bool, optional
                     If True, enables debug mode with additional logging. Default is False.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "__repr__",
             [object_repr_or_none](const Setup &self) {
                 std::ostringstream stream;
                 stream << "<Setup"
-                       << " scatterer=" << object_repr_or_none(py::cast(self.scatterer))
-                       << ", source=" << object_repr_or_none(py::cast(self.source))
-                       << ", detector=" << object_repr_or_none(py::cast(self.detector))
-                       << ">";
+                       << " scatterer=" << object_repr_or_none(py::cast(self.scatterer)) << ", source=" << object_repr_or_none(py::cast(self.source)) << ", detector=" << object_repr_or_none(py::cast(self.detector)) << ">";
                 return stream.str();
             },
             R"pbdoc(
                 Return a concise representation of the configured single-particle setup.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "get",
             [ureg](const Setup &self, const std::string &property) {
                 const double value = self.get(property);
                 const char *unit = "dimensionless";
-                if (property == "cross_section" || property.front() == 'C') {
+                if (property == "cross_section" || property.front() == 'C')
                     unit = dynamic_cast<const InfiniteCylinder *>(self.scatterer.get()) ? "meter" : "meter**2";
-                } else if (property == "coupling") {
+                else if (property == "coupling")
                     unit = "watt";
-                }
                 return py::float_(value) * ureg.attr(unit);
             },
             py::arg("data"),
@@ -106,28 +116,22 @@ PYBIND11_MODULE(setup, module)
                 ------
                 ValueError
                     If an unknown data name is provided.
-            )pbdoc")
+            )pbdoc"
+        )
 
         //------------------------ S1S2 --------------------------
 
         .def(
             "get_s1s2",
             [ureg](Setup &self, const py::object &angles) {
-                std::vector<double> angle_values = validated_quantity(angles, "radian", "angles", false)
-                                                       .attr("to")("radian")
-                                                       .attr("magnitude")
-                                                       .cast<std::vector<double>>();
+                std::vector<double> angle_values = validated_quantity(angles, "radian", "angles", false).attr("to")("radian").attr("magnitude").cast<std::vector<double>>();
 
-                std::pair<std::vector<complex128>, std::vector<complex128>> s1s2 =
-                    self.get_s1s2(angle_values);
+                std::pair<std::vector<complex128>, std::vector<complex128>> s1s2 = self.get_s1s2(angle_values);
 
                 py::array_t<complex128> s1_array = vector_to_numpy_copy(s1s2.first);
                 py::array_t<complex128> s2_array = vector_to_numpy_copy(s1s2.second);
 
-                return py::make_tuple(
-                    s1_array * ureg.attr("meter"),
-                    s2_array * ureg.attr("meter")
-                );
+                return py::make_tuple(s1_array * ureg.attr("meter"), s2_array * ureg.attr("meter"));
             },
             py::arg("angles"),
             R"pbdoc(
@@ -174,19 +178,21 @@ PYBIND11_MODULE(setup, module)
                 The angle convention used here is the internal convention of the scattering solver.
                 %
                 In the underlying C++ implementation, the input angles are shifted by :math:`\pi/2` before calling the scatterer level routine, so this method should be treated as the public high level angular interface for users.
-            )pbdoc")
+            )pbdoc"
+        )
 
         //------------------------ STOKES --------------------------
         .def(
             "get_stokes",
             [ureg](Setup &self, const size_t sampling, const py::object &distance) {
-                std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>,
-                           FullSteradian>
+                std::tuple<
+                    std::vector<double>,
+                    std::vector<double>,
+                    std::vector<double>,
+                    std::vector<double>,
+                    FullSteradian>
                     stokes_parameters = // [i, Q, U, V, FullSteradian]
-                    self.get_structured_stokes(sampling, validated_quantity(distance, "meter", "distance", true)
-                                                             .attr("to")("meter")
-                                                             .attr("magnitude")
-                                                             .cast<double>());
+                    self.get_structured_stokes(sampling, validated_quantity(distance, "meter", "distance", true).attr("to")("meter").attr("magnitude").cast<double>());
 
                 std::vector<size_t> shape = {sampling, sampling};
                 py::array_t<double> i_array = vector_to_numpy_copy(std::get<0>(stokes_parameters), shape);
@@ -194,15 +200,10 @@ PYBIND11_MODULE(setup, module)
                 py::array_t<double> U_array = vector_to_numpy_copy(std::get<2>(stokes_parameters), shape);
                 py::array_t<double> V_array = vector_to_numpy_copy(std::get<3>(stokes_parameters), shape);
 
-                return py::make_tuple(
-                    i_array * ureg.attr("watt/m**2"),
-                    Q_array * ureg.attr("watt/m**2"),
-                    U_array * ureg.attr("watt/m**2"),
-                    V_array * ureg.attr("watt/m**2"),
-                    std::get<4>(stokes_parameters)
-                );
+                return py::make_tuple(i_array * ureg.attr("watt/m**2"), Q_array * ureg.attr("watt/m**2"), U_array * ureg.attr("watt/m**2"), V_array * ureg.attr("watt/m**2"), std::get<4>(stokes_parameters));
             },
-            py::arg("sampling"), py::arg("distance"),
+            py::arg("sampling"),
+            py::arg("distance"),
             R"pbdoc(
                 Returns the unstructured Stokes parameters around the scatterer.
 
@@ -211,47 +212,37 @@ PYBIND11_MODULE(setup, module)
                 sampling : int
                     The number of points in the angular sampling for both phi and theta directions.
                 distance : float
-                    The radial distance from the scatterer.
+                    The radial distance from the beam waist for Gaussian illumination
+                    or from the scatterer center for other sources.
 
                 Returns
                 -------
                 tuple
                     A NumPy array with the unstructured Stokes parameters (I, Q, U, V) around the scatterer.
 
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "get_stokes",
             [ureg](Setup &self, const py::object &phi, const py::object &theta, const py::object &distance) {
-                std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>>
-                    stokes_parameters =
-                        self.get_unstructured_stokes(validated_quantity(phi, "radian", "phi", false)
-                                                         .attr("to")("radian")
-                                                         .attr("magnitude")
-                                                         .cast<std::vector<double>>(),
-                                                     validated_quantity(theta, "radian", "theta", false)
-                                                         .attr("to")("radian")
-                                                         .attr("magnitude")
-                                                         .cast<std::vector<double>>(),
-                                                     validated_quantity(distance, "meter", "distance", true)
-                                                         .attr("to")("meter")
-                                                         .attr("magnitude")
-                                                         .cast<double>());
+                std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>> stokes_parameters = self.get_unstructured_stokes(
+                    validated_quantity(phi, "radian", "phi", false).attr("to")("radian").attr("magnitude").cast<std::vector<double>>(),
+                    validated_quantity(theta, "radian", "theta", false).attr("to")("radian").attr("magnitude").cast<std::vector<double>>(),
+                    validated_quantity(distance, "meter", "distance", true).attr("to")("meter").attr("magnitude").cast<double>()
+                );
 
                 py::array_t<double> i_array = vector_to_numpy_copy(std::get<0>(stokes_parameters));
                 py::array_t<double> Q_array = vector_to_numpy_copy(std::get<1>(stokes_parameters));
                 py::array_t<double> U_array = vector_to_numpy_copy(std::get<2>(stokes_parameters));
                 py::array_t<double> V_array = vector_to_numpy_copy(std::get<3>(stokes_parameters));
 
-                return py::make_tuple(
-                    i_array * ureg.attr("watt/m**2"),
-                    Q_array * ureg.attr("watt/m**2"),
-                    U_array * ureg.attr("watt/m**2"),
-                    V_array * ureg.attr("watt/m**2")
-                );
+                return py::make_tuple(i_array * ureg.attr("watt/m**2"), Q_array * ureg.attr("watt/m**2"), U_array * ureg.attr("watt/m**2"), V_array * ureg.attr("watt/m**2"));
             },
-            py::arg("phi"), py::arg("theta"), py::arg("distance"),
+            py::arg("phi"),
+            py::arg("theta"),
+            py::arg("distance"),
             R"pbdoc(
-                Returns the Stokes parameters at specified angles and distance from the scatterer.
+                Returns the Stokes parameters at specified angles and radial distance.
 
                 Parameters
                 ----------
@@ -260,36 +251,32 @@ PYBIND11_MODULE(setup, module)
                 theta : pint.Quantity
                     One dimensional array of polar angles. Values must be convertible to radians.
                 distance : pint.Quantity
-                    Observation distance from the scatterer center. Values must be convertible to meter.
+                    Observation distance from the beam waist for Gaussian illumination
+                    or from the scatterer center for other sources. Values must be convertible to meter.
 
                 Returns
                 -------
                 tuple
-                    A tuple containing four one-dimensional NumPy arrays representing the Stokes parameters (I, Q, U, V) at the specified angles and distance from the scatterer.
-            )pbdoc")
+                    Four one-dimensional NumPy arrays representing the Stokes parameters (I, Q, U, V).
+            )pbdoc"
+        )
 
         //------------------------ FARFIELDS --------------------------
         .def(
             "get_farfields",
             [ureg](Setup &self, const size_t sampling, const py::object &distance) {
-                std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian> farfield_meshes =
-                    self.get_structured_farfields(sampling, validated_quantity(distance, "meter", "distance", true)
-                                                                .attr("to")("meter")
-                                                                .attr("magnitude")
-                                                                .cast<double>());
+                std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian> farfield_meshes = self.get_structured_farfields(sampling, validated_quantity(distance, "meter", "distance", true).attr("to")("meter").attr("magnitude").cast<double>());
 
                 std::vector<size_t> shape = {sampling, sampling};
 
                 py::array_t<complex128> phi_field_mesh = vector_to_numpy_copy(std::get<0>(farfield_meshes), shape);
                 py::array_t<complex128> theta_field_mesh = vector_to_numpy_copy(std::get<1>(farfield_meshes), shape);
 
-                return py::make_tuple(
-                    phi_field_mesh * ureg.attr("volt/meter"),
-                    theta_field_mesh * ureg.attr("volt/meter"),
-                    std::get<2>(farfield_meshes)
-                );
+                return py::make_tuple(phi_field_mesh * ureg.attr("volt/meter"), theta_field_mesh * ureg.attr("volt/meter"), std::get<2>(farfield_meshes));
             },
-            py::arg("sampling"), py::arg("distance"), py::return_value_policy::copy,
+            py::arg("sampling"),
+            py::arg("distance"),
+            py::return_value_policy::copy,
             R"pbdoc(
                 Computes the full structured far fields over a spherical mesh.
 
@@ -297,8 +284,9 @@ PYBIND11_MODULE(setup, module)
                 ----------
                 sampling : int
                     The number of points in the angular sampling for both phi and theta directions.
-                distance : float
-                    The radial distance from the scatterer at which to compute the far fields.
+                distance : pint.Quantity
+                    Radial distance from the beam waist for Gaussian illumination
+                    or from the scatterer center for other sources.
 
                 Returns
                 -------
@@ -308,41 +296,27 @@ PYBIND11_MODULE(setup, module)
                     - theta_field_mesh: A 2D NumPy array of complex values representing the theta component of the far field on the mesh.
                     - phi_mesh: A 2D NumPy array of floats representing the phi angles of the mesh.
                     - theta_mesh: A 2D NumPy array of floats representing the theta angles of the mesh.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "get_farfields",
             [ureg](Setup &self, const py::object &phi, const py::object &theta, const py::object &distance) {
-                std::vector<double> phi_values = validated_quantity(phi, "radian", "phi", false)
-                                                     .attr("to")("radian")
-                                                     .attr("magnitude")
-                                                     .cast<std::vector<double>>();
+                std::vector<double> phi_values = validated_quantity(phi, "radian", "phi", false).attr("to")("radian").attr("magnitude").cast<std::vector<double>>();
 
-                std::vector<double> theta_values = validated_quantity(theta, "radian", "theta", false)
-                                                       .attr("to")("radian")
-                                                       .attr("magnitude")
-                                                       .cast<std::vector<double>>();
+                std::vector<double> theta_values = validated_quantity(theta, "radian", "theta", false).attr("to")("radian").attr("magnitude").cast<std::vector<double>>();
 
-                double distance_value = validated_quantity(distance, "meter", "distance", true)
-                                            .attr("to")("meter")
-                                            .attr("magnitude")
-                                            .cast<double>();
+                double distance_value = validated_quantity(distance, "meter", "distance", true).attr("to")("meter").attr("magnitude").cast<double>();
 
-                std::pair<std::vector<complex128>, std::vector<complex128>> farfield_components =
-                    self.get_unstructured_farfields(
-                        phi_values,
-                        theta_values,
-                        distance_value
-                    );
+                std::pair<std::vector<complex128>, std::vector<complex128>> farfield_components = self.get_unstructured_farfields(phi_values, theta_values, distance_value);
 
                 py::array_t<complex128> e_phi_array = vector_to_numpy_copy(farfield_components.first);
                 py::array_t<complex128> e_theta_array = vector_to_numpy_copy(farfield_components.second);
 
-                return py::make_tuple(
-                    e_phi_array * ureg.attr("volt/meter"),
-                    e_theta_array * ureg.attr("volt/meter")
-                );
+                return py::make_tuple(e_phi_array * ureg.attr("volt/meter"), e_theta_array * ureg.attr("volt/meter"));
             },
-            py::arg("phi"), py::arg("theta"), py::arg("distance"),
+            py::arg("phi"),
+            py::arg("theta"),
+            py::arg("distance"),
             R"pbdoc(
                 Compute the complex far field electric field components :math:`E_\phi` and :math:`E_\theta`.
 
@@ -378,7 +352,8 @@ PYBIND11_MODULE(setup, module)
                     Values must be convertible to radians.
 
                 distance : pint.Quantity
-                    Observation distance from the scatterer center.
+                    Observation distance from the beam waist for Gaussian illumination
+                    or from the scatterer center for other sources.
                     %
                     Must be convertible to meter.
 
@@ -394,28 +369,23 @@ PYBIND11_MODULE(setup, module)
                 The returned arrays have the same shape and ordering as the angular sampling defined by the input coordinates.
                 %
                 This method returns electric field components only. It does not return magnetic field components.
-            )pbdoc")
+            )pbdoc"
+        )
 
         //------------------------ SPF --------------------------
         .def(
             "get_spf",
             [ureg](Setup &self, const size_t sampling, const py::object &distance) {
-                std::pair<std::vector<double>, FullSteradian> spf_mesh =
-                    self.get_structured_spf(sampling, validated_quantity(distance, "meter", "distance", true)
-                                                          .attr("to")("meter")
-                                                          .attr("magnitude")
-                                                          .cast<double>());
+                std::pair<std::vector<double>, FullSteradian> spf_mesh = self.get_structured_spf(sampling, validated_quantity(distance, "meter", "distance", true).attr("to")("meter").attr("magnitude").cast<double>());
 
                 std::vector<size_t> shape = {sampling, sampling};
 
                 py::array_t<double> spf_field_mesh = vector_to_numpy_copy(std::get<0>(spf_mesh), shape);
 
-                return py::make_tuple(
-                    spf_field_mesh,
-                    std::get<1>(spf_mesh)
-                );
+                return py::make_tuple(spf_field_mesh, std::get<1>(spf_mesh));
             },
-            py::arg("sampling"), py::arg("distance") = py::float_(1.0) * ureg.attr("meter"),
+            py::arg("sampling"),
+            py::arg("distance") = py::float_(1.0) * ureg.attr("meter"),
             py::return_value_policy::copy,
             R"pbdoc(
                 Computes the full structured scattering phase function (SPF) over a spherical mesh.
@@ -424,8 +394,9 @@ PYBIND11_MODULE(setup, module)
                 ----------
                 sampling : int
                     The number of points in the angular sampling for both phi and theta directions.
-                distance : float, optional
-                    The distance from the scatterer at which the scattering phase function is evaluated (default is 1.0 meter).
+                distance : pint.Quantity, optional
+                    Radial distance from the beam waist for Gaussian illumination
+                    or from the scatterer center for other sources. Defaults to 1 meter.
 
                 Returns
                 -------
@@ -434,38 +405,28 @@ PYBIND11_MODULE(setup, module)
                     - spf_field_mesh: A 2D NumPy array of floats representing the scattering phase function values on the mesh.
                     - phi_mesh: A 2D NumPy array of floats representing the phi angles of the mesh.
                     - theta_mesh: A 2D NumPy array of floats representing the theta angles of the mesh.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "get_spf",
             [ureg](Setup &self, const py::object &phi, const py::object &theta, const py::object &distance) {
-                std::vector<double> phi_values = validated_quantity(phi, "radian", "phi", false)
-                                                     .attr("to")("radian")
-                                                     .attr("magnitude")
-                                                     .cast<std::vector<double>>();
+                std::vector<double> phi_values = validated_quantity(phi, "radian", "phi", false).attr("to")("radian").attr("magnitude").cast<std::vector<double>>();
 
-                std::vector<double> theta_values = validated_quantity(theta, "radian", "theta", false)
-                                                       .attr("to")("radian")
-                                                       .attr("magnitude")
-                                                       .cast<std::vector<double>>();
+                std::vector<double> theta_values = validated_quantity(theta, "radian", "theta", false).attr("to")("radian").attr("magnitude").cast<std::vector<double>>();
 
-                double distance_value = validated_quantity(distance, "meter", "distance", true)
-                                            .attr("to")("meter")
-                                            .attr("magnitude")
-                                            .cast<double>();
+                double distance_value = validated_quantity(distance, "meter", "distance", true).attr("to")("meter").attr("magnitude").cast<double>();
 
-                std::vector<double> spf_values = self.get_unstructured_spf(
-                    phi_values,
-                    theta_values,
-                    distance_value
-                );
+                std::vector<double> spf_values = self.get_unstructured_spf(phi_values, theta_values, distance_value);
 
                 py::array_t<double> spf_array = vector_to_numpy_copy(spf_values);
 
                 return spf_array;
             },
-            py::arg("phi"), py::arg("theta"), py::arg("distance") = py::float_(1.0) * ureg.attr("meter"),
+            py::arg("phi"),
+            py::arg("theta"),
+            py::arg("distance") = py::float_(1.0) * ureg.attr("meter"),
             R"pbdoc(
-                Compute the unstructured scattering phase function (SPF) at specified angles and distance from the scatterer.
+                Compute the unstructured scattering phase function (SPF) at specified angles and radial distance.
 
                 Parameters
                 ----------
@@ -476,30 +437,22 @@ PYBIND11_MODULE(setup, module)
                     One dimensional array of polar angles. Values must be convertible to radians.
 
                 distance : pint.Quantity
-                    Observation distance from the scatterer center. Must be convertible to meter.
+                    Observation distance from the beam waist for Gaussian illumination
+                    or from the scatterer center for other sources. Must be convertible to meter.
 
                 Returns
                 -------
                 numpy.ndarray
-                    A one-dimensional NumPy array of floats representing the scattering phase function values at the specified angles and distance from the scatterer.
-            )pbdoc")
+                    A one-dimensional NumPy array of floats representing the scattering phase function values.
+            )pbdoc"
+        )
 
         .def(
             "get_scattered_nearfields",
-            [ureg](Setup &self, const py::object x, const py::object y, const py::object z,
-                   const std::string &field_type) {
-                std::vector<double> x_values = validated_quantity(x, "meter", "x", false)
-                                                   .attr("to")("meter")
-                                                   .attr("magnitude")
-                                                   .cast<std::vector<double>>();
-                std::vector<double> y_values = validated_quantity(y, "meter", "y", false)
-                                                   .attr("to")("meter")
-                                                   .attr("magnitude")
-                                                   .cast<std::vector<double>>();
-                std::vector<double> z_values = validated_quantity(z, "meter", "z", false)
-                                                   .attr("to")("meter")
-                                                   .attr("magnitude")
-                                                   .cast<std::vector<double>>();
+            [ureg](Setup &self, const py::object x, const py::object y, const py::object z, const std::string &field_type) {
+                std::vector<double> x_values = validated_quantity(x, "meter", "x", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
+                std::vector<double> y_values = validated_quantity(y, "meter", "y", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
+                std::vector<double> z_values = validated_quantity(z, "meter", "z", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
 
                 std::vector<complex128> neafields = self.get_scattered_nearfields(x_values, y_values, z_values, field_type);
 
@@ -507,7 +460,10 @@ PYBIND11_MODULE(setup, module)
 
                 return nearfield_array * ureg.attr("volt/meter");
             },
-            py::arg("x"), py::arg("y"), py::arg("z"), py::arg("field_type"),
+            py::arg("x"),
+            py::arg("y"),
+            py::arg("z"),
+            py::arg("field_type"),
             R"pbdoc(
                 Computes scattered near-field electromagnetic fields using an and bn coefficients.
 
@@ -545,30 +501,26 @@ PYBIND11_MODULE(setup, module)
                 This method requires that an and bn coefficients have been computed.
                 Currently supports spherical scatterers only. Cylinder support requires
                 implementation of an/bn coefficients for infinite cylinders.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "get_incident_nearfields",
-            [ureg](Setup &self, const py::object x, const py::object y, const py::object z,
-                   const std::string &field_type) {
-                std::vector<complex128> field = self.get_incident_nearfields(validated_quantity(x, "meter", "x", false)
-                                                                                 .attr("to")("meter")
-                                                                                 .attr("magnitude")
-                                                                                 .cast<std::vector<double>>(),
-                                                                             validated_quantity(y, "meter", "y", false)
-                                                                                 .attr("to")("meter")
-                                                                                 .attr("magnitude")
-                                                                                 .cast<std::vector<double>>(),
-                                                                             validated_quantity(z, "meter", "z", false)
-                                                                                 .attr("to")("meter")
-                                                                                 .attr("magnitude")
-                                                                                 .cast<std::vector<double>>(),
-                                                                             field_type);
+            [ureg](Setup &self, const py::object x, const py::object y, const py::object z, const std::string &field_type) {
+                std::vector<complex128> field = self.get_incident_nearfields(
+                    validated_quantity(x, "meter", "x", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>(),
+                    validated_quantity(y, "meter", "y", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>(),
+                    validated_quantity(z, "meter", "z", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>(),
+                    field_type
+                );
 
                 py::array_t<complex128> field_array = vector_to_numpy_copy(field);
 
                 return field_array * ureg.attr("volt/meter");
             },
-            py::arg("x"), py::arg("y"), py::arg("z"), py::arg("field_type"),
+            py::arg("x"),
+            py::arg("y"),
+            py::arg("z"),
+            py::arg("field_type"),
             R"pbdoc(
                 Computes incident near-field electromagnetic fields.
                 This method calculates the incident electromagnetic fields at specified points
@@ -594,30 +546,24 @@ PYBIND11_MODULE(setup, module)
                 -----
                 This method does not depend on scatterer properties and computes fields
                 based solely on the incident wave characteristics.
-            )pbdoc")
+            )pbdoc"
+        )
 
         .def(
             "get_total_nearfields",
-            [ureg](Setup &self, const py::object &x, const py::object &y, const py::object &z,
-                   const std::string &field_type) {
-                std::vector<double> x_values = validated_quantity(x, "meter", "x", false)
-                                                   .attr("to")("meter")
-                                                   .attr("magnitude")
-                                                   .cast<std::vector<double>>();
-                std::vector<double> y_values = validated_quantity(y, "meter", "y", false)
-                                                   .attr("to")("meter")
-                                                   .attr("magnitude")
-                                                   .cast<std::vector<double>>();
-                std::vector<double> z_values = validated_quantity(z, "meter", "z", false)
-                                                   .attr("to")("meter")
-                                                   .attr("magnitude")
-                                                   .cast<std::vector<double>>();
+            [ureg](Setup &self, const py::object &x, const py::object &y, const py::object &z, const std::string &field_type) {
+                std::vector<double> x_values = validated_quantity(x, "meter", "x", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
+                std::vector<double> y_values = validated_quantity(y, "meter", "y", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
+                std::vector<double> z_values = validated_quantity(z, "meter", "z", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
 
                 std::vector<complex128> field = self.get_total_nearfields(x_values, y_values, z_values, field_type);
 
                 return vector_to_numpy_copy(field, {field.size()}) * ureg.attr("volt/meter");
             },
-            pybind11::arg("x"), pybind11::arg("y"), pybind11::arg("z"), pybind11::arg("field_type"),
+            pybind11::arg("x"),
+            pybind11::arg("y"),
+            pybind11::arg("z"),
+            pybind11::arg("field_type"),
             R"pbdoc(
                 Computes near-field electromagnetic fields using internal coefficients cn and dn.
 
@@ -654,7 +600,8 @@ PYBIND11_MODULE(setup, module)
                 This method requires that cn and dn coefficients have been computed.
                 Currently supports spherical scatterers only. Cylinder support requires
                 implementation of cn/dn coefficients for infinite cylinders.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "get_representation",
             [](const Setup &self, const std::string &representation_type, py::kwargs kwargs) {
@@ -688,11 +635,11 @@ PYBIND11_MODULE(setup, module)
 
                 return representation_class(py::cast(self), **kwargs);
             },
-            py::arg("representation_type"))
+            py::arg("representation_type")
+        )
         .def(
             "plot_system",
-            [](const Setup &self, const bool show_axes, const bool show_colorbar, const py::object &show_detector_cone,
-               const bool show_unit_sphere, const double figure_size) {
+            [](const Setup &self, const bool show_axes, const bool show_colorbar, const py::object &show_detector_cone, const bool show_unit_sphere, const double figure_size) {
                 self.scatterer->init(self.source);
                 const double scatterer_index = self.scatterer->medium->get_refractive_index();
                 double detector_index = scatterer_index;
@@ -701,18 +648,25 @@ PYBIND11_MODULE(setup, module)
                     detector_index = self.detector->medium->get_refractive_index();
                 }
 
-                const auto &field = self.source->polarization.jones_vector;
+                const std::vector<complex128> &field = self.source->polarization.jones_vector;
                 return py::module_::import("PyMieSim.single.system_plot")
                     .attr("plot_system")(
-                        py::arg("setup") = py::cast(self), py::arg("scatterer_index") = scatterer_index,
+                        py::arg("setup") = py::cast(self),
+                        py::arg("scatterer_index") = scatterer_index,
                         py::arg("detector_index") = detector_index,
                         py::arg("electric_field") = py::make_tuple(field[0].real(), field[1].real()),
-                        py::arg("show_axes") = show_axes, py::arg("show_colorbar") = show_colorbar,
+                        py::arg("show_axes") = show_axes,
+                        py::arg("show_colorbar") = show_colorbar,
                         py::arg("show_detector_cone") = show_detector_cone,
-                        py::arg("show_unit_sphere") = show_unit_sphere, py::arg("figure_size") = figure_size);
+                        py::arg("show_unit_sphere") = show_unit_sphere,
+                        py::arg("figure_size") = figure_size
+                    );
             },
-            py::arg("show_axes") = false, py::arg("show_colorbar") = false, py::arg("show_detector_cone") = py::none(),
-            py::arg("show_unit_sphere") = true, py::arg("figure_size") = 7.0,
+            py::arg("show_axes") = false,
+            py::arg("show_colorbar") = false,
+            py::arg("show_detector_cone") = py::none(),
+            py::arg("show_unit_sphere") = true,
+            py::arg("figure_size") = 7.0,
             R"pbdoc(
             Plot the full single-scatterer optical system using Matplotlib.
 
@@ -749,5 +703,6 @@ PYBIND11_MODULE(setup, module)
             This method replaces the previous PyVista-based visualization path.
             It uses the private ``_add_to_ax`` helpers exposed by source,
             scatterer, and detector bindings.
-        )pbdoc");
+        )pbdoc"
+        );
 }

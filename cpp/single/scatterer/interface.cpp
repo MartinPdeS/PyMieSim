@@ -1,6 +1,6 @@
-#include <pybind11/pybind11.h>
-#include <pint/pint.h>
 #include "interface.h"
+#include <pint/pint.h>
+#include <pybind11/pybind11.h>
 
 PYBIND11_MODULE(scatterer, module) {
     module.doc() = R"pbdoc(
@@ -16,5 +16,4 @@ PYBIND11_MODULE(scatterer, module) {
     register_coreshell(module);
 
     register_cylinder(module);
-
 }

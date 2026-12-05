@@ -1,4 +1,4 @@
-"""Public contracts for the centered, waist-defined Gaussian source."""
+"""Public contracts for the waist-defined Gaussian source."""
 
 if __name__ == "__main__":
     import pytest
@@ -45,6 +45,36 @@ def test_equivalent_units(parameters):
         quantity = parameters[name]
         assert getattr(converted, name).m_as(quantity.units) == pytest.approx(quantity.magnitude)
     np.testing.assert_allclose(sampled_fields(source=converted), sampled_fields(source=beam), rtol=2e-11, atol=0)
+
+
+def test_particle_position_units_and_default(parameters):
+    """Expose the signed position in length units and preserve the centered default."""
+    centered = Gaussian(**parameters)
+    explicit_origin = Gaussian(**parameters, particle_position=[0, 0, 0] * ureg.micrometer)
+    np.testing.assert_array_equal(centered.particle_position.m_as("meter"), np.zeros(3))
+    np.testing.assert_array_equal(sampled_fields(source=explicit_origin), sampled_fields(source=centered))
+    positions = ureg.Quantity(np.array([0.3, 0, -0.2, 0, 0.1])[::-2], "micrometer")
+    displaced = Gaussian(**parameters, particle_position=positions)
+    positions.magnitude[:] = 0
+    np.testing.assert_allclose(displaced.particle_position.m_as("nanometer"), [100, -200, 300])
+
+
+@pytest.mark.parametrize(
+    "position",
+    [
+        [1, 2, 3],
+        [1, 2, 3] * ureg.second,
+        1 * ureg.meter,
+        [1, 2] * ureg.meter,
+        [[1, 2, 3]] * ureg.meter,
+        [0, np.inf, np.nan] * ureg.meter,
+        [0, 1j, 0] * ureg.meter,
+    ],
+)
+def test_particle_position_requires_finite_length_vector(parameters, position):
+    """Reject missing units, incompatible dimensions, invalid shape, and nonfinite coordinates."""
+    with pytest.raises((ValueError, TypeError)):
+        Gaussian(**parameters, particle_position=position)
 
 
 @pytest.mark.parametrize("name,unit", [("wavelength", "nm"), ("waist", "nm"), ("optical_power", "mW")])

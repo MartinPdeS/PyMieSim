@@ -54,7 +54,7 @@ protected:
 
     void validate_polarization() const
     {
-        auto row = this->polarization.jones_vector;
+        std::vector<complex128> row = this->polarization.jones_vector;
         if (!std::isfinite(row[0].real()) || !std::isfinite(row[0].imag()) ||
             !std::isfinite(row[1].real()) || !std::isfinite(row[1].imag())) {
             throw std::invalid_argument("polarization contains non finite values.");
@@ -105,15 +105,33 @@ public:
     double compute_amplitude_from_power(double wavelength_meter, double numerical_aperture_value, double optical_power_watt);
 };
 
-// Centered, forward-propagating Gaussian angular spectrum.
+// Forward-propagating Gaussian angular spectrum.
 class Gaussian : public BaseSource {
 public:
+    struct IncidentSample {
+        std::array<double, 3> direction;
+        std::array<complex128, 3> weighted_field;
+    };
+
     const double waist;
     const double optical_power;
+    const std::array<double, 3> particle_position;
 
-    Gaussian(double wavelength, PolarizationState polarization, double waist, double optical_power);
+    Gaussian(
+        double wavelength,
+        PolarizationState polarization,
+        double waist,
+        double optical_power,
+        std::array<double, 3> particle_position = {}
+    );
+
     double amplitude_in_medium(double medium_index) const override;
+
+    bool is_displaced() const;
+
     std::vector<double> beam_shape_coefficients(double medium_index, size_t max_order) const;
+
+    std::vector<IncidentSample> displaced_angular_spectrum(double medium_index, size_t max_order) const;
 
 private:
     mutable std::mutex coefficient_mutex;

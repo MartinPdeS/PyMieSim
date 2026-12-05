@@ -33,9 +33,10 @@ Calculate scattering by spheres, coated spheres, and cylinders. Specify the inci
 field, particle geometry, and optical material, then sweep one input to see how
 scattering efficiency or detector coupling changes.
 
-For an unclipped Gaussian beam centered on a homogeneous sphere, use
+For a homogeneous sphere illuminated by an unclipped Gaussian beam, use
 ``Gaussian(waist=..., optical_power=...)`` to compute complex far fields and
-detector power with generalized Lorenz–Mie theory (GLMT).
+detector power with generalized Lorenz–Mie theory (GLMT). Use
+``particle_position`` to specify the sphere center relative to the beam waist.
 ``GaussianPlaneWave(numerical_aperture=..., optical_power=...)`` uses the
 Gaussian peak irradiance with a plane-wave scattering pattern.
 See the `GLMT equations and examples <https://martinpdes.github.io/PyMieSim/docs/latest/theory.html#gaussian-glmt>`__.

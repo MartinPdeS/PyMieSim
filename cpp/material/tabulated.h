@@ -70,7 +70,7 @@ protected:
             );
         }
 
-        const auto lower_iterator = std::lower_bound(
+        const std::vector<double>::const_iterator lower_iterator = std::lower_bound(
             wavelengths.begin(),
             wavelengths.end(),
             wavelength

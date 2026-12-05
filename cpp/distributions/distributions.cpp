@@ -61,8 +61,7 @@ std::pair<std::vector<double>, std::vector<double>> hermite(size_t order) {
     for (size_t i = 0; i < roots.size(); ++i) {
         const double root = roots[i].first;
         const double h_previous = roots[i].second;
-        const double weight = std::pow(2.0, order - 1) * std::tgamma(order + 1) * sqrt_pi /
-                              (static_cast<double>(order) * order * h_previous * h_previous);
+        const double weight = std::pow(2.0, order - 1) * std::tgamma(order + 1) * sqrt_pi / (static_cast<double>(order) * order * h_previous * h_previous);
         nodes[i] = -root;
         weights[i] = weight;
         if (order - 1 - i != i) {
@@ -81,7 +80,7 @@ void require_positive_finite(double value, const char *name) {
 size_t parse_sampling(py::object value) {
     if (py::isinstance<py::bool_>(value) || !py::isinstance<py::int_>(value))
         throw py::value_error("sampling must be a positive integer");
-    const auto sampling = value.cast<long long>();
+    const long long sampling = value.cast<long long>();
     if (sampling < 1)
         throw py::value_error("sampling must be a positive integer");
     return static_cast<size_t>(sampling);
@@ -91,10 +90,9 @@ std::vector<double> normalized_weights(py::object values, size_t expected) {
     py::module_ numpy = py::module_::import("numpy");
     if (numpy.attr("iscomplexobj")(values).cast<bool>())
         throw py::value_error("number_weights must be real");
-    auto weights = array_like_1d_to_double_vector(std::move(values));
+    std::vector<double> weights = array_like_1d_to_double_vector(std::move(values));
     if (weights.size() != expected || weights.empty())
-        throw py::value_error(
-            "number_weights must be a nonempty one-dimensional array matching the number of sizes or components");
+        throw py::value_error("number_weights must be a nonempty one-dimensional array matching the number of sizes or components");
     double maximum = 0.0;
     for (double weight : weights) {
         if (!std::isfinite(weight) || weight < 0.0)
@@ -104,11 +102,11 @@ std::vector<double> normalized_weights(py::object values, size_t expected) {
     if (maximum == 0.0)
         throw py::value_error("number_weights must be finite and nonnegative, with at least one positive weight");
     double total = 0.0;
-    for (auto &weight : weights) {
+    for (double &weight : weights) {
         weight /= maximum;
         total += weight;
     }
-    for (auto &weight : weights)
+    for (double &weight : weights)
         weight /= total;
     return weights;
 }
@@ -127,9 +125,7 @@ ParticleSizeDistribution::ParticleSizeDistribution(py::object diameters, py::obj
     weights_ = normalized_weights(std::move(number_weights), diameters_.size());
 }
 
-ParticleSizeDistribution::ParticleSizeDistribution(std::vector<double> diameters, std::vector<double> weights,
-                                                   bool normalize)
-    : diameters_(std::move(diameters)), weights_(std::move(weights)) {
+ParticleSizeDistribution::ParticleSizeDistribution(std::vector<double> diameters, std::vector<double> weights, bool normalize) : diameters_(std::move(diameters)), weights_(std::move(weights)) {
     for (double diameter : diameters_)
         require_positive_finite(diameter, "diameters");
     if (normalize) {
@@ -157,7 +153,7 @@ ParticleSizeDistribution ParticleSizeDistribution::monodisperse(py::object diame
 ParticleSizeDistribution ParticleSizeDistribution::uniform(py::object minimum, py::object maximum, size_t sampling) {
     auto [lower, upper] = bounds(std::move(minimum), std::move(maximum));
     auto [nodes, weights] = legendre_unit(sampling);
-    for (auto &node : nodes)
+    for (double &node : nodes)
         node = lower + (upper - lower) * node;
     return ParticleSizeDistribution(std::move(nodes), std::move(weights), true);
 }
@@ -175,14 +171,12 @@ ParticleSizeDistribution ParticleSizeDistribution::lognormal(py::object median, 
         return ParticleSizeDistribution({value}, {1.0}, false);
     auto [nodes, weights] = hermite(sampling);
     const double factor = std::sqrt(2.0) * std::log(geometric_std);
-    for (auto &node : nodes)
+    for (double &node : nodes)
         node = value * std::exp(factor * node);
     return ParticleSizeDistribution(std::move(nodes), std::move(weights), true);
 }
 
-ParticleSizeDistribution ParticleSizeDistribution::truncated_normal(py::object mean, py::object standard_deviation,
-                                                                    py::object minimum, py::object maximum,
-                                                                    size_t sampling) {
+ParticleSizeDistribution ParticleSizeDistribution::truncated_normal(py::object mean, py::object standard_deviation, py::object minimum, py::object maximum, size_t sampling) {
     double location = quantity_scalar_to_meters(std::move(mean));
     double width = quantity_scalar_to_meters(std::move(standard_deviation));
     require_positive_finite(location, "mean_diameter");
@@ -190,7 +184,7 @@ ParticleSizeDistribution ParticleSizeDistribution::truncated_normal(py::object m
     auto [lower, upper] = bounds(std::move(minimum), std::move(maximum));
     auto [nodes, weights] = legendre_unit(sampling);
     double maximum_log_density = -INFINITY;
-    for (auto &node : nodes) {
+    for (double &node : nodes) {
         node = lower + (upper - lower) * node;
         maximum_log_density = std::max(maximum_log_density, -0.5 * std::pow((node - location) / width, 2));
     }
@@ -199,8 +193,7 @@ ParticleSizeDistribution ParticleSizeDistribution::truncated_normal(py::object m
     return ParticleSizeDistribution(std::move(nodes), std::move(weights), true);
 }
 
-ParticleSizeDistribution ParticleSizeDistribution::triangular(py::object minimum, py::object mode, py::object maximum,
-                                                              size_t sampling) {
+ParticleSizeDistribution ParticleSizeDistribution::triangular(py::object minimum, py::object mode, py::object maximum, size_t sampling) {
     auto [lower, upper] = bounds(std::move(minimum), std::move(maximum));
     double peak = quantity_scalar_to_meters(std::move(mode));
     require_positive_finite(peak, "mode_diameter");
@@ -231,7 +224,7 @@ ParticleSizeDistribution ParticleSizeDistribution::mixture(py::iterable distribu
     }
     if (components.empty())
         throw py::value_error("distributions must be a nonempty sequence of ParticleSizeDistribution objects");
-    auto component_weights = normalized_weights(std::move(number_weights), components.size());
+    std::vector<double> component_weights = normalized_weights(std::move(number_weights), components.size());
     std::vector<double> nodes, weights;
     for (size_t i = 0; i < components.size(); ++i)
         for (size_t j = 0; j < components[i].diameters_.size(); ++j) {
@@ -263,9 +256,9 @@ std::pair<double, double> ParticleSizeDistribution::bounds(py::object minimum, p
 std::pair<std::vector<double>, std::vector<double>> ParticleSizeDistribution::legendre_unit(size_t sampling) {
     validate_sampling(sampling);
     auto [nodes, weights] = legendre(sampling);
-    for (auto &node : nodes)
+    for (double &node : nodes)
         node = (node + 1) / 2;
-    for (auto &weight : weights)
+    for (double &weight : weights)
         weight /= 2;
     return {nodes, weights};
 }

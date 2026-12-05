@@ -10,14 +10,12 @@ PYBIND11_MODULE(inverse, module) {
         .def_readonly("bounds", &FitParameter::bounds);
 
     py::class_<MeasuredData>(module, "MeasuredData", "Measured values and optional positive standard uncertainties.")
-        .def(py::init<py::object, py::object, std::string>(), py::arg("values"), py::arg("uncertainty") = py::none(),
-             py::arg("name") = "observation")
+        .def(py::init<py::object, py::object, std::string>(), py::arg("values"), py::arg("uncertainty") = py::none(), py::arg("name") = "observation")
         .def_readonly("values", &MeasuredData::values)
         .def_readonly("uncertainty", &MeasuredData::uncertainty)
         .def_readonly("name", &MeasuredData::name);
 
-    py::class_<ParameterFitResult>(module, "ParameterFitResult",
-                                   "Fitted parameters, model predictions, residuals, and convergence diagnostics.")
+    py::class_<ParameterFitResult>(module, "ParameterFitResult", "Fitted parameters, model predictions, residuals, and convergence diagnostics.")
         .def_readonly("parameters", &ParameterFitResult::parameters)
         .def_readonly("initial_parameters", &ParameterFitResult::initial_parameters)
         .def_readonly("prediction", &ParameterFitResult::prediction)
@@ -37,14 +35,23 @@ PYBIND11_MODULE(inverse, module) {
     module.attr("Observation") = module.attr("MeasuredData");
     module.attr("FitResult") = module.attr("ParameterFitResult");
 
-    module.def("fit_parameters", &fit_parameters, py::arg("model"), py::arg("observation"), py::arg("parameters"),
-               py::kw_only(), py::arg("max_iterations") = 200, py::arg("initial_step") = .1,
-               py::arg("step_tolerance") = 1e-6, py::arg("show_progress") = false,
-               R"pbdoc(
+    module.def(
+        "fit_parameters",
+        &fit_parameters,
+        py::arg("model"),
+        py::arg("observation"),
+        py::arg("parameters"),
+        py::kw_only(),
+        py::arg("max_iterations") = 200,
+        py::arg("initial_step") = .1,
+        py::arg("step_tolerance") = 1e-6,
+        py::arg("show_progress") = false,
+        R"pbdoc(
                    Fit bounded parameters with deterministic coordinate search.
 
                    Set ``show_progress=True`` to display the current iteration,
                    objective value, and normalized step size. Progress output is
                    disabled by default.
-               )pbdoc");
+               )pbdoc"
+    );
 }

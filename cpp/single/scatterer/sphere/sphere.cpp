@@ -1,5 +1,51 @@
 #include "./sphere.h"
+#include <algorithm>
+#include <cstdint>
 #include <functional>
+
+namespace {
+using Direction = std::array<double, 3>;
+
+template <typename Scalar> Scalar dot(const Direction &direction, const std::array<Scalar, 3> &field) {
+    return direction[0] * field[0] + direction[1] * field[1] + direction[2] * field[2];
+}
+
+Direction cross(const Direction &left, const Direction &right) {
+    return {left[1] * right[2] - left[2] * right[1], left[2] * right[0] - left[0] * right[2], left[0] * right[1] - left[1] * right[0]};
+}
+
+struct MieAmplitudeTerm {
+    complex128 electric;
+    complex128 magnetic;
+    double order;
+    double recurrence_ratio;
+};
+
+std::vector<MieAmplitudeTerm> mie_amplitude_terms(const std::vector<complex128> &electric, const std::vector<complex128> &magnetic, const std::vector<double> &prefactors) {
+    std::vector<MieAmplitudeTerm> terms;
+    terms.reserve(prefactors.size());
+    for (size_t index = 0; index < prefactors.size(); ++index) {
+        const double order = static_cast<double>(index + 1);
+        terms.push_back({prefactors[index] * electric[index], prefactors[index] * magnetic[index], order, (order + 1) / order});
+    }
+    return terms;
+}
+
+std::pair<complex128, complex128> mie_amplitudes(double mu, const std::vector<MieAmplitudeTerm> &terms) {
+    complex128 perpendicular{}, parallel{};
+    double previous = 0, current = 1;
+    for (const auto &[electric, magnetic, order, recurrence_ratio] : terms) {
+        const double projected = mu * current;
+        const double tau = order * projected - (order + 1) * previous;
+        perpendicular += electric * current + magnetic * tau;
+        parallel += electric * tau + magnetic * current;
+        const double next = projected + recurrence_ratio * (projected - previous);
+        previous = current;
+        current = next;
+    }
+    return {perpendicular, parallel};
+}
+} // namespace
 
 // ---------------------- Methods ---------------------------------------
 void Sphere::init(const std::shared_ptr<BaseSource> &source, size_t _max_order) {
@@ -27,9 +73,7 @@ void Sphere::compute_an_bn(size_t _max_order) {
     an.resize(_max_order);
     bn.resize(_max_order);
 
-    complex128 psi_n, chi_n, psi_1, chi_1, xi_n, xi_nm1,
-        m = this->material->get_refractive_index() / this->medium->get_refractive_index(), mx = m * size_parameter,
-        derivative_a, derivative_b;
+    complex128 psi_n, chi_n, psi_1, chi_1, xi_n, xi_nm1, m = this->material->get_refractive_index() / this->medium->get_refractive_index(), mx = m * size_parameter, derivative_a, derivative_b;
 
     size_t nmx = std::max(_max_order, (size_t)std::abs(mx)) + 16;
 
@@ -68,13 +112,11 @@ void Sphere::compute_cn_dn(size_t _max_order) {
     cn.resize(_max_order);
     dn.resize(_max_order);
 
-    complex128 x = size_parameter, m = this->material->get_refractive_index() / this->medium->get_refractive_index(),
-               z = m * x;
+    complex128 x = size_parameter, m = this->material->get_refractive_index() / this->medium->get_refractive_index(), z = m * x;
 
     size_t nmx = std::max(_max_order, (size_t)std::abs(z)) + 16;
 
-    std::vector<complex128> Cnx = std::vector<complex128>(nmx), Cnn, jnx, jnmx, yx, hx, b1x, y1x, hn1x, ax, ahx,
-                            numerator, c_denominator, d_denominator;
+    std::vector<complex128> Cnx = std::vector<complex128>(nmx), Cnn, jnx, jnmx, yx, hx, b1x, y1x, hn1x, ax, ahx, numerator, c_denominator, d_denominator;
 
     b1x.push_back(+sin(x) / x);
     y1x.push_back(-cos(x) / x);
@@ -163,53 +205,87 @@ std::pair<std::vector<complex128>, std::vector<complex128>> Sphere::compute_s1s2
     return compute_illuminated_s1s2(phi, nullptr);
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>>
-Sphere::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> Sphere::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
     std::vector<complex128> S1, S2;
 
     S1.reserve(phi.size());
     S2.reserve(phi.size());
 
-    std::vector<double> mu, prefactor = get_prefactor();
+    std::vector<double> prefactors = get_prefactor();
 
-    if (const auto *beam = dynamic_cast<const Gaussian *>(illumination)) {
-        auto coefficients = beam->beam_shape_coefficients(medium->get_refractive_index(), max_order);
+    if (const Gaussian *beam = dynamic_cast<const Gaussian *>(illumination)) {
+        std::vector<double> coefficients = beam->beam_shape_coefficients(medium->get_refractive_index(), max_order);
         for (size_t order = 0; order < max_order; ++order)
-            prefactor[order] *= coefficients[order];
+            prefactors[order] *= coefficients[order];
     }
-    mu.reserve(phi.size());
-
-    for (const double phi : phi)
-        mu.push_back(cos(phi - Constants::PI / 2.0));
-
-    for (size_t i = 0; i < phi.size(); i++) {
-        auto [pin, taun] = this->get_pi_tau(mu[i], max_order);
-        complex128 S1_temp = 0., S2_temp = 0.;
-
-        for (size_t m = 0; m < max_order; m++) {
-            S1_temp += prefactor[m] * (this->an[m] * pin[m] + this->bn[m] * taun[m]);
-            S2_temp += prefactor[m] * (this->an[m] * taun[m] + this->bn[m] * pin[m]);
-        }
-        S1.push_back(S1_temp);
-        S2.push_back(S2_temp);
+    const std::vector<MieAmplitudeTerm> terms = mie_amplitude_terms(an, bn, prefactors);
+    for (double elevation : phi) {
+        const auto [perpendicular, parallel] = mie_amplitudes(std::sin(elevation), terms);
+        S1.push_back(perpendicular);
+        S2.push_back(parallel);
     }
 
     return std::make_pair(std::move(S1), std::move(S2));
 }
 
-std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y,
-                                                     const std::vector<double> &z, const std::string &field_type,
-                                                     const std::shared_ptr<BaseSource> &source) {
+std::pair<std::vector<complex128>, std::vector<complex128>> Sphere::compute_displaced_farfields(const std::vector<double> &phi, const std::vector<double> &theta, double radius, const std::shared_ptr<Gaussian> &beam) const {
+    if (phi.empty())
+        return {};
+
+    const double medium_index = medium->get_refractive_index(beam->wavelength);
+    const double wavenumber = medium_index * beam->wavenumber_vacuum;
+    const auto [x, y, z] = beam->particle_position;
+    const Direction phase_displacement{wavenumber * x, wavenumber * y, wavenumber * z};
+    if (!std::isfinite(std::hypot(phase_displacement[0], phase_displacement[1], phase_displacement[2])))
+        throw std::invalid_argument("Gaussian displacement phase is outside the numerical range.");
+
+    const std::vector<Gaussian::IncidentSample> samples = beam->displaced_angular_spectrum(medium_index, max_order);
+    const std::vector<MieAmplitudeTerm> terms = mie_amplitude_terms(an, bn, get_prefactor());
+    const complex128 propagator = get_propagator(radius, beam);
+    std::vector<complex128> elevation_field(phi.size()), azimuth_field(phi.size());
+
+#pragma omp parallel for if (phi.size() >= 32)
+    for (std::int64_t index = 0; index < static_cast<std::int64_t>(phi.size()); ++index) {
+        const double sin_phi = std::sin(phi[index]), cos_phi = std::cos(phi[index]);
+        const double sin_theta = std::sin(theta[index]), cos_theta = std::cos(theta[index]);
+        const Direction outgoing{cos_phi * cos_theta, cos_phi * sin_theta, sin_phi};
+        const Direction elevation_basis{sin_phi * cos_theta, sin_phi * sin_theta, -cos_phi};
+        const Direction azimuth_basis{sin_theta, -cos_theta, 0};
+        complex128 elevation{}, azimuth{};
+        for (const auto &[incoming, weighted_field] : samples) {
+            Direction normal = cross(incoming, outgoing);
+            const double length = std::sqrt(dot(normal, normal));
+            if (length > 0) {
+                for (double &component : normal)
+                    component /= length;
+            } else {
+                // Collinear rays have no preferred scattering plane.
+                normal = azimuth_basis;
+            }
+            const Direction outgoing_parallel = cross(normal, outgoing);
+            const auto [s1, s2] = mie_amplitudes(std::clamp(dot(incoming, outgoing), -1.0, 1.0), terms);
+            const complex128 perpendicular = s1 * dot(normal, weighted_field);
+            const complex128 parallel = s2 * dot(cross(normal, incoming), weighted_field);
+            elevation += perpendicular * dot(elevation_basis, normal) + parallel * dot(elevation_basis, outgoing_parallel);
+            azimuth += perpendicular * dot(azimuth_basis, normal) + parallel * dot(azimuth_basis, outgoing_parallel);
+        }
+        // Refer the outgoing wave to the waist, which remains fixed as the sphere moves.
+        const complex128 translated = propagator * std::exp(complex128(0, -dot(outgoing, phase_displacement)));
+        elevation_field[index] = translated * elevation;
+        azimuth_field[index] = translated * azimuth;
+    }
+    return {std::move(elevation_field), std::move(azimuth_field)};
+}
+
+std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_cn_dn(this->max_order);
 
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|") {
+    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
         throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
-    }
 
     const std::size_t number_of_points = x.size();
-    if (number_of_points != y.size() || number_of_points != z.size()) {
+    if (number_of_points != y.size() || number_of_points != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
-    }
 
     std::vector<complex128> field_values(number_of_points);
 
@@ -250,8 +326,7 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
         }
     };
 
-    auto compute_zn_and_dpsi_over_kr = [&](std::size_t n, const complex128 &kr,
-                                           bool use_hankel) -> std::tuple<complex128, complex128, complex128> {
+    auto compute_zn_and_dpsi_over_kr = [&](std::size_t n, const complex128 &kr, bool use_hankel) -> std::tuple<complex128, complex128, complex128> {
         // z_n(kr) where z is j or h1
         // dpsi = d/d(kr)[ kr z_n(kr) ] = kr z_{n-1}(kr) - n z_n(kr)
         // return ( z_n(kr), z_n(kr)/(kr), dpsi/(kr) )
@@ -282,8 +357,7 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
         const double y_position = y[point_index];
         const double z_position = z[point_index];
 
-        const double r_cartesian =
-            std::sqrt(x_position * x_position + y_position * y_position + z_position * z_position);
+        const double r_cartesian = std::sqrt(x_position * x_position + y_position * y_position + z_position * z_position);
 
         const bool is_inside = r_cartesian < radius_particle;
         const complex128 kr_inside = k_particle * r_cartesian;
@@ -342,15 +416,12 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
             const bool use_hankel_for_incident = false;
             const bool use_hankel_for_scattered = true;
 
-            auto [zn_regular, z_regular_over_kr, dpsi_regular_over_kr] =
-                compute_zn_and_dpsi_over_kr(n, kr_used_for_regular, use_hankel_for_incident);
+            auto [zn_regular, z_regular_over_kr, dpsi_regular_over_kr] = compute_zn_and_dpsi_over_kr(n, kr_used_for_regular, use_hankel_for_incident);
 
             complex128 zn_hankel(0.0, 0.0), z_hankel_over_kr(0.0, 0.0), dpsi_hankel_over_kr(0.0, 0.0);
 
-            if (!is_inside) {
-                std::tie(zn_hankel, z_hankel_over_kr, dpsi_hankel_over_kr) =
-                    compute_zn_and_dpsi_over_kr(n, kr_used_for_hankel, use_hankel_for_scattered);
-            }
+            if (!is_inside)
+                std::tie(zn_hankel, z_hankel_over_kr, dpsi_hankel_over_kr) = compute_zn_and_dpsi_over_kr(n, kr_used_for_hankel, use_hankel_for_scattered);
 
             // Regular (incident outside, internal inside)
             const complex128 Mo_r_j(0.0, 0.0);
@@ -452,19 +523,15 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
     return field_values;
 }
 
-std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y,
-                                                         const std::vector<double> &z, const std::string &field_type,
-                                                         const std::shared_ptr<BaseSource> &source) {
+std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_an_bn(this->max_order); // or whatever computes an,bn
 
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|") {
+    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
         throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
-    }
 
     const std::size_t number_of_points = x.size();
-    if (number_of_points != y.size() || number_of_points != z.size()) {
+    if (number_of_points != y.size() || number_of_points != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
-    }
 
     std::vector<complex128> field_values(number_of_points);
 
@@ -501,9 +568,7 @@ std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<doubl
         }
     };
 
-    std::function<std::tuple<complex128, complex128, complex128>(std::size_t, const complex128 &)>
-        compute_hn_and_dpsi_over_kr =
-            [&](std::size_t n, const complex128 &kr) -> std::tuple<complex128, complex128, complex128> {
+    std::function<std::tuple<complex128, complex128, complex128>(std::size_t, const complex128 &)> compute_hn_and_dpsi_over_kr = [&](std::size_t n, const complex128 &kr) -> std::tuple<complex128, complex128, complex128> {
         const double nd = static_cast<double>(n);
         const double nm1d = static_cast<double>(n - 1);
 
@@ -527,8 +592,7 @@ std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<doubl
         const double y_position = y[point_index];
         const double z_position = z[point_index];
 
-        const double r_cartesian =
-            std::sqrt(x_position * x_position + y_position * y_position + z_position * z_position);
+        const double r_cartesian = std::sqrt(x_position * x_position + y_position * y_position + z_position * z_position);
 
         if (r_cartesian < 1e-15) {
             field_values[point_index] = complex128(0.0, 0.0);
@@ -648,12 +712,9 @@ std::string Sphere::properties_table(int precision) const {
     // Geometry
     append_property_format(output, "%-16s | %.*e | %-6s\n", "size_parameter", precision, this->size_parameter, "");
     append_property_format(output, "%-16s | %.*e | %-6s\n", "radius", precision, radius_m, "m");
-    append_property_format(output, "%-16s | %.*e | %-6s\n", "RI real", precision,
-                           this->material->get_refractive_index().real(), "");
-    append_property_format(output, "%-16s | %.*e | %-6s\n", "RI imag", precision,
-                           this->material->get_refractive_index().imag(), "");
-    append_property_format(output, "%-16s | %.*e | %-6s\n", "medium RI", precision,
-                           this->medium->get_refractive_index(), "");
+    append_property_format(output, "%-16s | %.*e | %-6s\n", "RI real", precision, this->material->get_refractive_index().real(), "");
+    append_property_format(output, "%-16s | %.*e | %-6s\n", "RI imag", precision, this->material->get_refractive_index().imag(), "");
+    append_property_format(output, "%-16s | %.*e | %-6s\n", "medium RI", precision, this->medium->get_refractive_index(), "");
 
     append_property_format(output, "%-16s | %.*e | %-6s\n", "volume", precision, volume_m3, "m^3");
     append_property_format(output, "%-16s | %.*e | %-6s\n", "cross_section", precision, cross_section_m2, "m^2");

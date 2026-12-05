@@ -71,13 +71,11 @@ void InfiniteCylinder::compute_an_bn(const size_t max_order) {
     this->b2n.resize(max_order);
 
     // Compute the arguments used in the Bessel and Hankel function calculations
-    complex128 m = this->material->get_refractive_index() /
-                   this->medium->get_refractive_index(), // Relative refractive index
-        mx = m * size_parameter;                         // Scaled size parameter for internal calculations
+    complex128 m = this->material->get_refractive_index() / this->medium->get_refractive_index(), // Relative refractive index
+        mx = m * size_parameter;                                                                  // Scaled size parameter for internal calculations
 
     // Precompute Bessel and Hankel functions up to max_order
-    std::vector<complex128> J_z(max_order + 1), J_z_p(max_order + 1), J_x(max_order + 1), J_x_p(max_order + 1),
-        H_x(max_order + 1), H_x_p(max_order + 1);
+    std::vector<complex128> J_z(max_order + 1), J_z_p(max_order + 1), J_x(max_order + 1), J_x_p(max_order + 1), H_x(max_order + 1), H_x_p(max_order + 1);
 
     for (size_t order = 0; order < max_order + 1; ++order) {
         J_z[order] = Cylindrical_::Jn(order, mx);
@@ -117,8 +115,7 @@ void InfiniteCylinder::compute_cn_dn(const size_t max_order) {
     // complex128 m_tilde = this->medium_impedance / this->particle_impedance;
 
     // Precompute Bessel and Hankel functions
-    std::vector<complex128> J_z(max_order + 1), J_z_p(max_order + 1), J_x(max_order + 1), J_x_p(max_order + 1),
-        H_x(max_order + 1), H_x_p(max_order + 1);
+    std::vector<complex128> J_z(max_order + 1), J_z_p(max_order + 1), J_x(max_order + 1), J_x_p(max_order + 1), H_x(max_order + 1), H_x_p(max_order + 1);
 
     for (size_t order = 0; order < max_order + 1; ++order) {
         J_z[order] = Cylindrical_::Jn(order, mx);
@@ -145,8 +142,7 @@ void InfiniteCylinder::compute_cn_dn(const size_t max_order) {
     }
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>>
-InfiniteCylinder::compute_s1s2(const std::vector<double> &phi) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> InfiniteCylinder::compute_s1s2(const std::vector<double> &phi) const {
     std::vector<complex128> T1(phi.size()), T2(phi.size());
 
     for (size_t i = 0; i < phi.size(); i++) {
@@ -187,36 +183,27 @@ C i_to_n(const std::size_t n) {
 }
 
 C radial_value(const std::size_t n, const C &argument, const bool hankel) {
-    return hankel ? Cylindrical_::H1n(static_cast<double>(n), argument)
-                  : Cylindrical_::Jn(static_cast<double>(n), argument);
+    return hankel ? Cylindrical_::H1n(static_cast<double>(n), argument) : Cylindrical_::Jn(static_cast<double>(n), argument);
 }
 
 C radial_derivative(const std::size_t n, const C &argument, const bool hankel) {
-    return hankel ? Cylindrical_::H1np(static_cast<double>(n), argument)
-                  : Cylindrical_::Jnp(static_cast<double>(n), argument);
+    return hankel ? Cylindrical_::H1np(static_cast<double>(n), argument) : Cylindrical_::Jnp(static_cast<double>(n), argument);
 }
 
-std::vector<C> internal_coefficients(const std::vector<C> &scattering_coefficients, const C &external_argument,
-                                     const C &internal_argument) {
+std::vector<C> internal_coefficients(const std::vector<C> &scattering_coefficients, const C &external_argument, const C &internal_argument) {
     std::vector<C> coefficients(scattering_coefficients.size());
     for (std::size_t n = 0; n < scattering_coefficients.size(); ++n) {
-        const C external_field = radial_value(n, external_argument, false) +
-                                 -scattering_coefficients[n] * radial_value(n, external_argument, true);
+        const C external_field = radial_value(n, external_argument, false) + -scattering_coefficients[n] * radial_value(n, external_argument, true);
         coefficients[n] = external_field / radial_value(n, internal_argument, false);
     }
     return coefficients;
 }
 
-std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const std::vector<double> &x,
-                                        const std::vector<double> &y, const std::vector<double> &z,
-                                        const std::string &field_type, const std::shared_ptr<BaseSource> &source,
-                                        const bool scattered_only) {
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|") {
+std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source, const bool scattered_only) {
+    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
         throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
-    }
-    if (x.size() != y.size() || x.size() != z.size()) {
+    if (x.size() != y.size() || x.size() != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
-    }
 
     const double medium_index = scatterer.medium->get_refractive_index();
     const C material_index = scatterer.material->get_refractive_index();
@@ -232,10 +219,8 @@ std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const
 
     // The cylinder implementation uses a2n for transverse electric
     // polarization (Ex/Ez) and b1n for the axial electric mode (Ey).
-    const auto internal_transverse =
-        internal_coefficients(scatterer.a2n, external_radius_argument, internal_radius_argument);
-    const auto internal_parallel =
-        internal_coefficients(scatterer.b1n, external_radius_argument, internal_radius_argument);
+    const std::vector<C> internal_transverse = internal_coefficients(scatterer.a2n, external_radius_argument, internal_radius_argument);
+    const std::vector<C> internal_parallel = internal_coefficients(scatterer.b1n, external_radius_argument, internal_radius_argument);
 
     std::vector<C> values(x.size(), C{0.0, 0.0});
 
@@ -243,9 +228,8 @@ std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const
         const double rho = std::sqrt(x[point] * x[point] + z[point] * z[point]);
         const bool inside = rho < radius;
 
-        if (scattered_only && inside) {
+        if (scattered_only && inside)
             continue;
-        }
 
         const double phi = std::atan2(x[point], z[point]);
         const C argument = k_medium * rho;
@@ -258,22 +242,19 @@ std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const
         // mode have finite limits.  Avoid the explicit 1/rho factors there.
         if (std::abs(argument) < 1e-15) {
             if (inside && !scattered_only) {
-                if (!internal_parallel.empty()) {
+                if (!internal_parallel.empty())
                     ey = e0y * internal_parallel[0];
-                }
-                if (internal_transverse.size() > 1) {
+                if (internal_transverse.size() > 1)
                     ex = e0x * internal_transverse[1] / relative_index;
-                }
             }
-            if (field_type == "Ex") {
+            if (field_type == "Ex")
                 values[point] = ex;
-            } else if (field_type == "Ey") {
+            else if (field_type == "Ey")
                 values[point] = ey;
-            } else if (field_type == "Ez") {
+            else if (field_type == "Ez")
                 values[point] = ez;
-            } else {
+            else
                 values[point] = std::sqrt(std::norm(ex) + std::norm(ey) + std::norm(ez));
-            }
             continue;
         }
 
@@ -286,22 +267,20 @@ std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const
             // Axial electric mode: electric field parallel to the cylinder
             // axis (Ey).
             C tm_value{};
-            if (inside) {
+            if (inside)
                 tm_value = internal_parallel[n] * radial_value(n, relative_index * argument, false);
-            } else if (scattered_only) {
+            else if (scattered_only)
                 tm_value = -scatterer.b1n[n] * radial_value(n, argument, true);
-            } else {
+            else
                 tm_value = radial_value(n, argument, false) + -scatterer.b1n[n] * radial_value(n, argument, true);
-            }
             ey += angular_phase * angular_cos * tm_value;
 
             // Transverse electric mode: magnetic field parallel to the
             // cylinder axis (Hy), producing Ex and Ez.
             // The corresponding transverse electric field is obtained from
             // the radial and azimuthal derivatives of Hy.
-            if (std::abs(argument) < 1e-15) {
+            if (std::abs(argument) < 1e-15)
                 continue;
-            }
 
             C te_value{};
             C te_derivative{};
@@ -315,13 +294,11 @@ std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const
                 te_derivative = -scatterer.a2n[n] * radial_derivative(n, argument, true);
             } else {
                 te_value = radial_value(n, argument, false) + -scatterer.a2n[n] * radial_value(n, argument, true);
-                te_derivative =
-                    radial_derivative(n, argument, false) + -scatterer.a2n[n] * radial_derivative(n, argument, true);
+                te_derivative = radial_derivative(n, argument, false) + -scatterer.a2n[n] * radial_derivative(n, argument, true);
             }
 
             const C radial_argument = inside ? relative_index * argument : argument;
-            const C e_rho = te_factor * angular_phase * i_unit * (-static_cast<double>(n) * angular_sin) * te_value /
-                            radial_argument;
+            const C e_rho = te_factor * angular_phase * i_unit * (-static_cast<double>(n) * angular_sin) * te_value / radial_argument;
             const C e_phi = te_factor * angular_phase * (-i_unit) * angular_cos * te_derivative;
 
             ex += e_rho * std::sin(phi) + e_phi * std::cos(phi);
@@ -330,35 +307,26 @@ std::vector<C> evaluate_cylinder_fields(const InfiniteCylinder &scatterer, const
 
         ey *= e0y;
 
-        if (field_type == "Ex") {
+        if (field_type == "Ex")
             values[point] = ex;
-        } else if (field_type == "Ey") {
+        else if (field_type == "Ey")
             values[point] = ey;
-        } else if (field_type == "Ez") {
+        else if (field_type == "Ez")
             values[point] = ez;
-        } else {
+        else
             values[point] = std::sqrt(std::norm(ex) + std::norm(ey) + std::norm(ez));
-        }
     }
 
     return values;
 }
 } // namespace
 
-std::vector<complex128> InfiniteCylinder::get_total_nearfields(const std::vector<double> &x,
-                                                               const std::vector<double> &y,
-                                                               const std::vector<double> &z,
-                                                               const std::string &field_type,
-                                                               const std::shared_ptr<BaseSource> &source) {
+std::vector<complex128> InfiniteCylinder::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_an_bn(this->max_order);
     return evaluate_cylinder_fields(*this, x, y, z, field_type, source, false);
 }
 
-std::vector<complex128> InfiniteCylinder::get_scattered_nearfields(const std::vector<double> &x,
-                                                                   const std::vector<double> &y,
-                                                                   const std::vector<double> &z,
-                                                                   const std::string &field_type,
-                                                                   const std::shared_ptr<BaseSource> &source) {
+std::vector<complex128> InfiniteCylinder::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_an_bn(this->max_order);
     return evaluate_cylinder_fields(*this, x, y, z, field_type, source, true);
 }

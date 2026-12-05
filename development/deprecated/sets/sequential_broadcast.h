@@ -14,7 +14,7 @@ inline size_t resolve_target_size(
     const std::vector<std::pair<std::string, std::vector<double>>>& named_vectors
 ) {
     size_t max_size = 0;
-    for (const auto& kv : named_vectors) {
+    for (const std::pair<std::string, std::vector<double>>& kv : named_vectors) {
         max_size = std::max(max_size, kv.second.size());
     }
 
@@ -142,7 +142,7 @@ inline std::optional<size_t> parse_optional_total_size(const py::object& total_s
         throw std::invalid_argument("total_size must be an int or None.");
     }
 
-    const auto value = total_size_obj.cast<long long>();
+    const long long value = total_size_obj.cast<long long>();
     if (value <= 0) {
         throw std::invalid_argument("total_size must be a positive integer.");
     }
@@ -155,7 +155,7 @@ inline size_t resolve_target_size_from_sizes(
     const std::vector<std::pair<std::string, size_t>>& named_sizes
 ) {
     size_t max_size = 0;
-    for (const auto& kv : named_sizes) {
+    for (const std::pair<std::string, size_t>& kv : named_sizes) {
         max_size = std::max(max_size, kv.second);
     }
 

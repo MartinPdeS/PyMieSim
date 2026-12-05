@@ -27,7 +27,7 @@ class BaseSet{
         size_t get_vector_sigma(const std::vector<size_t> &vector)
         {
             size_t sigma = 1;
-            for (auto e: vector)
+            for (size_t e: vector)
               sigma *= e;
 
             return sigma;

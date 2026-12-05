@@ -115,9 +115,9 @@ homogeneous sphere, the response is diagonal in this basis. The ordinary
 Mie coefficients :math:`a_n` and :math:`b_n` still govern the particle response
 at each order :math:`n`. See `the vector spherical wave expansion by Moreira et al. <https://arxiv.org/abs/1003.2392>`__.
 
-In PyMieSim, :class:`~PyMieSim.single.source.Gaussian` places the sphere
-center at the waist of an unclipped beam propagating along :math:`+z` in a
-lossless host. Use ``waist`` for the Gaussian envelope radius :math:`w_0`
+In PyMieSim, :class:`~PyMieSim.single.source.Gaussian` models an unclipped
+beam propagating along :math:`+z` in a lossless host. The sphere center
+defaults to the beam waist. Use ``waist`` for the Gaussian envelope radius :math:`w_0`
 (the paraxial :math:`1/e` field radius) and ``optical_power`` for the total
 forward power :math:`P`. At tight focus the vector intensity profile can
 depart from a Gaussian. :class:`~PyMieSim.single.source.GaussianPlaneWave`
@@ -148,7 +148,7 @@ The plane waves add coherently, with a common phase at the origin.
 Beam-shape coefficients and power
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Rotational symmetry of the spectrum and the transported transverse
+With the sphere at the waist, rotational symmetry of the spectrum and the transported transverse
 polarization leave only azimuthal orders :math:`m=\pm1`. Averaging over the
 incident azimuth gives the same real weight for both Mie channels at each
 order. In the angular-function convention
@@ -181,7 +181,7 @@ the actual on-axis field follows from the full angular spectrum.
 Far fields and detector power
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In the two sphere amplitude sums below, the Gaussian calculation replaces
+For a sphere at the waist, the Gaussian calculation replaces
 :math:`a_n,b_n` by :math:`g_n a_n,g_n b_n`. Evaluate the angular functions at
 :math:`\cos\alpha`, where :math:`\alpha` is the observation angle from
 :math:`+z`. Apply the Jones projections and the common radial factor
@@ -195,8 +195,25 @@ For a fixed multipole order, :math:`g_n\to1` as :math:`k_m w_0\to\infty`.
 At equal reference field this gives the plane-wave angular pattern. At
 fixed optical power the reference field also falls as :math:`1/w_0`.
 
+For a sphere at ``particle_position``, a three-component length quantity
+:math:`\mathbf r_0=(x,y,z)`, the solver coherently integrates the sphere's
+rotated plane-wave responses over the incident angular spectrum. For an
+incident direction :math:`\hat{\mathbf k}` and an observation direction
+:math:`\hat{\mathbf s}`, each contribution acquires the phase
+
+.. math::
+
+   \exp\!\left[i k_m(\hat{\mathbf k}-\hat{\mathbf s})\cdot\mathbf r_0\right].
+
+The incident part evaluates the beam at the displaced sphere, and the outgoing
+part refers the scattered field to the fixed waist-centered observation frame.
+The outgoing phase affects coherent mode overlaps. The radial distance is
+measured from the waist and must be in the far field of the displaced sphere.
+Displaced calculations perform quadrature for each observation direction and
+cost more than centered calculations, especially for dense angular grids.
+
 Use ``Simulation.get_farfields()``, ``Simulation.spf()``, or a detector with
-``simulation.run(Measure.COUPLING)``. The Gaussian model covers centered
+``simulation.run(Measure.COUPLING)``. The Gaussian model covers
 far fields and their derived observables. The plane-wave ``get_s1s2()``
 interface, plane-wave efficiencies, and near fields are outside this model's
 supported API. See the :ref:`side-detector example

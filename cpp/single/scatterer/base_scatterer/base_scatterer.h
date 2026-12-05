@@ -440,6 +440,10 @@ public:
     get_structured_stokes(const size_t sampling, const double distance, std::shared_ptr<BaseSource> source) const;
 
 protected:
+    virtual std::pair<std::vector<complex128>, std::vector<complex128>>
+    compute_displaced_farfields(const std::vector<double> &phi, const std::vector<double> &theta, double radius,
+                                const std::shared_ptr<Gaussian> &beam) const;
+
     /** @brief Computes the asymmetry factor from spherical electric and magnetic multipoles. */
     double get_spherical_asymmetry_factor() const;
 };

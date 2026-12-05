@@ -30,17 +30,14 @@ double scalar(py::object value, const char *message) {
     return array.attr("item")().cast<double>();
 }
 
-FitParameter::FitParameter(std::string name, py::object initial, py::tuple bounds)
-    : name(std::move(name)), initial(std::move(initial)), bounds(std::move(bounds)) {
+FitParameter::FitParameter(std::string name, py::object initial, py::tuple bounds) : name(std::move(name)), initial(std::move(initial)), bounds(std::move(bounds)) {
     if (this->name.empty())
         throw py::value_error("parameter name must not be empty");
     if (this->bounds.size() != 2)
         throw py::value_error("bounds must contain lower and upper values");
     const double x = scalar(this->initial, "fit parameters and bounds must be scalar values");
-    const double lower =
-        scalar(magnitude_in(this->bounds[0], this->initial), "fit parameters and bounds must be scalar values");
-    const double upper =
-        scalar(magnitude_in(this->bounds[1], this->initial), "fit parameters and bounds must be scalar values");
+    const double lower = scalar(magnitude_in(this->bounds[0], this->initial), "fit parameters and bounds must be scalar values");
+    const double upper = scalar(magnitude_in(this->bounds[1], this->initial), "fit parameters and bounds must be scalar values");
     if (!std::isfinite(x) || !std::isfinite(lower) || !std::isfinite(upper))
         throw py::value_error("parameter must have finite initial and bounds");
     if (lower >= upper)
@@ -49,22 +46,19 @@ FitParameter::FitParameter(std::string name, py::object initial, py::tuple bound
         throw py::value_error("parameter initial value must lie within bounds");
 }
 
-MeasuredData::MeasuredData(py::object values, py::object uncertainty, std::string name)
-    : values(std::move(values)), uncertainty(std::move(uncertainty)), name(std::move(name)) {
+MeasuredData::MeasuredData(py::object values, py::object uncertainty, std::string name) : values(std::move(values)), uncertainty(std::move(uncertainty)), name(std::move(name)) {
     py::module_ np = py::module_::import("numpy");
     py::object array = np.attr("asarray")(magnitude(this->values), py::arg("dtype") = "float64");
     if (array.attr("size").cast<size_t>() == 0 || !np.attr("all")(np.attr("isfinite")(array)).cast<bool>())
         throw py::value_error("observation values must be nonempty and finite");
     if (!this->uncertainty.is_none()) {
-        py::object sigma =
-            np.attr("asarray")(magnitude_in(this->uncertainty, this->values), py::arg("dtype") = "float64");
+        py::object sigma = np.attr("asarray")(magnitude_in(this->uncertainty, this->values), py::arg("dtype") = "float64");
         try {
             np.attr("broadcast_to")(sigma, array.attr("shape"));
         } catch (py::error_already_set &) {
             throw py::value_error("uncertainty must be broadcastable to observation shape");
         }
-        if (!np.attr("all")(np.attr("isfinite")(sigma)).cast<bool>() ||
-            np.attr("any")(np.attr("less_equal")(sigma, 0)).cast<bool>())
+        if (!np.attr("all")(np.attr("isfinite")(sigma)).cast<bool>() || np.attr("any")(np.attr("less_equal")(sigma, 0)).cast<bool>())
             throw py::value_error("uncertainty must be finite and positive");
     }
 }
@@ -72,14 +66,11 @@ MeasuredData::MeasuredData(py::object values, py::object uncertainty, std::strin
 ParameterFitResult::ParameterFitResult() : parameter_names(0) {}
 
 std::string ParameterFitResult::repr() const {
-    return "ParameterFitResult(" + std::string(success ? "converged" : "stopped") +
-           ", objective=" + std::to_string(objective) +
-           ", parameters=" + py::str(static_cast<const py::object &>(parameters)).cast<std::string>() + ")";
+    return "ParameterFitResult(" + std::string(success ? "converged" : "stopped") + ", objective=" + std::to_string(objective) + ", parameters=" + py::str(static_cast<const py::object &>(parameters)).cast<std::string>() + ")";
 }
 
 std::string ParameterFitResult::summary() const {
-    return message + " (" + std::to_string(evaluations) +
-           " model evaluations)\nobjective = " + std::to_string(objective);
+    return message + " (" + std::to_string(evaluations) + " model evaluations)\nobjective = " + std::to_string(objective);
 }
 
 void validate_optimizer_settings(int max_iterations, double initial_step, double step_tolerance) {
@@ -96,7 +87,7 @@ std::vector<FitParameter> collect_parameters(py::iterable supplied) {
     py::set names;
 
     for (py::handle item : supplied) {
-        auto parameter = item.cast<FitParameter>();
+        FitParameter parameter = item.cast<FitParameter>();
         if (names.contains(parameter.name.c_str()))
             throw py::value_error("parameters must be nonempty and have unique names");
         names.add(parameter.name.c_str());
@@ -112,10 +103,7 @@ py::dict parameter_mapping(const std::vector<FitParameter> &parameters, const st
     py::dict values;
     for (size_t index = 0; index < parameters.size(); ++index) {
         const py::object &original = parameters[index].initial;
-        values[parameters[index].name.c_str()] =
-            py::hasattr(original, "units")
-                ? original.attr("_REGISTRY").attr("Quantity")(magnitudes[index], original.attr("units"))
-                : py::float_(magnitudes[index]);
+        values[parameters[index].name.c_str()] = py::hasattr(original, "units") ? original.attr("_REGISTRY").attr("Quantity")(magnitudes[index], original.attr("units")) : py::float_(magnitudes[index]);
     }
     return values;
 }
@@ -128,29 +116,20 @@ double normalized_step_size(const std::vector<double> &step, const std::vector<d
 }
 
 void report_progress(int iteration, double objective, double normalized_step) {
-    py::object line = py::str("iteration {:4d} | objective {:.8g} | step {:.3g}")
-                          .attr("format")(iteration, objective, normalized_step);
+    py::object line = py::str("iteration {:4d} | objective {:.8g} | step {:.3g}").attr("format")(iteration, objective, normalized_step);
     py::print(line, py::arg("end") = "\r", py::arg("flush") = true);
 }
 
-py::object fit_parameters(py::function model, const MeasuredData &observation, py::iterable supplied,
-                          int max_iterations = 200, double initial_step = .1, double step_tolerance = 1e-6,
-                          bool show_progress = false) {
+py::object fit_parameters(py::function model, const MeasuredData &observation, py::iterable supplied, int max_iterations = 200, double initial_step = .1, double step_tolerance = 1e-6, bool show_progress = false) {
     validate_optimizer_settings(max_iterations, initial_step, step_tolerance);
     std::vector<FitParameter> parameters = collect_parameters(supplied);
     py::module_ np = py::module_::import("numpy");
     py::object observed = np.attr("asarray")(magnitude(observation.values), py::arg("dtype") = "float64");
-    py::object sigma =
-        observation.uncertainty.is_none()
-            ? np.attr("ones_like")(observed)
-            : np.attr("broadcast_to")(np.attr("asarray")(magnitude_in(observation.uncertainty, observation.values),
-                                                         py::arg("dtype") = "float64"),
-                                      observed.attr("shape"));
+    py::object sigma = observation.uncertainty.is_none() ? np.attr("ones_like")(observed) : np.attr("broadcast_to")(np.attr("asarray")(magnitude_in(observation.uncertainty, observation.values), py::arg("dtype") = "float64"), observed.attr("shape"));
     std::vector<double> lower, upper, current, step;
     py::dict initial;
-    for (const auto &p : parameters) {
-        double lo = scalar(magnitude_in(p.bounds[0], p.initial), "fit parameters and bounds must be scalar values"),
-               hi = scalar(magnitude_in(p.bounds[1], p.initial), "fit parameters and bounds must be scalar values");
+    for (const FitParameter &p : parameters) {
+        double lo = scalar(magnitude_in(p.bounds[0], p.initial), "fit parameters and bounds must be scalar values"), hi = scalar(magnitude_in(p.bounds[1], p.initial), "fit parameters and bounds must be scalar values");
         lower.push_back(lo);
         upper.push_back(hi);
         current.push_back(scalar(p.initial, "fit parameters and bounds must be scalar values"));
@@ -183,7 +162,7 @@ py::object fit_parameters(py::function model, const MeasuredData &observation, p
         bool improved = false;
         for (size_t i = 0; i < current.size(); ++i)
             for (double direction : {-1., 1.}) {
-                auto candidate = current;
+                std::vector<double> candidate = current;
                 candidate[i] = std::max(lower[i], std::min(upper[i], candidate[i] + direction * step[i]));
                 if (candidate[i] == current[i])
                     continue;
@@ -195,16 +174,15 @@ py::object fit_parameters(py::function model, const MeasuredData &observation, p
                 }
             }
         if (!improved)
-            for (auto &value : step)
+            for (double &value : step)
                 value *= .5;
 
-        if (show_progress) {
+        if (show_progress)
             report_progress(iterations, best, normalized_step_size(step, widths));
-        }
     }
     score(current);
     py::dict values = parameter_mapping(parameters, current);
-    auto result = ParameterFitResult{};
+    ParameterFitResult result{};
     result.parameters = values;
     result.initial_parameters = initial;
     result.prediction = prediction;
@@ -216,8 +194,7 @@ py::object fit_parameters(py::function model, const MeasuredData &observation, p
     result.success = iterations < max_iterations;
     result.message = result.success ? "converged" : "maximum iterations reached";
     if (show_progress) {
-        py::object line =
-            py::str("{} after {} iterations | objective {:.8g}").attr("format")(result.message, iterations, best);
+        py::object line = py::str("{} after {} iterations | objective {:.8g}").attr("format")(result.message, iterations, best);
         py::print(line);
     }
     py::tuple names_tuple(parameters.size());

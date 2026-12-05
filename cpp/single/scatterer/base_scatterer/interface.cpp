@@ -1,14 +1,14 @@
 #include "../interface.h"
+#include "../cylinder/cylinder.h"
+#include "./base_scatterer.h"
+#include <pint/pint.h>
 #include <pybind11/pybind11.h>
 #include <sstream>
-#include "./base_scatterer.h"
-#include "../cylinder/cylinder.h"
 #include <utils/numpy_interface.h>
-#include <pint/pint.h>
 
 namespace py = pybind11;
 
-void register_base_scatterer(py::module_& module) {
+void register_base_scatterer(py::module_ &module) {
 
     py::object ureg = get_shared_ureg();
 
@@ -77,19 +77,14 @@ void register_base_scatterer(py::module_& module) {
         )
         .def(
             "__repr__",
-            [](const BaseScatterer& self) {
+            [](const BaseScatterer &self) {
                 std::ostringstream stream;
                 stream << "<BaseScatterer"
-                       << " max_order=" << self.max_order
-                       << ", size_parameter=" << self.size_parameter
-                       << ", cross_section=" << self.cross_section
-                       << (dynamic_cast<const InfiniteCylinder *>(&self) ? " m" : " m^2")
-                       << ">";
+                       << " max_order=" << self.max_order << ", size_parameter=" << self.size_parameter << ", cross_section=" << self.cross_section << (dynamic_cast<const InfiniteCylinder *>(&self) ? " m" : " m^2") << ">";
                 return stream.str();
             },
             R"pbdoc(
                 Return a concise representation of the initialized scatterer state.
             )pbdoc"
-        )
-        ;
+        );
 }

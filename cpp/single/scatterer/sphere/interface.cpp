@@ -26,48 +26,42 @@ void register_sphere(py::module_ &module) {
 
     auto ensure_matplotlib_3d_axis = [](const py::object &ax) -> void {
         if (!py::hasattr(ax, "get_zlim")) {
-            throw std::runtime_error("Sphere plotting requires a Matplotlib 3D axis. "
-                                     "Create it with: figure.add_subplot(111, projection=\"3d\").");
+            throw std::runtime_error(
+                "Sphere plotting requires a Matplotlib 3D axis. "
+                "Create it with: figure.add_subplot(111, projection=\"3d\")."
+            );
         }
     };
 
-    auto make_sphere_surface = [](const double radius, const std::size_t theta_sampling,
-                                  const std::size_t phi_sampling) -> py::tuple {
-        if (theta_sampling < 2) {
+    auto make_sphere_surface = [](const double radius, const std::size_t theta_sampling, const std::size_t phi_sampling) -> py::tuple {
+        if (theta_sampling < 2)
             throw std::invalid_argument("theta_sampling must be at least 2.");
-        }
 
-        if (phi_sampling < 2) {
+        if (phi_sampling < 2)
             throw std::invalid_argument("phi_sampling must be at least 2.");
-        }
 
         constexpr double pi = 3.14159265358979323846;
 
-        py::array_t<double> x_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling),
-                                                                static_cast<py::ssize_t>(theta_sampling)});
+        // clang-format off
+        py::array_t<double>
+            x_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling), static_cast<py::ssize_t>(theta_sampling)}),
+            y_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling), static_cast<py::ssize_t>(theta_sampling)}),
+            z_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling), static_cast<py::ssize_t>(theta_sampling)});
+        // clang-format on
 
-        py::array_t<double> y_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling),
-                                                                static_cast<py::ssize_t>(theta_sampling)});
-
-        py::array_t<double> z_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling),
-                                                                static_cast<py::ssize_t>(theta_sampling)});
-
-        auto x = x_surface.mutable_unchecked<2>();
-        auto y = y_surface.mutable_unchecked<2>();
-        auto z = z_surface.mutable_unchecked<2>();
+        py::detail::unchecked_mutable_reference<double, 2> x = x_surface.mutable_unchecked<2>();
+        py::detail::unchecked_mutable_reference<double, 2> y = y_surface.mutable_unchecked<2>();
+        py::detail::unchecked_mutable_reference<double, 2> z = z_surface.mutable_unchecked<2>();
 
         for (std::size_t phi_index = 0; phi_index < phi_sampling; ++phi_index) {
             const double phi = pi * static_cast<double>(phi_index) / static_cast<double>(phi_sampling - 1);
 
             for (std::size_t theta_index = 0; theta_index < theta_sampling; ++theta_index) {
-                const double theta =
-                    2.0 * pi * static_cast<double>(theta_index) / static_cast<double>(theta_sampling - 1);
+                const double theta = 2.0 * pi * static_cast<double>(theta_index) / static_cast<double>(theta_sampling - 1);
 
-                x(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) =
-                    radius * std::sin(phi) * std::cos(theta);
+                x(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) = radius * std::sin(phi) * std::cos(theta);
 
-                y(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) =
-                    radius * std::sin(phi) * std::sin(theta);
+                y(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) = radius * std::sin(phi) * std::sin(theta);
 
                 z(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) = radius * std::cos(phi);
             }
@@ -81,9 +75,8 @@ void register_sphere(py::module_ &module) {
         ax.attr("set_ylim")(-axis_limit, axis_limit);
         ax.attr("set_zlim")(-axis_limit, axis_limit);
 
-        if (py::hasattr(ax, "set_box_aspect")) {
+        if (py::hasattr(ax, "set_box_aspect"))
             ax.attr("set_box_aspect")(py::make_tuple(1.0, 1.0, 1.0));
-        }
 
         if (show_axes) {
             ax.attr("set_xlabel")("x");
@@ -94,41 +87,39 @@ void register_sphere(py::module_ &module) {
         }
     };
 
-    auto add_sphere_surface_to_ax =
-        [make_sphere_surface](const py::object &ax, const double radius, const py::object &color, const double alpha,
-                              const std::size_t theta_sampling, const std::size_t phi_sampling, const double linewidth,
-                              const bool shade) -> void {
+    auto add_sphere_surface_to_ax = [make_sphere_surface](const py::object &ax, const double radius, const py::object &color, const double alpha, const std::size_t theta_sampling, const std::size_t phi_sampling, const double linewidth, const bool shade) -> void {
         py::tuple sphere_surface = make_sphere_surface(radius, theta_sampling, phi_sampling);
 
-        ax.attr("plot_surface")(sphere_surface[0], sphere_surface[1], sphere_surface[2], py::arg("color") = color,
-                                py::arg("alpha") = alpha, py::arg("linewidth") = linewidth, py::arg("shade") = shade);
+        ax.attr("plot_surface")(sphere_surface[0], sphere_surface[1], sphere_surface[2], py::arg("color") = color, py::arg("alpha") = alpha, py::arg("linewidth") = linewidth, py::arg("shade") = shade);
     };
 
-    py::class_<Sphere, BaseScatterer, std::shared_ptr<Sphere>>(module, "Sphere",
-                                                               R"pbdoc(
+    py::class_<Sphere, BaseScatterer, std::shared_ptr<Sphere>>(
+        module,
+        "Sphere",
+        R"pbdoc(
             Spherical scatterer for Lorenz Mie simulations.
 
             The sphere is defined by its diameter, material, surrounding medium,
             and optional maximum multipole order. It exposes the Mie scattering
             coefficients and basic geometric properties used by the PyMieSim
             scattering engine.
-        )pbdoc")
-        .def(py::init([ureg](const py::object &diameter, const py::object &material, const py::object &medium,
-                             const std::size_t max_order) {
-                 const double diameter_meter = validated_quantity(diameter, "meter", "diameter", true)
-                                                   .attr("to")("meter")
-                                                   .attr("magnitude")
-                                                   .cast<double>();
+        )pbdoc"
+    )
+        .def(
+            py::init([ureg](const py::object &diameter, const py::object &material, const py::object &medium, const std::size_t max_order) {
+                const double diameter_meter = validated_quantity(diameter, "meter", "diameter", true).attr("to")("meter").attr("magnitude").cast<double>();
 
-                 const std::shared_ptr<BaseMaterial> parsed_material = parse_material_object(material, ureg);
+                const std::shared_ptr<BaseMaterial> parsed_material = parse_material_object(material, ureg);
 
-                 const std::shared_ptr<BaseMedium> parsed_medium = parse_medium_object(medium, ureg);
+                const std::shared_ptr<BaseMedium> parsed_medium = parse_medium_object(medium, ureg);
 
-                 return std::make_shared<Sphere>(diameter_meter, std::move(parsed_material), std::move(parsed_medium),
-                                                 max_order);
-             }),
-             py::arg("diameter"), py::arg("material"), py::arg("medium"), py::arg("max_order") = 0,
-             R"pbdoc(
+                return std::make_shared<Sphere>(diameter_meter, std::move(parsed_material), std::move(parsed_medium), max_order);
+            }),
+            py::arg("diameter"),
+            py::arg("material"),
+            py::arg("medium"),
+            py::arg("max_order") = 0,
+            R"pbdoc(
                 Construct a spherical scatterer.
 
                 Parameters
@@ -148,25 +139,28 @@ void register_sphere(py::module_ &module) {
                 The material and medium may be dispersive objects or constant
                 refractive indices, depending on the Python object passed to the
                 constructor.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "__repr__",
             [](const Sphere &self) {
                 std::ostringstream stream;
                 stream << "<Sphere"
                        << " diameter=" << self.diameter << " m"
-                       << ", max_order=" << self.max_order
-                       << ", material=" << py::repr(py::cast(self.material)).cast<std::string>()
-                       << ", medium=" << py::repr(py::cast(self.medium)).cast<std::string>() << ">";
+                       << ", max_order=" << self.max_order << ", material=" << py::repr(py::cast(self.material)).cast<std::string>() << ", medium=" << py::repr(py::cast(self.medium)).cast<std::string>() << ">";
                 return stream.str();
             },
             R"pbdoc(
                 Return a concise representation of the sphere parameters.
-            )pbdoc")
-        .def_readonly_static("property_names", &Sphere::property_names,
-                             R"pbdoc(
+            )pbdoc"
+        )
+        .def_readonly_static(
+            "property_names",
+            &Sphere::property_names,
+            R"pbdoc(
                 Names of the physical properties exposed by the sphere.
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "print_properties",
             [](const Sphere &self, int precision) { py::print(self.properties_table(precision), py::arg("end") = ""); },
@@ -178,12 +172,11 @@ void register_sphere(py::module_ &module) {
                 ----------
                 precision : int, optional
                     Decimal places used in scientific notation (default: 4).
-            )pbdoc")
+            )pbdoc"
+        )
         .def_property_readonly(
             "diameter",
-            [ureg](const Sphere &self) {
-                return (py::float_(self.diameter) * ureg.attr("meter")).attr("to_compact")();
-            },
+            [ureg](const Sphere &self) { return (py::float_(self.diameter) * ureg.attr("meter")).attr("to_compact")(); },
             R"pbdoc(
                 Sphere diameter.
 
@@ -191,20 +184,25 @@ void register_sphere(py::module_ &module) {
                 -------
                 pint.Quantity
                     Diameter expressed as a compact length unit.
-            )pbdoc")
-        .def_readonly("material", &Sphere::material,
-                      R"pbdoc(
+            )pbdoc"
+        )
+        .def_readonly(
+            "material",
+            &Sphere::material,
+            R"pbdoc(
                 Material model of the sphere.
-            )pbdoc")
-        .def_readonly("medium", &Sphere::medium,
-                      R"pbdoc(
+            )pbdoc"
+        )
+        .def_readonly(
+            "medium",
+            &Sphere::medium,
+            R"pbdoc(
                 Medium surrounding the sphere.
-            )pbdoc")
+            )pbdoc"
+        )
         .def_property_readonly(
             "radius",
-            [ureg](const Sphere &self) {
-                return (py::float_(self.diameter / 2.0) * ureg.attr("meter")).attr("to_compact")();
-            },
+            [ureg](const Sphere &self) { return (py::float_(self.diameter / 2.0) * ureg.attr("meter")).attr("to_compact")(); },
             R"pbdoc(
                 Sphere radius.
 
@@ -212,7 +210,8 @@ void register_sphere(py::module_ &module) {
                 -------
                 pint.Quantity
                     Radius expressed as a compact length unit.
-            )pbdoc")
+            )pbdoc"
+        )
         .def_property_readonly(
             "volume",
             [ureg](const Sphere &self) {
@@ -228,9 +227,11 @@ void register_sphere(py::module_ &module) {
                 -------
                 pint.Quantity
                     Volume expressed as a compact cubic length unit.
-            )pbdoc")
+            )pbdoc"
+        )
         .def_property_readonly(
-            "an", [](Sphere &self) { return vector_as_numpy_view(self, self.an); },
+            "an",
+            [](Sphere &self) { return vector_as_numpy_view(self, self.an); },
             R"pbdoc(
                 Electric type external Mie coefficients \(a_n\).
 
@@ -239,9 +240,11 @@ void register_sphere(py::module_ &module) {
                 numpy.ndarray
                     Zero copy complex array containing the external scattering
                     coefficients \(a_n\).
-            )pbdoc")
+            )pbdoc"
+        )
         .def_property_readonly(
-            "bn", [](Sphere &self) { return vector_as_numpy_view(self, self.bn); },
+            "bn",
+            [](Sphere &self) { return vector_as_numpy_view(self, self.bn); },
             R"pbdoc(
                 Magnetic type external Mie coefficients \(b_n\).
 
@@ -250,9 +253,11 @@ void register_sphere(py::module_ &module) {
                 numpy.ndarray
                     Zero copy complex array containing the external scattering
                     coefficients \(b_n\).
-            )pbdoc")
+            )pbdoc"
+        )
         .def_property_readonly(
-            "cn", [](Sphere &self) { return vector_as_numpy_view(self, self.cn); },
+            "cn",
+            [](Sphere &self) { return vector_as_numpy_view(self, self.cn); },
             R"pbdoc(
                 Electric type internal Mie coefficients \(c_n\).
 
@@ -261,9 +266,11 @@ void register_sphere(py::module_ &module) {
                 numpy.ndarray
                     Zero copy complex array containing the internal coefficients
                     \(c_n\).
-            )pbdoc")
+            )pbdoc"
+        )
         .def_property_readonly(
-            "dn", [](Sphere &self) { return vector_as_numpy_view(self, self.dn); },
+            "dn",
+            [](Sphere &self) { return vector_as_numpy_view(self, self.dn); },
             R"pbdoc(
                 Magnetic type internal Mie coefficients \(d_n\).
 
@@ -272,32 +279,48 @@ void register_sphere(py::module_ &module) {
                 numpy.ndarray
                     Zero copy complex array containing the internal coefficients
                     \(d_n\).
-            )pbdoc")
+            )pbdoc"
+        )
         .def(
             "_add_to_ax",
             [ensure_matplotlib_3d_axis, add_sphere_surface_to_ax, set_sphere_axis_limits](
-                const Sphere &self, const py::object &ax, const py::object &color, const double alpha,
-                const double display_radius, const bool show_unit_sphere, const py::object &unit_sphere_color,
-                const double unit_sphere_alpha, const std::size_t theta_sampling, const std::size_t phi_sampling,
-                const double linewidth, const bool shade, const bool show_axes) -> void {
+                const Sphere &self,
+                const py::object &ax,
+                const py::object &color,
+                const double alpha,
+                const double display_radius,
+                const bool show_unit_sphere,
+                const py::object &unit_sphere_color,
+                const double unit_sphere_alpha,
+                const std::size_t theta_sampling,
+                const std::size_t phi_sampling,
+                const double linewidth,
+                const bool shade,
+                const bool show_axes
+            ) -> void {
                 ensure_matplotlib_3d_axis(ax);
 
-                add_sphere_surface_to_ax(ax, display_radius, color, alpha, theta_sampling, phi_sampling, linewidth,
-                                         shade);
+                add_sphere_surface_to_ax(ax, display_radius, color, alpha, theta_sampling, phi_sampling, linewidth, shade);
 
-                if (show_unit_sphere) {
-                    add_sphere_surface_to_ax(ax, 1.0, unit_sphere_color, unit_sphere_alpha, theta_sampling,
-                                             phi_sampling, linewidth, shade);
-                }
+                if (show_unit_sphere)
+                    add_sphere_surface_to_ax(ax, 1.0, unit_sphere_color, unit_sphere_alpha, theta_sampling, phi_sampling, linewidth, shade);
 
                 const double axis_limit = std::max(1.0, display_radius);
 
                 set_sphere_axis_limits(ax, axis_limit, show_axes);
             },
-            py::arg("ax"), py::arg("color") = py::str("black"), py::arg("alpha") = 1.0, py::arg("display_radius") = 0.1,
-            py::arg("show_unit_sphere") = true, py::arg("unit_sphere_color") = py::str("grey"),
-            py::arg("unit_sphere_alpha") = 0.15, py::arg("theta_sampling") = 24, py::arg("phi_sampling") = 24,
-            py::arg("linewidth") = 0.0, py::arg("shade") = false, py::arg("show_axes") = false,
+            py::arg("ax"),
+            py::arg("color") = py::str("black"),
+            py::arg("alpha") = 1.0,
+            py::arg("display_radius") = 0.1,
+            py::arg("show_unit_sphere") = true,
+            py::arg("unit_sphere_color") = py::str("grey"),
+            py::arg("unit_sphere_alpha") = 0.15,
+            py::arg("theta_sampling") = 24,
+            py::arg("phi_sampling") = 24,
+            py::arg("linewidth") = 0.0,
+            py::arg("shade") = false,
+            py::arg("show_axes") = false,
             R"pbdoc(
                 Add the sphere geometry to a Matplotlib 3D axis.
 
@@ -342,5 +365,6 @@ void register_sphere(py::module_ &module) {
                 magnitude smaller than the angular reference sphere used in
                 scattering visualizations. For that reason, ``display_radius``
                 controls only the plotted size.
-            )pbdoc");
+            )pbdoc"
+        );
 }

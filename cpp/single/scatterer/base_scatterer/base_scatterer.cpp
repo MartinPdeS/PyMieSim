@@ -2,6 +2,7 @@
 #include <cstdarg>
 #include <cstdio>
 #include <stdexcept>
+#include <utils/gauss_legendre.h>
 
 size_t BaseScatterer::get_wiscombe_criterion(const double size_parameter) const {
     return static_cast<size_t>(2 + size_parameter + 4 * std::cbrt(size_parameter)) + 16;
@@ -19,25 +20,29 @@ std::vector<double> BaseScatterer::get_prefactor() const {
     return output;
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>>
-BaseScatterer::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
     if (dynamic_cast<const Gaussian *>(illumination))
         throw std::invalid_argument("Gaussian requires a homogeneous Sphere.");
     return compute_s1s2(phi);
 }
 
-std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian>
-BaseScatterer::get_structured_farfields(const size_t &sampling, const double &radius,
-                                        const std::shared_ptr<BaseSource> &source) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::compute_displaced_farfields(const std::vector<double> &, const std::vector<double> &, double, const std::shared_ptr<Gaussian> &) const {
+    throw std::invalid_argument("Gaussian requires a homogeneous Sphere.");
+}
+
+std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian> BaseScatterer::get_structured_farfields(const size_t &sampling, const double &radius, const std::shared_ptr<BaseSource> &source) const {
 
     FullSteradian mesh(sampling);
+    if (const std::shared_ptr<Gaussian> beam = std::dynamic_pointer_cast<Gaussian>(source); beam && beam->is_displaced()) {
+        auto [phi_field, theta_field] = compute_displaced_farfields(mesh.spherical_mesh.phi, mesh.spherical_mesh.theta, radius, beam);
+        return {std::move(phi_field), std::move(theta_field), std::move(mesh)};
+    }
 
     std::vector<complex128> phi_field, theta_field;
     phi_field.reserve(mesh.total_size);
     theta_field.reserve(mesh.total_size);
 
-    std::pair<std::vector<complex128>, std::vector<complex128>> s1s2 =
-        this->compute_illuminated_s1s2(mesh.spherical.phi, source.get());
+    std::pair<std::vector<complex128>, std::vector<complex128>> s1s2 = this->compute_illuminated_s1s2(mesh.spherical.phi, source.get());
 
     complex128 propagator = this->get_propagator(radius, source);
 
@@ -50,10 +55,8 @@ BaseScatterer::get_structured_farfields(const size_t &sampling, const double &ra
     // The elevation component is parallel to the scattering plane, and the azimuth component is perpendicular.
     for (unsigned int p = 0; p < sampling; p++)
         for (unsigned int t = 0; t < sampling; t++) {
-            complex128 phi_point_field =
-                propagator * S2[p] * (E0x * cos(mesh.spherical.theta[t]) + E0y * sin(mesh.spherical.theta[t]));
-            complex128 theta_point_field =
-                propagator * S1[p] * (E0x * sin(mesh.spherical.theta[t]) - E0y * cos(mesh.spherical.theta[t]));
+            complex128 phi_point_field = propagator * S2[p] * (E0x * cos(mesh.spherical.theta[t]) + E0y * sin(mesh.spherical.theta[t]));
+            complex128 theta_point_field = propagator * S1[p] * (E0x * sin(mesh.spherical.theta[t]) - E0y * cos(mesh.spherical.theta[t]));
 
             phi_field.push_back(phi_point_field);
             theta_field.push_back(theta_point_field);
@@ -62,9 +65,12 @@ BaseScatterer::get_structured_farfields(const size_t &sampling, const double &ra
     return std::make_tuple(phi_field, theta_field, mesh);
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>>
-BaseScatterer::get_unstructured_farfields(const std::vector<double> &phi, const std::vector<double> &theta,
-                                          const double radius, const std::shared_ptr<BaseSource> &source) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::get_unstructured_farfields(const std::vector<double> &phi, const std::vector<double> &theta, const double radius, const std::shared_ptr<BaseSource> &source) const {
+    if (phi.size() != theta.size())
+        throw std::invalid_argument("phi and theta must have the same number of observation angles.");
+    if (const std::shared_ptr<Gaussian> beam = std::dynamic_pointer_cast<Gaussian>(source); beam && beam->is_displaced())
+        return compute_displaced_farfields(phi, theta, radius, beam);
+
     auto [S1, S2] = this->compute_illuminated_s1s2(phi, source.get());
 
     std::vector<complex128> phi_field, theta_field;
@@ -91,19 +97,15 @@ BaseScatterer::get_unstructured_farfields(const std::vector<double> &phi, const 
     return std::make_pair(phi_field, theta_field);
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>>
-BaseScatterer::get_unstructured_farfields(const FibonacciMesh &fibonacci_mesh, const double radius,
-                                          const std::shared_ptr<BaseSource> &source) const {
-    return this->get_unstructured_farfields(fibonacci_mesh.spherical.phi, fibonacci_mesh.spherical.theta, radius,
-                                            source);
+std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::get_unstructured_farfields(const FibonacciMesh &fibonacci_mesh, const double radius, const std::shared_ptr<BaseSource> &source) const {
+    return this->get_unstructured_farfields(fibonacci_mesh.spherical.phi, fibonacci_mesh.spherical.theta, radius, source);
 }
 
 std::vector<complex128> BaseScatterer::compute_dn(size_t nmx, complex128 z) const { // Page 127 of BH
     std::vector<complex128> Dn(nmx, 0.0);
 
-    for (size_t n = nmx - 1; n > 1; --n) {
+    for (size_t n = nmx - 1; n > 1; --n)
         Dn[n - 1] = static_cast<double>(n) / z - (1.0 / (Dn[n] + static_cast<double>(n) / z));
-    }
 
     return Dn;
 }
@@ -113,8 +115,7 @@ double BaseScatterer::get_spherical_asymmetry_factor() const {
 
     for (size_t index = 0; index + 1 < max_order; ++index) {
         const double order = static_cast<double>(index + 1);
-        moment += order * (order + 2.0) / (order + 1.0) *
-                  std::real(an[index] * std::conj(an[index + 1]) + bn[index] * std::conj(bn[index + 1]));
+        moment += order * (order + 2.0) / (order + 1.0) * std::real(an[index] * std::conj(an[index + 1]) + bn[index] * std::conj(bn[index + 1]));
     }
 
     // The electric-magnetic contribution also exists for the highest retained order.
@@ -127,14 +128,42 @@ double BaseScatterer::get_spherical_asymmetry_factor() const {
 }
 
 double BaseScatterer::get_g_with_farfields(std::shared_ptr<BaseSource> source, size_t sampling) const {
+    if (const Gaussian *beam = dynamic_cast<const Gaussian *>(source.get()); beam && beam->is_displaced()) {
+        // The outgoing translation phase cancels in intensity. An expansion through
+        // order N has intensity harmonics through 2N, so this grid integrates both moments.
+        const auto [cosines, weights] = legendre(max_order + 1);
+        const size_t azimuth_count = 2 * max_order + 1;
+        std::vector<double> elevations, azimuths;
+        if (cosines.size() > elevations.max_size() / azimuth_count)
+            throw std::invalid_argument("Gaussian angular integration requires too many observation directions.");
+        const size_t direction_count = cosines.size() * azimuth_count;
+        elevations.reserve(direction_count);
+        azimuths.reserve(direction_count);
+        for (double cosine : cosines) {
+            const double elevation = std::asin(cosine);
+            for (size_t azimuth = 0; azimuth < azimuth_count; ++azimuth) {
+                elevations.push_back(elevation);
+                azimuths.push_back(2 * Constants::PI * static_cast<double>(azimuth) / azimuth_count);
+            }
+        }
+        const std::vector<double> intensity = get_unstructured_spf(source, elevations, azimuths, 1.0);
+        double zeroth_moment = 0, first_moment = 0;
+        for (size_t polar = 0; polar < cosines.size(); ++polar)
+            for (size_t azimuth = 0; azimuth < azimuth_count; ++azimuth) {
+                const double weighted = weights[polar] * intensity[polar * azimuth_count + azimuth];
+                zeroth_moment += weighted;
+                first_moment += cosines[polar] * weighted;
+            }
+        return first_moment / zeroth_moment;
+    }
+
     auto [intensity, mesh] = this->get_structured_spf(source, sampling);
     return mesh.get_cos_integral(intensity) / mesh.get_integral(intensity);
 }
 
 complex128 BaseScatterer::get_coefficient(const std::string &type, const size_t order) {
     if (order > max_order)
-        throw std::invalid_argument("Coefficient number is higher than computed max value: " +
-                                    std::to_string(max_order));
+        throw std::invalid_argument("Coefficient number is higher than computed max value: " + std::to_string(max_order));
 
     if (type == "a")
         return this->an[order];
@@ -167,15 +196,13 @@ void BaseScatterer::get_pi_tau(double mu, size_t max_order, complex128 *pin, com
     taun[1] = 3.0 * cos(2. * acos(mu));
 
     for (size_t order = 2; order < max_order; order++) {
-        pin[order] =
-            ((2. * (double)order + 1.) * mu * pin[order - 1] - ((double)order + 1.) * pin[order - 2]) / (double)order;
+        pin[order] = ((2. * (double)order + 1.) * mu * pin[order - 1] - ((double)order + 1.) * pin[order - 2]) / (double)order;
 
         taun[order] = ((double)order + 1.) * mu * pin[order] - ((double)order + 2.) * pin[order - 1];
     }
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::get_pi_tau(const double &mu,
-                                                                                      const size_t &max_order) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::get_pi_tau(const double &mu, const size_t &max_order) const {
     std::vector<complex128> pin, taun;
     pin.reserve(max_order);
     taun.reserve(max_order);
@@ -187,8 +214,7 @@ std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::get_p
     taun.push_back(3.0 * cos(2. * acos(mu)));
 
     for (size_t order = 2; order < max_order; order++) {
-        pin.push_back(((2. * (double)order + 1.) * mu * pin[order - 1] - ((double)order + 1.) * pin[order - 2]) /
-                      (double)order);
+        pin.push_back(((2. * (double)order + 1.) * mu * pin[order - 1] - ((double)order + 1.) * pin[order - 2]) / (double)order);
 
         taun.push_back(((double)order + 1.) * mu * pin[order] - ((double)order + 2.) * pin[order - 1]);
     }
@@ -196,9 +222,7 @@ std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::get_p
     return std::make_pair(pin, taun);
 }
 
-std::pair<std::vector<double>, FullSteradian> BaseScatterer::get_structured_spf(std::shared_ptr<BaseSource> source,
-                                                                                const size_t sampling,
-                                                                                const double radius) const {
+std::pair<std::vector<double>, FullSteradian> BaseScatterer::get_structured_spf(std::shared_ptr<BaseSource> source, const size_t sampling, const double radius) const {
     auto [phi_field, theta_field, full_mesh] = this->get_structured_farfields(sampling, radius, source);
 
     std::vector<double> spf;
@@ -212,9 +236,7 @@ std::pair<std::vector<double>, FullSteradian> BaseScatterer::get_structured_spf(
     return std::make_pair(std::move(spf), std::move(full_mesh));
 }
 
-std::vector<double> BaseScatterer::get_unstructured_spf(std::shared_ptr<BaseSource> source,
-                                                        const std::vector<double> &phi,
-                                                        const std::vector<double> &theta, const double radius) const {
+std::vector<double> BaseScatterer::get_unstructured_spf(std::shared_ptr<BaseSource> source, const std::vector<double> &phi, const std::vector<double> &theta, const double radius) const {
     auto [phi_field, theta_field] = this->get_unstructured_farfields(phi, theta, radius, source);
 
     std::vector<double> spf;
@@ -228,30 +250,22 @@ std::vector<double> BaseScatterer::get_unstructured_spf(std::shared_ptr<BaseSour
     return spf;
 }
 
-std::tuple<std::vector<complex128>, std::vector<complex128>, std::vector<complex128>, std::vector<complex128>,
-           std::vector<double>, std::vector<double>, std::vector<double>>
-BaseScatterer::get_structured_total_nearfields(const std::vector<double> &x_range, const std::vector<double> &y_range,
-                                               const std::vector<double> &z_range, const std::string &field_type,
-                                               std::shared_ptr<BaseSource> source) {
+std::tuple<std::vector<complex128>, std::vector<complex128>, std::vector<complex128>, std::vector<complex128>, std::vector<double>, std::vector<double>, std::vector<double>>
+BaseScatterer::get_structured_total_nearfields(const std::vector<double> &x_range, const std::vector<double> &y_range, const std::vector<double> &z_range, const std::string &field_type, std::shared_ptr<BaseSource> source) {
     const int number_of_x_points = static_cast<int>(x_range.size());
     const int number_of_y_points = static_cast<int>(y_range.size());
     const int number_of_z_points = static_cast<int>(z_range.size());
 
-    if (number_of_x_points == 0 || number_of_y_points == 0 || number_of_z_points == 0) {
+    if (number_of_x_points == 0 || number_of_y_points == 0 || number_of_z_points == 0)
         throw std::runtime_error("x_range, y_range, and z_range must all be non empty.");
-    }
 
-    if (static_cast<size_t>(number_of_x_points) >
-        std::numeric_limits<size_t>::max() / static_cast<size_t>(number_of_y_points)) {
-        throw std::runtime_error(
-            "Structured grid size overflow while computing number_of_x_points * number_of_y_points.");
-    }
+    if (static_cast<size_t>(number_of_x_points) > std::numeric_limits<size_t>::max() / static_cast<size_t>(number_of_y_points))
+        throw std::runtime_error("Structured grid size overflow while computing number_of_x_points * number_of_y_points.");
 
     const size_t number_of_xy_points = number_of_x_points * number_of_y_points;
 
-    if (number_of_xy_points > std::numeric_limits<size_t>::max() / number_of_z_points) {
+    if (number_of_xy_points > std::numeric_limits<size_t>::max() / number_of_z_points)
         throw std::runtime_error("Structured grid size overflow while computing total number of grid points.");
-    }
 
     const size_t total_number_of_points = number_of_xy_points * number_of_z_points;
 
@@ -263,8 +277,7 @@ BaseScatterer::get_structured_total_nearfields(const std::vector<double> &x_rang
     for (int x_index = 0; x_index < number_of_x_points; ++x_index) {
         for (int y_index = 0; y_index < number_of_y_points; ++y_index) {
             for (int z_index = 0; z_index < number_of_z_points; ++z_index) {
-                const size_t linear_index =
-                    x_index * (number_of_y_points * number_of_z_points) + y_index * number_of_z_points + z_index;
+                const size_t linear_index = x_index * (number_of_y_points * number_of_z_points) + y_index * number_of_z_points + z_index;
 
                 x_coords[linear_index] = x_range[x_index];
                 y_coords[linear_index] = y_range[y_index];
@@ -281,14 +294,10 @@ BaseScatterer::get_structured_total_nearfields(const std::vector<double> &x_rang
 
     std::vector<complex128> field_z_components = this->get_total_nearfields(x_coords, y_coords, z_coords, "Ez", source);
 
-    return std::make_tuple(std::move(field_values), std::move(field_x_components), std::move(field_y_components),
-                           std::move(field_z_components), std::move(x_coords), std::move(y_coords),
-                           std::move(z_coords));
+    return std::make_tuple(std::move(field_values), std::move(field_x_components), std::move(field_y_components), std::move(field_z_components), std::move(x_coords), std::move(y_coords), std::move(z_coords));
 }
 
-std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>>
-BaseScatterer::get_unstructured_stokes(const std::vector<double> &phi, const std::vector<double> &theta,
-                                       const double distance, std::shared_ptr<BaseSource> source) const {
+std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>> BaseScatterer::get_unstructured_stokes(const std::vector<double> &phi, const std::vector<double> &theta, const double distance, std::shared_ptr<BaseSource> source) const {
     auto [E_phi, E_theta] = this->get_unstructured_farfields(phi, theta, distance, source);
 
     std::vector<double> I(E_phi.size());
@@ -308,17 +317,14 @@ BaseScatterer::get_unstructured_stokes(const std::vector<double> &phi, const std
         V[i] = (-2.0 * std::imag(E_phi[i] * std::conj(E_theta[i]))) / intensity;
     }
 
-    if (I_max > 0.0) {
+    if (I_max > 0.0)
         for (double &v : I)
             v /= I_max;
-    }
 
     return std::make_tuple(std::move(I), std::move(Q), std::move(U), std::move(V));
 }
 
-std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>, FullSteradian>
-BaseScatterer::get_structured_stokes(const size_t sampling, const double distance,
-                                     std::shared_ptr<BaseSource> source) const {
+std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>, FullSteradian> BaseScatterer::get_structured_stokes(const size_t sampling, const double distance, std::shared_ptr<BaseSource> source) const {
     auto [E_phi, E_theta, full_mesh] = this->get_structured_farfields(sampling, distance, source);
 
     size_t total_size = full_mesh.sampling * full_mesh.sampling;
@@ -339,27 +345,20 @@ BaseScatterer::get_structured_stokes(const size_t sampling, const double distanc
         V[i] = (-2.0 * std::imag(E_phi[i] * std::conj(E_theta[i]))) / intensity;
     }
 
-    if (I_max > 0.0) {
+    if (I_max > 0.0)
         for (double &v : I)
             v /= I_max;
-    }
 
     return std::make_tuple(std::move(I), std::move(Q), std::move(U), std::move(V), std::move(full_mesh));
 }
 
-std::vector<complex128> BaseScatterer::compute_incident_nearfields(const std::vector<double> &x,
-                                                                   const std::vector<double> &y,
-                                                                   const std::vector<double> &z,
-                                                                   const std::string &field_type,
-                                                                   const std::shared_ptr<BaseSource> &source) const {
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|") {
+std::vector<complex128> BaseScatterer::compute_incident_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) const {
+    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
         throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
-    }
 
     const std::size_t number_of_points = x.size();
-    if (number_of_points != y.size() || number_of_points != z.size()) {
+    if (number_of_points != y.size() || number_of_points != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
-    }
 
     std::vector<complex128> field_values(number_of_points);
 

@@ -11,6 +11,7 @@
 #include <pybind11/complex.h>
 #include <experiment/material_set/material_set.h>
 
+namespace py = pybind11;
 
 template<typename SetType>
 py::list get_materialset_representation(const SetType& objects) {

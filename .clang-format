@@ -4,8 +4,16 @@ ContinuationIndentWidth: 4
 AccessModifierOffset: -4
 TabWidth: 4
 UseTab: Never
-ColumnLimit: 120
+ColumnLimit: 300
 BreakBeforeBraces: Attach
+RemoveBracesLLVM: true
+SeparateDefinitionBlocks: Always
+BreakAfterOpenBracketFunction: true
+BreakBeforeCloseBracketFunction: true
+BinPackArguments: false
+AllowAllArgumentsOnNextLine: false
+BinPackParameters: OnePerLine
+AllowAllParametersOfDeclarationOnNextLine: false
 AllowShortBlocksOnASingleLine: Never
 AllowShortFunctionsOnASingleLine: Empty
 AllowShortIfStatementsOnASingleLine: Never
