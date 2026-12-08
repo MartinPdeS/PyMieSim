@@ -149,7 +149,7 @@ class S1S2:
             Optional radial limits applied to both polar subplots.
         style
             Matplotlib style applied while creating the figure. If omitted, the
-            runtime-loaded ``MPSPlots.styles.scientific`` style is used.
+            active Matplotlib style is used.
 
         Returns
         -------
@@ -159,11 +159,7 @@ class S1S2:
         if len(titles) != 2:
             raise ValueError("titles must contain exactly two entries for the S1 and S2 subplots")
 
-        if style is None:
-            import MPSPlots
-            style = MPSPlots.styles.scientific
-
-        with plt.style.context(style):
+        with plt.style.context({} if style is None else style):
             figure, axes = plt.subplots(1, 2, figsize=figure_size, subplot_kw={"polar": True})
 
             axes[0].set(title=titles[0])

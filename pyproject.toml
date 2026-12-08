@@ -63,7 +63,6 @@ classifiers = [
 
 dependencies = [
     "TypedUnit>=0.6.0,<0.7",
-    "MPSPlots ==1.8.9",
     "PyOptik ==3.5.1",
     "numpy ==2.2.6; python_version < '3.14'",
     "numpy ==2.3.3; python_version >= '3.14'",
@@ -136,6 +135,7 @@ version-file = "PyMieSim/_version.py"
 version-method = "literal"
 conda-recipe = "conda.recipe/meta.yaml"
 zenodo = ".zenodo.json"
+citation = "CITATION.cff"
 
 [dependency-groups]
 readme = ["martinpdes-maintenance"]

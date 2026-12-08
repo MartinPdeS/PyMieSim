@@ -9,7 +9,7 @@ import matplotlib.pyplot as pyplot
 import numpy
 import matplotlib
 
-from MPSPlots.colormaps import blue_black_red
+from PyMieSim.colormaps import blue_black_red
 
 from PyMieSim.units import ureg
 from PyMieSim.mesh import FullMesh  # noqa: F401 - Necessary for loading the class, even if not directly used in this file

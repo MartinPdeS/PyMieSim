@@ -6,8 +6,7 @@ import numpy
 import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse
 from mpl_toolkits.axes_grid1 import make_axes_locatable
-from MPSPlots.colormaps import blue_black_red
-from MPSPlots.styles import scientific
+from PyMieSim.colormaps import blue_black_red
 
 from PyMieSim.units import Length
 
@@ -582,7 +581,7 @@ class NearFields:
         yscale: Optional[str] = None,
         xlim: Optional[Tuple[float, float]] = None,
         ylim: Optional[Tuple[float, float]] = None,
-        style=scientific,
+        style=None,
     ):
         """
         Plot near fields over a specified plane.
@@ -652,7 +651,7 @@ class NearFields:
         # The shared scientific style lists a number of editorial fonts that
         # are not installed on Linux CI runners.  Use Matplotlib's bundled
         # font explicitly so gallery generation is deterministic and quiet.
-        with plt.style.context(style), plt.rc_context(
+        with plt.style.context({} if style is None else style), plt.rc_context(
             {
                 "font.family": "DejaVu Sans",
                 "font.sans-serif": ["DejaVu Sans"],

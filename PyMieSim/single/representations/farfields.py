@@ -10,7 +10,7 @@ import numpy
 from matplotlib import cm
 from matplotlib import colors
 
-from MPSPlots.colormaps import blue_black_red
+from PyMieSim.colormaps import blue_black_red
 
 from PyMieSim.units import ureg, Length
 
@@ -128,7 +128,7 @@ class FarFields(AngularPlotMixin):
             Figure and axis background color.
         colormap : str or matplotlib.colors.Colormap, optional
             Colormap used for the selected field. If ``None``,
-            ``MPSPlots.colormaps.blue_black_red`` is used.
+            ``PyMieSim.colormaps.blue_black_red`` is used.
         opacity : float, optional
             Surface opacity.
         show_edges : bool, optional
@@ -266,7 +266,7 @@ class FarFields(AngularPlotMixin):
             Size of each panel in inches, given as ``(width, height)``.
         colormap : str or matplotlib.colors.Colormap, optional
             Colormap used for the plotted values. If ``None``,
-            ``MPSPlots.colormaps.blue_black_red`` is used.
+            ``PyMieSim.colormaps.blue_black_red`` is used.
         background_color : str, optional
             Figure background color.
         show_colorbar : bool, optional

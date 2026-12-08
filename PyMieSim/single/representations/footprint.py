@@ -2,7 +2,6 @@
 # -*- coding: utf-8 -*-
 
 import numpy
-import MPSPlots
 import matplotlib.pyplot as plt
 from TypedUnit import ureg
 
@@ -206,7 +205,7 @@ class Footprint:
             Matplotlib colormap name. Defaults to ``"gray"``.
 
         """
-        with plt.style.context(MPSPlots.styles.mps):
+        with plt.style.context({}):
             figure, ax = plt.subplots()
 
             ax.set(

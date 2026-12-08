@@ -105,7 +105,7 @@ def _draw_directional_detector(*, ax, setup, scatterer_index, detector_index, sh
     _SceneLabel(ax=ax, point=medium_anchor @ basis, text=f"{medium}  ·  {np.degrees(angle):.1f}°", offset=(-34, -2))
     samples = local_samples @ basis
     if isinstance(detector, CoherentMode):
-        from MPSPlots.colormaps import blue_black_red
+        from PyMieSim.colormaps import blue_black_red
 
         field = np.real(detector.scalar_field)[field_indices]
         limit = np.max(np.abs(field), initial=0.0) or 1.0

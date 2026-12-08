@@ -753,7 +753,7 @@ PYBIND11_MODULE(detector, module) {
             ) -> void {
                 ensure_matplotlib_3d_axis(ax);
 
-                py::object blue_black_red = py::module_::import("MPSPlots.colormaps").attr("blue_black_red");
+                py::object blue_black_red = py::module_::import("PyMieSim.colormaps").attr("blue_black_red");
 
                 std::vector<double> scalar_field_real_values;
                 scalar_field_real_values.resize(self.sampling, 0.0);
@@ -834,7 +834,7 @@ PYBIND11_MODULE(detector, module) {
                 Notes
                 -----
                 This method replaces the previous PyVista based ``add_to_scene``
-                method. It uses ``MPSPlots.colormaps.blue_black_red`` as the
+                method. It uses ``PyMieSim.colormaps.blue_black_red`` as the
                 diverging colormap for the real part of the coherent collecting
                 field.
             )pbdoc"
