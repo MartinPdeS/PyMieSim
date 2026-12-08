@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+PlaneWaveSet
+============
+
+.. currentmodule:: PyMieSim.experiment.source_set
+
+
+.. autoclass:: PlaneWaveSet
+   :member-order: bysource

@@ -1,5 +1,16 @@
-PyMieSim documentation
-======================
+.. title:: PyMieSim
+
+.. image:: _static/logo.png
+   :alt: PyMieSim — Light scattering simulations
+   :align: center
+   :width: 520px
+   :class: only-light
+
+.. image:: _static/logo-dark.png
+   :alt: PyMieSim — Light scattering simulations
+   :align: center
+   :width: 520px
+   :class: only-dark
 
 Calculate light scattering by spheres, core-shell spheres, and infinite
 cylinders. Build a single-particle model, sweep experimental parameters, or

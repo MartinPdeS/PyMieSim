@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 
 
-<html lang="en" data-content_root="./" data-theme="dark">
+<html lang="en" data-content_root="./" data-theme="auto">
 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Theory &#8212; PyMieSim 6.3.1 documentation</title>
+    <title>Theory &#8212; PyMieSim 6.3.2 documentation</title>
   
   
   
   <script data-cfasync="false">
-    document.documentElement.dataset.mode = localStorage.getItem("mode") || "dark";
-    document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
   </script>
   <!--
     this give us a css class that will be invisible only if js is disabled
@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
@@ -37,15 +37,16 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=ea10b876" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=36fd31ca"></script>
+    <script src="_static/documentation_options.js?v=164cab21"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -53,9 +54,9 @@
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'theory';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.2';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.1" />
+  <meta name="docsearch:version" content="6.3.2" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -76,10 +77,33 @@
     <script src="searchindex.js"></script>
   
   </head>
-  <body data-default-mode="dark">
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
   
   
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
 
   
   <div id="pst-scroll-pixel-helper"></div>
@@ -137,9 +161,11 @@
   
     
     
+      
     
-    <img src="_static/logo-dark.png" class="logo__image only-dark" alt="PyMieSim light-scattering logo"/>
-    <img src="_static/logo.png" class="logo__image only-light pst-js-only" alt="PyMieSim light-scattering logo"/>
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -566,7 +592,7 @@
 <tbody>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\lambda_0\)</span></p></td>
 <td><p>Vacuum wavelength, with length units</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PlaneWave(wavelength=...)</span></code> or <code class="docutils literal notranslate"><span class="pre">GaussianPlaneWave(wavelength=...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wavelength</span></code> on the incident source</p></td>
 </tr>
 <tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(d=2r\)</span></p></td>
 <td><p>Sphere diameter, with length units</p></td>
@@ -649,6 +675,100 @@ normalizes its unpolarized angular intensity by its solid-angle integral,
 so its curves have units of inverse steradians. Consult <a class="reference internal" href="measures.html"><span class="doc">Measure reference</span></a> for
 integrated observables and the relevant API docstring for field units.</p>
 </section>
+<section id="generalized-lorenzmie-theory-for-a-gaussian-beam">
+<span id="gaussian-glmt"></span><h2>Generalized Lorenz–Mie theory for a Gaussian beam<a class="headerlink" href="#generalized-lorenzmie-theory-for-a-gaussian-beam" title="Link to this heading">#</a></h2>
+<p>Generalized Lorenz–Mie theory (GLMT) expands the incident field in vector
+spherical waves about the particle center. The expansion specifies how
+strongly the beam drives each electric or magnetic multipole. For a
+homogeneous sphere, the response is diagonal in this basis. The ordinary
+Mie coefficients <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> still govern the particle response
+at each order <span class="math notranslate nohighlight">\(n\)</span>. See <a class="reference external" href="https://arxiv.org/abs/1003.2392">the vector spherical wave expansion by Moreira et al.</a>.</p>
+<p>In PyMieSim, <a class="reference internal" href="code/generated/PyMieSim.single.source.Gaussian.html#PyMieSim.single.source.Gaussian" title="PyMieSim.single.source.Gaussian"><code class="xref py py-class docutils literal notranslate"><span class="pre">Gaussian</span></code></a> models an unclipped
+beam propagating along <span class="math notranslate nohighlight">\(+z\)</span> in a lossless host. The sphere center
+defaults to the beam waist. Use <code class="docutils literal notranslate"><span class="pre">waist</span></code> for the Gaussian envelope radius <span class="math notranslate nohighlight">\(w_0\)</span>
+(the paraxial <span class="math notranslate nohighlight">\(1/e\)</span> field radius) and <code class="docutils literal notranslate"><span class="pre">optical_power</span></code> for the total
+forward power <span class="math notranslate nohighlight">\(P\)</span>. At tight focus the vector intensity profile can
+depart from a Gaussian. <a class="reference internal" href="code/generated/PyMieSim.single.source.GaussianPlaneWave.html#PyMieSim.single.source.GaussianPlaneWave" title="PyMieSim.single.source.GaussianPlaneWave"><code class="xref py py-class docutils literal notranslate"><span class="pre">GaussianPlaneWave</span></code></a>
+uses a Gaussian peak irradiance to set the amplitude of a single incident
+plane wave.</p>
+<section id="incident-angular-spectrum">
+<h3>Incident angular spectrum<a class="headerlink" href="#incident-angular-spectrum" title="Link to this heading">#</a></h3>
+<p>Let <span class="math notranslate nohighlight">\(\beta\)</span> be the angle between a constituent plane wave and
+<span class="math notranslate nohighlight">\(+z\)</span>. Its transverse wavenumber is <span class="math notranslate nohighlight">\(k_\perp=k_m\sin\beta\)</span>,
+where <span class="math notranslate nohighlight">\(k_m=2\pi n_m/\lambda_0\)</span>. The Gaussian spectrum per unit
+transverse-wavevector area is proportional to
+<span class="math notranslate nohighlight">\(\exp[-(w_0 k_\perp)^2/4]\)</span>. In the propagating forward hemisphere,
+<span class="math notranslate nohighlight">\(d^2k_\perp=k_m^2\cos\beta\,d\Omega\)</span>. With
+<span class="math notranslate nohighlight">\(\mu=\cos\beta\)</span>, the dimensionless spectral shape per unit solid
+angle is therefore</p>
+<div class="math notranslate nohighlight">
+\[A(\mu)=\mu\exp\!\left[-\frac{(k_m w_0)^2}{4}(1-\mu^2)\right],
+\qquad 0\leq\mu\leq1.\]</div>
+<p>The input Jones vector is normalized to unit norm and rotated along each
+direction’s meridian to keep its electric field transverse to its wavevector.
+The plane waves add coherently, with a common phase at the origin.</p>
+</section>
+<section id="beam-shape-coefficients-and-power">
+<h3>Beam-shape coefficients and power<a class="headerlink" href="#beam-shape-coefficients-and-power" title="Link to this heading">#</a></h3>
+<p>With the sphere at the waist, rotational symmetry of the spectrum and the transported transverse
+polarization leave only azimuthal orders <span class="math notranslate nohighlight">\(m=\pm1\)</span>. Averaging over the
+incident azimuth gives the same real weight for both Mie channels at each
+order. In the angular-function convention
+<span class="math notranslate nohighlight">\(\pi_n(\mu)=P_n'(\mu)\)</span> and
+<span class="math notranslate nohighlight">\(\tau_n(\mu)=\mu P_n'(\mu)-(1-\mu^2)P_n''(\mu)\)</span>, with
+<span class="math notranslate nohighlight">\(P_n\)</span> the Legendre polynomial, the projection factor and beam weight are</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}d^n_{1,1}(\beta) &amp;= \frac{\pi_n(\mu)+\tau_n(\mu)}{n(n+1)}, \\
+g_n &amp;= \frac{k_m w_0}{2}
+       \frac{\displaystyle\int_0^1 A(\mu)d^n_{1,1}(\arccos\mu)\,d\mu}
+            {\displaystyle\left[\int_0^1 A(\mu)^2\,d\mu\right]^{1/2}}.\end{split}\]</div>
+<p>The denominator follows from Parseval’s identity for axial power. For a
+unit Jones vector and electric field written as a solid-angle integral
+with scalar spectrum <span class="math notranslate nohighlight">\(C A(\mu)\)</span>, the integrated axial Poynting flux is</p>
+<div class="math notranslate nohighlight">
+\[P=\left(\frac{2\pi}{k_m}\right)^2\frac{n_m\epsilon_0 c}{2}
+  C^2\,2\pi\int_0^1 A(\mu)^2\,d\mu.\]</div>
+<p>Writing the scattered fields relative to the paraxial reference field
+<span class="math notranslate nohighlight">\(E_{\mathrm{ref}}=\sqrt{4P/(\pi w_0^2 n_m\epsilon_0 c)}\)</span> gives the
+prefactor <span class="math notranslate nohighlight">\(k_m w_0/2\)</span> in <span class="math notranslate nohighlight">\(g_n\)</span>. The source’s public
+<code class="docutils literal notranslate"><span class="pre">amplitude</span></code> reports this reference with <span class="math notranslate nohighlight">\(n_m=1\)</span>. At tight focus,
+the actual on-axis field follows from the full angular spectrum.</p>
+</section>
+<section id="far-fields-and-detector-power">
+<h3>Far fields and detector power<a class="headerlink" href="#far-fields-and-detector-power" title="Link to this heading">#</a></h3>
+<p>For a sphere at the waist, the Gaussian calculation replaces
+<span class="math notranslate nohighlight">\(a_n,b_n\)</span> by <span class="math notranslate nohighlight">\(g_n a_n,g_n b_n\)</span>. Evaluate the angular functions at
+<span class="math notranslate nohighlight">\(\cos\alpha\)</span>, where <span class="math notranslate nohighlight">\(\alpha\)</span> is the observation angle from
+<span class="math notranslate nohighlight">\(+z\)</span>. Apply the Jones projections and the common radial factor
+<span class="math notranslate nohighlight">\(E_{\mathrm{ref}}e^{ik_m r}/(ik_m r)\)</span> to obtain the complex transverse
+fields in volts per meter. Detectors use these fields for coupling in watts.
+The implementation evaluates the beam projection by Gauss–Legendre
+quadrature and reuses the weights for the same source and host up to the
+cached multipole order.</p>
+<p>For a fixed multipole order, <span class="math notranslate nohighlight">\(g_n\to1\)</span> as <span class="math notranslate nohighlight">\(k_m w_0\to\infty\)</span>.
+At equal reference field this gives the plane-wave angular pattern. At
+fixed optical power the reference field also falls as <span class="math notranslate nohighlight">\(1/w_0\)</span>.</p>
+<p>For a sphere at <code class="docutils literal notranslate"><span class="pre">particle_position</span></code>, a three-component length quantity
+<span class="math notranslate nohighlight">\(\mathbf r_0=(x,y,z)\)</span>, the solver coherently integrates the sphere’s
+rotated plane-wave responses over the incident angular spectrum. For an
+incident direction <span class="math notranslate nohighlight">\(\hat{\mathbf k}\)</span> and an observation direction
+<span class="math notranslate nohighlight">\(\hat{\mathbf s}\)</span>, each contribution acquires the phase</p>
+<div class="math notranslate nohighlight">
+\[\exp\!\left[i k_m(\hat{\mathbf k}-\hat{\mathbf s})\cdot\mathbf r_0\right].\]</div>
+<p>The incident part evaluates the beam at the displaced sphere, and the outgoing
+part refers the scattered field to the fixed waist-centered observation frame.
+The outgoing phase affects coherent mode overlaps. The radial distance is
+measured from the waist and must be in the far field of the displaced sphere.
+Displaced calculations perform quadrature for each observation direction and
+cost more than centered calculations, especially for dense angular grids.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">Simulation.get_farfields()</span></code>, <code class="docutils literal notranslate"><span class="pre">Simulation.spf()</span></code>, or a detector with
+<code class="docutils literal notranslate"><span class="pre">simulation.run(Measure.COUPLING)</span></code>. The Gaussian model covers
+far fields and their derived observables. The plane-wave <code class="docutils literal notranslate"><span class="pre">get_s1s2()</span></code>
+interface, plane-wave efficiencies, and near fields are outside this model’s
+supported API. See the <a class="reference internal" href="gallery/single/focused_gaussian_coupling.html#sphx-glr-gallery-single-focused-gaussian-coupling-py"><span class="std std-ref">side-detector example</span></a> and the
+<a class="reference internal" href="gallery/interpretation/focused_gaussian_phase_function.html#sphx-glr-gallery-interpretation-focused-gaussian-phase-function-py"><span class="std std-ref">normalized phase-function comparison</span></a>.</p>
+</section>
+</section>
 <section id="key-relations-governing-pymiesim">
 <h2>Key Relations Governing PyMieSim<a class="headerlink" href="#key-relations-governing-pymiesim" title="Link to this heading">#</a></h2>
 <p>The following are some of the core relations used in PyMieSim to compute the scattered fields and related parameters.</p>
@@ -656,7 +776,7 @@ integrated observables and the relevant API docstring for field units.</p>
 \[\begin{split}S_1 &amp;= \sum\limits_{n=1}^{n_{\text{max}}} \frac{2n+1}{n(n+1)} \left( a_n \pi_n + b_n \tau_n \right) \\[1.1em]
 S_2 &amp;= \sum\limits_{n=1}^{n_{\text{max}}} \frac{2n+1}{n(n+1)} \left( a_n \tau_n + b_n \pi_n \right) \\[1.1em]
 \text{Fields} &amp;= E_{\theta}(\phi, \theta) \hat{\theta} + E_{\phi}(\phi, \theta) \hat{\phi} \\[1.1em]
-\text{SPF} &amp;= \sqrt{|E_{\parallel}(\phi, \theta)|^2 + |E_{\perp}(\phi, \theta)|^2}\end{split}\]</div>
+\text{SPF} &amp;= |E_{\parallel}(\phi, \theta)|^2 + |E_{\perp}(\phi, \theta)|^2\end{split}\]</div>
 <p><strong>Stokes Parameters:</strong></p>
 <p>These parameters describe the polarization state of the scattered light:</p>
 <div class="math notranslate nohighlight">
@@ -702,8 +822,6 @@ forward direction. It is negative for backward-biased scattering.</p>
 <section id="an-and-bn-coefficients">
 <h2>An and Bn Coefficients<a class="headerlink" href="#an-and-bn-coefficients" title="Link to this heading">#</a></h2>
 <p>The Lorenz-Mie theory also defines the coefficients <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span>, which characterize the scattered fields. These coefficients vary depending on the scatterer’s geometry.</p>
-<section id="sphere">
-<h3>Sphere<a class="headerlink" href="#sphere" title="Link to this heading">#</a></h3>
 <p>For a spherical scatterer, the <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> coefficients are given by:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}a_n &amp;= \frac{\mu_{\text{sp}} \Psi_n(x) \Psi_n'(Mx) - \mu M \Psi_n'(x) \Psi_n(Mx)}{\mu_{\text{sp}} \xi_n(x) \Psi_n'(Mx) - \mu M \xi_n'(x) \Psi_n(Mx)} \\[1.1em]
@@ -716,9 +834,6 @@ b_n &amp;= \frac{\mu M \Psi_n(x) \Psi_n'(Mx) - \mu_{\text{sp}} \Psi_n'(x) \Psi_n
 <li><p><span class="math notranslate nohighlight">\(\lambda\)</span> is the wavelength in the surrounding medium.</p></li>
 </ul>
 <p><strong>Note</strong>: PyMieSim assumes <span class="math notranslate nohighlight">\(\mu_{\text{sp}} = \mu\)</span> for now, but this may change in future updates.</p>
-</section>
-<section id="cylinder">
-<h3>Cylinder<a class="headerlink" href="#cylinder" title="Link to this heading">#</a></h3>
 <p>For a normally illuminated infinite cylinder of diameter <span class="math notranslate nohighlight">\(d\)</span>, let
 <span class="math notranslate nohighlight">\(x=\pi d n_m/\lambda_0\)</span> and <span class="math notranslate nohighlight">\(m=n_p/n_m\)</span>, where <span class="math notranslate nohighlight">\(n_m\)</span>
 is the host refractive index, <span class="math notranslate nohighlight">\(n_p\)</span> is the cylinder refractive index,
@@ -731,9 +846,6 @@ perpendicular and parallel to the cylinder axis are</p>
 b_n &amp;= \frac{J_n(mx) J_n'(x) - m J_n'(mx) J_n(x)}{J_n(mx) H_n'(x) - m J_n'(mx) H_n(x)}\end{split}\]</div>
 <p>Here <span class="math notranslate nohighlight">\(J_n\)</span> and <span class="math notranslate nohighlight">\(H_n\)</span> are the cylindrical Bessel and first-kind
 Hankel functions, respectively, and primes denote argument derivatives.</p>
-</section>
-<section id="core-shell-sphere">
-<h3>Core/Shell Sphere<a class="headerlink" href="#core-shell-sphere" title="Link to this heading">#</a></h3>
 <p>For core/shell spheres, the coefficients <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> are given by more complex expressions:</p>
 <div class="math notranslate nohighlight">
 \[a_n = \frac{\psi_n [\psi_n'(m_2 y) - A_n \chi_n'(m_2 y)] - m_2 \psi_n'(y) [\psi_n(m_2 y) - A_n \chi_n(m_2 y)]}{\xi_n(y) [\psi_n'(m_2 y) - A_n \chi_n'(m_2 y)] - m_2 \xi_n'(y) [\psi_n(m_2 y) - A_n \chi_n(m_2 y)]}\]</div>
@@ -744,7 +856,6 @@ Hankel functions, respectively, and primes denote argument derivatives.</p>
 is <span class="math notranslate nohighlight">\(d_1(E_{0x}, E_{0y}, 0)\)</span>, where <span class="math notranslate nohighlight">\(d_1\)</span> is the internal electric
 dipole coefficient for the region containing the center. For a core-shell
 sphere, this coefficient includes the effect of the shell.</p>
-</section>
 </section>
 <section id="generalized-lorenz-mie-theory-glmt">
 <h2>Generalized Lorenz-Mie Theory (GLMT)<a class="headerlink" href="#generalized-lorenz-mie-theory-glmt" title="Link to this heading">#</a></h2>
@@ -797,14 +908,15 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-theory-to-constructor-arguments">From theory to constructor arguments</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#angles-and-coordinates">Angles and coordinates</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#normalization-and-physical-meaning">Normalization and physical meaning</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-relations-governing-pymiesim">Key Relations Governing PyMieSim</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scattering-properties">Scattering Properties</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-and-bn-coefficients">An and Bn Coefficients</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sphere">Sphere</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylinder">Cylinder</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#core-shell-sphere">Core/Shell Sphere</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-lorenzmie-theory-for-a-gaussian-beam">Generalized Lorenz–Mie theory for a Gaussian beam</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#incident-angular-spectrum">Incident angular spectrum</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#beam-shape-coefficients-and-power">Beam-shape coefficients and power</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#far-fields-and-detector-power">Far fields and detector power</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-relations-governing-pymiesim">Key Relations Governing PyMieSim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scattering-properties">Scattering Properties</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-and-bn-coefficients">An and Bn Coefficients</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-lorenz-mie-theory-glmt">Generalized Lorenz-Mie Theory (GLMT)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupling-mechanisms">Coupling Mechanisms</a></li>
 </ul>
@@ -823,8 +935,8 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">

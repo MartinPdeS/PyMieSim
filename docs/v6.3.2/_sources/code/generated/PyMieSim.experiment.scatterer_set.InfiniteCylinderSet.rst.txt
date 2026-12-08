@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+InfiniteCylinderSet
+===================
+
+.. currentmodule:: PyMieSim.experiment.scatterer_set
+
+
+.. autoclass:: InfiniteCylinderSet
+   :member-order: bysource

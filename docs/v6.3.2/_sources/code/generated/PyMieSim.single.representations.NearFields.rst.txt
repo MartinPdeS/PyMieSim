@@ -1,0 +1,13 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+NearFields
+==========
+
+.. currentmodule:: PyMieSim.single.representations
+
+
+.. autoclass:: NearFields
+   :member-order: bysource
+   :inherited-members:
