@@ -1,7 +1,8 @@
 # Documentation logo
 
 The documentation logo pairs the blue scattering lobes with the PyMieSim
-wordmark. Both header variants have transparent backgrounds. The dark variant
+wordmark and the underlined subtitle “Light scattering simulations”. The header
+and documentation home page use the same light and dark variants. Both variants have transparent backgrounds. The dark variant
 uses lighter lettering for contrast.
 
 Assets live in `docs/source/_static/`:
