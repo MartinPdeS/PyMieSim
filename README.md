@@ -6,7 +6,8 @@
 |---------------------------------------------- | -------: | -------: | -------: | -------: | ---------: | --------: |
 | PyMieSim/\_native.py                          |       19 |        4 |        2 |        1 |     76.19% |37-38, 58-59 |
 | PyMieSim/experiment/distributions.py          |       67 |        1 |       26 |        1 |     97.85% |        36 |
-| PyMieSim/experiment/setup.py                  |      114 |        3 |       38 |        3 |     96.05% |197, 204, 299 |
+| PyMieSim/experiment/positions.py              |       50 |        4 |       16 |        4 |     87.88% |12, 74, 100, 102 |
+| PyMieSim/experiment/setup.py                  |      122 |        3 |       44 |        3 |     96.39% |200, 207, 310 |
 | PyMieSim/experiment/utils.py                  |       32 |       32 |       14 |        0 |      0.00% |     1-134 |
 | PyMieSim/materials.py                         |       30 |        0 |       14 |        1 |     97.73% |   45-\>48 |
 | PyMieSim/measures.py                          |       80 |        1 |       18 |        0 |     98.98% |        38 |
@@ -19,7 +20,7 @@
 | PyMieSim/single/representations/spf.py        |       59 |        2 |        8 |        2 |     94.03% |  217, 221 |
 | PyMieSim/single/representations/stokes.py     |       53 |        1 |        4 |        2 |     94.74% |260-\>exit, 292 |
 | PyMieSim/single/system\_plot.py               |      111 |        0 |       20 |        2 |     98.47% |144-\>146, 176-\>181 |
-| **TOTAL**                                     | **1324** |  **195** |  **332** |   **49** | **81.88%** |           |
+| **TOTAL**                                     | **1383** |  **199** |  **354** |   **53** | **82.27%** |           |
 
 6 files skipped due to complete coverage.
 
