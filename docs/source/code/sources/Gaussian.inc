@@ -12,3 +12,6 @@ Unclipped Gaussian beam for single-particle GLMT far fields and detector couplin
    See :ref:`the detector example <sphx_glr_gallery_single_focused_gaussian_coupling.py>`
    for a calculation with physical units and :ref:`gaussian-glmt` for the beam
    expansion and power normalization.
+
+   See the 3D scattering pattern for a sphere displaced across the beam in
+   :ref:`sphx_glr_gallery_interpretation_displaced_gaussian_phase_function.py`.

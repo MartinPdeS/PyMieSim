@@ -230,9 +230,17 @@ PYBIND11_MODULE(source, module) {
                 const double arrow_length_ratio,
                 const double linewidth,
                 const double alpha,
-                const bool show_axes
+                const bool show_axes,
+                const bool show_geometry
             ) -> void {
                 ensure_matplotlib_3d_axis(ax);
+
+                if (show_geometry) {
+                    py::module_::import("PyMieSim.single.source_plot").attr("add_source_geometry")(
+                        py::arg("ax") = ax, py::arg("focused") = (dynamic_cast<const Gaussian *>(&self) != nullptr),
+                        py::arg("origin_z") = origin_z, py::arg("length") = propagation_length
+                    );
+                }
 
                 add_source_vectors_to_ax(self, ax, propagation_color, electric_field_color, origin_z, propagation_length, electric_field_length, arrow_length_ratio, linewidth, alpha);
 
@@ -251,6 +259,7 @@ PYBIND11_MODULE(source, module) {
             py::arg("linewidth") = 4.0,
             py::arg("alpha") = 1.0,
             py::arg("show_axes") = false,
+            py::arg("show_geometry") = false,
             R"pbdoc(
                 Add the source vectors to a Matplotlib 3D axis.
 
@@ -282,6 +291,8 @@ PYBIND11_MODULE(source, module) {
                     If ``True``, display Cartesian axis labels, ticks, and panes.
                     If ``False``, hide the Matplotlib 3D axis frame after setting
                     the plotting limits.
+                show_geometry : bool, optional
+                    Draw a schematic of the illumination around the propagation arrow.
 
                 Notes
                 -----
