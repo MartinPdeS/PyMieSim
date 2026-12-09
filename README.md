@@ -16,12 +16,12 @@
 | PyMieSim/single/representations/farfields.py  |      152 |       77 |       28 |        6 |     46.11% |213-224, 288-320, 344-356, 390-402, 473-\>exit, 501-520, 545-562, 586-605, 634-673, 690-716, 796, 805, 809, 812-813, 834-840, 857-861 |
 | PyMieSim/single/representations/nearfields.py |      253 |       62 |       88 |       18 |     68.91% |25-26, 47, 119-141, 217, 257-\>264, 259-\>261, 261-\>264, 280, 339-344, 375, 407, 424, 437, 439, 443, 453, 505-\>475, 509, 552, 633-703 |
 | PyMieSim/single/representations/s1s2.py       |       36 |        4 |       14 |        5 |     78.00% |109-110, 112-\>115, 116, 118-\>121, 160 |
-| PyMieSim/single/representations/spf.py        |       47 |        2 |        4 |        2 |     92.16% |  187, 191 |
+| PyMieSim/single/representations/spf.py        |       59 |        2 |        8 |        2 |     94.03% |  217, 221 |
 | PyMieSim/single/representations/stokes.py     |       53 |        1 |        4 |        2 |     94.74% |260-\>exit, 292 |
 | PyMieSim/single/system\_plot.py               |      111 |        0 |       20 |        2 |     98.47% |144-\>146, 176-\>181 |
-| **TOTAL**                                     | **1265** |  **195** |  **320** |   **49** | **81.07%** |           |
+| **TOTAL**                                     | **1324** |  **195** |  **332** |   **49** | **81.88%** |           |
 
-4 files skipped due to complete coverage.
+6 files skipped due to complete coverage.
 
 
 ## Setup coverage badge
