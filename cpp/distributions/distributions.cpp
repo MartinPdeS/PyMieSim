@@ -6,6 +6,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
+#include <numeric>
 #include <stdexcept>
 #include <vector>
 
@@ -14,62 +16,76 @@ namespace py = pybind11;
 std::pair<std::vector<double>, std::vector<double>> hermite(size_t order) {
     if (order == 0)
         throw std::invalid_argument("quadrature order must be positive");
-    std::vector<double> nodes(order), weights(order);
-    const double pi = std::acos(-1.0);
-    const double sqrt_pi = std::sqrt(pi);
-    std::vector<std::pair<double, double>> roots;
-    roots.reserve(order);
-    std::vector<double> positive_roots;
-    double x = 0.0;
-    for (size_t i = 0; i < (order + 1) / 2; ++i) {
-        if (i == 0)
-            x = std::sqrt(2.0 * order + 1.0) - 1.85575 * std::pow(2.0 * order + 1.0, -1.0 / 6.0);
-        if (i == 1)
-            x -= 1.14 * std::pow(static_cast<double>(order), 0.426) / x;
-        else if (i == 2)
-            x = 1.86 * x - 0.86 * positive_roots[0];
-        else if (i == 3)
-            x = 1.91 * x - 0.91 * positive_roots[1];
-        else if (i > 3)
-            x = 2.0 * x - positive_roots[i - 2];
-        for (size_t iteration = 0; iteration < 100; ++iteration) {
-            double h0 = 1.0, h1 = 2.0 * x;
-            for (size_t degree = 2; degree <= order; ++degree) {
-                double h2 = 2.0 * x * h1 - 2.0 * (degree - 1.0) * h0;
-                h0 = h1;
-                h1 = h2;
-            }
-            double derivative = 2.0 * order * h0;
-            double next = x - h1 / derivative;
-            if (std::abs(next - x) < 1e-14) {
-                x = next;
+    // Golub-Welsch: the Hermite Jacobi matrix has zero diagonal and
+    // off-diagonal entries sqrt(k/2). Its eigenvalues are the nodes.
+    std::vector<double> diagonal(order, 0.0), off_diagonal(order, 0.0);
+    std::vector<double> first_row(order, 0.0);
+    first_row.front() = 1.0;
+
+    for (size_t k = 1; k < order; ++k)
+        off_diagonal[k - 1] = std::sqrt(0.5 * k);
+
+    // Implicit shifted QL, accumulating only the first eigenvector row.
+    // Its squared entries give the quadrature weights up to sqrt(pi).
+    const double epsilon = std::numeric_limits<double>::epsilon();
+
+    for (size_t left = 0; left < order; ++left) {
+        for (size_t iteration = 0;; ++iteration) {
+            size_t right = left;
+
+            while (right + 1 < order && std::abs(off_diagonal[right]) > epsilon * (std::abs(diagonal[right]) + std::abs(diagonal[right + 1])))
+                ++right;
+
+            if (right == left)
                 break;
+
+            if (iteration == 64)
+                throw std::runtime_error("Gauss-Hermite eigensolver failed to converge");
+
+            double shift = (diagonal[left + 1] - diagonal[left]) / (2 * off_diagonal[left]);
+            shift = diagonal[right] - diagonal[left] + off_diagonal[left] / (shift + std::copysign(std::hypot(shift, 1.0), shift));
+            double sine = 1.0, cosine = 1.0, correction = 0.0;
+
+            for (size_t upper = right; upper > left; --upper) {
+                const size_t lower = upper - 1;
+                const double rotated = sine * off_diagonal[lower];
+                const double projected = cosine * off_diagonal[lower];
+                const double radius = std::hypot(shift, rotated);
+                off_diagonal[upper] = radius;
+                sine = radius == 0.0 ? 0.0 : rotated / radius;
+                cosine = radius == 0.0 ? 1.0 : shift / radius;
+                const double pivot = diagonal[upper] - correction;
+                const double delta = (diagonal[lower] - pivot) * sine + 2 * cosine * projected;
+                correction = sine * delta;
+                diagonal[upper] = pivot + correction;
+                shift = cosine * delta - projected;
+                const double component = first_row[upper];
+                first_row[upper] = sine * first_row[lower] + cosine * component;
+                first_row[lower] = cosine * first_row[lower] - sine * component;
             }
-            x = next;
-        }
-        double h0 = 1.0, h1 = 2.0 * x;
-        for (size_t degree = 2; degree <= order; ++degree) {
-            double h2 = 2.0 * x * h1 - 2.0 * (degree - 1.0) * h0;
-            h0 = h1;
-            h1 = h2;
-        }
-        // Store the positive root temporarily in the second slot for the
-        // next initial estimate; weights are reconstructed below.
-        roots.emplace_back(x, h0);
-        positive_roots.push_back(x);
-    }
-    for (size_t i = 0; i < roots.size(); ++i) {
-        const double root = roots[i].first;
-        const double h_previous = roots[i].second;
-        const double weight = std::pow(2.0, order - 1) * std::tgamma(order + 1) * sqrt_pi / (static_cast<double>(order) * order * h_previous * h_previous);
-        nodes[i] = -root;
-        weights[i] = weight;
-        if (order - 1 - i != i) {
-            nodes[order - 1 - i] = root;
-            weights[order - 1 - i] = weight;
+
+            diagonal[left] -= correction;
+            off_diagonal[left] = shift;
+            off_diagonal[right] = 0.0;
         }
     }
-    return {nodes, weights};
+
+    std::vector<size_t> indices(order);
+    std::iota(indices.begin(), indices.end(), size_t{0});
+    std::sort(indices.begin(), indices.end(), [&](size_t a, size_t b) { return diagonal[a] < diagonal[b]; });
+    const double mass = std::sqrt(std::acos(-1.0));
+    std::vector<double> nodes(order), weights(order);
+
+    for (size_t k = 0; k < order; ++k) {
+        const size_t index = indices[k];
+        nodes[k] = diagonal[index];
+        weights[k] = mass * first_row[index] * first_row[index];
+    }
+
+    if (order % 2 == 1)
+        nodes[order / 2] = 0.0;
+
+    return {std::move(nodes), std::move(weights)};
 }
 
 void require_positive_finite(double value, const char *name) {

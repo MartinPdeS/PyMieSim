@@ -16,7 +16,7 @@ def test_compiled_legendre_matches_numpy(order):
     np.testing.assert_allclose(weights, expected_weights, rtol=1e-13, atol=1e-15)
 
 
-@pytest.mark.parametrize("order", [1, 2, 4, 8, 16, 32])
+@pytest.mark.parametrize("order", [1, 2, 4, 8, 16, 32, 160, 257])
 def test_compiled_hermite_matches_numpy(order):
     nodes, weights = distributions.hermite(order=order)
     expected_nodes, expected_weights = np.polynomial.hermite.hermgauss(order)

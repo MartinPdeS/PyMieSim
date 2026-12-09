@@ -86,6 +86,22 @@ def test_medium_extinction_cannot_be_silently_discarded(validate):
         from_pyoptik(source, medium=True, validate=validate)
 
 
+@pytest.mark.parametrize(("table_type", "index"), [(TabulatedMedium, 1.5), (TabulatedMaterial, 1.5 + 0.1j)])
+@pytest.mark.parametrize("allow_extrapolation", [False, True])
+def test_single_point_table_range_policy(table_type, index, allow_extrapolation):
+    table = table_type(
+        name="single measurement", wavelengths=[500] * ureg.nanometer,
+        refractive_indices=[index], allow_extrapolation=allow_extrapolation,
+    )
+    assert table.get_refractive_index(wavelength=500 * ureg.nanometer) == pytest.approx(index)
+    for wavelength in [450, 650] * ureg.nanometer:
+        if allow_extrapolation:
+            assert table.get_refractive_index(wavelength=wavelength) == pytest.approx(index)
+        else:
+            with pytest.raises(IndexError, match="range"):
+                table.get_refractive_index(wavelength=wavelength)
+
+
 @pytest.mark.parametrize("formula", [False, True])
 def test_range_policy_is_applied_to_native_model(formula):
     source = (PyOptik.SellmeierMaterial.from_coefficients(

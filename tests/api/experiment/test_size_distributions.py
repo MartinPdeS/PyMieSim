@@ -53,10 +53,11 @@ def test_length_units_are_required():
 
 
 @pytest.mark.parametrize('order', [1, 2, 3, 6])
-def test_lognormal_quadrature_matches_analytic_moments(order):
+@pytest.mark.parametrize("sampling", [32, 160, 257])
+def test_lognormal_quadrature_matches_analytic_moments(order, sampling):
     median = 100 * ureg.nanometer
     geometric_std = 1.4
-    distribution = ParticleSizeDistribution.lognormal(median, geometric_std, sampling=32)
+    distribution = ParticleSizeDistribution.lognormal(median, geometric_std, sampling=sampling)
     actual = np.sum(distribution.number_fractions * distribution.diameters.to('nanometer').magnitude ** order)
     expected = 100 ** order * np.exp(0.5 * order ** 2 * np.log(geometric_std) ** 2)
     assert actual == pytest.approx(expected, rel=1e-12)

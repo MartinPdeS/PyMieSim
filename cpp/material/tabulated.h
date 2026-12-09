@@ -42,7 +42,7 @@ protected:
 
         const std::size_t number_of_points = wavelengths.size();
 
-        if (number_of_points == 1) {
+        if (number_of_points == 1 && allow_extrapolation) {
             return refractive_indices.front();
         }
 
