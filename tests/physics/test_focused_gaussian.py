@@ -80,10 +80,10 @@ def test_displaced_fields_match_angular_spectrum(position_nm):
     waist = 160 * ureg.nanometer
     power = 2 * ureg.milliwatt
     distance = 51 * ureg.micrometer
-    sphere = Sphere(diameter=830 * ureg.nanometer, material=1.62, medium=1.33)
+    geometry = dict(diameter=830 * ureg.nanometer, material=1.62, medium=1.33)
+    sphere = Sphere(**geometry, position=position_nm * ureg.nanometer)
     source = Gaussian(
         wavelength=wavelength, waist=waist, optical_power=power, polarization=LeftCircular(),
-        particle_position=position_nm * ureg.nanometer,
     )
     simulation = Simulation(source=source, scatterer=sphere)
     elevations, azimuths = [0.26, -0.51, np.pi / 2], [0.67, -1.0, 2.0]
@@ -92,7 +92,7 @@ def test_displaced_fields_match_angular_spectrum(position_nm):
     )
     expected = [
         plane_wave_integral(
-            sphere=sphere, wavelength=wavelength, waist=waist, power=power, medium_index=1.33,
+            sphere=Sphere(**geometry), wavelength=wavelength, waist=waist, power=power, medium_index=1.33,
             elevation=elevation, azimuth=azimuth, distance=distance, position_nm=position_nm,
             polar_samples=96, azimuth_samples=160,
         )
@@ -105,11 +105,11 @@ def test_displaced_detector_power_matches_farfield_flux():
     """Check that the detector integrates the displaced field on its angular mesh."""
     source = Gaussian(
         wavelength=620 * ureg.nanometer, waist=310 * ureg.nanometer, optical_power=2 * ureg.milliwatt,
-        polarization=LeftCircular(), particle_position=[140, -250, 300] * ureg.nanometer,
+        polarization=LeftCircular(),
     )
     simulation = Simulation(
         source=source,
-        scatterer=Sphere(diameter=830 * ureg.nanometer, material=1.62, medium=1.33),
+        scatterer=Sphere(diameter=830 * ureg.nanometer, material=1.62, medium=1.33, position=[140, -250, 300] * ureg.nanometer),
         detector=IntegratingSphere(sampling=7200),
     )
     distance = 1 * ureg.meter
@@ -146,11 +146,11 @@ def test_lateral_displacement_changes_coherent_mode_overlap():
         for offset in (0, 5):
             source = Gaussian(
                 wavelength=620 * ureg.nanometer, waist=80 * ureg.micrometer, optical_power=2 * ureg.milliwatt,
-                polarization=LeftCircular(), particle_position=[offset, 0, 0] * ureg.micrometer,
+                polarization=LeftCircular(),
             )
             simulation = Simulation(
                 source=source,
-                scatterer=Sphere(diameter=830 * ureg.nanometer, material=1.62, medium=1.33),
+                scatterer=Sphere(diameter=830 * ureg.nanometer, material=1.62, medium=1.33, position=[offset, 0, 0] * ureg.micrometer),
                 detector=CoherentMode(**detector_parameters, mean_coupling=mean_coupling),
             )
             collected.append(simulation.run("coupling").quantity.m_as("watt"))

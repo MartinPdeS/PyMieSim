@@ -10,7 +10,8 @@ public:
     inline static const std::vector<std::string> attributes = {
         "diameter",
         "material",
-        "medium"
+        "medium",
+        "position"
     };
     inline static const std::vector<std::string> available_measure_list = {
         "Qsca",
@@ -39,6 +40,7 @@ public:
 
 
     std::vector<double> diameter;
+    std::vector<std::array<double, 3>> positions;
     MaterialSet material;
     MediumSet medium;
 
@@ -48,9 +50,10 @@ public:
         const std::vector<double>& diameter,
         const MaterialSet& material,
         const MediumSet& medium,
-        const bool is_sequential
+        const bool is_sequential,
+        std::vector<std::array<double, 3>> positions = {}
     )
-        : ScattererSet(is_sequential), diameter(diameter), material(material), medium(medium)
+        : ScattererSet(is_sequential), diameter(diameter), positions(std::move(positions)), material(material), medium(medium)
     {
         this->update_shape();
     }

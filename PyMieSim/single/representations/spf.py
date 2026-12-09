@@ -175,7 +175,7 @@ class SPF(AngularPlotMixin):
         )
 
         if show_source_geometry:
-            center = scatterer_center(source=self.setup.source, origin_z=origin_z, length=length)
+            center = scatterer_center(scatterer=self.setup.scatterer, source=self.setup.source, origin_z=origin_z, length=length)
             ax.plot(*center, marker="o", markersize=8, markerfacecolor="darkorange",
                     markeredgecolor="black", linestyle="none", label="Scatterer center", zorder=20)
             lower = numpy.minimum([-1.15, -1.15, -2.4], center - 0.12)

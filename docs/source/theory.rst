@@ -195,7 +195,7 @@ For a fixed multipole order, :math:`g_n\to1` as :math:`k_m w_0\to\infty`.
 At equal reference field this gives the plane-wave angular pattern. At
 fixed optical power the reference field also falls as :math:`1/w_0`.
 
-For a sphere at ``particle_position``, a three-component length quantity
+For a sphere at ``Sphere.position``, a three-component length quantity
 :math:`\mathbf r_0=(x,y,z)`, the solver coherently integrates the sphere's
 rotated plane-wave responses over the incident angular spectrum. For an
 incident direction :math:`\hat{\mathbf k}` and an observation direction

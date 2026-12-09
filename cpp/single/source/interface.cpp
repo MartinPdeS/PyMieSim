@@ -365,9 +365,6 @@ PYBIND11_MODULE(source, module) {
                 Gaussian envelope radius in the focal plane (paraxial 1/e field radius).
             optical_power : pint.Quantity
                 Total forward power through a transverse plane in the host medium.
-            particle_position : pint.Quantity, optional
-                Three Cartesian coordinates of the sphere center relative to the waist.
-                Defaults to the origin. Positive z is the propagation direction.
 
             Notes
             -----
@@ -377,33 +374,18 @@ PYBIND11_MODULE(source, module) {
             the paraxial vacuum reference field in volts per meter.
         )pbdoc")
         .def(
-            py::init([](py::object wavelength, py::object polarization, py::object waist, py::object optical_power, const py::object &particle_position) {
+            py::init([](py::object wavelength, py::object polarization, py::object waist, py::object optical_power) {
                 auto magnitude = [](py::object value, const char *unit, const char *name) { return validated_quantity(value, unit, name, true).attr("to")(unit).attr("magnitude").cast<double>(); };
-                std::array<double, 3> position{};
-                if (!particle_position.is_none()) {
-                    const py::array coordinates = py::array::ensure(validated_quantity(particle_position, "meter", "particle_position").attr("to")("meter").attr("magnitude"));
-                    if (!coordinates || coordinates.ndim() != 1 || coordinates.shape(0) != 3)
-                        throw py::value_error("particle_position must have shape (3,).");
-                    if (coordinates.dtype().kind() == 'c')
-                        throw py::value_error("particle_position coordinates must be real.");
-                    position = coordinates.cast<std::array<double, 3>>();
-                }
-                return std::make_shared<Gaussian>(magnitude(wavelength, "meter", "wavelength"), Casting::Polarization::cast_py_to_polarization_state(polarization), magnitude(waist, "meter", "waist"), magnitude(optical_power, "watt", "optical_power"), position);
+                return std::make_shared<Gaussian>(magnitude(wavelength, "meter", "wavelength"), Casting::Polarization::cast_py_to_polarization_state(polarization), magnitude(waist, "meter", "waist"), magnitude(optical_power, "watt", "optical_power"));
             }),
             py::kw_only(),
             py::arg("wavelength"),
             py::arg("polarization"),
             py::arg("waist"),
-            py::arg("optical_power"),
-            py::arg("particle_position") = py::none()
+            py::arg("optical_power")
         )
         .def_property_readonly("waist", [ureg](const Gaussian &beam) { return py::float_(beam.waist) * ureg.attr("meter"); })
         .def_property_readonly("optical_power", [ureg](const Gaussian &beam) { return py::float_(beam.optical_power) * ureg.attr("watt"); })
-        .def_property_readonly(
-            "particle_position",
-            [ureg](const Gaussian &beam) { return ureg.attr("Quantity")(py::cast(beam.particle_position), "meter"); },
-            "Cartesian coordinates of the sphere center relative to the waist, as a length quantity of shape (3,)."
-        )
         .def("__repr__", [format_base_source_repr](const Gaussian &self) { return format_base_source_repr("Gaussian", self); });
     module.attr("FocusedGaussian") = module.attr("Gaussian");
 

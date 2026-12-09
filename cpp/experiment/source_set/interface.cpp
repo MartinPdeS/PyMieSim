@@ -180,7 +180,31 @@ PYBIND11_MODULE(source_set, module) {
             )pdoc"
         );
 
-    module.attr("GaussianSet") = module.attr("GaussianPlaneWaveSet");
+    py::class_<FocusedGaussianSourceSet, BaseSourceSet, std::shared_ptr<FocusedGaussianSourceSet>>(module, "GaussianSet", "Waist-defined Gaussian beams for homogeneous-sphere far fields and detector coupling.")
+        .def(py::init([](py::object wavelength, py::object polarization, py::object waist, py::object optical_power) {
+            return std::make_shared<FocusedGaussianSourceSet>(
+                Casting::cast_py_to_vector<double>(wavelength, "meter"), Casting::Polarization::cast_py_to_polarization_set(polarization),
+                Casting::cast_py_to_vector<double>(waist, "meter"), Casting::cast_py_to_vector<double>(optical_power, "watt"), false);
+        }), py::kw_only(), py::arg("wavelength"), py::arg("polarization"), py::arg("waist"), py::arg("optical_power"))
+        .def_static("build_sequential", [](size_t target_size, py::object wavelength, py::object polarization, py::object waist, py::object optical_power) {
+            return std::make_shared<FocusedGaussianSourceSet>(
+                Casting::cast_py_to_broadcasted_vector<double>("wavelength", wavelength, target_size, "meter"),
+                Casting::Polarization::cast_py_to_polarization_set(polarization, target_size),
+                Casting::cast_py_to_broadcasted_vector<double>("waist", waist, target_size, "meter"),
+                Casting::cast_py_to_broadcasted_vector<double>("optical_power", optical_power, target_size, "watt"), true);
+        }, py::kw_only(), py::arg("target_size"), py::arg("wavelength"), py::arg("polarization"), py::arg("waist"), py::arg("optical_power"))
+        .def_readonly("attributes", &FocusedGaussianSourceSet::attributes)
+        .def_property_readonly("waist", [ureg](const FocusedGaussianSourceSet &self) { return py::cast(self.waist) * ureg.attr("meter"); })
+        .def_property_readonly("wavelength", [ureg](const FocusedGaussianSourceSet &self) { return py::cast(self.wavelength) * ureg.attr("meter"); })
+        .def_property_readonly("optical_power", [ureg](const FocusedGaussianSourceSet &self) { return py::cast(self.optical_power) * ureg.attr("watt"); })
+        .def("get_mapping", [ureg](const FocusedGaussianSourceSet &self) {
+            py::dict mapping;
+            mapping["source:wavelength"] = py::cast(self.wavelength) * ureg.attr("meter");
+            mapping["source:polarization"] = get_polarizationset_representation(self.polarization);
+            mapping["source:waist"] = py::cast(self.waist) * ureg.attr("meter");
+            mapping["source:optical_power"] = py::cast(self.optical_power) * ureg.attr("watt");
+            return mapping;
+        });
 
     py::class_<PlaneWaveSourceSet, BaseSourceSet, std::shared_ptr<PlaneWaveSourceSet>>(
         module,

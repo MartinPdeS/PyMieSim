@@ -10,6 +10,7 @@
 #include <pybind11/complex.h>
 #include <pybind11/numpy.h>
 #include <pybind11/pybind11.h>
+#include <pybind11/stl.h>
 
 #include <pint/pint.h>
 
@@ -106,19 +107,36 @@ void register_sphere(py::module_ &module) {
         )pbdoc"
     )
         .def(
-            py::init([ureg](const py::object &diameter, const py::object &material, const py::object &medium, const std::size_t max_order) {
+            py::init([ureg](const py::object &diameter, const py::object &material, const py::object &medium, const std::size_t max_order, const py::object &position) {
                 const double diameter_meter = validated_quantity(diameter, "meter", "diameter", true).attr("to")("meter").attr("magnitude").cast<double>();
 
                 const std::shared_ptr<BaseMaterial> parsed_material = parse_material_object(material, ureg);
 
                 const std::shared_ptr<BaseMedium> parsed_medium = parse_medium_object(medium, ureg);
 
-                return std::make_shared<Sphere>(diameter_meter, std::move(parsed_material), std::move(parsed_medium), max_order);
+                auto sphere = std::make_shared<Sphere>(diameter_meter, std::move(parsed_material), std::move(parsed_medium), max_order);
+
+                if (!position.is_none()) {
+                    auto coordinates = py::array::ensure(validated_quantity(position, "meter", "position").attr("to")("meter").attr("magnitude"));
+
+                    if (!coordinates || coordinates.ndim() != 1 || coordinates.shape(0) != 3 || coordinates.dtype().kind() == 'c')
+                        throw py::value_error("position must be a real length vector of shape (3,).");
+
+                    sphere->position = coordinates.cast<std::array<double, 3>>();
+
+                    for (double coordinate : sphere->position)
+                        if (!std::isfinite(coordinate))
+                            throw py::value_error("position coordinates must be finite.");
+                }
+
+                return sphere;
             }),
             py::arg("diameter"),
             py::arg("material"),
             py::arg("medium"),
             py::arg("max_order") = 0,
+            py::kw_only(),
+            py::arg("position") = py::none(),
             R"pbdoc(
                 Construct a spherical scatterer.
 
@@ -134,6 +152,9 @@ void register_sphere(py::module_ &module) {
                     Maximum multipole order used in the Mie expansion. If zero,
                     the implementation chooses an appropriate truncation order.
 
+                position : pint.Quantity, optional
+                    Sphere center [x, y, z] relative to the Gaussian waist. Defaults to the origin.
+
                 Notes
                 -----
                 The material and medium may be dispersive objects or constant
@@ -141,6 +162,7 @@ void register_sphere(py::module_ &module) {
                 constructor.
             )pbdoc"
         )
+        .def_property_readonly("position", [ureg](const Sphere &sphere) { return ureg.attr("Quantity")(py::cast(sphere.position), "meter"); })
         .def(
             "__repr__",
             [](const Sphere &self) {

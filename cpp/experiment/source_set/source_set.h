@@ -64,6 +64,43 @@ public:
 };
 
 
+class FocusedGaussianSourceSet : public BaseSourceSet
+{
+public:
+    std::vector<double> waist;
+    std::vector<std::string> attributes = {
+        "wavelength",
+        "polarization",
+        "waist",
+        "optical_power"
+    };
+    FocusedGaussianSourceSet() = default;
+
+    FocusedGaussianSourceSet(
+        const std::vector<double>& wavelength,
+        const PolarizationSet& polarization,
+        const std::vector<double>& waist,
+        const std::vector<double>& optical_power,
+        const bool is_sequential)
+    {
+        this->wavelength = wavelength;
+        this->polarization = polarization;
+        this->waist = waist;
+        this->optical_power = optical_power;
+        this->is_sequential = is_sequential;
+
+        this->shape = {wavelength.size(), polarization.number_of_states(), waist.size(), optical_power.size()};
+        this->total_combinations = is_sequential ? shape[0] : get_vector_sigma(shape);
+    }
+
+
+    std::shared_ptr<BaseSource> get_source_by_index(const size_t flat_index) const override;
+
+    std::shared_ptr<BaseSource> get_source_by_index_sequential(const size_t index) const override;
+
+};
+
+
 class PlaneWaveSourceSet : public BaseSourceSet
 {
 public:

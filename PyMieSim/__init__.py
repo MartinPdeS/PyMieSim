@@ -27,6 +27,7 @@ from .experiment.detector_set import CoherentModeSet, PhotodiodeSet
 from .experiment.material_set import MaterialSet, MediumSet
 from .experiment.polarization_set import PolarizationSet
 from .experiment.scatterer_set import CoreShellSet, InfiniteCylinderSet, SphereSet
+from .experiment.positions import PositionSet
 from .experiment.source_set import GaussianPlaneWaveSet, GaussianSet, PlaneWaveSet
 from .experiment.setup import Experiment
 from .material import (
@@ -116,6 +117,7 @@ __all__ = [
     "size_parameter",
     "GaussianPlaneWaveSet",
     "GaussianSet",
+    "PositionSet",
     "InfiniteCylinderSet",
     "PlaneWaveSet",
     "__version__",

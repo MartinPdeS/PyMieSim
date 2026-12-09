@@ -103,6 +103,7 @@ LabeledArray LabeledArray::isel(py::dict indexers) const {
     py::object selected_values = values_;
     std::vector<std::string> new_dims;
     py::dict new_coords;
+    py::dict selected_attrs = attrs_.attr("copy")();
     py::ssize_t current_axis = 0;
 
     for (std::size_t axis = 0; axis < dims_.size(); ++axis) {
@@ -115,6 +116,14 @@ LabeledArray LabeledArray::isel(py::dict indexers) const {
             continue;
         }
         py::object selector = indexers[dimension];
+
+        if (selected_attrs.contains("position_dimension") && dimension.equal(selected_attrs["position_dimension"])) {
+            auto positions = selected_attrs["positions"].attr("__getitem__")(selector);
+            selected_attrs["positions"] = positions.attr("reshape")(-1, 3);
+
+            if (py::isinstance<py::int_>(selector))
+                selected_attrs.attr("pop")("position_dimension");
+        }
 
         py::object selected_coordinate;
         if (py::isinstance<py::int_>(selector)) {
@@ -137,7 +146,7 @@ LabeledArray LabeledArray::isel(py::dict indexers) const {
         ++current_axis;
     }
 
-    return LabeledArray(selected_values, new_dims, new_coords, attrs_, name_);
+    return LabeledArray(selected_values, new_dims, new_coords, selected_attrs, name_);
 }
 
 py::object LabeledArray::mean(py::object dimension) const {

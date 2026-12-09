@@ -63,15 +63,11 @@ double GaussianPlaneWave::amplitude_in_medium(double medium_index) const {
     return amplitude / std::sqrt(medium_index);
 }
 
-Gaussian::Gaussian(double wavelength, PolarizationState polarization, double waist, double optical_power, std::array<double, 3> particle_position) : BaseSource(wavelength, polarization, 0), waist(waist), optical_power(optical_power), particle_position(particle_position) {
+Gaussian::Gaussian(double wavelength, PolarizationState polarization, double waist, double optical_power) : BaseSource(wavelength, polarization, 0), waist(waist), optical_power(optical_power) {
     const bool valid_beam = std::isfinite(wavelength) && std::isfinite(waist) && waist > 0 && std::isfinite(optical_power) && optical_power > 0;
 
     if (!valid_beam)
         throw std::invalid_argument("wavelength, waist and optical_power must be finite and positive.");
-
-    for (double coordinate : particle_position)
-        if (!std::isfinite(coordinate))
-            throw std::invalid_argument("particle_position coordinates must be finite.");
 
     std::vector<complex128> &jones = this->polarization.jones_vector;
     const double norm = std::hypot(std::abs(jones[0]), std::abs(jones[1]));
@@ -89,10 +85,6 @@ double Gaussian::amplitude_in_medium(double medium_index) const {
     return amplitude / std::sqrt(medium_index);
 }
 
-bool Gaussian::is_displaced() const {
-    return particle_position != std::array<double, 3>{};
-}
-
 namespace {
 size_t spectrum_sample_count(double count) {
     if (!(count >= 1 && count < static_cast<double>(std::numeric_limits<size_t>::max())))
@@ -102,7 +94,7 @@ size_t spectrum_sample_count(double count) {
 }
 } // namespace
 
-std::vector<Gaussian::IncidentSample> Gaussian::displaced_angular_spectrum(double medium_index, size_t max_order) const {
+std::vector<Gaussian::IncidentSample> Gaussian::displaced_angular_spectrum(double medium_index, size_t max_order, const std::array<double, 3> &center) const {
     if (!(medium_index > 0) || !std::isfinite(medium_index))
         throw std::invalid_argument("Gaussian illumination requires a positive finite host refractive index.");
 
@@ -116,7 +108,7 @@ std::vector<Gaussian::IncidentSample> Gaussian::displaced_angular_spectrum(doubl
     // Match the centered spectrum cutoff and resolve phase oscillations across its support.
     const double upper = std::min(scale, 80.0);
     const double cone = 2 * std::asin(std::sqrt(upper / (2 * scale)));
-    const auto [x, y, z] = particle_position;
+    const auto [x, y, z] = center;
     const double transverse_phase = (wavenumber * std::sin(cone)) * std::hypot(x, y);
     const double axial_phase = (wavenumber * (upper / scale)) * std::abs(z);
     const size_t panels = spectrum_sample_count(1 + (max_order * cone + transverse_phase + axial_phase) / 8 + upper / 12);

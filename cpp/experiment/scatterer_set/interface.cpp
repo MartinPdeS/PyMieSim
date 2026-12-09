@@ -19,6 +19,23 @@ namespace py = pybind11;
 PYBIND11_MODULE(scatterer_set, module) {
     py::object ureg = get_shared_ureg();
 
+    auto parse_positions = [](const py::object &position, size_t target_size = 0) {
+        std::vector<std::array<double, 3>> points;
+
+        if (!position.is_none()) {
+            auto positions = py::module_::import("PyMieSim.experiment.positions");
+            points = positions.attr("_position_rows")(position).attr("m_as")("meter").cast<decltype(points)>();
+
+            if (target_size && points.size() == 1)
+                points.resize(target_size, points.front());
+
+            if (target_size && points.size() != target_size)
+                throw py::value_error("position must contain one point or target_size points.");
+        }
+
+        return points;
+    };
+
     auto format_scatterer_set_repr = [](const std::string &name, const ScattererSet &self) {
         std::ostringstream stream;
         stream << "<" << name << " elements=" << self.total_combinations << ", shape=(";
@@ -63,17 +80,18 @@ PYBIND11_MODULE(scatterer_set, module) {
 
     py::class_<SphereSet, ScattererSet, std::shared_ptr<SphereSet>>(module, "SphereSet")
         .def(
-            py::init([](const py::object &diameter, const py::object &material, const py::object &medium) {
+            py::init([parse_positions](const py::object &diameter, const py::object &material, const py::object &medium, const py::object &position) {
                 return std::make_shared<SphereSet>(
                     Casting::cast_py_to_vector<double>(diameter, "meter"),
                     Casting::Material::create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(material, "material"),
                     Casting::Material::create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium"),
-                    false // is_sequential = false
+                    false, parse_positions(position)
                 );
             }),
             py::arg("diameter"),
             py::arg("material"),
             py::arg("medium"),
+            py::kw_only(), py::arg("position") = py::none(),
             R"pdoc(
                 A data class that represents a spherical scatterer configuration used in PyMieSim simulations.
 
@@ -89,6 +107,8 @@ PYBIND11_MODULE(scatterer_set, module) {
                     Refractive index or indices of the spherical scatterers themselves.
                 medium : List[BaseMaterial] | List[RefractiveIndex], optional
                     BaseMaterial(s) defining the medium, used if `medium_index` is not provided.
+                position : PositionSet or length quantity, optional
+                    Ordered sphere centers with shape (N, 3), relative to the focused Gaussian waist.
             )pdoc"
         )
         .def_readonly_static(
@@ -125,6 +145,9 @@ PYBIND11_MODULE(scatterer_set, module) {
                 mapping["scatterer:diameter"] = py::cast(self.diameter) * ureg.attr("meter");
                 mapping["scatterer:material"] = get_materialset_representation<MaterialSet>(self.material);
                 mapping["scatterer:medium"] = get_materialset_representation<MediumSet>(self.medium);
+                if (!self.positions.empty())
+                    mapping.attr("update")(py::module_::import("PyMieSim.experiment.positions").attr("_position_axis")(py::cast(self.positions) * ureg.attr("meter")));
+
                 return mapping;
             },
             R"pdoc(
@@ -132,12 +155,18 @@ PYBIND11_MODULE(scatterer_set, module) {
                 The mapping includes keys such as 'scatterer:diameter', 'scatterer:material', and 'scatterer:medium'.
             )pdoc"
         )
+        .def_property_readonly("position", [ureg](const SphereSet &self) -> py::object {
+            if (self.positions.empty())
+                return py::none();
+
+            return py::cast(self.positions) * ureg.attr("meter");
+        })
         .def_property_readonly("diameter", [ureg](const SphereSet &self) { return py::cast(self.diameter) * ureg.attr("meter"); })
         .def_readonly("material", &SphereSet::material)
         .def_readonly("medium", &SphereSet::medium)
         .def_static(
             "build_sequential",
-            [](const size_t &target_size, const py::object &diameter, const py::object &material, const py::object &medium) {
+            [parse_positions](const size_t &target_size, const py::object &diameter, const py::object &material, const py::object &medium, const py::object &position) {
                 std::vector<double> diameter_values = Casting::cast_py_to_broadcasted_vector<double>("diameter", diameter, target_size, "meter");
 
                 std::vector<complex128> material_values = Casting::cast_py_to_broadcasted_vector<complex128>("material", material, target_size);
@@ -148,13 +177,14 @@ PYBIND11_MODULE(scatterer_set, module) {
                     diameter_values,
                     MaterialSet(material_values),
                     MediumSet(medium_values),
-                    true // is_sequential = true
+                    true, parse_positions(position, target_size)
                 );
             },
             py::arg("target_size"),
             py::arg("diameter"),
             py::arg("material"),
             py::arg("medium"),
+            py::kw_only(), py::arg("position") = py::none(),
             R"pdoc(
                 Construct a sequential SphereSet by broadcasting scalar or single element inputs.
 

@@ -2,6 +2,7 @@
 
 import numpy as np
 from mpl_toolkits.mplot3d import Axes3D
+from .scatterer import BaseScatterer
 from .source import BaseSource, Gaussian
 
 
@@ -40,15 +41,15 @@ def add_source_geometry(*, ax: Axes3D, focused: bool, origin_z: float, length: f
             ax.plot_wireframe(x, y, z, color=color, linewidth=0.65)
 
 
-def scatterer_center(*, source: BaseSource, origin_z: float, length: float) -> np.ndarray:
+def scatterer_center(*, scatterer: BaseScatterer, source: BaseSource, origin_z: float, length: float) -> np.ndarray:
     """Map the scatterer center into the source schematic's display coordinates.
 
-    A focused source specifies displacement from the waist in physical units.
+    The sphere position specifies displacement from the waist in physical units.
     Use its drawn waist radius as the common length scale for x, y and z.
     A plane wave has no position parameter and uses an on-axis reference point.
     """
     center = np.array([0.0, 0.0, origin_z + length * WAIST_AXIAL_FRACTION])
     if isinstance(source, Gaussian):
-        offset = (source.particle_position / source.waist).to("").magnitude
+        offset = (scatterer.position / source.waist).to("").magnitude
         center += length * WAIST_RADIUS_FRACTION * offset
     return center

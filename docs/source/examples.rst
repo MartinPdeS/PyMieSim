@@ -63,6 +63,9 @@ phase functions <sphx_glr_gallery_interpretation_focused_gaussian_phase_function
 Plot :ref:`the 3D scattering pattern for a transversely displaced sphere
 <sphx_glr_gallery_interpretation_displaced_gaussian_phase_function.py>`.
 
+Sweep the sphere along a :ref:`line or circle through the focal plane
+<sphx_glr_gallery_experiment_sphere_focused_gaussian_position_scans.py>`.
+
 .. toctree::
    :hidden:
    :maxdepth: 2

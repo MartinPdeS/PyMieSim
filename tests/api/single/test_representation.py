@@ -79,12 +79,13 @@ def test_spf_source_vectors(mock_show_plt):
 ])
 def test_spf_source_geometry(mock_show, source_type, expected_surfaces, expected_lines):
     options = {
-        Gaussian: {"particle_position": [350, -700, 1050] * ureg.nanometer, "waist": 350 * ureg.nanometer, "optical_power": 1 * ureg.milliwatt},
+        Gaussian: {"waist": 350 * ureg.nanometer, "optical_power": 1 * ureg.milliwatt},
         GaussianPlaneWave: {"numerical_aperture": 0.3, "optical_power": 1 * ureg.milliwatt},
         PlaneWave: {"amplitude": 1 * ureg.volt / ureg.meter},
     }
     source = source_type(wavelength=532 * ureg.nanometer, polarization=0 * ureg.degree, **options[source_type])
-    sphere = Sphere(diameter=100 * ureg.nanometer, medium=1.0, material=1.4)
+    position = [350, -700, 1050] * ureg.nanometer if source_type is Gaussian else None
+    sphere = Sphere(position=position, diameter=100 * ureg.nanometer, medium=1.0, material=1.4)
     spf = Setup(scatterer=sphere, source=source).get_representation("spf", sampling=25)
     figure = spf.plot()
     axis = figure.axes[0]

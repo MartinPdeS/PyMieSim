@@ -4,6 +4,10 @@
 #include <stdexcept>
 #include <utils/gauss_legendre.h>
 
+bool BaseScatterer::is_displaced() const {
+    return position != std::array<double, 3>{};
+}
+
 size_t BaseScatterer::get_wiscombe_criterion(const double size_parameter) const {
     return static_cast<size_t>(2 + size_parameter + 4 * std::cbrt(size_parameter)) + 16;
 }
@@ -33,7 +37,7 @@ std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::compu
 std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian> BaseScatterer::get_structured_farfields(const size_t &sampling, const double &radius, const std::shared_ptr<BaseSource> &source) const {
 
     FullSteradian mesh(sampling);
-    if (const std::shared_ptr<Gaussian> beam = std::dynamic_pointer_cast<Gaussian>(source); beam && beam->is_displaced()) {
+    if (const std::shared_ptr<Gaussian> beam = std::dynamic_pointer_cast<Gaussian>(source); beam && is_displaced()) {
         auto [phi_field, theta_field] = compute_displaced_farfields(mesh.spherical_mesh.phi, mesh.spherical_mesh.theta, radius, beam);
         return {std::move(phi_field), std::move(theta_field), std::move(mesh)};
     }
@@ -68,7 +72,7 @@ std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian> Base
 std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::get_unstructured_farfields(const std::vector<double> &phi, const std::vector<double> &theta, const double radius, const std::shared_ptr<BaseSource> &source) const {
     if (phi.size() != theta.size())
         throw std::invalid_argument("phi and theta must have the same number of observation angles.");
-    if (const std::shared_ptr<Gaussian> beam = std::dynamic_pointer_cast<Gaussian>(source); beam && beam->is_displaced())
+    if (const std::shared_ptr<Gaussian> beam = std::dynamic_pointer_cast<Gaussian>(source); beam && is_displaced())
         return compute_displaced_farfields(phi, theta, radius, beam);
 
     auto [S1, S2] = this->compute_illuminated_s1s2(phi, source.get());
@@ -128,7 +132,7 @@ double BaseScatterer::get_spherical_asymmetry_factor() const {
 }
 
 double BaseScatterer::get_g_with_farfields(std::shared_ptr<BaseSource> source, size_t sampling) const {
-    if (const Gaussian *beam = dynamic_cast<const Gaussian *>(source.get()); beam && beam->is_displaced()) {
+    if (const Gaussian *beam = dynamic_cast<const Gaussian *>(source.get()); beam && is_displaced()) {
         // The outgoing translation phase cancels in intensity. An expansion through
         // order N has intensity harmonics through 2N, so this grid integrates both moments.
         const auto [cosines, weights] = legendre(max_order + 1);

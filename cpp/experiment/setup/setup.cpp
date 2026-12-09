@@ -43,6 +43,9 @@ void Setup::pre_get() {
 
 void Setup::prepare_sweep(bool sequential) {
     pre_get();
+    if (dynamic_cast<FocusedGaussianSourceSet *>(source_set.get()) && !dynamic_cast<SphereSet *>(scatterer_set.get()))
+        throw std::invalid_argument("GaussianSet requires a homogeneous SphereSet.");
+
     if (source_set->is_sequential != sequential || scatterer_set->is_sequential != sequential || (detector_set && detector_set->is_sequential != sequential))
         throw std::invalid_argument(sequential ? "get_sequential requires sequential sets throughout." : "Cartesian execution requires Cartesian sets throughout.");
     if (sequential) {

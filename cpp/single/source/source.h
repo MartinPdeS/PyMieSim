@@ -115,23 +115,19 @@ public:
 
     const double waist;
     const double optical_power;
-    const std::array<double, 3> particle_position;
 
     Gaussian(
         double wavelength,
         PolarizationState polarization,
         double waist,
-        double optical_power,
-        std::array<double, 3> particle_position = {}
+        double optical_power
     );
 
     double amplitude_in_medium(double medium_index) const override;
 
-    bool is_displaced() const;
-
     std::vector<double> beam_shape_coefficients(double medium_index, size_t max_order) const;
 
-    std::vector<IncidentSample> displaced_angular_spectrum(double medium_index, size_t max_order) const;
+    std::vector<IncidentSample> displaced_angular_spectrum(double medium_index, size_t max_order, const std::array<double, 3> &center) const;
 
 private:
     mutable std::mutex coefficient_mutex;

@@ -60,7 +60,8 @@ Focused Gaussian illumination
 Use ``Gaussian(waist=...)`` for the focused GLMT beam. Existing single-particle
 scripts using ``Gaussian(numerical_aperture=...)`` should change the source name
 to ``GaussianPlaneWave`` to retain their plane-wave scattering calculation.
-The corresponding experiment source is ``GaussianPlaneWaveSet``.
+For experiments, use ``GaussianSet(waist=...)`` for the focused solver and
+``GaussianPlaneWaveSet(numerical_aperture=...)`` for the approximation.
 
 Illuminate a homogeneous sphere with an unclipped beam and collect its
 scattered power. The single-particle GLMT solver also returns complex fields
@@ -75,16 +76,16 @@ through the usual far-field methods.
         waist=2 * ureg.micrometer,
         optical_power=5 * ureg.milliwatt,
         polarization=0 * ureg.degree,
-        particle_position=[0.35, -0.15, 0.8] * ureg.micrometer,
     )
     simulation = Simulation(
-        scatterer=Sphere(diameter=600 * ureg.nanometer, material=1.59, medium=1.33),
+        scatterer=Sphere(diameter=600 * ureg.nanometer, material=1.59, medium=1.33,
+                         position=[0.35, -0.15, 0.8] * ureg.micrometer),
         source=source,
         detector=IntegratingSphere(sampling=2000),
     )
     power = simulation.run("coupling").quantity
 
-``particle_position`` gives the sphere center relative to the waist as
+``Sphere.position`` gives the sphere center relative to the waist as
 ``[x, y, z]``, with positive ``z`` downstream. The default is the waist.
 Far-field and detector coordinates stay fixed relative to the waist.
 

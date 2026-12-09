@@ -21,9 +21,9 @@ def parameters():
     )
 
 
-def sampled_fields(*, source, diameter_nm=830, medium_index=1.33):
+def sampled_fields(*, source, diameter_nm=830, medium_index=1.33, position=None):
     """Sample both complex field components in asymmetric directions, in V/m."""
-    sphere = Sphere(diameter=diameter_nm * ureg.nanometer, material=1.62, medium=medium_index)
+    sphere = Sphere(diameter=diameter_nm * ureg.nanometer, material=1.62, medium=medium_index, position=position)
     fields = Simulation(source=source, scatterer=sphere).get_farfields(
         phi=[-17, 28, 63] * ureg.degree,
         theta=[7, 85, 143] * ureg.degree,
@@ -49,14 +49,17 @@ def test_equivalent_units(parameters):
 
 def test_particle_position_units_and_default(parameters):
     """Expose the signed position in length units and preserve the centered default."""
-    centered = Gaussian(**parameters)
-    explicit_origin = Gaussian(**parameters, particle_position=[0, 0, 0] * ureg.micrometer)
-    np.testing.assert_array_equal(centered.particle_position.m_as("meter"), np.zeros(3))
-    np.testing.assert_array_equal(sampled_fields(source=explicit_origin), sampled_fields(source=centered))
+    beam = Gaussian(**parameters)
+    geometry = dict(diameter=830 * ureg.nanometer, material=1.62, medium=1.33)
+    np.testing.assert_array_equal(Sphere(**geometry).position.m_as("meter"), np.zeros(3))
     positions = ureg.Quantity(np.array([0.3, 0, -0.2, 0, 0.1])[::-2], "micrometer")
-    displaced = Gaussian(**parameters, particle_position=positions)
+    displaced = Sphere(**geometry, position=positions)
+    with pytest.raises(TypeError):
+        Gaussian(**parameters, particle_position=positions)
     positions.magnitude[:] = 0
-    np.testing.assert_allclose(displaced.particle_position.m_as("nanometer"), [100, -200, 300])
+    np.testing.assert_allclose(displaced.position.m_as("nanometer"), [100, -200, 300])
+    np.testing.assert_array_equal(sampled_fields(source=beam), sampled_fields(source=beam, position=positions))
+
 
 
 @pytest.mark.parametrize(
@@ -71,10 +74,10 @@ def test_particle_position_units_and_default(parameters):
         [0, 1j, 0] * ureg.meter,
     ],
 )
-def test_particle_position_requires_finite_length_vector(parameters, position):
+def test_particle_position_requires_finite_length_vector(position):
     """Reject missing units, incompatible dimensions, invalid shape, and nonfinite coordinates."""
     with pytest.raises((ValueError, TypeError)):
-        Gaussian(**parameters, particle_position=position)
+        Sphere(diameter=830 * ureg.nanometer, material=1.62, medium=1.33, position=position)
 
 
 @pytest.mark.parametrize("name,unit", [("wavelength", "nm"), ("waist", "nm"), ("optical_power", "mW")])
@@ -185,7 +188,7 @@ def test_phase_function_matches_angle_sampled_fields(parameters):
 def test_gaussian_source_names_select_explicit_models(parameters):
     """The historical NA keyword cannot silently select waist-defined GLMT scattering."""
     assert FocusedGaussian is Gaussian
-    assert GaussianSet is GaussianPlaneWaveSet
+    assert GaussianSet is not GaussianPlaneWaveSet
     assert Gaussian is not GaussianPlaneWave
     approximation = parameters.copy()
     approximation.pop("waist")

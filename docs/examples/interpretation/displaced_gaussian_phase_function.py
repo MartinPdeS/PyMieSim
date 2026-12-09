@@ -20,12 +20,12 @@ source = Gaussian(
     waist=50 * ureg.nanometer,
     optical_power=5 * ureg.milliwatt,
     polarization=0 * ureg.degree,
-    particle_position=[150, 0, 0] * ureg.nanometer,
 )
 
 sphere = Sphere(
     diameter=100 * ureg.nanometer,
     material=1.59,
+    position=[150, 0, 0] * ureg.nanometer,
     medium=1.33
 )
 

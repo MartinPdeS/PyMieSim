@@ -6,7 +6,8 @@ from pint import Quantity, Unit
 import numpy as np
 
 from PyMieSim.units import ureg
-from PyMieSim.experiment.scatterer_set import InfiniteCylinderSet
+from PyMieSim.experiment.scatterer_set import InfiniteCylinderSet, SphereSet
+from PyMieSim.experiment.source_set import GaussianSet
 from PyMieSim.experiment._setup import Setup as SETUP
 from PyMieSim.labeled_array import LabeledArray
 from PyMieSim.distributions import ParticleSizeDistribution
@@ -37,6 +38,8 @@ class Experiment(SETUP):
     def available_measures(self) -> tuple[str, ...]:
         """Measures supported by the configured scatterer and detector sets."""
 
+        if isinstance(self.source_set, GaussianSet):
+            return ("coupling",) if self.detector_set is not None else ()
         available = list(self.scatterer_set.available_measure_list)
         if self.detector_set is None and "coupling" in available:
             available.remove("coupling")
@@ -219,6 +222,14 @@ class Experiment(SETUP):
             "coordinate_units": coordinate_units,
             "measures": tuple(measures),
         }
+
+        if isinstance(self.scatterer_set, SphereSet):
+            positions = self.scatterer_set.position
+            if positions is not None:
+                attrs["positions"] = positions
+                attrs["position_dimension"] = next(name for name in parameter_names if name in {
+                    "scatterer:x", "scatterer:y", "scatterer:z", "scatterer:position",
+                })
 
         if len(measures) > 1:
             dims.insert(0, "measure")

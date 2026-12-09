@@ -15,6 +15,9 @@ typedef std::complex<double> complex128;
 
 class BaseScatterer {
 public:
+    std::array<double, 3> position{};
+    bool is_displaced() const;
+
     size_t max_order;
     double size_parameter;
     double size_parameter_squared;

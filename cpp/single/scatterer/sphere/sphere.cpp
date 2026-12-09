@@ -49,6 +49,9 @@ std::pair<complex128, complex128> mie_amplitudes(double mu, const std::vector<Mi
 
 // ---------------------- Methods ---------------------------------------
 void Sphere::init(const std::shared_ptr<BaseSource> &source, size_t _max_order) {
+    if (is_displaced() && !dynamic_cast<const Gaussian *>(source.get()))
+        throw std::invalid_argument("Nonzero Sphere.position requires Gaussian illumination.");
+
     this->material->initialize(source->wavelength);
     this->medium->initialize(source->wavelength);
 
@@ -234,12 +237,12 @@ std::pair<std::vector<complex128>, std::vector<complex128>> Sphere::compute_disp
 
     const double medium_index = medium->get_refractive_index(beam->wavelength);
     const double wavenumber = medium_index * beam->wavenumber_vacuum;
-    const auto [x, y, z] = beam->particle_position;
+    const auto [x, y, z] = position;
     const Direction phase_displacement{wavenumber * x, wavenumber * y, wavenumber * z};
     if (!std::isfinite(std::hypot(phase_displacement[0], phase_displacement[1], phase_displacement[2])))
         throw std::invalid_argument("Gaussian displacement phase is outside the numerical range.");
 
-    const std::vector<Gaussian::IncidentSample> samples = beam->displaced_angular_spectrum(medium_index, max_order);
+    const std::vector<Gaussian::IncidentSample> samples = beam->displaced_angular_spectrum(medium_index, max_order, position);
     const std::vector<MieAmplitudeTerm> terms = mie_amplitude_terms(an, bn, get_prefactor());
     const complex128 propagator = get_propagator(radius, beam);
     std::vector<complex128> elevation_field(phi.size()), azimuth_field(phi.size());

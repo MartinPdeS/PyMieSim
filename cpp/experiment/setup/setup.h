@@ -156,6 +156,9 @@ class Setup
         template<double (BaseScatterer::*function)() const>
         std::tuple<std::vector<double>, std::vector<std::size_t>> get_data() {
             prepare_sweep(false);
+            if (dynamic_cast<FocusedGaussianSourceSet *>(source_set.get()))
+                throw std::invalid_argument("Use far fields or coupling with GaussianSet.");
+
             std::vector<double> output_array(this->total_iterations);
 
             for_each_configuration(total_iterations, [&](size_t flat_index) {
@@ -214,6 +217,9 @@ class Setup
         get_data_sequential() {
 
             prepare_sweep(true);
+            if (dynamic_cast<FocusedGaussianSourceSet *>(source_set.get()))
+                throw std::invalid_argument("Use far fields or coupling with GaussianSet.");
+
             std::vector<double> output_array(total_iterations);
             for_each_configuration(total_iterations, [&](size_t idx) {
                 std::shared_ptr<BaseSource> source_ptr = this->source_set->get_source_by_index_sequential(idx);

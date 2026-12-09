@@ -24,9 +24,9 @@ def lock_laven_intensities(*, angles_deg, in_plane):
     source = Gaussian(
         wavelength=514.5 * ureg.nanometer, waist=20 * ureg.micrometer,
         optical_power=1 * ureg.milliwatt, polarization=0 * ureg.degree,
-        particle_position=([0, 40, 0] if in_plane else [40, 0, 0]) * ureg.micrometer,
     )
-    sphere = Sphere(diameter=86.6 * ureg.micrometer, material=1.33, medium=1.0)
+    sphere = Sphere(diameter=86.6 * ureg.micrometer, material=1.33, medium=1.0,
+                    position=([0, 40, 0] if in_plane else [40, 0, 0]) * ureg.micrometer)
     distance = 1 * ureg.meter
     elevation, azimuth = Simulation(source=source, scatterer=sphere).get_farfields(
         phi=np.where(angles <= 180, 90 - angles, angles - 270) * ureg.degree,
@@ -53,14 +53,16 @@ def probe_field_linecut(*, offsets_nm, waist_nm):
         Rows are x and z squared fields; columns follow the supplied offsets.
         Both rows are normalized to the on-axis squared x field.
     """
-    sphere = Sphere(diameter=2 * ureg.nanometer, material=1.5, medium=1.0)
+    source = Gaussian(
+        wavelength=633 * ureg.nanometer, waist=waist_nm * ureg.nanometer,
+        optical_power=1 * ureg.milliwatt, polarization=0 * ureg.degree,
+    )
     offsets, indices = np.unique(np.r_[0., offsets_nm], return_inverse=True)
     intensities = []
     for offset in offsets:
-        source = Gaussian(
-            wavelength=633 * ureg.nanometer, waist=waist_nm * ureg.nanometer,
-            optical_power=1 * ureg.milliwatt, polarization=0 * ureg.degree,
-            particle_position=[offset, 0, 0] * ureg.nanometer,
+        sphere = Sphere(
+            diameter=2 * ureg.nanometer, material=1.5, medium=1.0,
+            position=[offset, 0, 0] * ureg.nanometer,
         )
         elevation, azimuth = Simulation(source=source, scatterer=sphere).get_farfields(
             phi=[0] * ureg.degree, theta=[90] * ureg.degree, distance=1 * ureg.meter,
