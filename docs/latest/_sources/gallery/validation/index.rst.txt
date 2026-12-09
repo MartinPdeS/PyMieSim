@@ -30,6 +30,23 @@ Contents
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Lock &amp; Laven, Part 1: a numerical scattering benchmark ------------------------------------------------------">
+
+.. only:: html
+
+  .. image:: /gallery/validation/images/thumb/sphx_glr_displaced_gaussian_benchmarks_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/displaced_gaussian_benchmarks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Validate displaced Gaussian illumination against theory and experiment</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Check the identity Qext = Qsca + Qabs over a wavelength sweep for a lossy sphere. This is an internal consistency validation that is independent of plotting and can be reused as a compact regression example.">
 
 .. only:: html
@@ -55,6 +72,7 @@ Contents
 .. toctree::
    :hidden:
 
+   /gallery/validation/displaced_gaussian_benchmarks
    /gallery/validation/energy_conservation
 
 Bohren & Huffmann

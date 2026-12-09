@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compare Gaussian and plane-wave phase functions &#8212; PyMieSim 6.3.2 documentation</title>
+    <title>Compare Gaussian and plane-wave phase functions &#8212; PyMieSim 6.3.4 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=164cab21"></script>
+    <script src="../../_static/documentation_options.js?v=572f9ef7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,11 +64,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Diagnose a sphere fit across several wavelengths" href="inverse_spectrum_diagnostics.html" />
-    <link rel="prev" title="Interpreting scattering results" href="index.html" />
+    <link rel="prev" title="3D scattering from a sphere displaced across a Gaussian beam" href="displaced_gaussian_phase_function.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.2" />
+  <meta name="docsearch:version" content="6.3.4" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -546,6 +546,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Interpreting scattering results</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="displaced_gaussian_phase_function.html">3D scattering from a sphere displaced across a Gaussian beam</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Compare Gaussian and plane-wave phase functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="inverse_spectrum_diagnostics.html">Diagnose a sphere fit across several wavelengths</a></li>
 <li class="toctree-l2"><a class="reference internal" href="phase_function_size_regimes.html">See how particle size reshapes angular scattering</a></li>
@@ -553,6 +554,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../validation/index.html">Validation Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../validation/displaced_gaussian_benchmarks.html">Validate displaced Gaussian illumination against theory and experiment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../validation/energy_conservation.html">Energy-conservation validation</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../validation/bohren_huffman/index.html">Bohren &amp; Huffmann</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../validation/bohren_huffman/figure_810.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.10</a></li>
@@ -725,7 +727,7 @@ the forward direction.</p>
 <img src="../../_images/sphx_glr_focused_gaussian_phase_function_001.png" srcset="../../_images/sphx_glr_focused_gaussian_phase_function_001.png" alt="focused gaussian phase function" class = "sphx-glr-single-img"/><p>For this sphere, the 2 µm waist gives nearly the same angular pattern as
 the plane-wave approximation. At a 0.35 µm waist the normalized phase function
 drops by about 12% at 90 degrees and 55% at 180 degrees.</p>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.146 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.111 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-interpretation-focused-gaussian-phase-function-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/77566133b3522775510117ec03c3e3b5/focused_gaussian_phase_function.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">focused_gaussian_phase_function.ipynb</span></code></a></p>

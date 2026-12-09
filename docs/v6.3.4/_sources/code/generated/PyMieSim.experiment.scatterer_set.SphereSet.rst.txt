@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+SphereSet
+=========
+
+.. currentmodule:: PyMieSim.experiment.scatterer_set
+
+
+.. autoclass:: SphereSet
+   :member-order: bysource

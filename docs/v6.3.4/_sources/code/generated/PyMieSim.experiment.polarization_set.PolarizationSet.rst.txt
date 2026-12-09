@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+PolarizationSet
+===============
+
+.. currentmodule:: PyMieSim.experiment.polarization_set
+
+
+.. autoclass:: PolarizationSet
+   :member-order: bysource

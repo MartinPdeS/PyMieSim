@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+CoreShellSet
+============
+
+.. currentmodule:: PyMieSim.experiment.scatterer_set
+
+
+.. autoclass:: CoreShellSet
+   :member-order: bysource

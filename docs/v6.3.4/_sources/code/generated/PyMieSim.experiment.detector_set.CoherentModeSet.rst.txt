@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+CoherentModeSet
+===============
+
+.. currentmodule:: PyMieSim.experiment.detector_set
+
+
+.. autoclass:: CoherentModeSet
+   :member-order: bysource

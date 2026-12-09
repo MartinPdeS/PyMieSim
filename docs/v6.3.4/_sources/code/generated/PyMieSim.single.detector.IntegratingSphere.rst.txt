@@ -1,0 +1,13 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+IntegratingSphere
+=================
+
+.. currentmodule:: PyMieSim.single.detector
+
+
+.. autoclass:: IntegratingSphere
+   :member-order: bysource
+   :special-members: __init__

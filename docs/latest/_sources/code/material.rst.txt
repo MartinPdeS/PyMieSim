@@ -74,7 +74,9 @@ rejected during conversion.
 
 Native range checking defaults to strict. ``extrapolation="linear"`` permits
 table endpoint-slope extrapolation or analytical formula evaluation outside
-its source range. Formula index validation samples eight points within declared
+its source range. A native single-point table accepts only its measured wavelength
+by default. With ``allow_extrapolation=True``, it returns the measured index at
+every wavelength. Formula index validation samples eight points within declared
 bounds and does not prove validity at every wavelength.
 
 API

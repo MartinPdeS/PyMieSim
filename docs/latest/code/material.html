@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Materials &#8212; PyMieSim 6.3.2 documentation</title>
+    <title>Materials &#8212; PyMieSim 6.3.4 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=164cab21"></script>
+    <script src="../_static/documentation_options.js?v=572f9ef7"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.2';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.2" />
+  <meta name="docsearch:version" content="6.3.4" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -704,7 +704,9 @@ both linear responses. Cubic interpolation and unsupported formula types are
 rejected during conversion.</p>
 <p>Native range checking defaults to strict. <code class="docutils literal notranslate"><span class="pre">extrapolation=&quot;linear&quot;</span></code> permits
 table endpoint-slope extrapolation or analytical formula evaluation outside
-its source range. Formula index validation samples eight points within declared
+its source range. A native single-point table accepts only its measured wavelength
+by default. With <code class="docutils literal notranslate"><span class="pre">allow_extrapolation=True</span></code>, it returns the measured index at
+every wavelength. Formula index validation samples eight points within declared
 bounds and does not prove validity at every wavelength.</p>
 </section>
 <section id="api">

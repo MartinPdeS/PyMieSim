@@ -23,6 +23,23 @@ assumptions remain part of each interpretation.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="The beam propagates along +z with incident linear polarization along x. The 100 nm sphere is centered 150 nm along +x from the beam waist, in the focal plane. Its displacement is parallel to the polarization axis.">
+
+.. only:: html
+
+  .. image:: /gallery/interpretation/images/thumb/sphx_glr_displaced_gaussian_phase_function_thumb.png
+    :alt:
+
+  :doc:`/gallery/interpretation/displaced_gaussian_phase_function`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">3D scattering from a sphere displaced across a Gaussian beam</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="How much does focusing change the angular pattern for a 600 nm sphere? Compare the GaussianPlaneWave approximation with the waist-defined Gaussian source at two waists. Each curve integrates to one over solid angle. The lower panel shows the percentage change in the fraction of light scattered per steradian at each angle.">
 
 .. only:: html
@@ -99,6 +116,7 @@ assumptions remain part of each interpretation.
 .. toctree::
    :hidden:
 
+   /gallery/interpretation/displaced_gaussian_phase_function
    /gallery/interpretation/focused_gaussian_phase_function
    /gallery/interpretation/inverse_spectrum_diagnostics
    /gallery/interpretation/phase_function_size_regimes
