@@ -75,7 +75,7 @@ test:
     - python {{ PY_VER }}*
     - python_abi 3.13.* *_cp313   # [py==313]
     - python_abi 3.14.* *_cp314   # [py==314]
-    - martinpdes::martinpdes-maintenance-testing 0.2.4
+    - martinpdes::martinpdes-maintenance-testing
   commands:
     - python -m pytest --config-file=./pytest.ini
   source_files:
