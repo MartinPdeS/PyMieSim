@@ -66,6 +66,7 @@ weighted_active_points = np.abs(detector.angular_weights) > 0.0
 
 masked_coupling = setup.run(Measure.COUPLING)
 
+# %%
 figure = plt.figure(figsize=(15, 5))
 
 full_mesh_axis = figure.add_subplot(1, 3, 1, projection="3d")

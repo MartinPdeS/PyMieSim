@@ -48,6 +48,7 @@ experiment = Experiment(scatterer_set=scatterer, source_set=source)
 
 result = experiment.run(Measure.CSCA)
 
+# %%
 figure = result.plot(x="scatterer:shell_thickness")
 
 
@@ -56,6 +57,7 @@ figure = result.plot(x="scatterer:shell_thickness")
 # the shell thickness as it's refractive index is same as the surrounding medium.
 result = experiment.run(Measure.QSCA)
 
+# %%
 figure = result.plot(x="scatterer:shell_thickness")
 
 # Similarly the scattering decrease as the scatterer becomes technically larger but the effects of the shell is for no account.

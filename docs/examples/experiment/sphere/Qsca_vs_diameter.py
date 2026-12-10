@@ -46,4 +46,5 @@ result = experiment.run(Measure.QSCA)
 print("Result dimensions and shape:", result.dims, result.shape)
 print("Measure units:", result.units)
 
+# %%
 result.plot(x="scatterer:diameter", show=True)

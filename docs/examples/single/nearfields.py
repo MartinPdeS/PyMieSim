@@ -34,6 +34,7 @@ setup = Simulation(
 
 near_field = setup.nearfields()
 
+# %%
 _figure = near_field.plot(
     "Ez:real",
     "Ex:real",

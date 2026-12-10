@@ -24,6 +24,8 @@ geometry = dict(diameter=100 * ureg.nm, material=[1.59], medium=[1.0])
 line = PositionSet.line(start=[-200, 0, 0] * ureg.nm, stop=[200, 0, 0] * ureg.nm, samples=31)
 spheres = SphereSet(position=line, **geometry)
 power = Experiment(source_set=source, scatterer_set=spheres, detector_set=detector).run("coupling")
+
+# %%
 figure, axis = plt.subplots()
 power.to("nW").plot(x="scatterer:x", ax=axis, show=False, legend=False)
 axis.xaxis.set_major_formatter(lambda meters, _: f"{meters * 1e9:g}")
@@ -40,6 +42,8 @@ spheres = SphereSet(position=circle, **geometry)
 power = Experiment(source_set=source, scatterer_set=spheres, detector_set=detector).run("coupling")
 xyz = power.metadata["positions"].m_as("nm")
 angle = np.rad2deg(np.unwrap(np.arctan2(xyz[:, 1], xyz[:, 0])))
+
+# %%
 figure, axis = plt.subplots()
 axis.plot(angle, power.quantity.m_as("nW"), ".-")
 axis.set(xlabel="Sphere azimuth (degrees)", ylabel="Collected power (nW)")

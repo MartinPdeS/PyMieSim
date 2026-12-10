@@ -77,6 +77,7 @@ s1 /= s1.max()  # Normalize S1 data
 s2 /= s2.max()  # Normalize S2 data
 
 
+# %%
 figure, ax0 = plt.subplots(1, 1, subplot_kw=dict(projection="polar"))
 
 ax0.plot(

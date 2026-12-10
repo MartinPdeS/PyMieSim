@@ -56,6 +56,7 @@ experiment = Experiment(scatterer_set=scatterer, source_set=source, detector_set
 values = experiment.run(Measure.COUPLING).as_numpy()
 
 
+# %%
 figure, ax = plt.subplots(1, 1)
 
 image = ax.pcolormesh(

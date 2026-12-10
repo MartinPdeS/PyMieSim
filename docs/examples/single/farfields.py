@@ -35,11 +35,17 @@ setup = Simulation(
 
 far_fields = setup.farfields(sampling=100)
 
-## Visualize the far-fields: phi_real component
+# %%
+# Real part of the far field.
+
 figure = far_fields.plot("phi_real")
 
-## Visualize the far-fields: phi_imag component
+# %%
+# Imaginary part of the far field.
+
 figure = far_fields.plot("phi_imag")
 
-## Visualize the far-fields: phi_magnitude component
+# %%
+# Far-field intensity.
+
 figure = far_fields.plot("phi_intensity")

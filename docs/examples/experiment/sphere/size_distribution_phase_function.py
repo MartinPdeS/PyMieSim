@@ -129,5 +129,6 @@ def make_figure(diameter_sampling=DIAMETER_SAMPLING, angular_sampling=ANGULAR_SA
     return figure, np.asarray(phase_functions)
 
 
+# %%
 figure, phase_functions = make_figure()
 plt.show()

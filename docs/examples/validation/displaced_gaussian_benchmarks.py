@@ -27,6 +27,8 @@ from PyMieSim.validation_data.gaussian_beams._models import lock_laven_intensiti
 
 reference_dir = validation_data_path / "gaussian_beams"
 reference = np.genfromtxt(reference_dir / "lock_laven.csv", delimiter=",", names=True, dtype=None, encoding="utf8")
+
+# %%
 figure, axes = plt.subplots(2, 1, figsize=(8, 6), layout="constrained")
 for axis, number, stop in zip(axes, [2, 4], [360, 180]):
     angles = np.arange(0, stop + 1, 3)
@@ -65,6 +67,8 @@ offsets, measured_x, measured_z = np.loadtxt(reference_dir / "eismann_banzer_s2a
 window = np.abs(offsets) <= 600
 offsets = offsets[window]
 predicted_x, predicted_z = probe_field_linecut(offsets_nm=offsets, waist_nm=247.07)
+
+# %%
 figure, axes = plt.subplots(1, 2, figsize=(8, 3.5), layout="constrained")
 for axis, measured, predicted, title in zip(axes, [measured_x, measured_z], [predicted_x, predicted_z],
                                            ["Transverse field", "Longitudinal field"]):

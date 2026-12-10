@@ -25,4 +25,6 @@ detector = Photodiode(
     medium=1.000,
 )
 simulation = Simulation(scatterer=scatterer, source=source, detector=detector)
+
+# %%
 figure = simulation.plot_system()

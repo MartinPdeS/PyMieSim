@@ -43,6 +43,7 @@ for index, wavelength in enumerate(wavelengths):
 
 single_scattering_albedo = qsca / qext
 
+# %%
 figure, axes = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True, height_ratios=(2, 1))
 axes[0].plot(wavelengths, qext, color="black", linewidth=2.2, label="Qext")
 axes[0].plot(wavelengths, qsca, linewidth=2, label="Qsca")

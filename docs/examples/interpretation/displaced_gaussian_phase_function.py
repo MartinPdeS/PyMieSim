@@ -33,4 +33,5 @@ simulation = Simulation(source=source, scatterer=sphere)
 
 figure = simulation.spf(sampling=61)
 
+# %%
 figure.plot(scale="log")

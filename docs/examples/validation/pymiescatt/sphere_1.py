@@ -59,6 +59,7 @@ pymiescatt_dataframe = pd.read_csv(
 
 # Plot results
 
+# %%
 figure, ax = plt.subplots(1, 1)
 
 

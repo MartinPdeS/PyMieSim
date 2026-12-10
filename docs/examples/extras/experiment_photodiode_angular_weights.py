@@ -127,6 +127,7 @@ experiment = Experiment(
 
 coupling = experiment.get_sequential(Measure.COUPLING)
 
+# %%
 figure = plt.figure(figsize=(14, 4.5))
 
 axis_full = figure.add_subplot(1, 3, 1, projection="3d")

@@ -31,6 +31,8 @@ source = PlaneWaveSet(
     polarization=PolarizationSet(angles=0 * ureg.degree),
     amplitude=[1] * ureg.volt / ureg.meter,
 )
+
+# %%
 figure, axis = plt.subplots()
 for label, distribution in populations.items():
     experiment = Experiment(

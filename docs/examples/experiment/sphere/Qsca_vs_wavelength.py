@@ -44,4 +44,5 @@ result = experiment.run(Measure.QSCA, Measure.QPR)
 print("Result dimensions and shape:", result["Qsca"].dims, result["Qsca"].shape)
 print("Measure units:", {name: value.units for name, value in result.items()})
 
+# %%
 result["Qsca"].plot(x="source:wavelength", y="Qsca")

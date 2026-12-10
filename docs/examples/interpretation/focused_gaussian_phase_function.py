@@ -41,6 +41,8 @@ reference_waist = 2 * ureg.micrometer
 reference = phase_function(source=GaussianPlaneWave(
     **illumination, numerical_aperture=(0.61 * wavelength / reference_waist).to("").magnitude,
 ))
+
+# %%
 figure, (pattern, change) = plt.subplots(2, 1, sharex=True, figsize=(8, 6), layout="constrained")
 pattern.semilogy(angle_degrees, reference, color="black", label="GaussianPlaneWave")
 change.axhline(0, color="black", linewidth=0.8)

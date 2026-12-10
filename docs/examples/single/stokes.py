@@ -36,4 +36,5 @@ setup = Simulation(
 
 stokes = setup.stokes(sampling=100)
 
+# %%
 figure = stokes.plot()
