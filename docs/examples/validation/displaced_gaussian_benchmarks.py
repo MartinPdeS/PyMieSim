@@ -29,19 +29,52 @@ reference_dir = validation_data_path / "gaussian_beams"
 reference = np.genfromtxt(reference_dir / "lock_laven.csv", delimiter=",", names=True, dtype=None, encoding="utf8")
 
 # %%
-figure, axes = plt.subplots(2, 1, figsize=(8, 6), layout="constrained")
-for axis, number, stop in zip(axes, [2, 4], [360, 180]):
-    angles = np.arange(0, stop + 1, 3)
+# Each column compares one polarization channel at the angles retained from
+# the published figure. Lines join consecutive 3° samples only. The lower
+# panels show the signed difference, 100 × (PyMieSim / reference − 1), on a
+# common scale. Positive values indicate a larger PyMieSim amplitude squared.
+
+figure, axes = plt.subplots(
+    2, 3, sharex="col", figsize=(10, 4.8),
+    height_ratios=(2, 1), layout="constrained",
+)
+axes[1, 1].sharey(axes[1, 0])
+axes[1, 2].sharey(axes[1, 0])
+model_color = "#254767"
+reference_color = "#b45c24"
+panels = [(2, "VV", "In-plane"), (4, "VV", "Perpendicular"), (4, "VH", "Perpendicular")]
+for (amplitude_axis, difference_axis), (number, channel, offset) in zip(axes.T, panels):
+    points = reference[(reference["figure"] == number) & (reference["channel"] == channel)]
+    angles = points["angle_deg"]
     vv, vh = lock_laven_intensities(angles_deg=angles, in_plane=number == 2)
-    for channel, intensity, color in zip(["VV", "VH"], [vv, vh], ["teal", "sienna"]):
-        points = reference[(reference["figure"] == number) & (reference["channel"] == channel)]
-        if points.size:
-            axis.semilogy(angles, intensity, ".", color=color, label=f"PyMieSim {channel}")
-            axis.semilogy(points["angle_deg"], points["intensity"], "o", ms=5, mfc="none",
-                          color=color, label=f"Lock & Laven {channel}")
-    axis.set(title=f"Figure {number} · " + ("in-plane offset" if number == 2 else "perpendicular offset"),
-             xlabel="Scattering angle (degrees)", ylabel="Squared scattering amplitude")
-    axis.legend(ncol=2)
+    predicted = vv if channel == "VV" else vh
+    observed = points["intensity"]
+
+    # Empty grid slots break the line wherever the reference trace was unresolved.
+    grid = np.arange(angles.min(), angles.max() + 1, 3)
+    sampled = np.full(grid.shape, np.nan)
+    sampled[np.searchsorted(grid, angles)] = predicted
+    amplitude_axis.semilogy(grid, sampled, ".-", color=model_color, lw=1.5, ms=3, label="PyMieSim")
+    amplitude_axis.semilogy(angles, observed, "o", ms=4.5, mfc="none", mec=reference_color,
+                            label="Lock & Laven (digitized)")
+    amplitude_axis.set_title(f"{offset} · {channel}", loc="left", fontsize=11, weight="semibold")
+    difference = 100 * (predicted / observed - 1)
+    difference_axis.axhline(0, color="0.55", lw=0.9)
+    difference_axis.plot(angles, difference, ".", color=model_color, ms=4)
+    difference_axis.set_title(
+        f"Median absolute difference {np.median(np.abs(difference)):.1f}%", loc="left", fontsize=9
+    )
+    for axis in (amplitude_axis, difference_axis):
+        axis.spines[["top", "right"]].set_visible(False)
+        axis.grid(axis="y", which="major", color="0.89", lw=0.7)
+        axis.set_axisbelow(True)
+
+axes[0, 0].set_ylabel("Squared scattering amplitude")
+axes[1, 0].set_ylabel("Difference (%)")
+for axis in axes[1, 1:]:
+    axis.tick_params(labelleft=False)
+figure.supxlabel("Scattering angle (degrees)", fontsize=10)
+figure.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside upper center", ncols=2, frameon=False)
 plt.show()
 
 # %%

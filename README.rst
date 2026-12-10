@@ -98,6 +98,7 @@ Sphere: Qsca vs diameter
    print("Result dimensions and shape:", result.dims, result.shape)
    print("Measure units:", result.units)
 
+   # %%
    result.plot(x="scatterer:diameter", show=True)
 
 .. figure:: https://raw.githubusercontent.com/MartinPdeS/PyMieSim/HEAD/docs/images/Qsca_diameter.png
