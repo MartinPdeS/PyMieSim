@@ -24,18 +24,7 @@ Photodiode Angular Weights
 This example demonstrates how to build a custom angular mask on top of the
 single-detector Fibonacci mesh using ``angular_weights``.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-138
-
-
-
-.. image-sg:: /gallery/extras/images/sphx_glr_photodiode_angular_weights_001.png
-   :alt: Single photodiode with custom angular weights, Full detector mesh, Masked detector mesh, Effect of the angular mask
-   :srcset: /gallery/extras/images/sphx_glr_photodiode_angular_weights_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 8-69
 
 .. code-block:: Python
 
@@ -99,6 +88,17 @@ single-detector Fibonacci mesh using ``angular_weights``.
     weighted_active_points = np.abs(detector.angular_weights) > 0.0
 
     masked_coupling = setup.run(Measure.COUPLING)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 70-139
+
+.. code-block:: Python
 
     figure = plt.figure(figsize=(15, 5))
 
@@ -171,9 +171,20 @@ single-detector Fibonacci mesh using ``angular_weights``.
     if plt.get_backend().lower() != "agg":
         plt.show()
 
+
+.. image-sg:: /gallery/extras/images/sphx_glr_photodiode_angular_weights_001.png
+   :alt: Single photodiode with custom angular weights, Full detector mesh, Masked detector mesh, Effect of the angular mask
+   :srcset: /gallery/extras/images/sphx_glr_photodiode_angular_weights_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.154 seconds)
+   **Total running time of the script:** (0 minutes 0.223 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_photodiode_angular_weights.py:

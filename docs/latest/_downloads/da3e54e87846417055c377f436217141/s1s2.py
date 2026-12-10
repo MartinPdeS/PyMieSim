@@ -40,4 +40,5 @@ setup = Simulation(
 
 s1s2 = setup.s1s2(sampling=200)
 
+# %%
 figure = s1s2.plot()

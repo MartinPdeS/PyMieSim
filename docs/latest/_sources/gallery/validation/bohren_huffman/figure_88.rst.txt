@@ -21,18 +21,7 @@
 InfiniteCylinder Scatterer Bohren-Huffman figure 8.8
 ====================================================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-103
-
-
-
-.. image-sg:: /gallery/validation/bohren_huffman/images/sphx_glr_figure_88_001.png
-   :alt: Comparison of Scattering Cross Sections for InfiniteCylinders
-   :srcset: /gallery/validation/bohren_huffman/images/sphx_glr_figure_88_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 6-65
 
 .. code-block:: Python
 
@@ -95,7 +84,21 @@ InfiniteCylinder Scatterer Bohren-Huffman figure 8.8
         (csca_data / geometric_areas).to("1 / micrometer").magnitude
     )  # Normalize the data as per specific needs
 
-    # Plotting the results
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 66-67
+
+Plotting the results
+
+.. GENERATED FROM PYTHON SOURCE LINES 67-104
+
+.. code-block:: Python
+
     plt.figure(figsize=(8, 4))
     plt.plot(
         diameters.to("micrometer").magnitude,
@@ -135,9 +138,20 @@ InfiniteCylinder Scatterer Bohren-Huffman figure 8.8
     plt.show()
 
 
+
+.. image-sg:: /gallery/validation/bohren_huffman/images/sphx_glr_figure_88_001.png
+   :alt: Comparison of Scattering Cross Sections for InfiniteCylinders
+   :srcset: /gallery/validation/bohren_huffman/images/sphx_glr_figure_88_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.116 seconds)
+   **Total running time of the script:** (0 minutes 0.159 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_bohren_huffman_figure_88.py:

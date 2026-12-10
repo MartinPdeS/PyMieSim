@@ -513,6 +513,23 @@ Examples focused on spherical scatterers.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Move a 100 nm sphere through an x-polarized beam. A fixed photodiode collects scattered power while the beam waist stays at the origin. Each point represents a separate sphere configuration.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/sphere/images/thumb/sphx_glr_focused_gaussian_position_scans_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/sphere/focused_gaussian_position_scans`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scan a sphere across and around a Gaussian waist</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Average isolated-sphere cross sections over a lognormal number distribution. This is the non-interacting approximation: no interparticle electromagnetic coupling, multiple scattering, positional correlations, or interference between particles is modeled. The result is a mean per particle, not a sample total.">
 
 .. only:: html

@@ -25,7 +25,7 @@ InfiniteCylinder Scatterer Bohren-Huffman figure 8.10
 
 Importing the dependencies: numpy, matplotlib, PyMieSim
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-71
+.. GENERATED FROM PYTHON SOURCE LINES 9-55
 
 .. code-block:: Python
 
@@ -75,6 +75,17 @@ Importing the dependencies: numpy, matplotlib, PyMieSim
     ) ** (1 / 4)
 
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-72
+
+.. code-block:: Python
+
     figure, ax = plt.subplots(1, 1)
 
     ax.plot(s1s2.phi.to("degree").magnitude, data, "C1-", linewidth=3, label="PyMieSim")
@@ -113,7 +124,7 @@ Importing the dependencies: numpy, matplotlib, PyMieSim
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.080 seconds)
+   **Total running time of the script:** (0 minutes 0.110 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_bohren_huffman_figure_810.py:

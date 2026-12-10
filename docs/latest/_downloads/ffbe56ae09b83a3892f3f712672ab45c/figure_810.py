@@ -52,6 +52,7 @@ data = (numpy.abs(s1s2.S1) ** 2 + numpy.abs(s1s2.S2) ** 2) * (
 ) ** (1 / 4)
 
 
+# %%
 figure, ax = plt.subplots(1, 1)
 
 ax.plot(s1s2.phi.to("degree").magnitude, data, "C1-", linewidth=3, label="PyMieSim")

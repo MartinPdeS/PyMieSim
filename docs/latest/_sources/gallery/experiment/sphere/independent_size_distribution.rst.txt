@@ -26,18 +26,7 @@ This is the non-interacting approximation: no interparticle electromagnetic
 coupling, multiple scattering, positional correlations, or interference between
 particles is modeled. The result is a mean per particle, not a sample total.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-48
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_independent_size_distribution_001.png
-   :alt: Lognormal sizes — non-interacting particles only
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_independent_size_distribution_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 10-24
 
 .. code-block:: Python
 
@@ -54,6 +43,18 @@ particles is modeled. The result is a mean per particle, not a sample total.
         polarization=PolarizationSet(angles=0 * ureg.degree),
         amplitude=[1] * ureg.volt / ureg.meter,
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 25-50
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     for sampling in (16, 32, 64):
         distribution = ParticleSizeDistribution.lognormal(
@@ -81,9 +82,20 @@ particles is modeled. The result is a mean per particle, not a sample total.
     plt.show()
 
 
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_independent_size_distribution_001.png
+   :alt: Lognormal sizes — non-interacting particles only
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_independent_size_distribution_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.080 seconds)
+   **Total running time of the script:** (0 minutes 0.111 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_independent_size_distribution.py:

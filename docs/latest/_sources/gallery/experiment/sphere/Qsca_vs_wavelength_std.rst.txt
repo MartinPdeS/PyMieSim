@@ -21,29 +21,7 @@
 Sphere: Qsca vs wavelength STD
 ==============================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-50
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_wavelength_std_001.png
-   :alt: Qsca vs wavelength std
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_wavelength_std_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter', 'scatterer:material') (200, 10, 3)
-    Measure units: dimensionless
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 6-48
 
 .. code-block:: Python
 
@@ -89,13 +67,42 @@ Sphere: Qsca vs wavelength STD
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter', 'scatterer:material') (200, 10, 3)
+    Measure units: dimensionless
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 49-51
+
+.. code-block:: Python
+
     result.plot(x="source:wavelength", std="scatterer:diameter")
+
+
+
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_wavelength_std_001.png
+   :alt: Qsca vs wavelength std
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_wavelength_std_001.png
+   :class: sphx-glr-single-img
+
+
+
 
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.312 seconds)
+   **Total running time of the script:** (0 minutes 1.576 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_Qsca_vs_wavelength_std.py:

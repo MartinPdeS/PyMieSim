@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Compare size distribution families &#8212; PyMieSim 6.3.4 documentation</title>
+    <title>Compare size distribution families &#8212; PyMieSim 6.3.5 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=572f9ef7"></script>
+    <script src="../../../_static/documentation_options.js?v=fe6fea91"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.5';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.4" />
+  <meta name="docsearch:version" content="6.3.5" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -532,6 +532,7 @@
 <li class="toctree-l3"><a class="reference internal" href="coupling_vs_phioffset.html">Sphere: Goniometer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coupling_vs_sampling.html">Sphere: Coupling vs sampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coupling_vs_wavelength.html">Sphere: Coupling vs wavelength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="focused_gaussian_position_scans.html">Scan a sphere across and around a Gaussian waist</a></li>
 <li class="toctree-l3"><a class="reference internal" href="independent_size_distribution.html">Size distribution: independent scattering only</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Compare size distribution families</a></li>
 <li class="toctree-l3"><a class="reference internal" href="size_distribution_phase_function.html">How distribution width changes the scattering phase function</a></li>
@@ -680,7 +681,7 @@ to download the full example code.</p>
 No interparticle coupling, multiple scattering, or interparticle interference
 is included. Refer to PackLab for correlation-based dependent-scattering
 approximations when particle correlations matter.</p>
-<img src="../../../_images/sphx_glr_size_distribution_families_001.png" srcset="../../../_images/sphx_glr_size_distribution_families_001.png" alt="Size distributions — non-interacting particles" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measure</span><span class="p">,</span> <span class="n">Experiment</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class reference internal" href="../../../workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution" title="PyMieSim.ParticleSizeDistribution"><span class="n">ParticleSizeDistribution</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-source_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet" title="PyMieSim.experiment.source_set.PlaneWaveSet"><span class="n">PlaneWaveSet</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-polarization_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.polarization_set.PolarizationSet.html#PyMieSim.experiment.polarization_set.PolarizationSet" title="PyMieSim.experiment.polarization_set.PolarizationSet"><span class="n">PolarizationSet</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-scatterer_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.SphereSet.html#PyMieSim.experiment.scatterer_set.SphereSet" title="PyMieSim.experiment.scatterer_set.SphereSet"><span class="n">SphereSet</span></a><span class="p">,</span> <span class="n">ureg</span><span class="w">
@@ -704,7 +705,8 @@ approximations when particle correlations matter.</p>
 </span>    <span class="n">polarization</span><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-experiment-polarization_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.polarization_set.PolarizationSet.html#PyMieSim.experiment.polarization_set.PolarizationSet" title="PyMieSim.experiment.polarization_set.PolarizationSet"><span class="n">PolarizationSet</span></a><span class="p">(</span><span class="n">angles</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">amplitude</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="k">for</span> <span class="n">label</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution" title="PyMieSim.ParticleSizeDistribution"><span class="n">distribution</span></a> <span class="ow">in</span> <span class="n">populations</span><span class="o">.</span><span class="n">items</span><span class="p">(</span><span class="p">)</span><span class="p">:</span><span class="w">
 </span>    <span class="n">experiment</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span><span class="w">
 </span>        <span class="n">source_set</span><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-experiment-source_set sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet" title="PyMieSim.experiment.source_set.PlaneWaveSet"><span class="n">source</span></a><span class="p">,</span><span class="w">
@@ -718,7 +720,7 @@ approximations when particle correlations matter.</p>
 </span><span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.091 seconds)</p>
+<img src="../../../_images/sphx_glr_size_distribution_families_001.png" srcset="../../../_images/sphx_glr_size_distribution_families_001.png" alt="Size distributions — non-interacting particles" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.128 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-experiment-sphere-size-distribution-families-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../_downloads/2bf28a7c1f7b7cd1d150a586cf770072/size_distribution_families.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">size_distribution_families.ipynb</span></code></a></p>

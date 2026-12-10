@@ -21,29 +21,7 @@
 Sphere: Coupling vs wavelength
 ==============================
 
-.. GENERATED FROM PYTHON SOURCE LINES 5-57
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_wavelength_001.png
-   :alt: coupling vs wavelength
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_wavelength_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter', 'detector:NA', 'detector:polarization_filter') (200, 10, 2, 2)
-    Measure units: watt
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 5-56
 
 .. code-block:: Python
 
@@ -98,12 +76,41 @@ Sphere: Coupling vs wavelength
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter', 'detector:NA', 'detector:polarization_filter') (200, 10, 2, 2)
+    Measure units: watt
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-58
+
+.. code-block:: Python
+
     result.plot(x="source:wavelength", std="scatterer:diameter")
+
+
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_wavelength_001.png
+   :alt: coupling vs wavelength
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_wavelength_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.588 seconds)
+   **Total running time of the script:** (0 minutes 2.046 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_coupling_vs_wavelength.py:

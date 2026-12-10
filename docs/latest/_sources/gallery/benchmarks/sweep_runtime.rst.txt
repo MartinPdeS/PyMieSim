@@ -24,33 +24,7 @@ Runtime scaling with sweep size
 Measure how long a ``Qsca`` calculation takes as the number of sphere
 diameters increases.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-54
-
-
-
-.. image-sg:: /gallery/benchmarks/images/sphx_glr_sweep_runtime_001.png
-   :alt: PyMieSim runtime scaling
-   :srcset: /gallery/benchmarks/images/sphx_glr_sweep_runtime_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-      10 diameters | 0.0003 s | 10 results
-      25 diameters | 0.0004 s | 25 results
-      50 diameters | 0.0005 s | 50 results
-     100 diameters | 0.0008 s | 100 results
-     200 diameters | 0.0013 s | 200 results
-     400 diameters | 0.0025 s | 400 results
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 8-44
 
 .. code-block:: Python
 
@@ -90,6 +64,28 @@ diameters increases.
     for size, runtime, result_size in zip(sweep_sizes, runtime_seconds, result_sizes):
         print(f"{size:4d} diameters | {runtime:.4f} s | {int(result_size)} results")
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+      10 diameters | 0.0005 s | 10 results
+      25 diameters | 0.0005 s | 25 results
+      50 diameters | 0.0007 s | 50 results
+     100 diameters | 0.0011 s | 100 results
+     200 diameters | 0.0019 s | 200 results
+     400 diameters | 0.0035 s | 400 results
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 45-55
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(sweep_sizes, runtime_seconds, marker="o")
     axis.set(
@@ -102,9 +98,20 @@ diameters increases.
     plt.show()
 
 
+
+.. image-sg:: /gallery/benchmarks/images/sphx_glr_sweep_runtime_001.png
+   :alt: PyMieSim runtime scaling
+   :srcset: /gallery/benchmarks/images/sphx_glr_sweep_runtime_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.050 seconds)
+   **Total running time of the script:** (0 minutes 0.074 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_sweep_runtime.py:

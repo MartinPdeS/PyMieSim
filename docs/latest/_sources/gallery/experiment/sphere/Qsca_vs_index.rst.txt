@@ -21,33 +21,7 @@
 Sphere: Qsca vs index
 =====================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-42
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_index_001.png
-   :alt: Qsca vs index
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_index_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'scatterer:material') (3, 100)
-    Measure units: dimensionless
-    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1719: ComplexWarning: Casting complex values to real discards the imaginary part
-      return math.isfinite(val)
-    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1355: ComplexWarning: Casting complex values to real discards the imaginary part
-      return np.asarray(x, float)
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 6-41
 
 .. code-block:: Python
 
@@ -86,12 +60,50 @@ Sphere: Qsca vs index
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'scatterer:material') (3, 100)
+    Measure units: dimensionless
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 42-43
+
+.. code-block:: Python
+
     result.plot(x="scatterer:material")
+
+
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_index_001.png
+   :alt: Qsca vs index
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_index_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1719: ComplexWarning: Casting complex values to real discards the imaginary part
+      return math.isfinite(val)
+    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1355: ComplexWarning: Casting complex values to real discards the imaginary part
+      return np.asarray(x, float)
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.034 seconds)
+   **Total running time of the script:** (0 minutes 0.045 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_Qsca_vs_index.py:

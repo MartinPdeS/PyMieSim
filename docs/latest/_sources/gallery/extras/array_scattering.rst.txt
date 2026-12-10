@@ -51,7 +51,7 @@ Stokes parameters using arbitrary ``phi`` and ``theta`` arrays.
 
 Create a simple plane wave source
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-60
+.. GENERATED FROM PYTHON SOURCE LINES 22-44
 
 .. code-block:: Python
 
@@ -76,6 +76,17 @@ Create a simple plane wave source
     theta = np.linspace(0, np.pi / 2, 150) * ureg.radian
 
     E_para, E_perp = setup.get_farfields(phi=phi, theta=theta, distance=1 * ureg.meter)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 45-61
+
+.. code-block:: Python
 
     plt.figure(figsize=(10, 5))
     plt.subplot(1, 2, 1)
@@ -112,15 +123,26 @@ Create a simple plane wave source
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 61-62
+.. GENERATED FROM PYTHON SOURCE LINES 62-63
 
 S1 and S2 scattering amplitudes
 
-.. GENERATED FROM PYTHON SOURCE LINES 62-80
+.. GENERATED FROM PYTHON SOURCE LINES 63-65
 
 .. code-block:: Python
 
     S1, S2 = setup.get_s1s2(angles=phi)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 66-82
+
+.. code-block:: Python
 
     plt.figure(figsize=(10, 5))
     plt.subplot(1, 2, 1)
@@ -150,15 +172,26 @@ S1 and S2 scattering amplitudes
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 81-82
+.. GENERATED FROM PYTHON SOURCE LINES 83-84
 
 Stokes parameters
 
-.. GENERATED FROM PYTHON SOURCE LINES 82-111
+.. GENERATED FROM PYTHON SOURCE LINES 84-86
 
 .. code-block:: Python
 
     I, Q, U, V = setup.get_stokes(phi=phi, theta=theta, distance=1 * ureg.meter )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 87-114
+
+.. code-block:: Python
 
     plt.figure(figsize=(10, 5))
     plt.subplot(2, 2, 1)
@@ -202,7 +235,7 @@ Stokes parameters
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.317 seconds)
+   **Total running time of the script:** (0 minutes 0.459 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_array_scattering.py:

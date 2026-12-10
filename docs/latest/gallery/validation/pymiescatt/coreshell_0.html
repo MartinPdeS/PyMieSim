@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Core-Shell Particles: 0 &#8212; PyMieSim 6.3.4 documentation</title>
+    <title>Core-Shell Particles: 0 &#8212; PyMieSim 6.3.5 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=572f9ef7"></script>
+    <script src="../../../_static/documentation_options.js?v=fe6fea91"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.5';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,7 +68,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.4" />
+  <meta name="docsearch:version" content="6.3.5" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -532,6 +532,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../../experiment/sphere/coupling_vs_phioffset.html">Sphere: Goniometer</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../experiment/sphere/coupling_vs_sampling.html">Sphere: Coupling vs sampling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../experiment/sphere/coupling_vs_wavelength.html">Sphere: Coupling vs wavelength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../experiment/sphere/focused_gaussian_position_scans.html">Scan a sphere across and around a Gaussian waist</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../experiment/sphere/size_distribution_families.html">Compare size distribution families</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../experiment/sphere/size_distribution_phase_function.html">How distribution width changes the scattering phase function</a></li>
@@ -676,7 +677,7 @@ to download the full example code.</p>
 </div>
 <section class="sphx-glr-example-title" id="core-shell-particles-0">
 <span id="sphx-glr-gallery-validation-pymiescatt-coreshell-0-py"></span><h1>Core-Shell Particles: 0<a class="headerlink" href="#core-shell-particles-0" title="Link to this heading">#</a></h1>
-<img src="../../../_images/sphx_glr_coreshell_0_001.png" srcset="../../../_images/sphx_glr_coreshell_0_001.png" alt="Scattering Efficiency Comparison for Core-Shell Particles" class = "sphx-glr-single-img"/><div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Standard library imports</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="c1"># Standard library imports</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span><span class="w">
 </span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
@@ -730,8 +731,8 @@ to download the full example code.</p>
 </span><span class="n">pymiescatt_dataframe</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="w">
 </span>    <span class="n">validation_data_path</span> <span class="o">/</span> <span class="s2">&quot;</span><span class="s2">pymiescatt/example_coreshell_0.csv</span><span class="s2">&quot;</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="w">
-</span><span class="n">figure</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><span class="w">
 </span><span class="k">for</span> <span class="n">string</span> <span class="ow">in</span> <span class="n">comparison_measures</span><span class="p">:</span><span class="w">
@@ -761,7 +762,7 @@ to download the full example code.</p>
 </span><span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.057 seconds)</p>
+<img src="../../../_images/sphx_glr_coreshell_0_001.png" srcset="../../../_images/sphx_glr_coreshell_0_001.png" alt="Scattering Efficiency Comparison for Core-Shell Particles" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.078 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-validation-pymiescatt-coreshell-0-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../_downloads/eca363582b413543a67ad0b419f13593/coreshell_0.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">coreshell_0.ipynb</span></code></a></p>

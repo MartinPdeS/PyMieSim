@@ -23,18 +23,7 @@ SPF Computation
 
 This example demonstrates the computation and visualization of the Scattering Phase Function (SPF) using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-44
-
-
-
-.. image-sg:: /gallery/single/images/sphx_glr_spf_001.png
-   :alt: spf
-   :srcset: /gallery/single/images/sphx_glr_spf_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 7-43
 
 .. code-block:: Python
 
@@ -74,12 +63,34 @@ This example demonstrates the computation and visualization of the Scattering Ph
 
     spf = setup.spf(sampling=100)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 44-45
+
+.. code-block:: Python
+
     figure = spf.plot()
+
+
+
+.. image-sg:: /gallery/single/images/sphx_glr_spf_001.png
+   :alt: spf
+   :srcset: /gallery/single/images/sphx_glr_spf_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.758 seconds)
+   **Total running time of the script:** (0 minutes 1.033 seconds)
 
 
 .. _sphx_glr_download_gallery_single_spf.py:

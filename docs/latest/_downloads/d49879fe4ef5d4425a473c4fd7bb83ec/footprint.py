@@ -47,4 +47,5 @@ setup = Simulation(
 
 footprint = setup.footprint(sampling=100)
 
+# %%
 figure = footprint.plot()

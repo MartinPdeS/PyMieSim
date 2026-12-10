@@ -50,4 +50,5 @@ result = experiment.run(Measure.COUPLING, drop_unique_level=True)
 print("Result dimensions and shape:", result.dims, result.shape)
 print("Measure units:", result.units)
 
+# %%
 result.plot(x="scatterer:diameter")

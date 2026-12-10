@@ -21,18 +21,7 @@
 Core-Shell Particles: 1
 =======================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-92
-
-
-
-.. image-sg:: /gallery/validation/pymiescatt/images/sphx_glr_coreshell_1_001.png
-   :alt: Comparison of Scattering Efficiency for Core-Shell Particles
-   :srcset: /gallery/validation/pymiescatt/images/sphx_glr_coreshell_1_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 6-62
 
 .. code-block:: Python
 
@@ -92,6 +81,17 @@ Core-Shell Particles: 1
         validation_data_path / "pymiescatt/example_coreshell_1.csv"
     )
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-93
+
+.. code-block:: Python
+
     figure, ax = plt.subplots(1, 1)
 
 
@@ -124,9 +124,20 @@ Core-Shell Particles: 1
     plt.show()
 
 
+
+.. image-sg:: /gallery/validation/pymiescatt/images/sphx_glr_coreshell_1_001.png
+   :alt: Comparison of Scattering Efficiency for Core-Shell Particles
+   :srcset: /gallery/validation/pymiescatt/images/sphx_glr_coreshell_1_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.127 seconds)
+   **Total running time of the script:** (0 minutes 0.179 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_pymiescatt_coreshell_1.py:

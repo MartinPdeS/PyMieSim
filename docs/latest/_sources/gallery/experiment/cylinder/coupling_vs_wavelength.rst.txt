@@ -23,29 +23,7 @@ InfiniteCylinder: Coupling vs Wavelength
 
 This example demonstrates how to compute and visualize the coupling efficiency as a function of wavelength for cylindrical scatterers using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-57
-
-
-
-.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_wavelength_001.png
-   :alt: coupling vs wavelength
-   :srcset: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_wavelength_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter', 'detector:NA') (300, 5, 2)
-    Measure units: watt
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 7-56
 
 .. code-block:: Python
 
@@ -98,12 +76,41 @@ This example demonstrates how to compute and visualize the coupling efficiency a
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter', 'detector:NA') (300, 5, 2)
+    Measure units: watt
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 57-58
+
+.. code-block:: Python
+
     result.plot(x="source:wavelength", std="scatterer:diameter")
+
+
+
+.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_wavelength_001.png
+   :alt: coupling vs wavelength
+   :srcset: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_wavelength_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.840 seconds)
+   **Total running time of the script:** (0 minutes 1.152 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_cylinder_coupling_vs_wavelength.py:

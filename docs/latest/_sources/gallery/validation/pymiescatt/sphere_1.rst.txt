@@ -21,18 +21,7 @@
 Sphere Particles: 1
 ===================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-93
-
-
-
-.. image-sg:: /gallery/validation/pymiescatt/images/sphx_glr_sphere_1_001.png
-   :alt: Scattering Efficiency Comparison for Sphere Particles
-   :srcset: /gallery/validation/pymiescatt/images/sphx_glr_sphere_1_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 6-62
 
 .. code-block:: Python
 
@@ -92,6 +81,17 @@ Sphere Particles: 1
 
     # Plot results
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-94
+
+.. code-block:: Python
+
     figure, ax = plt.subplots(1, 1)
 
 
@@ -125,9 +125,20 @@ Sphere Particles: 1
     plt.show()
 
 
+
+.. image-sg:: /gallery/validation/pymiescatt/images/sphx_glr_sphere_1_001.png
+   :alt: Scattering Efficiency Comparison for Sphere Particles
+   :srcset: /gallery/validation/pymiescatt/images/sphx_glr_sphere_1_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.148 seconds)
+   **Total running time of the script:** (0 minutes 0.204 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_pymiescatt_sphere_1.py:

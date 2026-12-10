@@ -47,6 +47,7 @@ experiment = Experiment(scatterer_set=scatterer, source_set=source)
 
 data = experiment.run(Measure.QSCA).as_numpy()
 
+# %%
 figure, ax = plt.subplots(1, 1)
 ax.set(
     xlabel="Permittivity",

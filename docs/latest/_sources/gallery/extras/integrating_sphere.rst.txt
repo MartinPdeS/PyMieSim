@@ -23,18 +23,7 @@ Integrating sphere
 
 This example demonstrates the initialization and visualization of an Integrating Sphere detector using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-42
-
-
-
-.. image-sg:: /gallery/extras/images/sphx_glr_integrating_sphere_001.png
-   :alt: integrating sphere
-   :srcset: /gallery/extras/images/sphx_glr_integrating_sphere_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 7-41
 
 .. code-block:: Python
 
@@ -72,12 +61,34 @@ This example demonstrates the initialization and visualization of an Integrating
 
     setup = Simulation(scatterer=scatterer, source=source, detector=detector)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 42-43
+
+.. code-block:: Python
+
     _figure = setup.plot_system()
+
+
+
+.. image-sg:: /gallery/extras/images/sphx_glr_integrating_sphere_001.png
+   :alt: integrating sphere
+   :srcset: /gallery/extras/images/sphx_glr_integrating_sphere_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.082 seconds)
+   **Total running time of the script:** (0 minutes 0.124 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_integrating_sphere.py:

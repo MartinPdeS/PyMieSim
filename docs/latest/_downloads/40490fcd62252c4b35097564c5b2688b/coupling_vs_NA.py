@@ -53,8 +53,10 @@ result = setup.run(Measure.COUPLING, drop_unique_level=True)
 print("Result dimensions and shape:", result.dims, result.shape)
 print("Measure units:", result.units)
 
+# %%
 result.plot(x="detector:NA")
 
+# %%
 single_source = GaussianPlaneWave(
     wavelength=950 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),

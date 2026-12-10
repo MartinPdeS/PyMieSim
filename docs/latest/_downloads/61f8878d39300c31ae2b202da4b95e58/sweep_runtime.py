@@ -41,6 +41,7 @@ runtime_seconds, result_sizes = np.asarray(measurements).T
 for size, runtime, result_size in zip(sweep_sizes, runtime_seconds, result_sizes):
     print(f"{size:4d} diameters | {runtime:.4f} s | {int(result_size)} results")
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(sweep_sizes, runtime_seconds, marker="o")
 axis.set(

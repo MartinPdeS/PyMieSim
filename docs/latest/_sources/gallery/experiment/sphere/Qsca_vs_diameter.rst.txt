@@ -21,29 +21,7 @@
 Sphere: Qsca vs diameter
 ========================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-50
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_diameter_001.png
-   :alt: Qsca vs diameter
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_diameter_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('scatterer:diameter', 'scatterer:medium') (150, 3)
-    Measure units: dimensionless
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 6-49
 
 .. code-block:: Python
 
@@ -90,12 +68,41 @@ Sphere: Qsca vs diameter
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('scatterer:diameter', 'scatterer:medium') (150, 3)
+    Measure units: dimensionless
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 50-51
+
+.. code-block:: Python
+
     result.plot(x="scatterer:diameter", show=True)
+
+
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_diameter_001.png
+   :alt: Qsca vs diameter
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qsca_vs_diameter_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.583 seconds)
+   **Total running time of the script:** (0 minutes 0.783 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_Qsca_vs_diameter.py:

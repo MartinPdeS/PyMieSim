@@ -40,9 +40,10 @@ residuals = np.asarray(residuals)
 print(f"Maximum absolute residual: {np.max(np.abs(residuals)):.3e}")
 assert np.max(np.abs(residuals)) < 1e-10
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(wavelengths.to("nanometer").magnitude, residuals, marker="o")
 axis.set(xlabel="Wavelength [nm]", ylabel="Qext - Qsca - Qabs")
 axis.axhline(0, color="black", linewidth=0.8)
 figure.tight_layout()
-plt.close(figure)
+plt.show()

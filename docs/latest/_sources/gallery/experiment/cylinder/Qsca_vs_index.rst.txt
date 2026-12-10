@@ -23,33 +23,7 @@ InfiniteCylinder: Qsca vs Index
 
 This example demonstrates how to compute and visualize the scattering efficiency (Qsca) as a function of refractive index for cylindrical scatterers using PyMieSim, considering multiple wavelengths.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-43
-
-
-
-.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_index_001.png
-   :alt: Qsca vs index
-   :srcset: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_index_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'scatterer:material') (3, 1500)
-    Measure units: {'Qsca': <Unit('dimensionless')>, 'Qext': <Unit('dimensionless')>}
-    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1719: ComplexWarning: Casting complex values to real discards the imaginary part
-      return math.isfinite(val)
-    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1355: ComplexWarning: Casting complex values to real discards the imaginary part
-      return np.asarray(x, float)
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 7-42
 
 .. code-block:: Python
 
@@ -88,12 +62,50 @@ This example demonstrates how to compute and visualize the scattering efficiency
     print("Result dimensions and shape:", result["Qsca"].dims, result["Qsca"].shape)
     print("Measure units:", {name: value.units for name, value in result.items()})
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'scatterer:material') (3, 1500)
+    Measure units: {'Qsca': <Unit('dimensionless')>, 'Qext': <Unit('dimensionless')>}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 43-44
+
+.. code-block:: Python
+
     result["Qsca"].plot(x="scatterer:material", y="Qsca")
+
+
+
+.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_index_001.png
+   :alt: Qsca vs index
+   :srcset: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_index_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1719: ComplexWarning: Casting complex values to real discards the imaginary part
+      return math.isfinite(val)
+    /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/matplotlib/cbook.py:1355: ComplexWarning: Casting complex values to real discards the imaginary part
+      return np.asarray(x, float)
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.280 seconds)
+   **Total running time of the script:** (0 minutes 0.377 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_cylinder_Qsca_vs_index.py:

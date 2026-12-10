@@ -40,4 +40,5 @@ setup = Simulation(
 
 spf = setup.spf(sampling=100)
 
+# %%
 figure = spf.plot()

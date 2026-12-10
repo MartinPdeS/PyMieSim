@@ -24,31 +24,7 @@ Parameter-grid scaling
 Measure the effect of expanding two sweep dimensions: particle diameter and
 material refractive index.
 
-.. GENERATED FROM PYTHON SOURCE LINES 8-57
-
-
-
-.. image-sg:: /gallery/benchmarks/images/sphx_glr_parameter_grid_001.png
-   :alt: PyMieSim parameter-grid scaling
-   :srcset: /gallery/benchmarks/images/sphx_glr_parameter_grid_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-       4 combinations | 0.0003 s | 4 results
-      16 combinations | 0.0003 s | 16 results
-      64 combinations | 0.0006 s | 64 results
-     144 combinations | 0.0010 s | 144 results
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 8-41
 
 .. code-block:: Python
 
@@ -85,6 +61,17 @@ material refractive index.
     runtime_seconds, result_sizes = np.asarray(measurements).T
     configuration_counts = np.square(grid_sizes)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 42-58
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(configuration_counts, runtime_seconds, marker="o")
     axis.set(
@@ -103,9 +90,29 @@ material refractive index.
     plt.show()
 
 
+
+.. image-sg:: /gallery/benchmarks/images/sphx_glr_parameter_grid_001.png
+   :alt: PyMieSim parameter-grid scaling
+   :srcset: /gallery/benchmarks/images/sphx_glr_parameter_grid_001.png
+   :class: sphx-glr-single-img
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+       4 combinations | 0.0004 s | 4 results
+      16 combinations | 0.0004 s | 16 results
+      64 combinations | 0.0008 s | 64 results
+     144 combinations | 0.0015 s | 144 results
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.049 seconds)
+   **Total running time of the script:** (0 minutes 0.066 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_parameter_grid.py:

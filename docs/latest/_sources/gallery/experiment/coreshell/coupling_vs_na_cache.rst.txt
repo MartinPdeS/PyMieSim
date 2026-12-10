@@ -42,7 +42,7 @@ This example demonstrates how to compute and visualize the coupling efficiency a
 
 Importing the package dependencies: numpy, PyMieSim
 
-.. GENERATED FROM PYTHON SOURCE LINES 13-61
+.. GENERATED FROM PYTHON SOURCE LINES 13-60
 
 .. code-block:: Python
 
@@ -93,14 +93,8 @@ Importing the package dependencies: numpy, PyMieSim
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
-    result.plot(x="detector:cache_NA")
 
 
-
-.. image-sg:: /gallery/experiment/coreshell/images/sphx_glr_coupling_vs_na_cache_001.png
-   :alt: coupling vs na cache
-   :srcset: /gallery/experiment/coreshell/images/sphx_glr_coupling_vs_na_cache_001.png
-   :class: sphx-glr-single-img
 
 
 .. rst-class:: sphx-glr-script-out
@@ -113,10 +107,27 @@ Importing the package dependencies: numpy, PyMieSim
 
 
 
+.. GENERATED FROM PYTHON SOURCE LINES 61-62
+
+.. code-block:: Python
+
+    result.plot(x="detector:cache_NA")
+
+
+
+.. image-sg:: /gallery/experiment/coreshell/images/sphx_glr_coupling_vs_na_cache_001.png
+   :alt: coupling vs na cache
+   :srcset: /gallery/experiment/coreshell/images/sphx_glr_coupling_vs_na_cache_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.008 seconds)
+   **Total running time of the script:** (0 minutes 2.518 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_coreshell_coupling_vs_na_cache.py:

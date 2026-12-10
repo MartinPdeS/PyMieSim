@@ -21,18 +21,7 @@
 Sphere Particles: 0
 ===================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-92
-
-
-
-.. image-sg:: /gallery/validation/pymiescatt/images/sphx_glr_sphere_0_001.png
-   :alt: Scattering parameters Comparison for Sphere Particles
-   :srcset: /gallery/validation/pymiescatt/images/sphx_glr_sphere_0_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 6-61
 
 .. code-block:: Python
 
@@ -91,7 +80,21 @@ Sphere Particles: 0
         validation_data_path / "pymiescatt/example_shpere_0.csv"
     )
 
-    # Plot results
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 62-63
+
+Plot results
+
+.. GENERATED FROM PYTHON SOURCE LINES 63-93
+
+.. code-block:: Python
+
     figure, ax = plt.subplots(1, 1)
 
     pymiescatt_dataframe.diameter *= 1e9
@@ -124,9 +127,20 @@ Sphere Particles: 0
     plt.show()
 
 
+
+.. image-sg:: /gallery/validation/pymiescatt/images/sphx_glr_sphere_0_001.png
+   :alt: Scattering parameters Comparison for Sphere Particles
+   :srcset: /gallery/validation/pymiescatt/images/sphx_glr_sphere_0_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.051 seconds)
+   **Total running time of the script:** (0 minutes 0.072 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_pymiescatt_sphere_0.py:

@@ -32,31 +32,7 @@ weighted objective. ``ParameterFitResult.residuals`` uses
 ``(prediction - observation) / uncertainty``; a point above the model therefore
 has a negative standardized residual.
 
-.. GENERATED FROM PYTHON SOURCE LINES 16-92
-
-
-
-.. image-sg:: /gallery/interpretation/images/sphx_glr_inverse_spectrum_diagnostics_001.png
-   :alt: Multi-wavelength fitting constrains a spectral response
-   :srcset: /gallery/interpretation/images/sphx_glr_inverse_spectrum_diagnostics_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    converged (614 model evaluations)
-    objective = 6.552419
-    {'diameter': <Quantity(309.803009, 'nanometer')>, 'refractive_index': 1.580155029296874}
-    Standardized residual shape: (9,)
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 16-82
 
 .. code-block:: Python
 
@@ -125,6 +101,27 @@ has a negative standardized residual.
     print("Standardized residual shape:", result.residuals.shape)  # (9,)
 
     wavelength_values = wavelengths.to("nanometer").magnitude
+
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    converged (614 model evaluations)
+    objective = 6.552419
+    {'diameter': <Quantity(309.803009, 'nanometer')>, 'refractive_index': 1.580155029296874}
+    Standardized residual shape: (9,)
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 83-94
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True, height_ratios=(2, 1))
     axes[0].errorbar(wavelength_values, observed, yerr=uncertainty, fmt="o", label="Synthetic observation")
     axes[0].plot(wavelength_values, result.prediction, linewidth=2, label="Fitted isolated-sphere model")
@@ -138,9 +135,20 @@ has a negative standardized residual.
     plt.show()
 
 
+
+.. image-sg:: /gallery/interpretation/images/sphx_glr_inverse_spectrum_diagnostics_001.png
+   :alt: Multi-wavelength fitting constrains a spectral response
+   :srcset: /gallery/interpretation/images/sphx_glr_inverse_spectrum_diagnostics_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.199 seconds)
+   **Total running time of the script:** (0 minutes 1.696 seconds)
 
 
 .. _sphx_glr_download_gallery_interpretation_inverse_spectrum_diagnostics.py:

@@ -24,6 +24,7 @@ source = PlaneWave(
     amplitude=1 * ureg.volt / ureg.meter,
 )
 
+# %%
 figure, axis = plt.subplots(figsize=(8.5, 5.2))
 for diameter in (80, 300, 1000):
     simulation = Simulation(

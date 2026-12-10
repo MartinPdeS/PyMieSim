@@ -26,18 +26,7 @@ No interparticle coupling, multiple scattering, or interparticle interference
 is included. Refer to PackLab for correlation-based dependent-scattering
 approximations when particle correlations matter.
 
-.. GENERATED FROM PYTHON SOURCE LINES 10-47
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_size_distribution_families_001.png
-   :alt: Size distributions — non-interacting particles
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_size_distribution_families_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 10-35
 
 .. code-block:: Python
 
@@ -65,6 +54,18 @@ approximations when particle correlations matter.
         polarization=PolarizationSet(angles=0 * ureg.degree),
         amplitude=[1] * ureg.volt / ureg.meter,
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 36-49
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     for label, distribution in populations.items():
         experiment = Experiment(
@@ -80,9 +81,20 @@ approximations when particle correlations matter.
     plt.show()
 
 
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_size_distribution_families_001.png
+   :alt: Size distributions — non-interacting particles
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_size_distribution_families_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.091 seconds)
+   **Total running time of the script:** (0 minutes 0.128 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_size_distribution_families.py:

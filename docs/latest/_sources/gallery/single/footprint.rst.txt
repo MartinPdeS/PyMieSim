@@ -23,18 +23,7 @@ Scatterer Footprint Calculation and Visualization
 
 This example demonstrates how to compute and visualize the footprint of a scatterer using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-51
-
-
-
-.. image-sg:: /gallery/single/images/sphx_glr_footprint_001.png
-   :alt: Scatterer Footprint
-   :srcset: /gallery/single/images/sphx_glr_footprint_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 7-50
 
 .. code-block:: Python
 
@@ -81,12 +70,34 @@ This example demonstrates how to compute and visualize the footprint of a scatte
 
     footprint = setup.footprint(sampling=100)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 51-52
+
+.. code-block:: Python
+
     figure = footprint.plot()
+
+
+
+.. image-sg:: /gallery/single/images/sphx_glr_footprint_001.png
+   :alt: Scatterer Footprint
+   :srcset: /gallery/single/images/sphx_glr_footprint_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.167 seconds)
+   **Total running time of the script:** (0 minutes 0.222 seconds)
 
 
 .. _sphx_glr_download_gallery_single_footprint.py:

@@ -78,6 +78,8 @@ print(result.parameters)
 print("Standardized residual shape:", result.residuals.shape)  # (9,)
 
 wavelength_values = wavelengths.to("nanometer").magnitude
+
+# %%
 figure, axes = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True, height_ratios=(2, 1))
 axes[0].errorbar(wavelength_values, observed, yerr=uncertainty, fmt="o", label="Synthetic observation")
 axes[0].plot(wavelength_values, result.prediction, linewidth=2, label="Fitted isolated-sphere model")

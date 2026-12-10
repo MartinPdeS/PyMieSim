@@ -30,18 +30,7 @@ Each curve integrates to one over solid angle, so the plot compares angular
 redistribution rather than total scattered power. The legend also reports
 ``Qsca`` and the asymmetry factor ``g`` to retain both pieces of information.
 
-.. GENERATED FROM PYTHON SOURCE LINES 14-60
-
-
-
-.. image-sg:: /gallery/interpretation/images/sphx_glr_phase_function_size_regimes_001.png
-   :alt: Equal-area phase functions reveal angular redistribution
-   :srcset: /gallery/interpretation/images/sphx_glr_phase_function_size_regimes_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 14-27
 
 .. code-block:: Python
 
@@ -57,6 +46,17 @@ redistribution rather than total scattered power. The legend also reports
         polarization=PolarizationState(angle=0 * ureg.degree),
         amplitude=1 * ureg.volt / ureg.meter,
     )
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 28-61
+
+.. code-block:: Python
 
     figure, axis = plt.subplots(figsize=(8.5, 5.2))
     for diameter in (80, 300, 1000):
@@ -93,9 +93,20 @@ redistribution rather than total scattered power. The legend also reports
     plt.show()
 
 
+
+.. image-sg:: /gallery/interpretation/images/sphx_glr_phase_function_size_regimes_001.png
+   :alt: Equal-area phase functions reveal angular redistribution
+   :srcset: /gallery/interpretation/images/sphx_glr_phase_function_size_regimes_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.079 seconds)
+   **Total running time of the script:** (0 minutes 0.113 seconds)
 
 
 .. _sphx_glr_download_gallery_interpretation_phase_function_size_regimes.py:

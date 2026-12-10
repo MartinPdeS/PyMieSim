@@ -25,33 +25,7 @@ Estimate Python-managed peak memory for increasingly large parameter sweeps.
 ``tracemalloc`` does not include all native allocations made by the C++
 extension; use an operating-system profiler for complete process memory.
 
-.. GENERATED FROM PYTHON SOURCE LINES 9-57
-
-
-
-.. image-sg:: /gallery/benchmarks/images/sphx_glr_memory_scaling_001.png
-   :alt: PyMieSim memory scaling
-   :srcset: /gallery/benchmarks/images/sphx_glr_memory_scaling_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-      10 diameters | 0.015 MiB peak Python memory
-      25 diameters | 0.016 MiB peak Python memory
-      50 diameters | 0.017 MiB peak Python memory
-     100 diameters | 0.020 MiB peak Python memory
-     200 diameters | 0.023 MiB peak Python memory
-     400 diameters | 0.029 MiB peak Python memory
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 9-47
 
 .. code-block:: Python
 
@@ -93,6 +67,28 @@ extension; use an operating-system profiler for complete process memory.
     for size, memory in zip(sweep_sizes, peak_memory_mib):
         print(f"{size:4d} diameters | {memory:.3f} MiB peak Python memory")
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+      10 diameters | 0.015 MiB peak Python memory
+      25 diameters | 0.015 MiB peak Python memory
+      50 diameters | 0.017 MiB peak Python memory
+     100 diameters | 0.019 MiB peak Python memory
+     200 diameters | 0.021 MiB peak Python memory
+     400 diameters | 0.028 MiB peak Python memory
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-58
+
+.. code-block:: Python
+
     figure, axis = plt.subplots()
     axis.plot(sweep_sizes, peak_memory_mib, marker="o", color="tab:orange")
     axis.set(
@@ -105,9 +101,20 @@ extension; use an operating-system profiler for complete process memory.
     plt.show()
 
 
+
+.. image-sg:: /gallery/benchmarks/images/sphx_glr_memory_scaling_001.png
+   :alt: PyMieSim memory scaling
+   :srcset: /gallery/benchmarks/images/sphx_glr_memory_scaling_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.291 seconds)
+   **Total running time of the script:** (0 minutes 0.478 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_memory_scaling.py:

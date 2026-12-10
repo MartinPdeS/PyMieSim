@@ -58,6 +58,7 @@ pymiescatt_dataframe = pd.read_csv(
     validation_data_path / "pymiescatt/example_shpere_0.csv"
 )
 
+# %%
 # Plot results
 figure, ax = plt.subplots(1, 1)
 

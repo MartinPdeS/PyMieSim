@@ -31,7 +31,7 @@ Circular polarization and a sphere centered on the beam axis give an
 azimuth-independent intensity, so one meridian suffices. Zero degrees is
 the forward direction.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-58
+.. GENERATED FROM PYTHON SOURCE LINES 15-45
 
 .. code-block:: Python
 
@@ -64,6 +64,18 @@ the forward direction.
     reference = phase_function(source=GaussianPlaneWave(
         **illumination, numerical_aperture=(0.61 * wavelength / reference_waist).to("").magnitude,
     ))
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 46-60
+
+.. code-block:: Python
+
     figure, (pattern, change) = plt.subplots(2, 1, sharex=True, figsize=(8, 6), layout="constrained")
     pattern.semilogy(angle_degrees, reference, color="black", label="GaussianPlaneWave")
     change.axhline(0, color="black", linewidth=0.8)
@@ -90,7 +102,7 @@ the forward direction.
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 59-62
+.. GENERATED FROM PYTHON SOURCE LINES 61-64
 
 For this sphere, the 2 µm waist gives nearly the same angular pattern as
 the plane-wave approximation. At a 0.35 µm waist the normalized phase function
@@ -99,7 +111,7 @@ drops by about 12% at 90 degrees and 55% at 180 degrees.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.111 seconds)
+   **Total running time of the script:** (0 minutes 0.172 seconds)
 
 
 .. _sphx_glr_download_gallery_interpretation_focused_gaussian_phase_function.py:

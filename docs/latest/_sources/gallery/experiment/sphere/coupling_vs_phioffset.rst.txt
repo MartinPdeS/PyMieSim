@@ -21,29 +21,7 @@
 Sphere: Goniometer
 ==================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-54
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_phioffset_001.png
-   :alt: coupling vs phioffset
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_phioffset_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'detector:NA', 'detector:phi_offset') (2, 3, 200)
-    Measure units: watt
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 6-53
 
 .. code-block:: Python
 
@@ -94,12 +72,41 @@ Sphere: Goniometer
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'detector:NA', 'detector:phi_offset') (2, 3, 200)
+    Measure units: watt
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 54-55
+
+.. code-block:: Python
+
     result.plot(x="detector:phi_offset", y='coupling', std='detector:NA')
+
+
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_phioffset_001.png
+   :alt: coupling vs phioffset
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_coupling_vs_phioffset_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.711 seconds)
+   **Total running time of the script:** (0 minutes 0.871 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_coupling_vs_phioffset.py:

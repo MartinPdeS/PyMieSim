@@ -23,18 +23,7 @@ Stokes Parameters Computation
 
 This example demonstrates the computation and visualization of the Stokes parameters using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-40
-
-
-
-.. image-sg:: /gallery/single/images/sphx_glr_stokes_001.png
-   :alt: I field
-   :srcset: /gallery/single/images/sphx_glr_stokes_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 7-39
 
 .. code-block:: Python
 
@@ -70,12 +59,34 @@ This example demonstrates the computation and visualization of the Stokes parame
 
     stokes = setup.stokes(sampling=100)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 40-41
+
+.. code-block:: Python
+
     figure = stokes.plot()
+
+
+
+.. image-sg:: /gallery/single/images/sphx_glr_stokes_001.png
+   :alt: I field
+   :srcset: /gallery/single/images/sphx_glr_stokes_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.740 seconds)
+   **Total running time of the script:** (0 minutes 0.989 seconds)
 
 
 .. _sphx_glr_download_gallery_single_stokes.py:

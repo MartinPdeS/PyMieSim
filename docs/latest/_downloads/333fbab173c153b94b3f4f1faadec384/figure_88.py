@@ -62,6 +62,7 @@ normalized_csca = (
     (csca_data / geometric_areas).to("1 / micrometer").magnitude
 )  # Normalize the data as per specific needs
 
+# %%
 # Plotting the results
 plt.figure(figsize=(8, 4))
 plt.plot(

@@ -41,6 +41,7 @@ theta = np.linspace(0, np.pi / 2, 150) * ureg.radian
 
 E_para, E_perp = setup.get_farfields(phi=phi, theta=theta, distance=1 * ureg.meter)
 
+# %%
 plt.figure(figsize=(10, 5))
 plt.subplot(1, 2, 1)
 plt.plot(phi, np.abs(E_para), label="E_para")
@@ -61,6 +62,7 @@ plt.show()
 # S1 and S2 scattering amplitudes
 S1, S2 = setup.get_s1s2(angles=phi)
 
+# %%
 plt.figure(figsize=(10, 5))
 plt.subplot(1, 2, 1)
 plt.plot(phi, np.abs(S1), label="S1")
@@ -81,6 +83,7 @@ plt.show()
 # Stokes parameters
 I, Q, U, V = setup.get_stokes(phi=phi, theta=theta, distance=1 * ureg.meter )
 
+# %%
 plt.figure(figsize=(10, 5))
 plt.subplot(2, 2, 1)
 plt.plot(phi, I, label="I")

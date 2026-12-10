@@ -44,6 +44,7 @@ peak_memory_mib = [peak_memory(size) for size in sweep_sizes]
 for size, memory in zip(sweep_sizes, peak_memory_mib):
     print(f"{size:4d} diameters | {memory:.3f} MiB peak Python memory")
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(sweep_sizes, peak_memory_mib, marker="o", color="tab:orange")
 axis.set(

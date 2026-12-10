@@ -31,18 +31,7 @@ The calculation concerns one isolated sphere. Peak locations depend on the
 particle size, complex refractive index, surrounding medium, and any material
 dispersion included in the model.
 
-.. GENERATED FROM PYTHON SOURCE LINES 15-62
-
-
-
-.. image-sg:: /gallery/interpretation/images/sphx_glr_scattering_absorption_resonances_001.png
-   :alt: Extinction combines scattered and absorbed power, Single-scattering albedo
-   :srcset: /gallery/interpretation/images/sphx_glr_scattering_absorption_resonances_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 15-46
 
 .. code-block:: Python
 
@@ -77,6 +66,17 @@ dispersion included in the model.
 
     single_scattering_albedo = qsca / qext
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 47-63
+
+.. code-block:: Python
+
     figure, axes = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True, height_ratios=(2, 1))
     axes[0].plot(wavelengths, qext, color="black", linewidth=2.2, label="Qext")
     axes[0].plot(wavelengths, qsca, linewidth=2, label="Qsca")
@@ -95,9 +95,20 @@ dispersion included in the model.
     plt.show()
 
 
+
+.. image-sg:: /gallery/interpretation/images/sphx_glr_scattering_absorption_resonances_001.png
+   :alt: Extinction combines scattered and absorbed power, Single-scattering albedo
+   :srcset: /gallery/interpretation/images/sphx_glr_scattering_absorption_resonances_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.121 seconds)
+   **Total running time of the script:** (0 minutes 0.173 seconds)
 
 
 .. _sphx_glr_download_gallery_interpretation_scattering_absorption_resonances.py:

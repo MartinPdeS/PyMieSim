@@ -38,18 +38,7 @@ for correlation-based dependent-scattering approximations when correlations
 matter. The comparison isolates width at fixed number median; the arithmetic
 mean diameter and particle volume therefore also change with width.
 
-.. GENERATED FROM PYTHON SOURCE LINES 22-134
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_size_distribution_phase_function_001.png
-   :alt: How particle-size width changes angular scattering, A   Number-based size distributions, B   Scattering phase function
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_size_distribution_phase_function_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 22-132
 
 .. code-block:: Python
 
@@ -163,13 +152,35 @@ mean diameter and particle volume therefore also change with width.
         return figure, np.asarray(phase_functions)
 
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 133-135
+
+.. code-block:: Python
+
     figure, phase_functions = make_figure()
     plt.show()
 
 
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_size_distribution_phase_function_001.png
+   :alt: How particle-size width changes angular scattering, A   Number-based size distributions, B   Scattering phase function
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_size_distribution_phase_function_001.png
+   :class: sphx-glr-single-img
+
+
+
+
+
+
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.542 seconds)
+   **Total running time of the script:** (0 minutes 0.719 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_size_distribution_phase_function.py:

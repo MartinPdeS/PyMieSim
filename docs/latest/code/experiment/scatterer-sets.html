@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Scatterer sets &#8212; PyMieSim 6.3.4 documentation</title>
+    <title>Scatterer sets &#8212; PyMieSim 6.3.5 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=572f9ef7"></script>
+    <script src="../../_static/documentation_options.js?v=fe6fea91"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.5';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,11 +64,11 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="SphereSet" href="../generated/PyMieSim.experiment.scatterer_set.SphereSet.html" />
-    <link rel="prev" title="GaussianPlaneWaveSet" href="../generated/PyMieSim.experiment.source_set.GaussianPlaneWaveSet.html" />
+    <link rel="prev" title="GaussianSet" href="../generated/PyMieSim.experiment.source_set.GaussianSet.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.4" />
+  <meta name="docsearch:version" content="6.3.5" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -320,6 +320,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -523,6 +527,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="source-sets.html">Source sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.source_set.PlaneWaveSet.html">PlaneWaveSet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.source_set.GaussianPlaneWaveSet.html">GaussianPlaneWaveSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.source_set.GaussianSet.html">GaussianSet</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">Scatterer sets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -560,6 +565,12 @@
 </ul>
 </details></li>
 </ul></div>
+  
+  <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#sphere-position-scans">Sphere position scans</a></li>
+    
+  </ul>
   
 </nav></div>
     </div>
@@ -638,6 +649,109 @@
 </tbody>
 </table>
 </div>
+<section id="sphere-position-scans">
+<h2>Sphere position scans<a class="headerlink" href="#sphere-position-scans" title="Link to this heading">#</a></h2>
+<p>Pass an ordered length array of shape <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> to <code class="docutils literal notranslate"><span class="pre">SphereSet(position=...)</span></code>.
+The coordinates are sphere centers relative to the waist of a <code class="docutils literal notranslate"><span class="pre">GaussianSet</span></code>.
+Each row contributes one position to the Cartesian product with diameter,
+material, medium and source parameters. Omitting position centers the sphere.
+In <code class="docutils literal notranslate"><span class="pre">SphereSet.build_sequential</span></code>, a single center broadcasts to every row.</p>
+<p>A scan along one Cartesian axis uses <code class="docutils literal notranslate"><span class="pre">scatterer:x</span></code>, <code class="docutils literal notranslate"><span class="pre">scatterer:y</span></code> or
+<code class="docutils literal notranslate"><span class="pre">scatterer:z</span></code> as its result dimension. Other paths use the zero-based
+<code class="docutils literal notranslate"><span class="pre">scatterer:position</span></code> row index. The ordered Cartesian lengths are available
+in <code class="docutils literal notranslate"><span class="pre">result.metadata[&quot;positions&quot;]</span></code>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="PyMieSim.PositionSet">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PositionSet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">coordinates</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/PyMieSim/experiment/positions.html#PositionSet"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyMieSim.PositionSet" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>An ordered sequence of sphere centers relative to the Gaussian waist.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>coordinates</strong> (<em>pint.Quantity</em>) – Cartesian lengths with shape (N, 3), or one point of shape (3,).</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="PyMieSim.PositionSet.circle">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">circle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plane</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'xy'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/PyMieSim/experiment/positions.html#PositionSet.circle"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyMieSim.PositionSet.circle" title="Link to this definition">#</a></dt>
+<dd><p>Sample one revolution without repeating the initial point.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>radius</strong> (<em>pint.Quantity</em>)</p></td>
+<td><p>Positive scalar length.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>samples</strong> (<em>int</em>)</p></td>
+<td><p>Number of equally spaced angles, at least three.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>plane</strong> (<em>{&quot;xy&quot;</em><em>, </em><em>&quot;xz&quot;</em><em>, </em><em>&quot;yz&quot;}</em>)</p></td>
+<td><p>The angle increases from the first named axis toward the second.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>center</strong> (<em>pint.Quantity</em><em>, </em><em>optional</em>)</p></td>
+<td><p>Cartesian center of the circle. Defaults to the beam waist.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Points in increasing angular order.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyMieSim.PositionSet" title="PyMieSim.PositionSet">PositionSet</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="PyMieSim.PositionSet.coordinates">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">coordinates</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Quantity</span></span><a class="headerlink" href="#PyMieSim.PositionSet.coordinates" title="Link to this definition">#</a></dt>
+<dd><p>Cartesian coordinates as an (N, 3) length quantity in visit order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="PyMieSim.PositionSet.line">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/PyMieSim/experiment/positions.html#PositionSet.line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyMieSim.PositionSet.line" title="Link to this definition">#</a></dt>
+<dd><p>Sample a straight segment including both endpoints.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>start</strong> (<em>pint.Quantity</em>)</p></td>
+<td><p>Cartesian length vectors of shape (3,).</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>stop</strong> (<em>pint.Quantity</em>)</p></td>
+<td><p>Cartesian length vectors of shape (3,).</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>samples</strong> (<em>int</em>)</p></td>
+<td><p>Number of equally spaced points, at least two.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Points ordered from start to stop.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#PyMieSim.PositionSet" title="PyMieSim.PositionSet">PositionSet</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
 </section>
 
 
@@ -650,6 +764,32 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sphere-position-scans">Sphere position scans</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyMieSim.PositionSet"><code class="docutils literal notranslate"><span class="pre">PositionSet</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyMieSim.PositionSet.circle"><code class="docutils literal notranslate"><span class="pre">PositionSet.circle()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyMieSim.PositionSet.coordinates"><code class="docutils literal notranslate"><span class="pre">PositionSet.coordinates</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyMieSim.PositionSet.line"><code class="docutils literal notranslate"><span class="pre">PositionSet.line()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

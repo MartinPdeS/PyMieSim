@@ -23,29 +23,7 @@ InfiniteCylinder: Qsca vs Diameter
 
 This example demonstrates how to compute and visualize the scattering efficiency (Qsca) as a function of diameter for cylindrical scatterers using PyMieSim, considering multiple wavelengths.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-43
-
-
-
-.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_diameter_001.png
-   :alt: Qsca vs diameter
-   :srcset: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_diameter_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter') (2, 1000)
-    Measure units: dimensionless
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 7-42
 
 .. code-block:: Python
 
@@ -84,12 +62,41 @@ This example demonstrates how to compute and visualize the scattering efficiency
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter') (2, 1000)
+    Measure units: dimensionless
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 43-44
+
+.. code-block:: Python
+
     result.plot(x="scatterer:diameter")
+
+
+
+.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_diameter_001.png
+   :alt: Qsca vs diameter
+   :srcset: /gallery/experiment/cylinder/images/sphx_glr_Qsca_vs_diameter_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.161 seconds)
+   **Total running time of the script:** (0 minutes 0.194 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_cylinder_Qsca_vs_diameter.py:

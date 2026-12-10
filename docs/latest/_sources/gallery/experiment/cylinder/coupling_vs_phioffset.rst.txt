@@ -23,29 +23,7 @@ InfiniteCylinder: Goniometer
 
 This example demonstrates how to use a goniometer setup to measure and visualize the coupling efficiency as a function of angular displacement for cylindrical scatterers using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-56
-
-
-
-.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_phioffset_001.png
-   :alt: coupling vs phioffset
-   :srcset: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_phioffset_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('detector:NA', 'detector:phi_offset') (4, 200)
-    Measure units: watt
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 7-55
 
 .. code-block:: Python
 
@@ -97,12 +75,41 @@ This example demonstrates how to use a goniometer setup to measure and visualize
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('detector:NA', 'detector:phi_offset') (4, 200)
+    Measure units: watt
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 56-57
+
+.. code-block:: Python
+
     result.plot(x="detector:phi_offset")
+
+
+
+.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_phioffset_001.png
+   :alt: coupling vs phioffset
+   :srcset: /gallery/experiment/cylinder/images/sphx_glr_coupling_vs_phioffset_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.679 seconds)
+   **Total running time of the script:** (0 minutes 0.927 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_cylinder_coupling_vs_phioffset.py:

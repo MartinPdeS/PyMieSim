@@ -49,6 +49,7 @@ values = experiment.run(Measure.CSCA).as_numpy()
 
 data = values / volume * 1e-4 / 100
 
+# %%
 plt.figure(figsize=(8, 4))
 plt.plot(diameter, data[0], "b--", linewidth=3, label="PyMieSim")
 plt.plot(diameter, data[1], "r-", linewidth=3, label="PyMieSim")

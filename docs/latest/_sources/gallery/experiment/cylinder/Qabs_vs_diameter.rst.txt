@@ -23,29 +23,7 @@ InfiniteCylinder: Qabs vs Diameter
 
 This example demonstrates how to compute and visualize the scattering efficiency (Qsca) as a function of diameter for cylindrical scatterers using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-48
-
-
-
-.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_Qabs_vs_diameter_001.png
-   :alt: Qabs vs diameter
-   :srcset: /gallery/experiment/cylinder/images/sphx_glr_Qabs_vs_diameter_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('scatterer:diameter', 'scatterer:material') (300, 3)
-    Measure units: {'Qabs': <Unit('dimensionless')>, 'Qsca': <Unit('dimensionless')>, 'Qext': <Unit('dimensionless')>}
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 7-47
 
 .. code-block:: Python
 
@@ -89,12 +67,41 @@ This example demonstrates how to compute and visualize the scattering efficiency
     print("Result dimensions and shape:", result["Qabs"].dims, result["Qabs"].shape)
     print("Measure units:", {name: value.units for name, value in result.items()})
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('scatterer:diameter', 'scatterer:material') (300, 3)
+    Measure units: {'Qabs': <Unit('dimensionless')>, 'Qsca': <Unit('dimensionless')>, 'Qext': <Unit('dimensionless')>}
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-49
+
+.. code-block:: Python
+
     result["Qabs"].plot(x="scatterer:diameter", y="Qabs")
+
+
+
+.. image-sg:: /gallery/experiment/cylinder/images/sphx_glr_Qabs_vs_diameter_001.png
+   :alt: Qabs vs diameter
+   :srcset: /gallery/experiment/cylinder/images/sphx_glr_Qabs_vs_diameter_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.898 seconds)
+   **Total running time of the script:** (0 minutes 2.370 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_cylinder_Qabs_vs_diameter.py:

@@ -20,6 +20,8 @@ source = PlaneWaveSet(
     polarization=PolarizationSet(angles=0 * ureg.degree),
     amplitude=[1] * ureg.volt / ureg.meter,
 )
+
+# %%
 figure, axis = plt.subplots()
 for sampling in (16, 32, 64):
     distribution = ParticleSizeDistribution.lognormal(

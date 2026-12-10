@@ -38,6 +38,7 @@ measurements = [run_grid(size) for size in grid_sizes]
 runtime_seconds, result_sizes = np.asarray(measurements).T
 configuration_counts = np.square(grid_sizes)
 
+# %%
 figure, axis = plt.subplots()
 axis.plot(configuration_counts, runtime_seconds, marker="o")
 axis.set(

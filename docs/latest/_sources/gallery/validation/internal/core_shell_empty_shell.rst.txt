@@ -21,7 +21,7 @@
 Effect of Shell dimensions in equivalent medium
 ===============================================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-54
+.. GENERATED FROM PYTHON SOURCE LINES 6-51
 
 .. code-block:: Python
 
@@ -70,6 +70,17 @@ Effect of Shell dimensions in equivalent medium
 
     result = experiment.run(Measure.CSCA)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 52-55
+
+.. code-block:: Python
+
     figure = result.plot(x="scatterer:shell_thickness")
 
 
@@ -85,16 +96,27 @@ Effect of Shell dimensions in equivalent medium
 
 
 
-.. GENERATED FROM PYTHON SOURCE LINES 55-57
+.. GENERATED FROM PYTHON SOURCE LINES 56-58
 
 As it is supposed the scattering Cross-section should not be affected by
 the shell thickness as it's refractive index is same as the surrounding medium.
 
-.. GENERATED FROM PYTHON SOURCE LINES 57-62
+.. GENERATED FROM PYTHON SOURCE LINES 58-60
 
 .. code-block:: Python
 
     result = experiment.run(Measure.QSCA)
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 61-64
+
+.. code-block:: Python
 
     figure = result.plot(x="scatterer:shell_thickness")
 
@@ -114,7 +136,7 @@ the shell thickness as it's refractive index is same as the surrounding medium.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.068 seconds)
+   **Total running time of the script:** (0 minutes 0.092 seconds)
 
 
 .. _sphx_glr_download_gallery_validation_internal_core_shell_empty_shell.py:

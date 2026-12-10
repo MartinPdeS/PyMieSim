@@ -49,4 +49,5 @@ result = experiment.run(Measure.COUPLING)
 print("Result dimensions and shape:", result.dims, result.shape)
 print("Measure units:", result.units)
 
+# %%
 result.plot(x="scatterer:diameter")

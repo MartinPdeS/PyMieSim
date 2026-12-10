@@ -23,18 +23,7 @@ Hermite-Gauss 31 Mode Detector
 
 This example demonstrates the initialization and visualization of HG31 Mode detector using PyMieSim.
 
-.. GENERATED FROM PYTHON SOURCE LINES 7-48
-
-
-
-.. image-sg:: /gallery/extras/images/sphx_glr_HG11_001.png
-   :alt: HG11
-   :srcset: /gallery/extras/images/sphx_glr_HG11_001.png
-   :class: sphx-glr-single-img
-
-
-
-
+.. GENERATED FROM PYTHON SOURCE LINES 7-47
 
 .. code-block:: Python
 
@@ -78,12 +67,34 @@ This example demonstrates the initialization and visualization of HG31 Mode dete
 
     setup = Simulation(scatterer=scatterer, source=source, detector=detector)
 
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-49
+
+.. code-block:: Python
+
     _figure = setup.plot_system()
+
+
+
+.. image-sg:: /gallery/extras/images/sphx_glr_HG11_001.png
+   :alt: HG11
+   :srcset: /gallery/extras/images/sphx_glr_HG11_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.106 seconds)
+   **Total running time of the script:** (0 minutes 0.156 seconds)
 
 
 .. _sphx_glr_download_gallery_extras_HG11.py:

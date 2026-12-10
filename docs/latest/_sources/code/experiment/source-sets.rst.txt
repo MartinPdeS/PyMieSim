@@ -10,3 +10,8 @@ Source sets
 
    PlaneWaveSet
    GaussianPlaneWaveSet
+   GaussianSet
+
+Use ``GaussianSet(waist=...)`` for focused-beam detector coupling with a
+homogeneous sphere. To sweep the peak-irradiance plane-wave approximation
+with numerical aperture, use ``GaussianPlaneWaveSet(numerical_aperture=...)``.

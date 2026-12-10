@@ -21,29 +21,7 @@
 Sphere: Qabs vs diameter
 ========================
 
-.. GENERATED FROM PYTHON SOURCE LINES 6-48
-
-
-
-.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qabs_vs_diameter_001.png
-   :alt: Qabs vs diameter
-   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qabs_vs_diameter_001.png
-   :class: sphx-glr-single-img
-
-
-.. rst-class:: sphx-glr-script-out
-
- .. code-block:: none
-
-    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter') (2, 300)
-    Measure units: dimensionless
-
-
-
-
-
-
-|
+.. GENERATED FROM PYTHON SOURCE LINES 6-47
 
 .. code-block:: Python
 
@@ -88,12 +66,41 @@ Sphere: Qabs vs diameter
     print("Result dimensions and shape:", result.dims, result.shape)
     print("Measure units:", result.units)
 
+
+
+
+
+.. rst-class:: sphx-glr-script-out
+
+ .. code-block:: none
+
+    Result dimensions and shape: ('source:wavelength', 'scatterer:diameter') (2, 300)
+    Measure units: dimensionless
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 48-49
+
+.. code-block:: Python
+
     result.plot(x="scatterer:diameter")
+
+
+
+.. image-sg:: /gallery/experiment/sphere/images/sphx_glr_Qabs_vs_diameter_001.png
+   :alt: Qabs vs diameter
+   :srcset: /gallery/experiment/sphere/images/sphx_glr_Qabs_vs_diameter_001.png
+   :class: sphx-glr-single-img
+
+
+
+
 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.565 seconds)
+   **Total running time of the script:** (0 minutes 0.765 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_sphere_Qabs_vs_diameter.py:
