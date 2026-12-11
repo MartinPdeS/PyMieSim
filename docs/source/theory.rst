@@ -295,7 +295,7 @@ An and Bn Coefficients
 The Lorenz-Mie theory also defines the coefficients :math:`a_n` and :math:`b_n`, which characterize the scattered fields. These coefficients vary depending on the scatterer's geometry.
 
 Sphere
-******
+~~~~~~
 
 For a spherical scatterer, the :math:`a_n` and :math:`b_n` coefficients are given by:
 
@@ -313,7 +313,7 @@ With:
 **Note**: PyMieSim assumes :math:`\mu_{\text{sp}} = \mu` for now, but this may change in future updates.
 
 Cylinder
-********
+~~~~~~~~
 
 For a normally illuminated infinite cylinder of diameter :math:`d`, let
 :math:`x=\pi d n_m/\lambda_0` and :math:`m=n_p/n_m`, where :math:`n_m`
@@ -331,7 +331,7 @@ Here :math:`J_n` and :math:`H_n` are the cylindrical Bessel and first-kind
 Hankel functions, respectively, and primes denote argument derivatives.
 
 Core/Shell Sphere
-*****************
+~~~~~~~~~~~~~~~~~
 
 For core/shell spheres, the coefficients :math:`a_n` and :math:`b_n` are given by more complex expressions:
 

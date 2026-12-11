@@ -1,8 +1,8 @@
 """
-CoreShell: Coupling vs Diameter
-===============================
+Core-shell scattering as a function of core diameter
+====================================================
 
-This example demonstrates how to compute and visualize the coupling efficiency as a function of core diameter for CoreShell scatterers using PyMieSim.
+Calculate photodiode coupling as the silver core diameter varies from 100 to 600 nm at a wavelength of 1 µm.
 """
 
 import PyOptik

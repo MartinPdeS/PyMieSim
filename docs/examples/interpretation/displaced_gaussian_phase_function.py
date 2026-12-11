@@ -1,6 +1,6 @@
 """
 3D scattering from a sphere displaced across a Gaussian beam
-==========================================================
+============================================================
 
 The beam propagates along +z with incident linear polarization along x.
 The 100 nm sphere is centered 150 nm along +x from the beam waist, in the

@@ -1,9 +1,13 @@
 """Sphinx configuration for PyMieSim documentation."""
 
+from html import escape
+import json
 import subprocess
 import sys
 from pathlib import Path
-
+from textwrap import shorten
+from docutils import nodes
+from markupsafe import Markup
 from PyOptik.directories import user_data_path
 from martinpdes_docs import configure
 
@@ -55,5 +59,65 @@ def add_api_anchor_redirect(app, pagename, templatename, context, doctree):
         app.add_js_file("api-bookmarks.js", defer="defer")
 
 
+html_baseurl = f"https://martinpdes.github.io/{project}/docs/latest/"
+preview_url = html_baseurl + "_static/thumbnail.png"
+
+
+def add_search_metadata(app, pagename, templatename, context, doctree):
+    """Describe each document using its title and first explanatory paragraph."""
+    if doctree is None or not context.get("pageurl"):
+        return
+    title = Markup(context["title"]).striptags()
+    if pagename == "index":
+        title = context["title"] = "Mie scattering simulations in Python"
+        description = "Calculate Mie scattering by spheres, core-shell particles and infinite cylinders in Python. Explore detector coupling, parameter sweeps and inverse fitting."
+        schema = {
+            "@context": "https://schema.org",
+            "@type": "SoftwareSourceCode",
+            "name": project,
+            "codeRepository": f"https://github.com/MartinPdeS/{project}",
+            "url": context["pageurl"],
+            "description": description,
+            "programmingLanguage": ["Python", "C++"],
+        }
+        context["metatags"] += f'<script type="application/ld+json">{json.dumps(schema)}</script>'
+    else:
+        # Sphinx-Gallery wraps its download prompt and file links in containers.
+        paragraphs = (
+            node.astext() for node in doctree.findall(nodes.paragraph)
+            if isinstance(node.parent, (nodes.section, nodes.document)) or not pagename.startswith("gallery/")
+        )
+        summary = next((text for text in paragraphs if len(text) >= 45), None)
+        if not summary and pagename.startswith("gallery/") and not pagename.endswith("/index"):
+            summary = "Run this PyMieSim light scattering example in Python and download the source code."
+        summary = summary or f"Explore the {project} Python documentation."
+        description = shorten(f"{title} — {summary}", width=165, placeholder="…")
+    context["metatags"] += (
+        f'<meta name="description" content="{escape(description)}">'
+        f'<meta property="og:title" content="{escape(title)}">'
+        f'<meta property="og:description" content="{escape(description)}">'
+        f'<meta property="og:url" content="{escape(context["pageurl"])}">'
+        f'<meta property="og:image" content="{preview_url}">'
+        '<meta property="og:type" content="website">'
+        '<meta name="twitter:card" content="summary_large_image">'
+    )
+
+
+def write_sitemap(app, exception):
+    """List published documents under the stable latest release URL."""
+    if exception or app.builder.name != "html":
+        return
+    entries = "".join(
+        f"<url><loc>{escape(html_baseurl + app.builder.get_target_uri(name))}</loc></url>"
+        for name in sorted(app.env.found_docs)
+        if name != "sg_execution_times" and not name.endswith("/sg_execution_times")
+    )
+    sitemap = Path(app.outdir) / "sitemap.xml"
+    sitemap.write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>', encoding="utf-8")
+
+
 def setup(app):
+    """Register HTML documentation hooks."""
+    app.connect("html-page-context", add_search_metadata)
+    app.connect("build-finished", write_sitemap)
     app.connect("html-page-context", add_api_anchor_redirect)
