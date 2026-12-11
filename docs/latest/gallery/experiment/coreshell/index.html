@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Core-Shell &#8212; PyMieSim 6.3.6 documentation</title>
+<meta name="description" content="Core-Shell — Examples of particles composed of a core and shell."><meta property="og:title" content="Core-Shell"><meta property="og:description" content="Core-Shell — Examples of particles composed of a core and shell."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/coreshell/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>Core-Shell &#8212; PyMieSim 6.3.7 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=ea10b876" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=dede707a"></script>
+    <script src="../../../_static/documentation_options.js?v=779e041c"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,11 +55,12 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/coreshell/index.html" />
     <link rel="icon" href="../../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
@@ -68,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.6" />
+  <meta name="docsearch:version" content="6.3.7" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -503,8 +504,8 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Experiment Module</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">Core-Shell</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
-<li class="toctree-l3"><a class="reference internal" href="coupling_vs_corediameter.html">CoreShell: Coupling vs Diameter</a></li>
-<li class="toctree-l3"><a class="reference internal" href="coupling_vs_na_cache.html">CoreShell: Coupling vs Diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../cylinder/index.html">Cylinder</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -667,21 +668,24 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <section id="core-shell">
 <span id="sphx-glr-gallery-experiment-coreshell"></span><h1>Core-Shell<a class="headerlink" href="#core-shell" title="Link to this heading">#</a></h1>
 <p>Examples of particles composed of a core and shell.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the backscattering efficiency (Qback) as functions of core diameter for CoreShell scatterers using PyMieSim."><img alt="" src="../../../_images/sphx_glr_Qback_vs_corediameter_thumb.png" />
 <p><a class="reference internal" href="Qback_vs_corediameter.html"><span class="doc">CoreShell: Qback vs Core Diameter</span></a></p>
   <div class="sphx-glr-thumbnail-title">CoreShell: Qback vs Core Diameter</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the coupling efficiency as a function of core diameter for CoreShell scatterers using PyMieSim."><img alt="" src="../../../_images/sphx_glr_coupling_vs_corediameter_thumb.png" />
-<p><a class="reference internal" href="coupling_vs_corediameter.html"><span class="doc">CoreShell: Coupling vs Diameter</span></a></p>
-  <div class="sphx-glr-thumbnail-title">CoreShell: Coupling vs Diameter</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the coupling efficiency as a function of core diameter for CoreShell scatterers using PyMieSim."><img alt="" src="../../../_images/sphx_glr_coupling_vs_na_cache_thumb.png" />
-<p><a class="reference internal" href="coupling_vs_na_cache.html"><span class="doc">CoreShell: Coupling vs Diameter</span></a></p>
-  <div class="sphx-glr-thumbnail-title">CoreShell: Coupling vs Diameter</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Calculate photodiode coupling as the silver core diameter varies from 100 to 600 nm at a wavelength of 1 µm."><img alt="" src="../../../_images/sphx_glr_coupling_vs_corediameter_thumb.png" />
+<p><a class="reference internal" href="coupling_vs_corediameter.html"><span class="doc">Core-shell scattering as a function of core diameter</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Core-shell scattering as a function of core diameter</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sweep the detector&#x27;s cache numerical aperture from 0 to 0.2 for three silver core diameters at a wavelength of 500 nm."><img alt="" src="../../../_images/sphx_glr_coupling_vs_na_cache_thumb.png" />
+<p><a class="reference internal" href="coupling_vs_na_cache.html"><span class="doc">Core-shell scattering with a variable detector aperture</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Core-shell scattering with a variable detector aperture</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
+
 
 
                 </article>

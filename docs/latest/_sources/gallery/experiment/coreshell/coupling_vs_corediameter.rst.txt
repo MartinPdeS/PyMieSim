@@ -18,10 +18,10 @@
 .. _sphx_glr_gallery_experiment_coreshell_coupling_vs_corediameter.py:
 
 
-CoreShell: Coupling vs Diameter
-===============================
+Core-shell scattering as a function of core diameter
+====================================================
 
-This example demonstrates how to compute and visualize the coupling efficiency as a function of core diameter for CoreShell scatterers using PyMieSim.
+Calculate photodiode coupling as the silver core diameter varies from 100 to 600 nm at a wavelength of 1 µm.
 
 .. GENERATED FROM PYTHON SOURCE LINES 7-57
 
@@ -111,7 +111,7 @@ This example demonstrates how to compute and visualize the coupling efficiency a
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 2.959 seconds)
+   **Total running time of the script:** (0 minutes 2.600 seconds)
 
 
 .. _sphx_glr_download_gallery_experiment_coreshell_coupling_vs_corediameter.py:

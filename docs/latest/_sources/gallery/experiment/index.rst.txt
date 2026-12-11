@@ -78,7 +78,7 @@ Examples of particles composed of a core and shell.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the coupling efficiency as a function of core diameter for CoreShell scatterers using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Calculate photodiode coupling as the silver core diameter varies from 100 to 600 nm at a wavelength of 1 µm.">
 
 .. only:: html
 
@@ -89,13 +89,13 @@ Examples of particles composed of a core and shell.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">CoreShell: Coupling vs Diameter</div>
+      <div class="sphx-glr-thumbnail-title">Core-shell scattering as a function of core diameter</div>
     </div>
 
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the coupling efficiency as a function of core diameter for CoreShell scatterers using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Sweep the detector&#x27;s cache numerical aperture from 0 to 0.2 for three silver core diameters at a wavelength of 500 nm.">
 
 .. only:: html
 
@@ -106,7 +106,7 @@ Examples of particles composed of a core and shell.
 
 .. raw:: html
 
-      <div class="sphx-glr-thumbnail-title">CoreShell: Coupling vs Diameter</div>
+      <div class="sphx-glr-thumbnail-title">Core-shell scattering with a variable detector aperture</div>
     </div>
 
 

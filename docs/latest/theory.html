@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Theory &#8212; PyMieSim 6.3.6 documentation</title>
+<meta name="description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:title" content="Theory"><meta property="og:description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/theory.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>Theory &#8212; PyMieSim 6.3.7 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=ea10b876" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=dede707a"></script>
+    <script src="_static/documentation_options.js?v=779e041c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,11 +56,12 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/theory.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
@@ -69,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.6" />
+  <meta name="docsearch:version" content="6.3.7" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -564,6 +565,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <section id="theory">
 <h1>Theory<a class="headerlink" href="#theory" title="Link to this heading">#</a></h1>
 <section id="lorenz-mie-theory-lmt">
@@ -827,6 +830,8 @@ forward direction. It is negative for backward-biased scattering.</p>
 <section id="an-and-bn-coefficients">
 <h2>An and Bn Coefficients<a class="headerlink" href="#an-and-bn-coefficients" title="Link to this heading">#</a></h2>
 <p>The Lorenz-Mie theory also defines the coefficients <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span>, which characterize the scattered fields. These coefficients vary depending on the scatterer’s geometry.</p>
+<section id="sphere">
+<h3>Sphere<a class="headerlink" href="#sphere" title="Link to this heading">#</a></h3>
 <p>For a spherical scatterer, the <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> coefficients are given by:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}a_n &amp;= \frac{\mu_{\text{sp}} \Psi_n(x) \Psi_n'(Mx) - \mu M \Psi_n'(x) \Psi_n(Mx)}{\mu_{\text{sp}} \xi_n(x) \Psi_n'(Mx) - \mu M \xi_n'(x) \Psi_n(Mx)} \\[1.1em]
@@ -839,6 +844,9 @@ b_n &amp;= \frac{\mu M \Psi_n(x) \Psi_n'(Mx) - \mu_{\text{sp}} \Psi_n'(x) \Psi_n
 <li><p><span class="math notranslate nohighlight">\(\lambda\)</span> is the wavelength in the surrounding medium.</p></li>
 </ul>
 <p><strong>Note</strong>: PyMieSim assumes <span class="math notranslate nohighlight">\(\mu_{\text{sp}} = \mu\)</span> for now, but this may change in future updates.</p>
+</section>
+<section id="cylinder">
+<h3>Cylinder<a class="headerlink" href="#cylinder" title="Link to this heading">#</a></h3>
 <p>For a normally illuminated infinite cylinder of diameter <span class="math notranslate nohighlight">\(d\)</span>, let
 <span class="math notranslate nohighlight">\(x=\pi d n_m/\lambda_0\)</span> and <span class="math notranslate nohighlight">\(m=n_p/n_m\)</span>, where <span class="math notranslate nohighlight">\(n_m\)</span>
 is the host refractive index, <span class="math notranslate nohighlight">\(n_p\)</span> is the cylinder refractive index,
@@ -851,6 +859,9 @@ perpendicular and parallel to the cylinder axis are</p>
 b_n &amp;= \frac{J_n(mx) J_n'(x) - m J_n'(mx) J_n(x)}{J_n(mx) H_n'(x) - m J_n'(mx) H_n(x)}\end{split}\]</div>
 <p>Here <span class="math notranslate nohighlight">\(J_n\)</span> and <span class="math notranslate nohighlight">\(H_n\)</span> are the cylindrical Bessel and first-kind
 Hankel functions, respectively, and primes denote argument derivatives.</p>
+</section>
+<section id="core-shell-sphere">
+<h3>Core/Shell Sphere<a class="headerlink" href="#core-shell-sphere" title="Link to this heading">#</a></h3>
 <p>For core/shell spheres, the coefficients <span class="math notranslate nohighlight">\(a_n\)</span> and <span class="math notranslate nohighlight">\(b_n\)</span> are given by more complex expressions:</p>
 <div class="math notranslate nohighlight">
 \[a_n = \frac{\psi_n [\psi_n'(m_2 y) - A_n \chi_n'(m_2 y)] - m_2 \psi_n'(y) [\psi_n(m_2 y) - A_n \chi_n(m_2 y)]}{\xi_n(y) [\psi_n'(m_2 y) - A_n \chi_n'(m_2 y)] - m_2 \xi_n'(y) [\psi_n(m_2 y) - A_n \chi_n(m_2 y)]}\]</div>
@@ -861,6 +872,7 @@ Hankel functions, respectively, and primes denote argument derivatives.</p>
 is <span class="math notranslate nohighlight">\(d_1(E_{0x}, E_{0y}, 0)\)</span>, where <span class="math notranslate nohighlight">\(d_1\)</span> is the internal electric
 dipole coefficient for the region containing the center. For a core-shell
 sphere, this coefficient includes the effect of the shell.</p>
+</section>
 </section>
 <section id="generalized-lorenz-mie-theory-glmt">
 <h2>Generalized Lorenz-Mie Theory (GLMT)<a class="headerlink" href="#generalized-lorenz-mie-theory-glmt" title="Link to this heading">#</a></h2>
@@ -885,6 +897,7 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 \[\widetilde{\eta}_{l,m} = \langle \eta_{l,m} (\delta_x, \delta_y) \rangle\]</div>
 </section>
 </section>
+
 
 
                 </article>
@@ -921,7 +934,12 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-relations-governing-pymiesim">Key Relations Governing PyMieSim</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scattering-properties">Scattering Properties</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-and-bn-coefficients">An and Bn Coefficients</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-and-bn-coefficients">An and Bn Coefficients</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sphere">Sphere</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylinder">Cylinder</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#core-shell-sphere">Core/Shell Sphere</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-lorenz-mie-theory-glmt">Generalized Lorenz-Mie Theory (GLMT)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupling-mechanisms">Coupling Mechanisms</a></li>
 </ul>

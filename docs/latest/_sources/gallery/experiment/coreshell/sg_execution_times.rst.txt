@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:09.182** total execution time for 3 files **from gallery/experiment/coreshell**:
+**00:08.080** total execution time for 3 files **from gallery/experiment/coreshell**:
 
 .. container::
 
@@ -33,11 +33,11 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_experiment_coreshell_coupling_vs_na_cache.py` (``coupling_vs_na_cache.py``)
-     - 00:03.227
-     - 0.0
-   * - :ref:`sphx_glr_gallery_experiment_coreshell_Qback_vs_corediameter.py` (``Qback_vs_corediameter.py``)
-     - 00:02.996
+     - 00:02.890
      - 0.0
    * - :ref:`sphx_glr_gallery_experiment_coreshell_coupling_vs_corediameter.py` (``coupling_vs_corediameter.py``)
-     - 00:02.959
+     - 00:02.600
+     - 0.0
+   * - :ref:`sphx_glr_gallery_experiment_coreshell_Qback_vs_corediameter.py` (``Qback_vs_corediameter.py``)
+     - 00:02.590
      - 0.0

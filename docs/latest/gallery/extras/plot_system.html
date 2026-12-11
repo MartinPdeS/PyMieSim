@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>Plot the system across a medium interface &#8212; PyMieSim 6.3.6 documentation</title>
+<meta name="description" content="Plot the system across a medium interface — A photodiode in air collects light from a sphere in water. The marginal ray bends away from the interface normal as it…"><meta property="og:title" content="Plot the system across a medium interface"><meta property="og:description" content="Plot the system across a medium interface — A photodiode in air collects light from a sphere in water. The marginal ray bends away from the interface normal as it…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/extras/plot_system.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>Plot the system across a medium interface &#8212; PyMieSim 6.3.7 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=cb7b8a55" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
     <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ea10b876" />
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=dede707a"></script>
+    <script src="../../_static/documentation_options.js?v=779e041c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,11 +55,12 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.6';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/extras/plot_system.html" />
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -68,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.6" />
+  <meta name="docsearch:version" content="6.3.7" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -503,8 +504,8 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../experiment/index.html">Experiment Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../experiment/coreshell/index.html">Core-Shell</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/coupling_vs_corediameter.html">CoreShell: Coupling vs Diameter</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/coupling_vs_na_cache.html">CoreShell: Coupling vs Diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../experiment/cylinder/index.html">Cylinder</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -667,6 +668,8 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
+  
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-gallery-extras-plot-system-py"><span class="std std-ref">Go to the end</span></a>
@@ -698,7 +701,7 @@ The finite interface position is schematic.</p>
 </span></pre></div></div>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">plot_system</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_plot_system_001.png" srcset="../../_images/sphx_glr_plot_system_001.png" alt="plot system" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.229 seconds)</p>
+<img src="../../_images/sphx_glr_plot_system_001.png" srcset="../../_images/sphx_glr_plot_system_001.png" alt="plot system" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.201 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-extras-plot-system-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/4baee953b6846dba1d8d46138496c41f/plot_system.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">plot_system.ipynb</span></code></a></p>
@@ -711,6 +714,7 @@ The finite interface position is schematic.</p>
 </div>
 </div>
 </section>
+
 
 
                 </article>

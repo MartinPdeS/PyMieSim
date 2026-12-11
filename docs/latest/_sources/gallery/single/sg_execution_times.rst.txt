@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:12.665** total execution time for 9 files **from gallery/single**:
+**00:10.920** total execution time for 9 files **from gallery/single**:
 
 .. container::
 
@@ -32,29 +32,29 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_single_nearfields.py` (``nearfields.py``)
-     - 00:04.306
-     - 0.0
    * - :ref:`sphx_glr_gallery_single_farfields.py` (``farfields.py``)
-     - 00:04.274
+     - 00:03.634
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_nearfields.py` (``nearfields.py``)
+     - 00:03.530
      - 0.0
    * - :ref:`sphx_glr_gallery_single_spf.py` (``spf.py``)
-     - 00:01.349
-     - 0.0
-   * - :ref:`sphx_glr_gallery_single_stokes.py` (``stokes.py``)
-     - 00:01.304
+     - 00:01.151
      - 0.0
    * - :ref:`sphx_glr_gallery_single_s1s2.py` (``s1s2.py``)
-     - 00:01.146
+     - 00:01.115
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_stokes.py` (``stokes.py``)
+     - 00:01.108
      - 0.0
    * - :ref:`sphx_glr_gallery_single_footprint.py` (``footprint.py``)
-     - 00:00.273
+     - 00:00.371
      - 0.0
    * - :ref:`sphx_glr_gallery_single_coupling.py` (``coupling.py``)
      - 00:00.005
      - 0.0
    * - :ref:`sphx_glr_gallery_single_focused_gaussian_coupling.py` (``focused_gaussian_coupling.py``)
-     - 00:00.004
+     - 00:00.003
      - 0.0
    * - :ref:`sphx_glr_gallery_single_properties.py` (``properties.py``)
      - 00:00.003

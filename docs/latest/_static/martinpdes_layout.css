@@ -1,3 +1,13 @@
+.mpd-homepage-logo {
+    width: min(100%, 520px);
+    margin: 0 auto 1.5rem;
+}
+
+.mpd-homepage-logo img {
+    width: 100%;
+    height: auto;
+}
+
 .bd-page-width { max-width: none; }
 .bd-container .bd-container__inner { width: 100%; }
 .bd-main .bd-content .bd-article-container { flex: 1 1 0; min-width: 0; max-width: none; padding: clamp(1rem, 2.5vw, 3rem); }

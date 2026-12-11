@@ -1,8 +1,8 @@
 """
-CoreShell: Coupling vs Diameter
-===============================
+Core-shell scattering with a variable detector aperture
+=======================================================
 
-This example demonstrates how to compute and visualize the coupling efficiency as a function of core diameter for CoreShell scatterers using PyMieSim.
+Sweep the detector's cache numerical aperture from 0 to 0.2 for three silver core diameters at a wavelength of 500 nm.
 """
 
 import PyOptik
