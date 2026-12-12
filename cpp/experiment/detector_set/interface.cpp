@@ -15,6 +15,13 @@
 namespace py = pybind11;
 
 namespace {
+OpticalPath resolve_optics(const py::object &optics, const py::object &target_size = py::none()) {
+    if (optics.is_none())
+        return {};
+
+    return py::module_::import("PyMieSim.optics").attr("_resolve_path")(py::arg("optics") = optics, py::arg("target_size") = target_size).cast<OpticalPath>();
+}
+
 std::vector<std::vector<complex128>> cast_py_to_sequential_angular_weights(const py::object &angular_weights, const std::vector<unsigned> &sampling, const size_t target_size) {
     std::vector<std::vector<complex128>> weights_by_detector;
 
@@ -151,7 +158,7 @@ PYBIND11_MODULE(detector_set, module) {
         )pdoc"
     )
         .def(
-            py::init([](const py::object &numerical_aperture, const py::object &phi_offset, const py::object &gamma_offset, const py::object &sampling, const py::object &cache_numerical_aperture, const py::object &polarization_filter, const py::object &medium) {
+            py::init([](const py::object &numerical_aperture, const py::object &phi_offset, const py::object &gamma_offset, const py::object &sampling, const py::object &cache_numerical_aperture, const py::object &polarization_filter, const py::object &medium, const py::object &optics) {
                 return std::make_shared<PhotodiodeSet>(
                     Casting::cast_py_to_vector<unsigned>(sampling),
                     Casting::cast_py_to_vector<double>(numerical_aperture),
@@ -161,7 +168,8 @@ PYBIND11_MODULE(detector_set, module) {
                     Casting::Polarization::cast_py_to_polarization_set(polarization_filter),
                     Casting::Material::create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium"),
                     std::vector<std::vector<complex128>>{},
-                    false
+                    false,
+                    resolve_optics(optics)
                 );
             }),
             py::arg("numerical_aperture"),
@@ -171,6 +179,7 @@ PYBIND11_MODULE(detector_set, module) {
             py::arg("cache_numerical_aperture") = py::float_(0.0),
             py::arg("polarization_filter") = PolarizationState(),
             py::arg("medium") = ConstantMedium(1.0),
+            py::arg("optics") = py::none(),
             R"pdoc(
                 Initialize a photodiode detector set.
 
@@ -188,6 +197,8 @@ PYBIND11_MODULE(detector_set, module) {
                 cache_numerical_aperture : float or array-like of float, optional
                     Numerical aperture used for cached field evaluation.
                     Default is ``0.0``.
+                optics : sequence, optional
+                    Polarizers and wave plates in propagation order. Each angle array forms an independent axis in Cartesian mode and is paired by row in sequential mode. Incompatible with polarization_filter.
                 polarization_filter : Angle or array-like of Angle, optional
                     Polarization analyzer angle. If ``None``, no polarization
                     filter is applied.
@@ -264,6 +275,10 @@ PYBIND11_MODULE(detector_set, module) {
                 mapping["detector:gamma_offset"] = py::cast(self.gamma_offset) * ureg.attr("radian");
                 mapping["detector:polarization_filter"] = get_polarizationset_representation(self.polarization_filter_set);
                 mapping["detector:medium"] = get_materialset_representation<MediumSet>(self.medium);
+
+                for (const auto &[name, angles, transmission] : self.optics)
+                    mapping[py::str("detector:" + name + ":angle")] = py::cast(angles) * ureg.attr("radian");
+
                 return mapping;
             },
             R"pdoc(
@@ -284,7 +299,8 @@ PYBIND11_MODULE(detector_set, module) {
                const py::object &cache_numerical_aperture,
                const py::object &polarization_filter,
                const py::object &medium,
-               const py::object &angular_weights) {
+               const py::object &angular_weights,
+               const py::object &optics) {
                 std::vector<unsigned> sampling_value = Casting::cast_py_to_broadcasted_vector<unsigned>("sampling", sampling, target_size);
 
                 std::vector<double> numerical_aperture_value = Casting::cast_py_to_broadcasted_vector<double>("numerical_aperture", numerical_aperture, target_size);
@@ -301,7 +317,7 @@ PYBIND11_MODULE(detector_set, module) {
 
                 std::vector<std::vector<complex128>> angular_weights_value = cast_py_to_sequential_angular_weights(angular_weights, sampling_value, target_size);
 
-                return std::make_shared<PhotodiodeSet>(sampling_value, numerical_aperture_value, cache_numerical_aperture_value, phi_offset_value, gamma_offset_value, polarization_filter_set, medium_set, angular_weights_value, true);
+                return std::make_shared<PhotodiodeSet>(sampling_value, numerical_aperture_value, cache_numerical_aperture_value, phi_offset_value, gamma_offset_value, polarization_filter_set, medium_set, angular_weights_value, true, resolve_optics(optics, py::int_(target_size)));
             },
             py::arg("target_size"),
             py::arg("numerical_aperture"),
@@ -312,6 +328,7 @@ PYBIND11_MODULE(detector_set, module) {
             py::arg("polarization_filter") = PolarizationState(),
             py::arg("medium") = ConstantMedium(1.0),
             py::arg("angular_weights") = py::none(),
+            py::arg("optics") = py::none(),
             R"pdoc(
                 Build a sequential photodiode detector set.
 
@@ -335,6 +352,8 @@ PYBIND11_MODULE(detector_set, module) {
                 cache_numerical_aperture : float or array-like of float, optional
                     Numerical aperture used for cached field evaluation.
                     Default is ``0.0``.
+                optics : sequence, optional
+                    Polarizers and wave plates in propagation order. Each angle array forms an independent axis in Cartesian mode and is paired by row in sequential mode. Incompatible with polarization_filter.
                 polarization_filter : Angle or array-like of Angle, optional
                     Polarization analyzer angle. If ``None``, the filter is
                     disabled for all detectors.

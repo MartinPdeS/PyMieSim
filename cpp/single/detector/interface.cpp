@@ -2,6 +2,8 @@
 #include <cmath>
 #include <complex>
 #include <memory>
+#include <pybind11/complex.h>
+#include <pybind11/stl.h>
 #include <sstream>
 #include <stdexcept>
 #include <utility>
@@ -471,7 +473,7 @@ PYBIND11_MODULE(detector, module) {
         )pbdoc"
     )
         .def(
-            py::init([ureg](const py::object &numerical_aperture, const py::object &phi_offset, const py::object &gamma_offset, const py::object &medium, const py::object &polarization_filter, const py::object &cache_numerical_aperture, const std::size_t sampling) {
+            py::init([ureg](const py::object &numerical_aperture, const py::object &phi_offset, const py::object &gamma_offset, const py::object &medium, const py::object &polarization_filter, const py::object &cache_numerical_aperture, const std::size_t sampling, const py::object &optics) {
                 const double numerical_aperture_value = validated_no_unit(numerical_aperture, "numerical_aperture", true).cast<double>();
 
                 std::shared_ptr<BaseMedium> parsed_medium;
@@ -481,15 +483,28 @@ PYBIND11_MODULE(detector, module) {
                 else
                     parsed_medium = parse_medium_object(medium, ureg);
 
-                return std::make_shared<Photodiode>(
+                auto detector = std::make_shared<Photodiode>(
                     sampling,
                     numerical_aperture_value,
                     validated_no_unit(cache_numerical_aperture, "cache_numerical_aperture", true).cast<double>(),
                     validated_quantity(phi_offset, "radian", "phi_offset", true).attr("to")("radian").attr("magnitude").cast<double>(),
                     validated_quantity(gamma_offset, "radian", "gamma_offset", true).attr("to")("radian").attr("magnitude").cast<double>(),
-                    Casting::Polarization::cast_py_to_polarization_state(polarization_filter),
+                    polarization_filter.is_none() ? PolarizationState() : Casting::Polarization::cast_py_to_polarization_state(polarization_filter),
                     std::move(parsed_medium)
                 );
+
+                if (!optics.is_none()) {
+                    auto path = py::module_::import("PyMieSim.optics").attr("_resolve_path")(py::arg("optics") = optics, py::arg("target_size") = 1).cast<OpticalPath>();
+
+                    if (!path.empty()) {
+                        if (!detector->polarization_filter.is_empty)
+                            throw py::value_error("Cannot combine optics and polarization_filter.");
+
+                        detector->optics = compose_optics(path, 0, false);
+                    }
+                }
+
+                return detector;
             }),
             py::arg("numerical_aperture"),
             py::arg("phi_offset"),
@@ -498,6 +513,7 @@ PYBIND11_MODULE(detector, module) {
             py::arg("polarization_filter") = PolarizationState(),
             py::arg("cache_numerical_aperture") = py::float_(0.0),
             py::arg("sampling") = 200,
+            py::arg("optics") = py::none(),
             R"pbdoc(
                 Construct a photodiode detector.
 
@@ -512,6 +528,8 @@ PYBIND11_MODULE(detector, module) {
                 medium : BaseMedium or float, optional
                     Surrounding medium. If ``None``, a constant refractive index
                     of 1.0 is used.
+                optics : sequence, optional
+                    Uniform polarizers and wave plates in propagation order with scalar angles. Mutually exclusive with polarization_filter.
                 polarization_filter : PolarizationState, optional
                     Polarization filter applied before detection.
                 cache_numerical_aperture : float, optional

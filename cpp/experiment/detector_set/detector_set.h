@@ -48,6 +48,8 @@ class PhotodiodeSet : public BaseDetectorSet
         PolarizationSet polarization_filter_set;
         MediumSet medium;
         std::vector<std::vector<complex128>> angular_weights;
+        OpticalPath optics;
+        size_t optical_combinations = 1;
         bool has_angular_weights = false;
 
         PhotodiodeSet() = default;
@@ -61,7 +63,8 @@ class PhotodiodeSet : public BaseDetectorSet
             const PolarizationSet &polarization_filter_set,
             const MediumSet &medium,
             const std::vector<std::vector<complex128>> &angular_weights,
-            const bool is_sequential
+            const bool is_sequential,
+            OpticalPath optics = {}
         );
 
         void update_shape() override;

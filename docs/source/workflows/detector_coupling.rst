@@ -64,3 +64,71 @@ photodiode sums the resulting intensities over the collection cone.
 For angularly varying detector parameters, use ``PhotodiodeSet`` and
 ``Experiment``.  See the :ref:`coupling examples
 <sphx_glr_gallery_single_coupling.py>` and experiment gallery.
+
+Polarizers and wave plates
+--------------------------
+
+Pass ideal, spatially uniform elements to ``optics`` in the order light
+encounters them. For example, a quarter-wave plate followed by a linear
+polarizer can distinguish opposite circular polarizations.
+
+.. code-block:: python
+
+   from PyMieSim import LinearPolarizer, QuarterWavePlate
+
+   detector = Photodiode(
+       numerical_aperture=0.2,
+       phi_offset=0 * ureg.degree,
+       gamma_offset=0 * ureg.degree,
+       optics=[
+           QuarterWavePlate(angle=0 * ureg.degree),
+           LinearPolarizer(angle=-45 * ureg.degree),
+       ],
+   )
+   simulation = Simulation(
+       source=source,
+       scatterer=Sphere(diameter=300 * ureg.nm, material=1.5, medium=1.0),
+       detector=detector,
+   )
+   print(simulation.run("coupling"))
+
+Angles run from detector vertical toward horizontal. A polarizer angle selects
+its transmission axis. A plate angle selects the fast axis. In the fast/slow
+basis, the slow component is multiplied by :math:`+i` for a quarter-wave plate
+and :math:`-1` for a half-wave plate. With this convention the path above
+passes the local Jones state :math:`(1,i)/\sqrt{2}`.
+The photodiode sums intensities across rays, preserving the relative phase
+of each ray's components. The same optical matrix acts on every ray in the
+common collection basis. The reported coupling is transmitted power in watts.
+Use either a nonempty optical path or the legacy ``polarization_filter``.
+
+Sweeping the angles
+~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: python
+
+   import numpy as np
+   from PyMieSim import PhotodiodeSet
+
+   angles = np.arange(181) * ureg.degree
+   detectors = PhotodiodeSet(
+       numerical_aperture=0.4,
+       gamma_offset=90 * ureg.degree,
+       phi_offset=0 * ureg.degree,
+       optics=[LinearPolarizer(angle=angles), LinearPolarizer(angle=angles)],
+   )
+
+Each angle array adds an independent axis to ``Experiment.run("coupling")``.
+The example produces 32,761 powers per source, particle and geometry.
+PyMieSim numbers elements of each type from zero in propagation order,
+including explicitly named elements. The axes above are
+``detector:linear_polarizer_0:angle`` and ``detector:linear_polarizer_1:angle``.
+Set ``name="first"`` to label an axis ``detector:first:angle``.
+Names must be unique within a path and cannot contain a colon.
+The detector copies the angles during construction. Result coordinates
+use radians. Singleton axes are omitted unless ``drop_unique_level=False``.
+
+For 181 paired measurements, use ``PhotodiodeSet.build_sequential`` with
+``target_size=181`` and the same detector arguments. Scalar angles broadcast
+to all rows. Build the source and particle sets with the same target size
+and call ``experiment.get_sequential("coupling")``.

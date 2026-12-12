@@ -151,6 +151,16 @@ std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures(const s
 
             if (const auto getter = getters[measure]) {
                 std::fill_n(output.begin() + offset, detector_count, std::invoke(getter, *scatterer));
+            } else if (const auto *diodes = dynamic_cast<const PhotodiodeSet *>(detector_set.get()); diodes && diodes->optical_combinations > 1) {
+                // Uniform optics act after collection. Reuse the same aperture
+                // integral across all trailing optical axes for this geometry.
+                for (size_t start = 0; start < detector_count; start += diodes->optical_combinations) {
+                    auto detector = std::static_pointer_cast<Photodiode>(diodes->get_detector_by_index(start));
+                    const auto power = detector->collect_power(scatterer, source);
+
+                    for (size_t index = 0; index < diodes->optical_combinations; ++index)
+                        output[offset + start + index] = power.transmitted(compose_optics(diodes->optics, index, false));
+                }
             } else {
                 for (size_t index = 0; index < detector_count; ++index) {
                     auto detector = detector_set->get_detector_by_index(index);

@@ -13,6 +13,16 @@ void require(bool condition, const char *message) {
         throw std::runtime_error(message);
 }
 
+void test_detector_optics() {
+    // Incoherent mixture of (1, i) and (1, 0). A quarter-wave plate
+    // followed by a diagonal polarizer extinguishes only the first ray.
+    const CollectedPower power{2., 1., {0., -1.}};
+    const double diagonal = std::atan(1.);
+    const OpticalPath path{{"plate", {0.}, {0., 1.}}, {"polarizer", {diagonal, -diagonal}, 0.}};
+    require(std::abs(power.transmitted(compose_optics(path, 0, false)) - 0.5) < 1e-14, "Positive diagonal power");
+    require(std::abs(power.transmitted(compose_optics(path, 1, false)) - 2.5) < 1e-14, "Negative diagonal power");
+}
+
 void test_numpy_copies() {
     std::vector<double> values{1., 2., 3., 4.};
     py::array_t<double> array = vector_to_numpy_copy(values, {2, 2});
@@ -189,6 +199,7 @@ void test_sequential_scalar_worker_error() {
 int main() {
     py::scoped_interpreter interpreter{};
     try {
+        test_detector_optics();
         test_numpy_copies();
         test_farfield_errors();
         test_detector_preparation();

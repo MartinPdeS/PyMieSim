@@ -1,12 +1,30 @@
 #pragma once
 
+#include <array>
+#include <optional>
 #include <single/detector/base.h>
+#include <tuple>
 
+// Each element owns its name, angles in radians and slow-axis amplitude.
+using OpticalPath = std::vector<std::tuple<std::string, std::vector<double>, complex128>>;
+using DetectorJones = std::array<complex128, 4>;
 
+DetectorJones compose_optics(const OpticalPath &path, size_t index, bool sequential);
+
+struct CollectedPower {
+    double vertical;
+    double horizontal;
+    complex128 correlation;
+
+    double transmitted(const DetectorJones &matrix) const;
+};
 
 class Photodiode : public BaseDetector {
 public:
     std::string mode_number;
+    std::optional<DetectorJones> optics;
+
+    CollectedPower collect_power(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source);
 
 public:
     Photodiode() = default;
@@ -66,6 +84,8 @@ public:
     void initialize_mesh(const std::shared_ptr<BaseScatterer> scatterer) override;
 
 private:
+    std::tuple<std::vector<complex128>, std::vector<complex128>> projected_fields(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source);
+
     /**
      * @brief Computes the coupling coefficient for a given scatterer, considering coherent or non-coherent modes.
      * @param scatterer The scatterer for which the coupling coefficient is computed.

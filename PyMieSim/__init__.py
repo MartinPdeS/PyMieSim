@@ -13,6 +13,7 @@ import PyMieSim.material as _
 import PyMieSim.polarization as _
 
 from .single.api import Simulation
+from .optics import LinearPolarizer, HalfWavePlate, QuarterWavePlate
 from .single.representations import MuellerMatrix
 from .measures import (
     Cabs, Cback, Cext, Cforward, Cpr, Cratio, Csca,
@@ -49,6 +50,7 @@ from .single.source import FocusedGaussian, Gaussian, GaussianPlaneWave, PlaneWa
 from .units import ureg
 
 __all__ = [
+    "LinearPolarizer", "HalfWavePlate", "QuarterWavePlate",
     "from_pyoptik",
     "ParticleSizeDistribution",
     "ParameterFitResult",

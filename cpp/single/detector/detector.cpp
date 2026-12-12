@@ -248,26 +248,73 @@ std::vector<complex128> Photodiode::get_structured_scalarfield(const size_t samp
     return output;
 }
 
-double Photodiode::get_coupling(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source) {
+DetectorJones compose_optics(const OpticalPath &path, size_t index, bool sequential) {
+    DetectorJones matrix{1., 0., 0., 1.};
 
+    // Decode the fastest Cartesian axis first, multiplying on the right
+    // so the first physical element acts first on the incident column.
+    for (auto element = path.rbegin(); element != path.rend(); ++element) {
+        const auto &[name, angles, transmission] = *element;
+        const double angle = angles.at(sequential ? index : index % angles.size());
+
+        if (!sequential)
+            index /= angles.size();
+
+        const double cosine = std::cos(angle);
+        const double sine = std::sin(angle);
+        const auto xx = cosine * cosine + transmission * sine * sine;
+        const auto xy = (1. - transmission) * sine * cosine;
+        const auto yy = sine * sine + transmission * cosine * cosine;
+        const auto [a, b, c, d] = matrix;
+        matrix = {a * xx + b * xy, a * xy + b * yy, c * xx + d * xy, c * xy + d * yy};
+    }
+
+    return matrix;
+}
+
+double CollectedPower::transmitted(const DetectorJones &matrix) const {
+    // Trace of J C J*, where C is the aperture-integrated coherency matrix.
+    const auto &[a, b, c, d] = matrix;
+    const double diagonal = (std::norm(a) + std::norm(c)) * vertical + (std::norm(b) + std::norm(d)) * horizontal;
+    const double interference = 2. * std::real((a * std::conj(b) + c * std::conj(d)) * correlation);
+    return std::max(diagonal + interference, 0.);
+}
+
+std::tuple<std::vector<complex128>, std::vector<complex128>> Photodiode::projected_fields(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source) {
     prepare_mesh(scatterer, source->wavelength);
-
     auto [elevation_field, azimuth_field] = scatterer->get_unstructured_farfields(this->fibonacci_mesh, 1.0, source);
-    auto [horizontal_projection, vertical_projection] = project_farfields(this->fibonacci_mesh, elevation_field, azimuth_field);
+    auto [horizontal, vertical] = project_farfields(this->fibonacci_mesh, elevation_field, azimuth_field);
+    this->apply_scalar_field(horizontal, vertical);
+    return {std::move(vertical), std::move(horizontal)};
+}
 
-    this->apply_scalar_field(horizontal_projection, vertical_projection);
+CollectedPower Photodiode::collect_power(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source) {
+    auto [vertical, horizontal] = projected_fields(scatterer, source);
+    complex128 correlation = 0.;
 
-    double coupling = 0.0;
-    if (this->polarization_filter.is_empty) {
-        coupling = this->get_norm2_squared(vertical_projection) + this->get_norm2_squared(horizontal_projection);
+    for (size_t i = 0; i < vertical.size(); ++i)
+        correlation += vertical[i] * std::conj(horizontal[i]);
+
+    const double scale = peak_field_to_irradiance_factor(*scatterer) * this->fibonacci_mesh.dOmega;
+    return {scale * get_norm2_squared(vertical), scale * get_norm2_squared(horizontal), scale * correlation};
+}
+
+double Photodiode::get_coupling(std::shared_ptr<BaseScatterer> scatterer, std::shared_ptr<BaseSource> source) {
+    if (optics)
+        return collect_power(scatterer, source).transmitted(*optics);
+
+    auto [vertical, horizontal] = projected_fields(scatterer, source);
+    double coupling = 0.;
+
+    if (polarization_filter.is_empty) {
+        coupling = get_norm2_squared(vertical) + get_norm2_squared(horizontal);
     } else {
-        // The detector's vertical and horizontal axes correspond to Jones components x and y.
-        const complex128 analyzer_x = std::conj(this->polarization_filter.jones_vector[0]);
-        const complex128 analyzer_y = std::conj(this->polarization_filter.jones_vector[1]);
-        for (size_t i = 0; i < vertical_projection.size(); ++i) {
-            // Project each complex field before summing the intensities across rays.
-            coupling += std::norm(analyzer_x * vertical_projection[i] + analyzer_y * horizontal_projection[i]);
-        }
+        // Project before squaring to retain precision near extinction.
+        const auto x = std::conj(polarization_filter.jones_vector[0]);
+        const auto y = std::conj(polarization_filter.jones_vector[1]);
+
+        for (size_t i = 0; i < vertical.size(); ++i)
+            coupling += std::norm(x * vertical[i] + y * horizontal[i]);
     }
 
     return peak_field_to_irradiance_factor(*scatterer) * coupling * this->fibonacci_mesh.dOmega;

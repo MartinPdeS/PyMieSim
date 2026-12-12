@@ -1,4 +1,5 @@
 #include "./detector_set.h"
+#include <limits>
 
 PhotodiodeSet::PhotodiodeSet(
     const std::vector<unsigned> &sampling,
@@ -9,10 +10,17 @@ PhotodiodeSet::PhotodiodeSet(
     const PolarizationSet &polarization_filter_set,
     const MediumSet &medium_set,
     const std::vector<std::vector<complex128>> &angular_weights,
-    const bool is_sequential
+    const bool is_sequential,
+    OpticalPath optics
 )
-    : sampling(sampling), numerical_aperture(numerical_aperture), cache_numerical_aperture(cache_numerical_aperture), phi_offset(phi_offset), gamma_offset(gamma_offset), polarization_filter_set(polarization_filter_set), medium(medium_set), angular_weights(angular_weights),
+    : sampling(sampling), numerical_aperture(numerical_aperture), cache_numerical_aperture(cache_numerical_aperture), phi_offset(phi_offset), gamma_offset(gamma_offset), polarization_filter_set(polarization_filter_set), medium(medium_set), angular_weights(angular_weights), optics(std::move(optics)),
       has_angular_weights(!angular_weights.empty()) {
+    if (!this->optics.empty()) {
+        for (const auto &state : polarization_filter_set.polarization_states)
+            if (!state.is_empty)
+                throw std::invalid_argument("Cannot combine optics and polarization_filter.");
+    }
+
     if (this->has_angular_weights) {
         if (!is_sequential)
             throw std::invalid_argument("angular_weights are currently supported only for sequential PhotodiodeSet builds.");
@@ -33,6 +41,22 @@ PhotodiodeSet::PhotodiodeSet(
 void PhotodiodeSet::update_shape() {
     this->shape = {sampling.size(), numerical_aperture.size(), cache_numerical_aperture.size(), phi_offset.size(), gamma_offset.size(), polarization_filter_set.number_of_states(), medium.size()};
     total_combinations = is_sequential ? shape[0] : get_vector_sigma(shape);
+    optical_combinations = 1;
+
+    for (const auto &[name, angles, transmission] : optics) {
+        if (angles.empty() || (is_sequential && angles.size() != sampling.size()))
+            throw std::invalid_argument("Invalid optical axis length.");
+
+        shape.push_back(angles.size());
+
+        if (!is_sequential) {
+            if (std::max(total_combinations, optical_combinations) > std::numeric_limits<size_t>::max() / angles.size())
+                throw std::length_error("Optical sweep is too large.");
+
+            total_combinations *= angles.size();
+            optical_combinations *= angles.size();
+        }
+    }
 }
 
 std::shared_ptr<BaseDetector> PhotodiodeSet::get_detector_by_index(long long flat_index) const {
@@ -45,6 +69,9 @@ std::shared_ptr<BaseDetector> PhotodiodeSet::get_detector_by_index(long long fla
     if (this->has_angular_weights)
         throw std::invalid_argument("angular_weights are currently supported only in sequential PhotodiodeSet mode.");
 
+    if (!optics.empty())
+        detector->optics = compose_optics(optics, flat_index, false);
+
     detector->indices = indices;
 
     return detector;
@@ -56,6 +83,9 @@ std::shared_ptr<BaseDetector> PhotodiodeSet::get_detector_by_index_sequential(si
 
     if (this->has_angular_weights)
         detector->set_angular_weights(this->angular_weights[index]);
+
+    if (!optics.empty())
+        detector->optics = compose_optics(optics, index, true);
 
     detector->indices = {index};
     return detector;
