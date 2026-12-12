@@ -145,65 +145,14 @@ class Setup
         static void for_each_configuration(size_t count, const std::function<void(size_t)> &evaluate);
 
     public:
-        /**
-         * @brief Generic method to get scatterer data by invoking a member function.
-         * @tparam function Pointer to the member function of BaseScatterer to invoke.
-         * @param scatterer_set The set of scatterers.
-         * @param source_set The set of sources.
-         * @param detector_set The set of detectors.
-         * @return A tuple containing a numpy array of the requested data and the shape of the array.
-         */
-        template<double (BaseScatterer::*function)() const>
-        std::tuple<std::vector<double>, std::vector<std::size_t>> get_data() {
-            prepare_sweep(false);
-            if (dynamic_cast<FocusedGaussianSourceSet *>(source_set.get()))
-                throw std::invalid_argument("Use far fields or coupling with GaussianSet.");
+        using Getter = double (BaseScatterer::*)() const;
 
-            std::vector<double> output_array(this->total_iterations);
+        // A null getter selects detector coupling. Multiple measures use a leading measure axis.
+        std::tuple<std::vector<double>, std::vector<size_t>> get_measures(const std::vector<Getter> &getters);
 
-            for_each_configuration(total_iterations, [&](size_t flat_index) {
-                size_t idx; // Declare idx locally so each iteration has its own copy
-
-                if (!this->detector_set) {
-                    // 2D case: only source and scatterer
-                    size_t i = flat_index / this->scatterer_set->total_combinations;
-                    size_t j = flat_index % this->scatterer_set->total_combinations;
-                    std::shared_ptr<BaseSource> source_ptr = this->source_set->get_source_by_index(i);
-
-                    std::shared_ptr<BaseScatterer> scatterer_ptr = this->scatterer_set->get_scatterer_by_index(j);
-
-                    scatterer_ptr->init(source_ptr);
-                    idx = this->flatten_multi_index(this->array_shape, source_ptr->indices, scatterer_ptr->indices);
-
-                    if (debug_mode) {
-                        scatterer_ptr->print_properties(3);
-                    }
-                    output_array[idx] = std::invoke(function, *scatterer_ptr);
-                } else {
-                    // 3D case: source, scatterer, and detector
-                    long long i = flat_index / (this->scatterer_set->total_combinations * this->detector_set->total_combinations);
-                    long long j = (flat_index / this->detector_set->total_combinations) % this->scatterer_set->total_combinations;
-                    long long k = flat_index % this->detector_set->total_combinations;
-                    std::shared_ptr<BaseSource> source_ptr = this->source_set->get_source_by_index(i);
-
-                    std::shared_ptr<BaseScatterer> scatterer_ptr = this->scatterer_set->get_scatterer_by_index(j);
-
-                    scatterer_ptr->init(source_ptr);
-                    std::shared_ptr<BaseDetector> detector = this->detector_set->get_detector_by_index(k);
-                    idx = this->flatten_multi_index(this->array_shape, source_ptr->indices, scatterer_ptr->indices, detector->indices);
-
-                    if (debug_mode) {
-                        scatterer_ptr->print_properties(3);
-                    }
-
-                    output_array[idx] = std::invoke(function, *scatterer_ptr);
-                }
-            });
-
-            debug_printf("get_scatterer_data: finished computation\n");
-            return std::make_tuple(std::move(output_array), this->array_shape);
+        template <Getter function> std::tuple<std::vector<double>, std::vector<size_t>> get_data() {
+            return get_measures({function});
         }
-
 
         /**
          * @brief Generic method to get scatterer data sequentially by invoking a member function.

@@ -1,4 +1,5 @@
 #include "./coreshell.h"
+#include <algorithm>
 #include <array>
 #include <functional>
 #include <tuple>
@@ -141,7 +142,7 @@ void CoreShell::compute_an_bn(const size_t max_order) {
     }
 }
 
-double CoreShell::get_Qsca() const {
+double CoatedSphere::get_Qsca() const {
     double value = 0.0;
 
     for (size_t it = 0; it < this->max_order; ++it) {
@@ -152,7 +153,7 @@ double CoreShell::get_Qsca() const {
     return value * 2.0 / this->size_parameter_squared;
 }
 
-double CoreShell::get_Qext() const {
+double CoatedSphere::get_Qext() const {
     double value = 0.0;
 
     for (size_t it = 0; it < this->max_order; ++it) {
@@ -163,7 +164,7 @@ double CoreShell::get_Qext() const {
     return value * 2.0 / this->size_parameter_squared;
 }
 
-double CoreShell::get_Qback() const {
+double CoatedSphere::get_Qback() const {
     complex128 value = 0.0;
 
     for (size_t it = 0; it < this->max_order; ++it) {
@@ -175,7 +176,7 @@ double CoreShell::get_Qback() const {
     return std::abs(value);
 }
 
-double CoreShell::get_Qforward() const {
+double CoatedSphere::get_Qforward() const {
     complex128 value = 0.0;
 
     for (size_t it = 0; it < this->max_order; ++it) {
@@ -187,11 +188,11 @@ double CoreShell::get_Qforward() const {
     return std::abs(value);
 }
 
-double CoreShell::get_g() const {
+double CoatedSphere::get_g() const {
     return this->get_spherical_asymmetry_factor();
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>> CoreShell::compute_s1s2(const std::vector<double> &phi) const {
+std::pair<std::vector<complex128>, std::vector<complex128>> CoatedSphere::compute_s1s2(const std::vector<double> &phi) const {
     std::vector<complex128> S1;
     std::vector<complex128> S2;
 
@@ -307,23 +308,20 @@ void CoreShell::compute_cn_dn(const size_t requested_order) {
     }
 }
 
-namespace {
-std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source, const bool scattered_only) {
+std::vector<complex128> CoatedSphere::
+    evaluate_field(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source, bool scattered_only, double core_radius, complex128 core_index, std::span<const ShellExpansion> shells) const {
     if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
         throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
     if (x.size() != y.size() || x.size() != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
 
     const C i_unit{0.0, 1.0};
-    const double medium_index = scatterer.medium->get_refractive_index();
+    const double medium_index = this->medium->get_refractive_index();
     const double amplitude = source->amplitude_in_medium(medium_index);
     const C e0x = source->polarization.jones_vector[0] * amplitude;
     const C e0y = source->polarization.jones_vector[1] * amplitude;
     const double k_medium = source->wavenumber_vacuum * medium_index;
-    const double core_radius = scatterer.core_diameter / 2.0;
-    const double outer_radius = scatterer.total_diameter / 2.0;
-    const C core_index = scatterer.core_material->get_refractive_index();
-    const C shell_index = scatterer.shell_material->get_refractive_index();
+    const double outer_radius = shells.back().radius;
     std::vector<C> values(x.size(), C{0.0, 0.0});
 
     auto clamp = [](double value) { return std::max(-1.0, std::min(1.0, value)); };
@@ -344,12 +342,14 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
             continue;
 
         const bool in_core = radius < core_radius;
-        const bool in_shell = radius >= core_radius && radius < outer_radius;
-        const C argument = in_core ? source->wavenumber_vacuum * core_index * radius : source->wavenumber_vacuum * (in_shell ? shell_index : scatterer.medium->get_refractive_index()) * radius;
+        const auto shell = std::find_if(shells.begin(), shells.end(), [radius](const auto &layer) { return radius < layer.radius; });
+        const C index_at_point = in_core ? core_index : (shell != shells.end() ? shell->index : medium_index);
+        const C argument = source->wavenumber_vacuum * index_at_point * radius;
+
         if (in_core && std::abs(argument) < 1e-15) {
             // The electric dipole coefficient in the core determines the regular field at the origin.
-            const C center_x = scatterer.dn.front() * e0x;
-            const C center_y = scatterer.dn.front() * e0y;
+            const C center_x = this->dn.front() * e0x;
+            const C center_y = this->dn.front() * e0y;
             if (field_type == "Ex")
                 values[point] = center_x;
             else if (field_type == "Ey")
@@ -363,10 +363,10 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
         const double phi = std::atan2(y[point], x[point]);
         const double st = std::sin(theta), ct = std::cos(theta);
         const double sp = std::sin(phi), cp = std::cos(phi);
-        auto [pi, tau] = scatterer.get_pi_tau(std::cos(theta), scatterer.max_order);
+        auto [pi, tau] = this->get_pi_tau(std::cos(theta), this->max_order);
 
         C erx{}, etx{}, epx{}, ery{}, ety{}, epy{};
-        for (size_t index = 0; index < scatterer.max_order; ++index) {
+        for (size_t index = 0; index < this->max_order; ++index) {
             const size_t n = index + 1;
             const double nd = static_cast<double>(n);
             const C en = C{std::cos(Constants::PI * n / 2.0), std::sin(Constants::PI * n / 2.0)} * (2.0 * nd + 1.0) / (nd * (nd + 1.0));
@@ -375,36 +375,36 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
             C mx, nx, my, ny, md, ndv;
             if (scattered_only) {
                 const RadialFunctions f = radial(n, C{k_medium * radius, 0.0}, 2);
-                mx = -scatterer.bn[index] * f.z;
-                nx = -scatterer.an[index] * f.z;
-                md = -scatterer.bn[index] * f.derivative;
-                ndv = -scatterer.an[index] * f.derivative;
+                mx = -this->bn[index] * f.z;
+                nx = -this->an[index] * f.z;
+                md = -this->bn[index] * f.derivative;
+                ndv = -this->an[index] * f.derivative;
                 my = mx;
                 ny = nx;
             } else if (in_core) {
                 const RadialFunctions f = radial(n, argument, 0);
-                mx = scatterer.cn[index] * f.z;
-                nx = scatterer.dn[index] * f.z;
-                md = scatterer.cn[index] * f.derivative;
-                ndv = scatterer.dn[index] * f.derivative;
+                mx = this->cn[index] * f.z;
+                nx = this->dn[index] * f.z;
+                md = this->cn[index] * f.derivative;
+                ndv = this->dn[index] * f.derivative;
                 my = mx;
                 ny = nx;
-            } else if (in_shell) {
+            } else if (shell != shells.end()) {
                 const RadialFunctions f = radial(n, argument, 0);
-                const RadialFunctions fy = radial(n, argument, 1);
-                mx = scatterer.shell_m_regular[index] * f.z + scatterer.shell_m_irregular[index] * fy.z;
-                nx = scatterer.shell_n_regular[index] * f.z + scatterer.shell_n_irregular[index] * fy.z;
-                md = scatterer.shell_m_regular[index] * f.derivative + scatterer.shell_m_irregular[index] * fy.derivative;
-                ndv = scatterer.shell_n_regular[index] * f.derivative + scatterer.shell_n_irregular[index] * fy.derivative;
+                const RadialFunctions fy = radial(n, argument, shell->outgoing ? 2 : 1);
+                mx = shell->m_regular[index] * f.z + shell->m_second[index] * fy.z;
+                nx = shell->n_regular[index] * f.z + shell->n_second[index] * fy.z;
+                md = shell->m_regular[index] * f.derivative + shell->m_second[index] * fy.derivative;
+                ndv = shell->n_regular[index] * f.derivative + shell->n_second[index] * fy.derivative;
                 my = mx;
                 ny = nx;
             } else {
                 const RadialFunctions fj = radial(n, C{k_medium * radius, 0.0}, 0);
                 const RadialFunctions fh = radial(n, C{k_medium * radius, 0.0}, 2);
-                mx = fj.z - scatterer.bn[index] * fh.z;
-                nx = fj.z - scatterer.an[index] * fh.z;
-                md = fj.derivative - scatterer.bn[index] * fh.derivative;
-                ndv = fj.derivative - scatterer.an[index] * fh.derivative;
+                mx = fj.z - this->bn[index] * fh.z;
+                nx = fj.z - this->an[index] * fh.z;
+                md = fj.derivative - this->bn[index] * fh.derivative;
+                ndv = fj.derivative - this->an[index] * fh.derivative;
                 my = mx;
                 ny = nx;
             }
@@ -436,16 +436,17 @@ std::vector<complex128> evaluate_core_shell_field(const CoreShell &scatterer, co
     }
     return values;
 }
-} // namespace
 
 std::vector<complex128> CoreShell::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_cn_dn(this->max_order);
-    return evaluate_core_shell_field(*this, x, y, z, field_type, source, false);
+    const ShellExpansion shell{total_diameter / 2, shell_material->get_refractive_index(), shell_m_regular, shell_m_irregular, shell_n_regular, shell_n_irregular, false};
+    return evaluate_field(x, y, z, field_type, source, false, core_diameter / 2, core_material->get_refractive_index(), {&shell, 1});
 }
 
 std::vector<complex128> CoreShell::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
     this->compute_an_bn(this->max_order);
-    return evaluate_core_shell_field(*this, x, y, z, field_type, source, true);
+    const ShellExpansion shell{total_diameter / 2, shell_material->get_refractive_index(), shell_m_regular, shell_m_irregular, shell_n_regular, shell_n_irregular, false};
+    return evaluate_field(x, y, z, field_type, source, true, core_diameter / 2, core_material->get_refractive_index(), {&shell, 1});
 }
 
 std::string CoreShell::properties_table(int precision) const {

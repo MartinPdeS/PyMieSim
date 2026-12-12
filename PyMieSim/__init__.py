@@ -26,7 +26,7 @@ from .coordinates import Cartesian, Spherical, VectorField
 from .experiment.detector_set import CoherentModeSet, PhotodiodeSet
 from .experiment.material_set import MaterialSet, MediumSet
 from .experiment.polarization_set import PolarizationSet
-from .experiment.scatterer_set import CoreShellSet, InfiniteCylinderSet, SphereSet
+from .experiment.scatterer_set import CoreShellSet, InfiniteCylinderSet, SphereSet, ThreeLayerSphereSet
 from .experiment.positions import PositionSet
 from .experiment.source_set import GaussianPlaneWaveSet, GaussianSet, PlaneWaveSet
 from .experiment.setup import Experiment
@@ -43,7 +43,7 @@ from .mesh import FibonacciMesh, FullMesh
 from .labeled_array import LabeledArray
 from .polarization import LeftCircular, PolarizationState, RightCircular
 from .single.detector import CoherentMode, IntegratingSphere, Photodiode
-from .single.scatterer import CoreShell, InfiniteCylinder, Sphere
+from .single.scatterer import CoreShell, InfiniteCylinder, Sphere, ThreeLayerSphere
 from .single.source import FocusedGaussian, Gaussian, GaussianPlaneWave, PlaneWave
 from .units import ureg
 
@@ -70,6 +70,8 @@ __all__ = [
     "Csca",
     "CoreShell",
     "CoreShellSet",
+    "ThreeLayerSphere",
+    "ThreeLayerSphereSet",
     "CoherentModeSet",
     "Experiment",
     "FibonacciMesh",

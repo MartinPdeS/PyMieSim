@@ -10,7 +10,19 @@ Scatterer sets
 
    SphereSet
    CoreShellSet
+   ThreeLayerSphereSet
    InfiniteCylinderSet
+
+Two concentric shells
+---------------------
+
+``ThreeLayerSphereSet`` orders its axes as ``core_diameter``,
+``inner_shell_thickness``, ``outer_shell_thickness``, ``core_material``,
+``inner_shell_material``, ``outer_shell_material`` and ``medium``.
+The length inputs accept scalar or one-dimensional quantities.
+Supply absolute refractive indices or material models. Cartesian sweeps
+evaluate every combination. For paired rows, use ``build_sequential`` with
+``target_size`` and pass sequential source and detector sets.
 
 Sphere position scans
 ---------------------

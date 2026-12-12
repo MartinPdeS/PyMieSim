@@ -15,7 +15,7 @@ A package for light scattering (Mie) computation.
    :alt: Try online with PyMieSimX
    :target: https://pymiesim.onrender.com/
 
-Calculate scattering by spheres, coated spheres, and cylinders. Specify the incident
+Calculate scattering by homogeneous spheres, spheres with one or two concentric shells, and cylinders. Specify the incident
 field, particle geometry, and optical material, then sweep one input to see how
 scattering efficiency or detector coupling changes.
 

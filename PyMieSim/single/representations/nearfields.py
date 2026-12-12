@@ -426,7 +426,15 @@ class NearFields:
         scatterer = self.setup.scatterer
         core_diameter = getattr(scatterer, "core_diameter", None)
         shell_thickness = getattr(scatterer, "shell_thickness", None)
-        if core_diameter is not None and shell_thickness is not None:
+        inner_thickness = getattr(scatterer, "inner_shell_thickness", None)
+        if core_diameter is not None and inner_thickness is not None:
+            radii = []
+            if inner_thickness.magnitude > 0:
+                radii.append((0.5 * core_diameter, "#ffd166", "--", 1.5))
+            if scatterer.outer_shell_thickness.magnitude > 0:
+                radii.append((0.5 * core_diameter + inner_thickness, "#80ffdb", ":", 1.5))
+            radii.append((scatterer.radius, "white", "-", 2.0))
+        elif core_diameter is not None and shell_thickness is not None:
             radii = [
                 (0.5 * core_diameter, "#ffd166", "--", 1.5),
                 (0.5 * core_diameter + shell_thickness, "white", "-", 2.0),

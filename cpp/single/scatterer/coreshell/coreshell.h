@@ -1,11 +1,7 @@
 #pragma once
+#include "coated_sphere.h"
 
-#include <material/material.h>
-#include <single/scatterer/base_scatterer/base_scatterer.h>
-
-using complex128 = std::complex<double>;
-
-class CoreShell : public BaseScatterer {
+class CoreShell : public CoatedSphere {
 public:
     double core_diameter;
     double shell_thickness;
@@ -20,11 +16,6 @@ public:
     std::vector<complex128> shell_m_regular, shell_m_irregular;
     std::vector<complex128> shell_n_regular, shell_n_irregular;
 
-    inline static const std::vector<std::string> property_names = {
-        "size_parameter", "cross_section", "g",      "g_with_farfields", "Qsca",     "Qext",
-        "Qabs",           "Qback",         "Qratio", "Qforward",         "Qpr",      "Csca",
-        "Cext",           "Cabs",          "Cback",  "Cratio",           "Cforward", "Cpr"};
-
     /**
      * @brief Constructs a CoreShell object.
      * @param core_diameter The diameter of the core.
@@ -38,7 +29,7 @@ public:
      */
     CoreShell(double _core_diameter, double _shell_thickness, std::shared_ptr<BaseMaterial> _core_material,
               std::shared_ptr<BaseMaterial> _shell_material, std::shared_ptr<BaseMedium> _medium, size_t _max_order = 0)
-        : BaseScatterer(_max_order, std::move(_medium)), core_diameter(_core_diameter),
+        : CoatedSphere(_max_order, std::move(_medium)), core_diameter(_core_diameter),
           shell_thickness(_shell_thickness), total_diameter(_core_diameter + _shell_thickness),
           core_material(std::move(_core_material)), shell_material(std::move(_shell_material)) {}
 
@@ -174,44 +165,6 @@ public:
      * @param _max_order The maximum order of the coefficients to compute.
      */
     void compute_cn_dn(const size_t max_order = 0) override;
-
-    /**
-     * @brief Computes the scattering efficiency Qsca for a sphere.
-     * @return The scattering efficiency Qsca.
-     */
-    double get_Qsca() const override;
-
-    /**
-     * @brief Computes the extinction efficiency Qext for a sphere.
-     * @return The extinction efficiency Qext.
-     */
-    double get_Qext() const override;
-
-    /**
-     * @brief Computes the backscattering efficiency Qback for a sphere.
-     * @return The backscattering efficiency Qback.
-     */
-    double get_Qback() const override;
-
-    /**
-     * @brief Computes the forward scattering efficiency Qforward for a sphere.
-     * @return The forward scattering efficiency Qforward.
-     */
-    double get_Qforward() const override;
-
-    /**
-     * @brief Computes the asymmetry factor g for a sphere.
-     * @return The asymmetry factor g.
-     */
-    double get_g() const override;
-
-    /**
-     * @brief Computes the scattering amplitudes S1 and S2 for a sphere.
-     * @param phi A vector of angles in radians at which to compute the scattering amplitudes.
-     * @return A tuple containing two vectors: S1 and S2, which are the scattering amplitudes.
-     */
-    std::pair<std::vector<complex128>, std::vector<complex128>>
-    compute_s1s2(const std::vector<double> &phi) const override;
 
     /**
      * @brief Computes the near-field electromagnetic fields for a sphere.

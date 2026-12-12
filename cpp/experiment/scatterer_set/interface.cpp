@@ -8,6 +8,7 @@
 #include "./core_shell_set.h"
 #include "./cylinder_set.h"
 #include "./sphere_set.h"
+#include "./three_layer_sphere_set.h"
 #include <experiment/source_set/source_set.h>
 #include <experiment/utils.h>
 #include <pint/pint.h>
@@ -322,7 +323,73 @@ PYBIND11_MODULE(scatterer_set, module) {
             )pdoc"
         );
 
-    // Binding for CORESHELL::Set
+    auto make_three_layer_set = [](const py::object &diameter, const py::object &inner, const py::object &outer, const py::object &core_material, const py::object &inner_material, const py::object &outer_material, const py::object &medium, size_t count) {
+        auto lengths = [count](const py::object &value, const char *name) { return count ? Casting::cast_py_to_broadcasted_vector<double>(name, value, count, "meter") : Casting::cast_py_to_vector<double>(value, "meter"); };
+        auto materials = [count](const py::object &value, const char *name) {
+            using namespace Casting::Material;
+            return count ? create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(value, name, count) : create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(value, name);
+        };
+        using namespace Casting::Material;
+        auto host = count ? create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium", count) : create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium");
+        ThreeLayerSphereSet::Lengths sizes{lengths(diameter, "core_diameter"), lengths(inner, "inner_shell_thickness"), lengths(outer, "outer_shell_thickness")};
+        ThreeLayerSphereSet::Layers layers{materials(core_material, "core_material"), materials(inner_material, "inner_shell_material"), materials(outer_material, "outer_shell_material")};
+        return std::make_shared<ThreeLayerSphereSet>(std::move(sizes), std::move(layers), std::move(host), count != 0);
+    };
+
+    py::class_<ThreeLayerSphereSet, ScattererSet, std::shared_ptr<ThreeLayerSphereSet>> three_layer(module, "ThreeLayerSphereSet", "Cartesian grid of core diameters, two radial shell thicknesses, three optical materials and a transparent medium.");
+    three_layer
+        .def(
+            py::init([make_three_layer_set](py::object diameter, py::object inner, py::object outer, py::object core_material, py::object inner_material, py::object outer_material, py::object medium) {
+                return make_three_layer_set(diameter, inner, outer, core_material, inner_material, outer_material, medium, 0);
+            }),
+            py::arg("core_diameter"),
+            py::arg("inner_shell_thickness"),
+            py::arg("outer_shell_thickness"),
+            py::arg("core_material"),
+            py::arg("inner_shell_material"),
+            py::arg("outer_shell_material"),
+            py::arg("medium")
+        )
+        .def_static(
+            "build_sequential",
+            [make_three_layer_set](size_t target_size, py::object diameter, py::object inner, py::object outer, py::object core_material, py::object inner_material, py::object outer_material, py::object medium) {
+                if (!target_size)
+                    throw std::invalid_argument("target_size must be positive.");
+
+                return make_three_layer_set(diameter, inner, outer, core_material, inner_material, outer_material, medium, target_size);
+            },
+            py::arg("target_size"),
+            py::arg("core_diameter"),
+            py::arg("inner_shell_thickness"),
+            py::arg("outer_shell_thickness"),
+            py::arg("core_material"),
+            py::arg("inner_shell_material"),
+            py::arg("outer_shell_material"),
+            py::arg("medium"),
+            "Pair equal-length axes and broadcast single values."
+        )
+        .def_readonly_static("attributes", &ThreeLayerSphereSet::attributes)
+        .def_readonly_static("available_measure_list", &CoreShellSet::available_measure_list)
+        .def_readonly("medium", &ThreeLayerSphereSet::medium)
+        .def("__repr__", [format_scatterer_set_repr](const ThreeLayerSphereSet &self) { return format_scatterer_set_repr("ThreeLayerSphereSet", self); })
+        .def("get_mapping", [ureg](const ThreeLayerSphereSet &self) {
+            py::dict mapping;
+
+            for (size_t i = 0; i < 3; ++i)
+                mapping[py::str("scatterer:" + self.attributes[i])] = py::cast(self.lengths[i]) * ureg.attr("meter");
+
+            for (size_t i = 0; i < 3; ++i)
+                mapping[py::str("scatterer:" + self.attributes[i + 3])] = get_materialset_representation(self.layers[i]);
+
+            mapping["scatterer:medium"] = get_materialset_representation(self.medium);
+            return mapping;
+        });
+
+    for (size_t i = 0; i < 3; ++i) {
+        three_layer.def_property_readonly(ThreeLayerSphereSet::attributes[i].c_str(), [ureg, i](const ThreeLayerSphereSet &self) { return py::cast(self.lengths[i]) * ureg.attr("meter"); });
+        three_layer.def_property_readonly(ThreeLayerSphereSet::attributes[i + 3].c_str(), [i](const ThreeLayerSphereSet &self) { return self.layers[i]; });
+    }
+
     py::class_<CoreShellSet, ScattererSet, std::shared_ptr<CoreShellSet>>(module, "CoreShellSet")
         .def(
             py::init([ureg](const py::object &core_diameter, const py::object &shell_thickness, const py::object &core_material, const py::object &shell_material, const py::object &medium) {

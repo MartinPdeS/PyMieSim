@@ -18,6 +18,7 @@
 #include <single/scatterer/utils.h>
 
 #include "./coreshell.h"
+#include "../three_layer_sphere/three_layer_sphere.h"
 
 namespace py = pybind11;
 
@@ -27,7 +28,7 @@ void register_coreshell(py::module_ &module) {
     auto ensure_matplotlib_3d_axis = [](const py::object &ax) -> void {
         if (!py::hasattr(ax, "get_zlim")) {
             throw std::runtime_error(
-                "CoreShell plotting requires a Matplotlib 3D axis. "
+                "Coated sphere plotting requires a Matplotlib 3D axis. "
                 "Create it with: figure.add_subplot(111, projection=\"3d\")."
             );
         }
@@ -435,5 +436,92 @@ void register_coreshell(py::module_ &module) {
                 radius. The absolute plotted size is therefore normalized for
                 visualization, while the core shell proportions are preserved.
             )pbdoc"
+        );
+
+    auto meter = ureg.attr("meter");
+    py::class_<ThreeLayerSphere, BaseScatterer, std::shared_ptr<ThreeLayerSphere>>(module, "ThreeLayerSphere", R"doc(
+        Concentric, nonmagnetic core and two shells under plane-wave illumination.
+
+        Parameters
+        ----------
+        core_diameter : Quantity
+            Positive core diameter.
+        inner_shell_thickness, outer_shell_thickness : Quantity
+            Nonnegative radial lengths. Zero removes the corresponding shell.
+        core_material, inner_shell_material, outer_shell_material : complex or BaseMaterial
+            Absolute refractive indices or wavelength-dependent materials from inside out.
+        medium : float or BaseMedium
+            Transparent host medium.
+        max_order : int, optional
+            Multipole truncation order. Zero selects the order automatically.
+    )doc")
+        .def(
+            py::init([ureg](py::object diameter, py::object inner, py::object outer, py::object core_material, py::object inner_material, py::object outer_material, py::object medium, size_t order) {
+                auto length = [](const py::object &value, const char *name) { return validated_quantity(value, "meter", name, true).attr("m_as")("meter").cast<double>(); };
+                ThreeLayerSphere::Materials layers{parse_material_object(core_material, ureg), parse_material_object(inner_material, ureg), parse_material_object(outer_material, ureg)};
+                return std::make_shared<ThreeLayerSphere>(length(diameter, "core_diameter"), length(inner, "inner_shell_thickness"), length(outer, "outer_shell_thickness"), std::move(layers), parse_medium_object(medium, ureg), order);
+            }),
+            py::arg("core_diameter"),
+            py::arg("inner_shell_thickness"),
+            py::arg("outer_shell_thickness"),
+            py::arg("core_material"),
+            py::arg("inner_shell_material"),
+            py::arg("outer_shell_material"),
+            py::arg("medium"),
+            py::arg("max_order") = 0
+        )
+        .def_readonly_static("property_names", &ThreeLayerSphere::property_names)
+        .def_property_readonly("core_diameter", [meter](const ThreeLayerSphere &s) { return py::float_(2 * s.radii[0]) * meter; })
+        .def_property_readonly("inner_shell_thickness", [meter](const ThreeLayerSphere &s) { return py::float_(s.radii[1] - s.radii[0]) * meter; })
+        .def_property_readonly("outer_shell_thickness", [meter](const ThreeLayerSphere &s) { return py::float_(s.radii[2] - s.radii[1]) * meter; })
+        .def_property_readonly("total_diameter", [meter](const ThreeLayerSphere &s) { return py::float_(2 * s.radii[2]) * meter; })
+        .def_property_readonly("radius", [meter](const ThreeLayerSphere &s) { return py::float_(s.radii[2]) * meter; })
+        .def_property_readonly("core_material", [](const ThreeLayerSphere &s) { return s.materials[0]; })
+        .def_property_readonly("inner_shell_material", [](const ThreeLayerSphere &s) { return s.materials[1]; })
+        .def_property_readonly("outer_shell_material", [](const ThreeLayerSphere &s) { return s.materials[2]; })
+        .def_property_readonly("medium", [](const ThreeLayerSphere &s) { return s.medium; })
+        .def_property_readonly("an", [](const ThreeLayerSphere &s) { return vector_to_numpy_copy(s.an); })
+        .def_property_readonly("bn", [](const ThreeLayerSphere &s) { return vector_to_numpy_copy(s.bn); })
+        .def_property_readonly(
+            "cn",
+            [](ThreeLayerSphere &s) {
+                s.compute_cn_dn();
+                return vector_to_numpy_copy(s.cn);
+            }
+        )
+        .def_property_readonly(
+            "dn",
+            [](ThreeLayerSphere &s) {
+                s.compute_cn_dn();
+                return vector_to_numpy_copy(s.dn);
+            }
+        )
+        .def(
+            "print_properties",
+            [](const ThreeLayerSphere &s, int precision) { py::print(s.properties_table(precision)); },
+            py::arg("precision") = 4
+        )
+        .def("__repr__", [](const ThreeLayerSphere &s) { return s.properties_table(5); })
+        .def(
+            "_add_to_ax",
+            [ensure_matplotlib_3d_axis, add_sphere_surface_to_ax, set_coreshell_axis_limits](const ThreeLayerSphere &self, const py::object &ax, bool show_axes, bool show_unit_sphere) {
+                ensure_matplotlib_3d_axis(ax);
+                const std::array<const char *, 3> colors{"black", "teal", "grey"};
+
+                for (size_t layer = 0; layer < self.radii.size(); ++layer) {
+                    if (layer && self.radii[layer] == self.radii[layer - 1])
+                        continue;
+
+                    add_sphere_surface_to_ax(ax, 0.1 * self.radii[layer] / self.radii.back(), py::str(colors[layer]), layer ? 0.3 : 1., 24, 24, 0., false);
+                }
+
+                if (show_unit_sphere)
+                    add_sphere_surface_to_ax(ax, 1., py::str("grey"), 0.15, 24, 24, 0., false);
+
+                set_coreshell_axis_limits(ax, 1., show_axes);
+            },
+            py::arg("ax"),
+            py::arg("show_axes") = false,
+            py::arg("show_unit_sphere") = true
         );
 }

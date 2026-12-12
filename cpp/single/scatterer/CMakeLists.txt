@@ -9,6 +9,7 @@ add_library(
     "sphere/sphere.cpp"
     "cylinder/cylinder.cpp"
     "coreshell/coreshell.cpp"
+    "three_layer_sphere/three_layer_sphere.cpp"
 )
 
 target_link_libraries("${LIB_NAME}" PUBLIC OpenMP::OpenMP_CXX coordinates_lib mode_field_lib mesh_lib source_lib)

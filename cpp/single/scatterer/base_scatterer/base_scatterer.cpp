@@ -170,13 +170,13 @@ complex128 BaseScatterer::get_coefficient(const std::string &type, const size_t 
         throw std::invalid_argument("Coefficient number is higher than computed max value: " + std::to_string(max_order));
 
     if (type == "a")
-        return this->an[order];
+        return this->an.at(order);
     else if (type == "b")
-        return this->bn[order];
+        return this->bn.at(order);
     else if (type == "c")
-        return this->cn[order];
+        return this->cn.at(order);
     else if (type == "d")
-        return this->dn[order];
+        return this->dn.at(order);
 
     throw std::invalid_argument("Invalid type provided.");
 

@@ -209,8 +209,7 @@ class Experiment(SETUP):
                     f"but corresponding setup axis has size {size}."
                 )
 
-        arrays = [np.asarray(getattr(self, f"get_{measure}")()) for measure in measures]
-        data = arrays[0] if len(arrays) == 1 else np.stack(arrays, axis=0)
+        data = self._get_measures(measures)
 
         dims = list(parameter_names)
         coords = {

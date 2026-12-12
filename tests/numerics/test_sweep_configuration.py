@@ -109,3 +109,43 @@ def test_worker_errors_reach_caller_in_row_order(paired, measure):
     experiment.source_set = source_set(wavelengths=[600, 550, 750], paired=paired)
     result = evaluate(measure)
     assert np.all((result if paired else result.as_numpy()) > 0)
+
+
+def test_fused_cartesian_measures():
+    """Compare mixed measures against detector-free and individual detector sweeps."""
+    sources = source_set(wavelengths=[610, 520], paired=False)
+    spheres = SphereSet(diameter=[150, 320] * ureg.nanometer, material=1.5 + 0.02j, medium=1.33)
+    experiment = Experiment(source_set=sources, scatterer_set=spheres)
+    efficiencies = experiment.run("Qsca", "Qabs")
+    angles = [15, 50, 95]
+    options = dict(sampling=128, numerical_aperture=0.3, gamma_offset=0 * ureg.degree)
+    powers = []
+
+    for angle in angles:
+        experiment.detector_set = PhotodiodeSet(phi_offset=angle * ureg.degree, **options)
+        powers.append(experiment.run("coupling").to("watt").as_numpy())
+
+    experiment.detector_set = PhotodiodeSet(phi_offset=angles * ureg.degree, **options)
+    result = experiment.run("Qabs", "coupling", "Qsca")
+    assert tuple(result) == ("Qabs", "coupling", "Qsca")
+    np.testing.assert_array_equal(result["coupling"].to("watt").as_numpy(), np.stack(powers, axis=-1))
+
+    for name in efficiencies:
+        assert result[name].dims == result["coupling"].dims
+        assert result[name].units == efficiencies[name].units
+        expected = np.broadcast_to(efficiencies[name].as_numpy()[..., None], (2, 2, 3))
+        np.testing.assert_array_equal(result[name].as_numpy(), expected)
+
+
+def test_native_measure_selection_errors():
+    """Reject malformed requests before starting the Cartesian sweep."""
+    experiment = Experiment(source_set=source_set(wavelengths=[600], paired=False), scatterer_set=sphere_set())
+
+    with pytest.raises(ValueError, match="At least one"):
+        experiment._get_measures([])
+
+    with pytest.raises(ValueError, match="Unknown measure"):
+        experiment._get_measures(["Qsca", "missing"])
+
+    with pytest.raises(RuntimeError, match="detector_set"):
+        experiment._get_measures(["Qsca", "coupling"])

@@ -1,8 +1,10 @@
 #include <algorithm>
+#include <atomic>
 #include <experiment/setup/setup.h>
 #include <iostream>
 #include <limits>
 #include <pybind11/embed.h>
+#include <single/scatterer/three_layer_sphere/three_layer_sphere.h>
 #include <stdexcept>
 #include <utils/numpy_interface.h>
 
@@ -122,6 +124,45 @@ void test_detector_preparation() {
     require(replacement->evaluations == 1 && detector.mesh_builds == 3, "Replacing the detector medium must invalidate the mesh");
 }
 
+class CountingSphereSet : public SphereSet {
+public:
+    using SphereSet::SphereSet;
+    mutable std::atomic<size_t> constructions{0};
+
+    std::shared_ptr<BaseScatterer> get_scatterer_by_index(size_t index) const override {
+        ++constructions;
+        return SphereSet::get_scatterer_by_index(index);
+    }
+};
+
+void test_cartesian_reuse() {
+    auto sources = std::make_shared<PlaneWaveSourceSet>(std::vector<double>{600e-9, 700e-9}, PolarizationSet(0.), std::vector<double>{1.}, false);
+    auto spheres = std::make_shared<CountingSphereSet>(std::vector<double>{100e-9, 200e-9}, MaterialSet(std::vector<complex128>{1.4}), MediumSet(std::vector<double>{1.}), false);
+    auto detectors = std::make_shared<PhotodiodeSet>(std::vector<unsigned>{64}, std::vector<double>{0.2}, std::vector<double>{0.}, std::vector<double>{0., 0.3, 0.6}, std::vector<double>{0.}, PolarizationSet(0.), MediumSet(std::vector<double>{1.}), std::vector<std::vector<complex128>>{}, false);
+    Setup setup(spheres, sources, detectors);
+    const auto [output, shape] = setup.get_measures({&BaseScatterer::get_Qsca, nullptr, &BaseScatterer::get_Qext});
+    require(shape.front() == 3 && output.size() == 36, "All measures and detector positions must be retained");
+    require(spheres->constructions == 4, "Each source and sphere pair must be constructed once per sweep");
+    setup.get_data<&BaseScatterer::get_Qsca>();
+    require(spheres->constructions == 8, "Each new sweep must use fresh scatterers");
+}
+
+void test_three_layer_internal_fields() {
+    ThreeLayerSphere::Materials layers{std::make_shared<ConstantMaterial>(1.61), std::make_shared<ConstantMaterial>(2.03), std::make_shared<ConstantMaterial>(1.42)};
+    ThreeLayerSphere sphere(200e-9, 25e-9, 45e-9, layers, std::make_shared<ConstantMedium>(1.33));
+    auto source = std::make_shared<Planewave>(600e-9, PolarizationState(0.), 1.);
+    sphere.init(source);
+    require(sphere.cn.empty() && sphere.dn.empty(), "Exterior scattering must not allocate internal coefficients");
+    const auto fields = sphere.get_total_nearfields({0., 110e-9, 150e-9, 200e-9}, std::vector<double>(4), std::vector<double>(4), "Ex", source);
+    require(std::all_of(fields.begin(), fields.end(), [](complex128 value) { return std::isfinite(std::abs(value)); }), "All radial regions must have finite fields");
+    require(std::abs(fields.front() - sphere.dn.front() * source->amplitude_in_medium(1.33)) < 1e-12, "The central field must use the regular electric dipole");
+    const auto first = sphere.dn.front();
+    sphere.init(std::make_shared<Planewave>(710e-9, PolarizationState(0.), 1.));
+    require(sphere.cn.empty() && sphere.dn.empty(), "A new wavelength must invalidate the internal solution");
+    sphere.compute_cn_dn();
+    require(std::abs(first - sphere.dn.front()) > 1e-4, "Core fields must follow changes in wavelength");
+}
+
 void test_sequential_scalar_worker_error() {
     std::shared_ptr<TabulatedMaterial> material = std::make_shared<TabulatedMaterial>("particle", std::vector<double>{500e-9, 800e-9}, std::vector<complex128>{1.4, 1.6});
     std::shared_ptr<PlaneWaveSourceSet> sources = std::make_shared<PlaneWaveSourceSet>(std::vector<double>{600e-9, 450e-9, 900e-9}, PolarizationSet(std::vector<double>(3, 0.)), std::vector<double>(3, 1.), true);
@@ -142,6 +183,8 @@ int main() {
         test_numpy_copies();
         test_farfield_errors();
         test_detector_preparation();
+        test_cartesian_reuse();
+        test_three_layer_internal_fields();
         test_sequential_scalar_worker_error();
     } catch (const std::exception &error) {
         std::cerr << error.what() << '\n';

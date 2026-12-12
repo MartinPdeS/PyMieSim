@@ -101,33 +101,69 @@ void Setup::debug_print_state() const {
     debug_printf("\n---------------------------------\n");
 }
 
-std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_coupling() {
-    if (!this->detector_set)
-        throw std::runtime_error("A detector_set is required for coupling computations.");
-
+std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures(const std::vector<Getter> &getters) {
     prepare_sweep(false);
-    std::vector<double> output_array(total_iterations);
 
-    for_each_configuration(total_iterations, [&](size_t idx_flat) {
-        size_t i = idx_flat / (scatterer_set->total_combinations * detector_set->total_combinations);
-        size_t j = (idx_flat / detector_set->total_combinations) % scatterer_set->total_combinations;
-        size_t k = idx_flat % detector_set->total_combinations;
+    if (getters.empty())
+        throw std::invalid_argument("At least one measure is required.");
 
-        std::shared_ptr<BaseSource> source_ptr = source_set->get_source_by_index(i);
+    const bool focused = dynamic_cast<FocusedGaussianSourceSet *>(source_set.get()) != nullptr;
 
-        std::shared_ptr<BaseDetector> detector_ptr = detector_set->get_detector_by_index(k);
+    for (const auto getter : getters) {
+        if (!getter && !detector_set)
+            throw std::runtime_error("A detector_set is required for coupling computations.");
 
-        std::shared_ptr<BaseScatterer> scatterer_ptr = scatterer_set->get_scatterer_by_index(j);
+        if (getter && focused)
+            throw std::invalid_argument("Use far fields or coupling with GaussianSet.");
+    }
 
-        scatterer_ptr->init(source_ptr);
+    auto shape = array_shape;
 
-        size_t idx = flatten_multi_index(this->array_shape, source_ptr->indices, scatterer_ptr->indices, detector_ptr->indices);
+    if (getters.size() > 1)
+        shape.insert(shape.begin(), getters.size());
 
-        output_array[idx] = detector_ptr->get_coupling(scatterer_ptr, source_ptr);
+    size_t size = 1;
+
+    for (const auto extent : shape) {
+        if (extent && size > std::vector<double>().max_size() / extent)
+            throw std::length_error("Requested experiment array is too large.");
+
+        size *= extent;
+    }
+
+    std::vector<double> output(size);
+    const size_t detector_count = detector_set ? detector_set->total_combinations : 1;
+    const size_t pair_count = detector_count ? total_iterations / detector_count : 0;
+
+    // BaseSet::calculate_indices uses row-major order with detector axes last.
+    // Each worker owns the initialized scatterer and disjoint output slices.
+    for_each_configuration(pair_count, [&](size_t pair) {
+        auto source = source_set->get_source_by_index(pair / scatterer_set->total_combinations);
+        auto scatterer = scatterer_set->get_scatterer_by_index(pair % scatterer_set->total_combinations);
+        scatterer->init(source);
+
+        if (debug_mode)
+            scatterer->print_properties(3);
+
+        for (size_t measure = 0; measure < getters.size(); ++measure) {
+            const size_t offset = measure * total_iterations + pair * detector_count;
+
+            if (const auto getter = getters[measure]) {
+                std::fill_n(output.begin() + offset, detector_count, std::invoke(getter, *scatterer));
+            } else {
+                for (size_t index = 0; index < detector_count; ++index) {
+                    auto detector = detector_set->get_detector_by_index(index);
+                    output[offset + index] = detector->get_coupling(scatterer, source);
+                }
+            }
+        }
     });
-    debug_printf("get_scatterer_coupling: finished computation\n");
 
-    return std::make_tuple(std::move(output_array), this->array_shape);
+    return {std::move(output), std::move(shape)};
+}
+
+std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_coupling() {
+    return get_measures({nullptr});
 }
 
 std::vector<double> Setup::get_coupling_sequential() {

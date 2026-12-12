@@ -1,3 +1,3 @@
-Core-Shell
-~~~~~~~~~~
-Examples of particles composed of a core and shell.
+Coated spheres
+~~~~~~~~~~~~~~
+Explore a spherical core surrounded by one or two concentric shells.

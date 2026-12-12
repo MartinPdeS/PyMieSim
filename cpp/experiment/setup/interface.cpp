@@ -2,6 +2,7 @@
 #include <pybind11/pybind11.h>
 #include <pybind11/stl.h>
 #include <sstream>
+#include <unordered_map>
 
 #include "./setup.h"
 #include <utils/defines.h>
@@ -29,64 +30,27 @@ std::string repr_or_none(const py::object &object) {
     return object.is_none() ? "None" : py::repr(object).cast<std::string>();
 }
 
+using GetterMap = std::unordered_map<std::string, Setup::Getter>;
+
+template <Setup::Getter getter> void bind_getter(py::class_<Setup> &setup, GetterMap &getters, const std::string &name) {
+    getters.emplace(name, getter);
+    setup.def(("get_" + name).c_str(), [](Setup &self) {
+        auto [output, shape] = self.get_data<getter>();
+        return vector_to_numpy_copy(output, shape);
+    });
+    setup.def(("get_" + name + "_sequential").c_str(), [](Setup &self) {
+        auto output = self.get_data_sequential<getter>();
+        return vector_to_numpy_copy(output, {output.size()});
+    });
+}
+
 } // namespace
-
-#define DEFINE_GETTER_INTERFACE(property)                                                                                                                                                                                                                                                                  \
-    .def(                                                                                                                                                                                                                                                                                                  \
-        "get_" #property,                                                                                                                                                                                                                                                                                  \
-        [](Setup &self) {                                                                                                                                                                                                                                                                                  \
-            auto [output, shape] = self.get_data<&BaseScatterer::get_##property>();                                                                                                                                                                                                                        \
-            return vector_to_numpy_copy(output, shape);                                                                                                                                                                                                                                                    \
-        },                                                                                                                                                                                                                                                                                                 \
-        "Retrieves the scattering property for a scatterer"                                                                                                                                                                                                                                                \
-    )                                                                                                                                                                                                                                                                                                      \
-        .def(                                                                                                                                                                                                                                                                                              \
-            "get_" #property "_sequential",                                                                                                                                                                                                                                                                \
-            [](Setup &self) {                                                                                                                                                                                                                                                                              \
-                std::vector<double> output = self.get_data_sequential<&BaseScatterer::get_##property>();                                                                                                                                                                                                   \
-                return vector_to_numpy_copy(output, {output.size()});                                                                                                                                                                                                                                      \
-            },                                                                                                                                                                                                                                                                                             \
-            "Retrieves the scattering property for a scatterer"                                                                                                                                                                                                                                            \
-        )
-
-#define DEFINE_GETTERS_INTERFACE_1(A) DEFINE_GETTER_INTERFACE(A)
-
-#define DEFINE_GETTERS_INTERFACE_2(A, B)                                                                                                                                                                                                                                                                   \
-    DEFINE_GETTER_INTERFACE(A)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(B)
-
-#define DEFINE_GETTERS_INTERFACE_3(A, B, C)                                                                                                                                                                                                                                                                \
-    DEFINE_GETTER_INTERFACE(A)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(B)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(C)
-
-#define DEFINE_GETTERS_INTERFACE_4(A, B, C, D)                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(A)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(B)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(C)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(D)
-
-#define DEFINE_GETTERS_INTERFACE_6(A, B, C, D, E, F)                                                                                                                                                                                                                                                       \
-    DEFINE_GETTER_INTERFACE(A)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(B)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(C)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(D)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(E)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(F)
-
-#define DEFINE_GETTERS_INTERFACE_7(A, B, C, D, E, F, G)                                                                                                                                                                                                                                                    \
-    DEFINE_GETTER_INTERFACE(A)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(B)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(C)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(D)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(E)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(F)                                                                                                                                                                                                                                                                             \
-    DEFINE_GETTER_INTERFACE(G)
 
 PYBIND11_MODULE(_setup, module) {
     module.doc() = "Interface for conducting Lorenz-Mie Theory (LMT) experiments within the PyMieSim package.";
 
-    pybind11::class_<Setup>(module, "Setup")
+    py::class_<Setup> setup(module, "Setup");
+    setup
         .def(
             py::init<std::shared_ptr<ScattererSet>, std::shared_ptr<BaseSourceSet>, std::shared_ptr<BaseDetectorSet>, bool>(),
             py::arg("scatterer_set"),
@@ -170,11 +134,57 @@ PYBIND11_MODULE(_setup, module) {
                 numpy.ndarray
                     A numpy array containing the far-field patterns.
             )pbdoc"
-        )
+        );
 
-            DEFINE_GETTERS_INTERFACE_6(a1, a2, a3, b1, b2, b3)
+    GetterMap getters{{"coupling", nullptr}};
+    bind_getter<&BaseScatterer::get_a1>(setup, getters, "a1");
+    bind_getter<&BaseScatterer::get_a2>(setup, getters, "a2");
+    bind_getter<&BaseScatterer::get_a3>(setup, getters, "a3");
+    bind_getter<&BaseScatterer::get_b1>(setup, getters, "b1");
+    bind_getter<&BaseScatterer::get_b2>(setup, getters, "b2");
+    bind_getter<&BaseScatterer::get_b3>(setup, getters, "b3");
+    bind_getter<&BaseScatterer::get_a11>(setup, getters, "a11");
+    bind_getter<&BaseScatterer::get_a12>(setup, getters, "a12");
+    bind_getter<&BaseScatterer::get_a13>(setup, getters, "a13");
+    bind_getter<&BaseScatterer::get_b11>(setup, getters, "b11");
+    bind_getter<&BaseScatterer::get_b12>(setup, getters, "b12");
+    bind_getter<&BaseScatterer::get_b13>(setup, getters, "b13");
+    bind_getter<&BaseScatterer::get_a21>(setup, getters, "a21");
+    bind_getter<&BaseScatterer::get_a22>(setup, getters, "a22");
+    bind_getter<&BaseScatterer::get_a23>(setup, getters, "a23");
+    bind_getter<&BaseScatterer::get_b21>(setup, getters, "b21");
+    bind_getter<&BaseScatterer::get_b22>(setup, getters, "b22");
+    bind_getter<&BaseScatterer::get_b23>(setup, getters, "b23");
+    bind_getter<&BaseScatterer::get_Qsca>(setup, getters, "Qsca");
+    bind_getter<&BaseScatterer::get_Qext>(setup, getters, "Qext");
+    bind_getter<&BaseScatterer::get_Qabs>(setup, getters, "Qabs");
+    bind_getter<&BaseScatterer::get_Qpr>(setup, getters, "Qpr");
+    bind_getter<&BaseScatterer::get_Qforward>(setup, getters, "Qforward");
+    bind_getter<&BaseScatterer::get_Qback>(setup, getters, "Qback");
+    bind_getter<&BaseScatterer::get_Qratio>(setup, getters, "Qratio");
+    bind_getter<&BaseScatterer::get_Csca>(setup, getters, "Csca");
+    bind_getter<&BaseScatterer::get_Cext>(setup, getters, "Cext");
+    bind_getter<&BaseScatterer::get_Cabs>(setup, getters, "Cabs");
+    bind_getter<&BaseScatterer::get_Cpr>(setup, getters, "Cpr");
+    bind_getter<&BaseScatterer::get_Cforward>(setup, getters, "Cforward");
+    bind_getter<&BaseScatterer::get_Cback>(setup, getters, "Cback");
+    bind_getter<&BaseScatterer::get_Cratio>(setup, getters, "Cratio");
+    bind_getter<&BaseScatterer::get_g>(setup, getters, "g");
 
-                DEFINE_GETTERS_INTERFACE_6(a11, a12, a13, b11, b12, b13) DEFINE_GETTERS_INTERFACE_6(a21, a22, a23, b21, b22, b23)
+    setup.def("_get_measures", [getters](Setup &self, const std::vector<std::string> &names) {
+        std::vector<Setup::Getter> requested;
+        requested.reserve(names.size());
 
-                    DEFINE_GETTERS_INTERFACE_7(Qsca, Qext, Qabs, Qpr, Qforward, Qback, Qratio) DEFINE_GETTERS_INTERFACE_7(Csca, Cext, Cabs, Cpr, Cforward, Cback, Cratio) DEFINE_GETTERS_INTERFACE_1(g);
+        for (const auto &name : names) {
+            const auto entry = getters.find(name);
+
+            if (entry == getters.end())
+                throw std::invalid_argument("Unknown measure: " + name);
+
+            requested.push_back(entry->second);
+        }
+
+        auto [output, shape] = self.get_measures(requested);
+        return vector_to_numpy_copy(output, shape);
+    });
 }

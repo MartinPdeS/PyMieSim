@@ -8,8 +8,26 @@ Choose the API based on the shape of the problem:
 * Use ``Simulation`` for one or a few configurations and for interactive
   exploration.
 * Use ``Experiment`` for Cartesian parameter grids and repeated measurements.
-* Use ``get(...).as_numpy()`` when plotting and unit metadata are not
+* Use ``run(...).as_numpy()`` when plotting and unit metadata are not
   needed; this avoids DataFrame construction.
+
+Request related measures together
+----------------------------------
+
+For a Cartesian sweep, pass all the measures you need to one call::
+
+   results = experiment.run("Qsca", "Qext", "Qabs")
+   scattering = results["Qsca"].as_numpy()
+
+Each source and particle combination is initialized once per call. The
+measures share its scattering coefficients. If the experiment includes
+detectors, the solver repeats detector-independent values along the detector
+axes to preserve the result shape. Adding ``"coupling"`` evaluates the power
+for each detector using the same initialized particle.
+
+Separate calls recompute the scattering solution. OpenMP distributes source
+and particle combinations across threads, so a sweep varying only detector
+settings runs on one worker.
 
 Grid size and memory
 --------------------
