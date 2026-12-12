@@ -145,6 +145,15 @@ void test_cartesian_reuse() {
     require(spheres->constructions == 4, "Each source and sphere pair must be constructed once per sweep");
     setup.get_data<&BaseScatterer::get_Qsca>();
     require(spheres->constructions == 8, "Each new sweep must use fresh scatterers");
+
+    const auto [response, dimensions] = setup.get_mueller({0., 0.4, 1.2, 2., Constants::PI}, "mie");
+    require(spheres->constructions == 12, "All Mueller elements and angles must reuse one scattering solution per pair");
+    require(response.size() == 4 * 5 * 4 && dimensions.back() == 4, "Mueller storage must exclude detector axes and store only four components");
+
+    for (size_t pair = 0; pair < 4; ++pair) {
+        const size_t offset = pair * 20;
+        require(response[offset] > 0. && std::abs(response[offset] - response[offset + 2]) < 1e-12, "Forward scattering must preserve polarization");
+    }
 }
 
 void test_three_layer_internal_fields() {

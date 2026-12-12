@@ -13,6 +13,7 @@ import PyMieSim.material as _
 import PyMieSim.polarization as _
 
 from .single.api import Simulation
+from .single.representations import MuellerMatrix
 from .measures import (
     Cabs, Cback, Cext, Cforward, Cpr, Cratio, Csca,
     Measure, MeasureLike, MeasureName, Qabs, Qback, Qext, Qforward, Qpr, Qratio, Qsca,
@@ -104,6 +105,7 @@ __all__ = [
     "SellmeierMaterial",
     "SellmeierMedium",
     "Simulation",
+    "MuellerMatrix",
     "Sphere",
     "SphereSet",
     "SimulationResult",

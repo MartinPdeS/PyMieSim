@@ -139,6 +139,8 @@ class Setup
 
         void prepare_sweep(bool sequential);
 
+        std::tuple<std::vector<double>, std::vector<size_t>> get_mueller(const std::vector<double> &angles, const std::string &normalization);
+
     private:
         void pre_get();
 

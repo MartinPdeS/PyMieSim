@@ -6,6 +6,7 @@ from pint import Quantity, Unit
 import numpy as np
 
 from PyMieSim.units import ureg
+from PyMieSim.single.representations.mueller import MuellerMatrix, Normalization
 from PyMieSim.experiment.scatterer_set import InfiniteCylinderSet, SphereSet
 from PyMieSim.experiment.source_set import GaussianSet
 from PyMieSim.experiment._setup import Setup as SETUP
@@ -62,6 +63,29 @@ class Experiment(SETUP):
             if axis.size > 1 and (not paired or not np.all(axis == axis[0])):
                 lines.append(_axis_summary(name=name, axis=axis, unit=units.get(name)))
         return "\n".join(lines)
+
+    def mueller_matrix(
+        self, *, angles: Quantity | None = None, sampling: int | None = None, normalization: Normalization = "mie",
+    ) -> MuellerMatrix:
+        """Compute scattering-plane Mueller matrices for spherical particles.
+
+        Parameters
+        ----------
+        angles
+            Scalar or vector of scattering angles with angular units, from 0 to 180 degrees.
+        sampling
+            Uniform sample count including both endpoints. Defaults to 181 if angles are omitted.
+        normalization
+            One of "mie", "differential_cross_section", "phase_function" or "relative".
+
+        Returns
+        -------
+        MuellerMatrix
+            Cartesian source and particle axes followed by (n_angles, 4, 4).
+            Singleton sweep axes and detector settings are omitted.
+        """
+        coordinates = {**self.source_set.get_mapping(), **self.scatterer_set.get_mapping()}
+        return MuellerMatrix(setup=self, angles=angles, sampling=sampling, normalization=normalization, coordinates=coordinates)
 
     def get_sequential(self, measure: MeasureLike) -> np.ndarray:
         """

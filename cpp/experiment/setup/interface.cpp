@@ -70,6 +70,15 @@ PYBIND11_MODULE(_setup, module) {
                     If set to True, enables debug printing for tracing computations. Default is True.
             )pbdoc"
         )
+        .def(
+            "_get_mueller",
+            [](Setup &self, const std::vector<double> &angles, const std::string &normalization) {
+                auto [output, shape] = self.get_mueller(angles, normalization);
+                return vector_to_numpy_copy(output, shape);
+            },
+            py::arg("angles"),
+            py::arg("normalization")
+        )
         .def("_prepare_sweep", &Setup::prepare_sweep, py::arg("sequential"))
         .def_readwrite("scatterer_set", &Setup::scatterer_set)
         .def_readwrite("source_set", &Setup::source_set)

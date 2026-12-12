@@ -6,6 +6,7 @@ add_library(
     "${LIB_NAME}"
     STATIC
     "base_scatterer/base_scatterer.cpp"
+    "mueller.cpp"
     "sphere/sphere.cpp"
     "cylinder/cylinder.cpp"
     "coreshell/coreshell.cpp"

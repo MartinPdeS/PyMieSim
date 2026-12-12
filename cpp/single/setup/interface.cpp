@@ -4,6 +4,7 @@
 
 #include "./setup.h"
 #include <pint/pint.h>
+#include <single/scatterer/mueller.h>
 #include <utils/constants.h>
 #include <utils/numpy_interface.h>
 
@@ -117,6 +118,17 @@ PYBIND11_MODULE(setup, module) {
                 ValueError
                     If an unknown data name is provided.
             )pbdoc"
+        )
+
+        .def(
+            "_get_mueller",
+            [](const Setup &self, const std::vector<double> &angles, const std::string &normalization) {
+                py::array_t<double> result({angles.size(), mueller::components});
+                mueller::evaluate(*self.scatterer, *self.source, angles, normalization, {result.mutable_data(), static_cast<size_t>(result.size())});
+                return result;
+            },
+            py::arg("angles"),
+            py::arg("normalization")
         )
 
         //------------------------ S1S2 --------------------------
@@ -611,6 +623,8 @@ PYBIND11_MODULE(setup, module) {
                 if (representation_type == "farfields") {
                     module_name = "PyMieSim.single.representations.farfields";
                     class_name = "FarFields";
+                } else if (representation_type == "mueller") {
+                    return py::module_::import("PyMieSim.single.representations.mueller").attr("MuellerMatrix")(py::arg("setup") = py::cast(self), **kwargs);
                 } else if (representation_type == "stokes") {
                     module_name = "PyMieSim.single.representations.stokes";
                     class_name = "Stokes";

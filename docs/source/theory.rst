@@ -239,15 +239,71 @@ The following are some of the core relations used in PyMieSim to compute the sca
    \text{Fields} &= E_{\theta}(\phi, \theta) \hat{\theta} + E_{\phi}(\phi, \theta) \hat{\phi} \\[1.1em]
    \text{SPF} &= |E_{\parallel}(\phi, \theta)|^2 + |E_{\perp}(\phi, \theta)|^2
 
-**Stokes Parameters:**
+.. _mueller_scattering:
 
-These parameters describe the polarization state of the scattered light:
+Stokes vectors and Mueller matrices
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A Stokes vector describes one beam. A Mueller matrix transforms incident
+Stokes vectors into scattered ones. For ``Sphere``, ``CoreShell`` and
+``ThreeLayerSphere``, use ``simulation.mueller_matrix()`` with a
+``PlaneWave`` or the plane-wave approximation ``GaussianPlaneWave``.
+The result excludes detector optics. Focused Gaussian beams and infinite
+cylinders require different response models.
+
+Use the local scattering plane for both vectors, with the parallel component
+first. For incident laboratory fields :math:`(E_x,E_y)` at observation
+azimuth :math:`\beta`, PyMieSim uses
+:math:`E_\parallel=E_x\cos\beta+E_y\sin\beta` and
+:math:`E_\perp=E_x\sin\beta-E_y\cos\beta`. The outgoing pair is
+:math:`(E_\phi,E_\theta)`. For either pair the convention is
 
 .. math::
-   I &= |E_x|^2 + |E_y|^2 \\[1.1em]
-   Q &= |E_x|^2 - |E_y|^2 \\[1.1em]
-   U &= 2 \operatorname{Re}(E_x E_y^*) \\[1.1em]
-   V &= 2 \operatorname{Im}(E_x E_y^*)
+
+   I &= |E_\parallel|^2 + |E_\perp|^2 \\
+   Q &= |E_\parallel|^2 - |E_\perp|^2 \\
+   U &= 2 \operatorname{Re}(E_\parallel E_\perp^*) \\
+   V &= -2 \operatorname{Im}(E_\parallel E_\perp^*).
+
+The existing ``get_stokes()`` display values scale intensity to its sampled
+peak and divide Q, U and V by local intensity. Supply unnormalized components
+with a common scale to ``response.apply(stokes=...)``. For example,
+``[1, 0, 0, 0]`` represents unpolarized unit intensity. Rotate laboratory
+Stokes vectors to the local basis before applying the response.
+
+The scattering angle runs from forward (0°) to backward (180°). For the
+dimensionless Mie response, with :math:`Z=S_2 S_1^*`,
+
+.. math::
+
+   M = \begin{pmatrix}
+       A & B & 0 & 0 \\
+       B & A & 0 & 0 \\
+       0 & 0 & \operatorname{Re} Z & \operatorname{Im} Z \\
+       0 & 0 & -\operatorname{Im} Z & \operatorname{Re} Z
+   \end{pmatrix},\qquad
+   A=\tfrac12(|S_2|^2+|S_1|^2),\quad B=\tfrac12(|S_2|^2-|S_1|^2).
+
+Only M11, M12, M33 and M34 are stored. Accessing ``response.matrix``
+expands them into a real array with units. The last three axes are angle,
+output Stokes component and input Stokes component. Cartesian experiments
+prepend the varying source and scatterer axes. Detector axes are omitted.
+
+Choose a normalization using :math:`k_m=2\pi n_m/\lambda_0`.
+
+* ``"mie"`` returns :math:`M`. For an incident irradiance Stokes vector,
+  divide the transformed vector by :math:`(k_m r)^2` for far-field irradiance
+  at distance :math:`r`.
+* ``"differential_cross_section"`` returns :math:`M/k_m^2` in m²/sr.
+  Integrating its first element over solid angle gives the scattering cross section.
+* ``"phase_function"`` returns :math:`M/(k_m^2 C_{sca})` in inverse steradians.
+  Its first element integrates to one over the full sphere.
+* ``"relative"`` returns :math:`M/M_{11}` and discards absolute intensity.
+  For unpolarized input the resulting M12 is signed Q/I.
+
+Division by zero in either normalized response gives NaN. See the
+:ref:`three-layer example <sphx_glr_gallery_single_mueller_matrix.py>` and
+:ref:`coating sweep <sphx_glr_gallery_experiment_coreshell_mueller_coating.py>`.
 
 Scattering Properties
 ---------------------

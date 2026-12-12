@@ -23,10 +23,10 @@ class Stokes(AngularPlotMixin):
 
     .. math::
 
-        I &= |E_x|^2 + |E_y|^2 \\
-        Q &= |E_x|^2 - |E_y|^2 \\
-        U &= 2 \operatorname{Re}\{E_x E_y^*\} \\
-        V &= 2 \operatorname{Im}\{E_x E_y^*\}
+        I &= |E_{\phi}|^2 + |E_{\theta}|^2 \\
+        Q &= |E_{\phi}|^2 - |E_{\theta}|^2 \\
+        U &= 2 \operatorname{Re}\{E_{\phi} E_{\theta}^*\} \\
+        V &= -2 \operatorname{Im}\{E_{\phi} E_{\theta}^*\}
 
     Parameters
     ----------
@@ -46,9 +46,9 @@ class Stokes(AngularPlotMixin):
     distance : pint.Quantity
         Observation distance.
     I : pint.Quantity
-        Total scattered intensity.
+        Scattered intensity divided by the sampled peak.
     Q : pint.Quantity
-        Linear polarization contrast between the x and y axes.
+        Local linear polarization contrast between the elevation and azimuth axes.
     U : pint.Quantity
         Linear polarization contrast between the +45 and -45 degree axes.
     V : pint.Quantity

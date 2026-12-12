@@ -15,6 +15,7 @@ from ..results import SimulationResult, SimulationResults
 from .setup import Setup
 from .representations import FarFields, Stokes, SPF, S1S2, NearFields, Footprint
 from PyMieSim.units import ureg
+from PyMieSim.single.representations.mueller import MuellerMatrix, Normalization
 
 
 
@@ -58,6 +59,27 @@ class Simulation:
     def farfields(self, *, sampling: int = 200, distance: Quantity = 1.0 * ureg.meter) -> FarFields:
         """Compute the angular far-field representation at the given distance."""
         return FarFields(setup=self._setup, sampling=sampling, distance=distance)
+
+    def mueller_matrix(
+        self, *, angles: Quantity | None = None, sampling: int | None = None, normalization: Normalization = "mie",
+    ) -> MuellerMatrix:
+        """Compute scattering-plane Mueller matrices for spherical particles.
+
+        Parameters
+        ----------
+        angles
+            Scalar or vector of scattering angles with angular units, from 0 to 180 degrees.
+        sampling
+            Uniform sample count including both endpoints. Defaults to 181 if angles are omitted.
+        normalization
+            One of "mie", "differential_cross_section", "phase_function" or "relative".
+
+        Returns
+        -------
+        MuellerMatrix
+            Full shape (n_angles, 4, 4) with Stokes order I, Q, U, V.
+        """
+        return MuellerMatrix(setup=self._setup, angles=angles, sampling=sampling, normalization=normalization)
 
     def stokes(self, *, sampling: int = 200, distance: Quantity = 1.0 * ureg.meter) -> Stokes:
         """Compute Stokes parameters on a spherical angular mesh."""

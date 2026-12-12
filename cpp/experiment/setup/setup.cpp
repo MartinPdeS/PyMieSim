@@ -1,6 +1,7 @@
 #include "setup.h"
 #include <algorithm>
 #include <exception>
+#include <single/scatterer/mueller.h>
 #include <sstream>
 
 void Setup::for_each_configuration(size_t count, const std::function<void(size_t)> &evaluate) {
@@ -185,6 +186,38 @@ std::vector<double> Setup::get_coupling_sequential() {
     });
 
     return output_array;
+}
+
+std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_mueller(const std::vector<double> &angles, const std::string &normalization) {
+    prepare_sweep(false);
+
+    if (angles.empty())
+        throw std::invalid_argument("At least one scattering angle is required.");
+
+    // The scattering-plane response precedes the detector optics.
+    auto shape = concatenate_vector(source_set->shape, scatterer_set->shape);
+    shape.push_back(angles.size());
+    shape.push_back(mueller::components);
+    size_t size = 1;
+
+    for (const size_t extent : shape) {
+        if (!extent || size > std::vector<double>().max_size() / extent)
+            throw std::length_error("Invalid Mueller grid size.");
+
+        size *= extent;
+    }
+
+    std::vector<double> output(size);
+    const size_t stride = angles.size() * mueller::components;
+
+    for_each_configuration(size / stride, [&](size_t pair) {
+        auto source = source_set->get_source_by_index(pair / scatterer_set->total_combinations);
+        auto scatterer = scatterer_set->get_scatterer_by_index(pair % scatterer_set->total_combinations);
+        scatterer->init(source);
+        mueller::evaluate(*scatterer, *source, angles, normalization, std::span<double>(output).subspan(pair * stride, stride));
+    });
+
+    return {std::move(output), std::move(shape)};
 }
 
 std::tuple<std::vector<complex128>, std::vector<size_t>> Setup::get_farfields(const FibonacciMesh &mesh, const double distance) {
