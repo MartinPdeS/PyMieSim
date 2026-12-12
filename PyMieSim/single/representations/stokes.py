@@ -2,15 +2,11 @@
 # -*- coding: utf-8 -*-
 
 from ._plotting import AngularPlotMixin, resolve_colormap, signed_normalization
-
 from typing import Sequence
-
 import matplotlib.pyplot as pyplot
 import numpy
 import matplotlib
-
 from PyMieSim.colormaps import blue_black_red
-
 from PyMieSim.units import ureg
 from PyMieSim.mesh import FullMesh  # noqa: F401 - Necessary for loading the class, even if not directly used in this file
 
@@ -99,6 +95,10 @@ class Stokes(AngularPlotMixin):
         surface_antialiased: bool = False,
         elevation: float = 25.0,
         azimuth: float = 35.0,
+        *,
+        show_grid: bool = False,
+        show_source_vectors: bool = False,
+        show_source_geometry: bool = True,
     ):
         r"""
         Plot one Stokes parameter on a Matplotlib 3D spherical surface.
@@ -131,8 +131,7 @@ class Stokes(AngularPlotMixin):
         opacity : float, optional
             Surface opacity.
         show_axis_label : bool, optional
-            If ``True``, display Cartesian axis labels, ticks, and panes.
-            If ``False``, hide the axis frame.
+            Show Cartesian labels, ticks and panes. The frame is hidden by default.
         show_colorbar : bool, optional
             If ``True``, add a colorbar.
         percentile_clip : float, optional
@@ -147,6 +146,17 @@ class Stokes(AngularPlotMixin):
             Matplotlib 3D view elevation angle in degrees.
         azimuth : float, optional
             Matplotlib 3D view azimuth angle in degrees.
+        show_grid : bool, optional
+            Show Cartesian grid lines with ticks and panes. Defaults to False.
+        show_source_vectors : bool, optional
+            Even with geometry hidden, draw the propagation direction (+z, red) and the source's
+            transverse electric-field direction (blue). For circular
+            polarization the electric arrow shows one phase of the cycle.
+        show_source_geometry : bool, optional
+            By default, include the source arrows and a schematic below the surface.
+            Gaussian uses a focused envelope. PlaneWave and GaussianPlaneWave
+            use parallel wavefronts. An orange point marks the scatterer center.
+            Gaussian offsets are scaled to the drawn beam waist.
 
         Returns
         -------
@@ -195,6 +205,9 @@ class Stokes(AngularPlotMixin):
             ax=ax,
             background_color=background_color,
             show_axis_label=show_axis_label,
+            show_grid=show_grid,
+            show_source_vectors=show_source_vectors,
+            show_source_geometry=show_source_geometry,
             elevation=elevation,
             azimuth=azimuth,
         )

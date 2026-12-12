@@ -2,16 +2,12 @@
 # -*- coding: utf-8 -*-
 
 from ._plotting import AngularPlotMixin, resolve_colormap, signed_normalization, intensity_normalization
-
 from typing import Sequence
-
 import matplotlib.pyplot as pyplot
 import numpy
 from matplotlib import cm
 from matplotlib import colors
-
 from PyMieSim.colormaps import blue_black_red
-
 from PyMieSim.units import ureg, Length
 
 
@@ -84,6 +80,10 @@ class FarFields(AngularPlotMixin):
         surface_antialiased: bool = False,
         elevation: float = 25.0,
         azimuth: float = 35.0,
+        *,
+        show_grid: bool = False,
+        show_source_vectors: bool = False,
+        show_source_geometry: bool = True,
     ):
         r"""
         Plot one far-field quantity on a three-dimensional spherical surface.
@@ -134,7 +134,7 @@ class FarFields(AngularPlotMixin):
         show_edges : bool, optional
             If ``True``, draw surface mesh edges.
         show_axis_label : bool, optional
-            If ``True``, display Cartesian axis labels, ticks, and panes.
+            Show Cartesian labels, ticks and panes. The frame is hidden by default.
         show_colorbar : bool, optional
             If ``True``, add a colorbar.
         show_vector_field : bool, optional
@@ -162,6 +162,17 @@ class FarFields(AngularPlotMixin):
             Matplotlib 3D view elevation angle in degrees.
         azimuth : float, optional
             Matplotlib 3D view azimuth angle in degrees.
+        show_grid : bool, optional
+            Show Cartesian grid lines with ticks and panes. Defaults to False.
+        show_source_vectors : bool, optional
+            Even with geometry hidden, draw the propagation direction (+z, red) and the source's
+            transverse electric-field direction (blue). For circular
+            polarization the electric arrow shows one phase of the cycle.
+        show_source_geometry : bool, optional
+            By default, include the source arrows and a schematic below the surface.
+            Gaussian uses a focused envelope. PlaneWave and GaussianPlaneWave
+            use parallel wavefronts. An orange point marks the scatterer center.
+            Gaussian offsets are scaled to the drawn beam waist.
 
         Returns
         -------
@@ -234,6 +245,9 @@ class FarFields(AngularPlotMixin):
             ax=ax,
             background_color=background_color,
             show_axis_label=show_axis_label,
+            show_grid=show_grid,
+            show_source_vectors=show_source_vectors,
+            show_source_geometry=show_source_geometry,
             elevation=elevation,
             azimuth=azimuth,
         )
