@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Polarization conversion by a three-layer sphere — How does a circular input become partly linearly polarized? Calculate the scattering-plane response once, then…"><meta property="og:title" content="Polarization conversion by a three-layer sphere"><meta property="og:description" content="Polarization conversion by a three-layer sphere — How does a circular input become partly linearly polarized? Calculate the scattering-plane response once, then…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/single/mueller_matrix.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Polarization conversion by a three-layer sphere &#8212; PyMieSim 6.5.0 documentation</title>
+    <title>Polarization conversion by a three-layer sphere &#8212; PyMieSim 6.6.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1e6ca275"></script>
+    <script src="../../_static/documentation_options.js?v=b33cd2b9"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.5.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.5.0" />
+  <meta name="docsearch:version" content="6.6.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -539,6 +539,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../experiment/sphere/coupling_vs_wavelength.html">Sphere: Coupling vs wavelength</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/sphere/focused_gaussian_position_scans.html">Scan a sphere across and around a Gaussian waist</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experiment/sphere/rotating_polarizers.html">Two rotating polarizers</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/sphere/size_distribution_families.html">Compare size distribution families</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/sphere/size_distribution_phase_function.html">How distribution width changes the scattering phase function</a></li>
 </ul>
@@ -737,7 +738,7 @@ components and columns give the inputs, both in I, Q, U, V order.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-representations sphx-glr-backref-type-py-method reference internal" href="../../code/generated/PyMieSim.single.representations.MuellerMatrix.html#PyMieSim.single.representations.MuellerMatrix.plot_matrix" title="PyMieSim.single.representations.MuellerMatrix.plot_matrix"><span class="n">response</span><span class="o">.</span><span class="n">plot_matrix</span></a><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="w">
 </span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../_images/sphx_glr_mueller_matrix_002.png" srcset="../../_images/sphx_glr_mueller_matrix_002.png" alt="M11, M12, M13, M14, M21, M22, M23, M24, M31, M32, M33, M34, M41, M42, M43, M44" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.853 seconds)</p>
+<img src="../../_images/sphx_glr_mueller_matrix_002.png" srcset="../../_images/sphx_glr_mueller_matrix_002.png" alt="M11, M12, M13, M14, M21, M22, M23, M24, M31, M32, M33, M34, M41, M42, M43, M44" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 1.365 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-single-mueller-matrix-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/29f0b05bfe8fcbf9e85331ae31fa0c3e/mueller_matrix.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">mueller_matrix.ipynb</span></code></a></p>

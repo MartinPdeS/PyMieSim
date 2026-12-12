@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Detector coupling — Add a detector to a PyMieSim.Simulation when the quantity of interest is collected or coupled power rather than only a scatterer property."><meta property="og:title" content="Detector coupling"><meta property="og:description" content="Detector coupling — Add a detector to a PyMieSim.Simulation when the quantity of interest is collected or coupled power rather than only a scatterer property."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/workflows/detector_coupling.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Detector coupling &#8212; PyMieSim 6.5.0 documentation</title>
+    <title>Detector coupling &#8212; PyMieSim 6.6.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=1e6ca275"></script>
+    <script src="../_static/documentation_options.js?v=b33cd2b9"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.5.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -70,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.5.0" />
+  <meta name="docsearch:version" content="6.6.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -321,6 +321,10 @@
     </div>
   
 
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
   
 </div>
 
@@ -623,6 +627,68 @@ complex electric field at each angular sample onto its Jones state. The
 photodiode sums the resulting intensities over the collection cone.</p>
 <p>For angularly varying detector parameters, use <code class="docutils literal notranslate"><span class="pre">PhotodiodeSet</span></code> and
 <code class="docutils literal notranslate"><span class="pre">Experiment</span></code>.  See the <a class="reference internal" href="../gallery/single/coupling.html#sphx-glr-gallery-single-coupling-py"><span class="std std-ref">coupling examples</span></a> and experiment gallery.</p>
+<section id="polarizers-and-wave-plates">
+<h2>Polarizers and wave plates<a class="headerlink" href="#polarizers-and-wave-plates" title="Link to this heading">#</a></h2>
+<p>Pass ideal, spatially uniform elements to <code class="docutils literal notranslate"><span class="pre">optics</span></code> in the order light
+encounters them. For example, a quarter-wave plate followed by a linear
+polarizer can distinguish opposite circular polarizations.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">LinearPolarizer</span><span class="p">,</span> <span class="n">QuarterWavePlate</span>
+
+<span class="n">detector</span> <span class="o">=</span> <span class="n">Photodiode</span><span class="p">(</span>
+    <span class="n">numerical_aperture</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span>
+    <span class="n">phi_offset</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+    <span class="n">gamma_offset</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+    <span class="n">optics</span><span class="o">=</span><span class="p">[</span>
+        <span class="n">QuarterWavePlate</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">),</span>
+        <span class="n">LinearPolarizer</span><span class="p">(</span><span class="n">angle</span><span class="o">=-</span><span class="mi">45</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span>
+    <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span>
+    <span class="n">scatterer</span><span class="o">=</span><span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="n">detector</span><span class="o">=</span><span class="n">detector</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"coupling"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>Angles run from detector vertical toward horizontal. A polarizer angle selects
+its transmission axis. A plate angle selects the fast axis. In the fast/slow
+basis, the slow component is multiplied by <span class="math notranslate nohighlight">\(+i\)</span> for a quarter-wave plate
+and <span class="math notranslate nohighlight">\(-1\)</span> for a half-wave plate. With this convention the path above
+passes the local Jones state <span class="math notranslate nohighlight">\((1,i)/\sqrt{2}\)</span>.
+The photodiode sums intensities across rays, preserving the relative phase
+of each ray’s components. The same optical matrix acts on every ray in the
+common collection basis. The reported coupling is transmitted power in watts.
+Use either a nonempty optical path or the legacy <code class="docutils literal notranslate"><span class="pre">polarization_filter</span></code>.</p>
+<section id="sweeping-the-angles">
+<h3>Sweeping the angles<a class="headerlink" href="#sweeping-the-angles" title="Link to this heading">#</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">PhotodiodeSet</span>
+
+<span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">181</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span>
+<span class="n">detectors</span> <span class="o">=</span> <span class="n">PhotodiodeSet</span><span class="p">(</span>
+    <span class="n">numerical_aperture</span><span class="o">=</span><span class="mf">0.4</span><span class="p">,</span>
+    <span class="n">gamma_offset</span><span class="o">=</span><span class="mi">90</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+    <span class="n">phi_offset</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+    <span class="n">optics</span><span class="o">=</span><span class="p">[</span><span class="n">LinearPolarizer</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angles</span><span class="p">),</span> <span class="n">LinearPolarizer</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angles</span><span class="p">)],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Each angle array adds an independent axis to <code class="docutils literal notranslate"><span class="pre">Experiment.run(&quot;coupling&quot;)</span></code>.
+The example produces 32,761 powers per source, particle and geometry.
+PyMieSim numbers elements of each type from zero in propagation order,
+including explicitly named elements. The axes above are
+<code class="docutils literal notranslate"><span class="pre">detector:linear_polarizer_0:angle</span></code> and <code class="docutils literal notranslate"><span class="pre">detector:linear_polarizer_1:angle</span></code>.
+Set <code class="docutils literal notranslate"><span class="pre">name=&quot;first&quot;</span></code> to label an axis <code class="docutils literal notranslate"><span class="pre">detector:first:angle</span></code>.
+Names must be unique within a path and cannot contain a colon.
+The detector copies the angles during construction. Result coordinates
+use radians. Singleton axes are omitted unless <code class="docutils literal notranslate"><span class="pre">drop_unique_level=False</span></code>.</p>
+<p>For 181 paired measurements, use <code class="docutils literal notranslate"><span class="pre">PhotodiodeSet.build_sequential</span></code> with
+<code class="docutils literal notranslate"><span class="pre">target_size=181</span></code> and the same detector arguments. Scalar angles broadcast
+to all rows. Build the source and particle sets with the same target size
+and call <code class="docutils literal notranslate"><span class="pre">experiment.get_sequential(&quot;coupling&quot;)</span></code>.</p>
+</section>
+</section>
 </section>
 
 
@@ -636,6 +702,27 @@ photodiode sums the resulting intensities over the collection cone.</p>
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polarizers-and-wave-plates">Polarizers and wave plates</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sweeping-the-angles">Sweeping the angles</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

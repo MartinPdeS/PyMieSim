@@ -581,6 +581,23 @@ Examples focused on spherical scatterers.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="How much power reaches a photodiode behind two ideal linear polarizers? Sweep both angles independently, then compare a slice with Malus&#x27;s law.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/sphere/images/thumb/sphx_glr_rotating_polarizers_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/sphere/rotating_polarizers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Two rotating polarizers</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Number-based size populations averaged in the non-interacting approximation. No interparticle coupling, multiple scattering, or interparticle interference is included. Refer to PackLab for correlation-based dependent-scattering approximations when particle correlations matter.">
 
 .. only:: html

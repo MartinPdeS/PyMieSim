@@ -106,7 +106,7 @@ so the numerical values in V/m also give the field enhancement factor.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 1.381 seconds)
+   **Total running time of the script:** (0 minutes 1.660 seconds)
 
 
 .. _sphx_glr_download_gallery_single_three_layer_nearfield.py:
