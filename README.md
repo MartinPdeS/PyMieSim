@@ -11,6 +11,7 @@
 | PyMieSim/experiment/utils.py                  |       32 |       32 |       14 |        0 |      0.00% |     1-134 |
 | PyMieSim/materials.py                         |       30 |        0 |       14 |        1 |     97.73% |   45-\>48 |
 | PyMieSim/measures.py                          |       80 |        1 |       18 |        0 |     98.98% |        38 |
+| PyMieSim/optics.py                            |       45 |        3 |       16 |        3 |     90.16% |84, 90, 96 |
 | PyMieSim/results.py                           |       93 |        5 |       18 |        5 |     90.99% |32-\>37, 39, 139, 169, 173, 200 |
 | PyMieSim/single/api.py                        |       53 |        1 |        4 |        0 |     98.25% |       102 |
 | PyMieSim/single/representations/\_plotting.py |       63 |        2 |       26 |        3 |     94.38% |48, 50, 91-\>exit |
@@ -21,7 +22,7 @@
 | PyMieSim/single/representations/spf.py        |       59 |        2 |        8 |        2 |     94.03% |  217, 221 |
 | PyMieSim/single/representations/stokes.py     |       53 |        1 |        4 |        2 |     94.74% |260-\>exit, 292 |
 | PyMieSim/single/system\_plot.py               |      111 |        0 |       20 |        2 |     98.47% |144-\>146, 176-\>181 |
-| **TOTAL**                                     | **1492** |  **212** |  **390** |   **59** | **82.41%** |           |
+| **TOTAL**                                     | **1537** |  **215** |  **406** |   **62** | **82.66%** |           |
 
 6 files skipped due to complete coverage.
 
