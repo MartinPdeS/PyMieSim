@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyMieSim.single.representations.stokes &#8212; PyMieSim 6.6.0 documentation</title>
+    <title>PyMieSim.single.representations.stokes &#8212; PyMieSim 6.6.1 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=b33cd2b9"></script>
+    <script src="../../../../_static/documentation_options.js?v=1a7ca6df"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -54,7 +54,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -66,7 +66,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.0" />
+  <meta name="docsearch:version" content="6.6.1" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -528,15 +528,11 @@
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">._plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngularPlotMixin</span><span class="p">,</span> <span class="n">resolve_colormap</span><span class="p">,</span> <span class="n">signed_normalization</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
-
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pyplot</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.colormaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">blue_black_red</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.mesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">FullMesh</span>  <span class="c1"># noqa: F401 - Necessary for loading the class, even if not directly used in this file</span>
 
@@ -629,6 +625,10 @@
         <span class="n">surface_antialiased</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">25.0</span><span class="p">,</span>
         <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">35.0</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">show_grid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">show_source_vectors</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">show_source_geometry</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
 <span class="sd">        Plot one Stokes parameter on a Matplotlib 3D spherical surface.</span>
@@ -661,8 +661,7 @@
 <span class="sd">        opacity : float, optional</span>
 <span class="sd">            Surface opacity.</span>
 <span class="sd">        show_axis_label : bool, optional</span>
-<span class="sd">            If ``True``, display Cartesian axis labels, ticks, and panes.</span>
-<span class="sd">            If ``False``, hide the axis frame.</span>
+<span class="sd">            Show Cartesian labels, ticks and panes. The frame is hidden by default.</span>
 <span class="sd">        show_colorbar : bool, optional</span>
 <span class="sd">            If ``True``, add a colorbar.</span>
 <span class="sd">        percentile_clip : float, optional</span>
@@ -677,6 +676,17 @@
 <span class="sd">            Matplotlib 3D view elevation angle in degrees.</span>
 <span class="sd">        azimuth : float, optional</span>
 <span class="sd">            Matplotlib 3D view azimuth angle in degrees.</span>
+<span class="sd">        show_grid : bool, optional</span>
+<span class="sd">            Show Cartesian grid lines with ticks and panes. Defaults to False.</span>
+<span class="sd">        show_source_vectors : bool, optional</span>
+<span class="sd">            Even with geometry hidden, draw the propagation direction (+z, red) and the source's</span>
+<span class="sd">            transverse electric-field direction (blue). For circular</span>
+<span class="sd">            polarization the electric arrow shows one phase of the cycle.</span>
+<span class="sd">        show_source_geometry : bool, optional</span>
+<span class="sd">            By default, include the source arrows and a schematic below the surface.</span>
+<span class="sd">            Gaussian uses a focused envelope. PlaneWave and GaussianPlaneWave</span>
+<span class="sd">            use parallel wavefronts. An orange point marks the scatterer center.</span>
+<span class="sd">            Gaussian offsets are scaled to the drawn beam waist.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
@@ -725,6 +735,9 @@
             <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
             <span class="n">background_color</span><span class="o">=</span><span class="n">background_color</span><span class="p">,</span>
             <span class="n">show_axis_label</span><span class="o">=</span><span class="n">show_axis_label</span><span class="p">,</span>
+            <span class="n">show_grid</span><span class="o">=</span><span class="n">show_grid</span><span class="p">,</span>
+            <span class="n">show_source_vectors</span><span class="o">=</span><span class="n">show_source_vectors</span><span class="p">,</span>
+            <span class="n">show_source_geometry</span><span class="o">=</span><span class="n">show_source_geometry</span><span class="p">,</span>
             <span class="n">elevation</span><span class="o">=</span><span class="n">elevation</span><span class="p">,</span>
             <span class="n">azimuth</span><span class="o">=</span><span class="n">azimuth</span><span class="p">,</span>
         <span class="p">)</span>

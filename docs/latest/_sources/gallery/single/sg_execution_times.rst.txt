@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:16.613** total execution time for 11 files **from gallery/single**:
+**00:16.698** total execution time for 11 files **from gallery/single**:
 
 .. container::
 
@@ -33,28 +33,28 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_single_farfields.py` (``farfields.py``)
-     - 00:04.792
+     - 00:04.915
      - 0.0
    * - :ref:`sphx_glr_gallery_single_nearfields.py` (``nearfields.py``)
-     - 00:04.087
+     - 00:04.108
      - 0.0
    * - :ref:`sphx_glr_gallery_single_three_layer_nearfield.py` (``three_layer_nearfield.py``)
-     - 00:01.660
+     - 00:01.670
      - 0.0
    * - :ref:`sphx_glr_gallery_single_stokes.py` (``stokes.py``)
-     - 00:01.521
+     - 00:01.557
      - 0.0
    * - :ref:`sphx_glr_gallery_single_spf.py` (``spf.py``)
-     - 00:01.503
-     - 0.0
-   * - :ref:`sphx_glr_gallery_single_s1s2.py` (``s1s2.py``)
-     - 00:01.395
+     - 00:01.456
      - 0.0
    * - :ref:`sphx_glr_gallery_single_mueller_matrix.py` (``mueller_matrix.py``)
-     - 00:01.365
+     - 00:01.362
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_s1s2.py` (``s1s2.py``)
+     - 00:01.342
      - 0.0
    * - :ref:`sphx_glr_gallery_single_footprint.py` (``footprint.py``)
-     - 00:00.275
+     - 00:00.274
      - 0.0
    * - :ref:`sphx_glr_gallery_single_coupling.py` (``coupling.py``)
      - 00:00.006
