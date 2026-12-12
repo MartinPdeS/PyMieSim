@@ -1,0 +1,13 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+ThreeLayerSphere
+================
+
+.. currentmodule:: PyMieSim.single.scatterer
+
+
+.. autoclass:: ThreeLayerSphere
+   :member-order: bysource
+   :special-members: __init__

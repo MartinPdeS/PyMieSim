@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Performance and scaling — Choose the API based on the shape of the problem:"><meta property="og:title" content="Performance and scaling"><meta property="og:description" content="Performance and scaling — Choose the API based on the shape of the problem:"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/performance.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Performance and scaling &#8212; PyMieSim 6.3.7 documentation</title>
+    <title>Performance and scaling &#8212; PyMieSim 6.4.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=779e041c"></script>
+    <script src="_static/documentation_options.js?v=7aa37231"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.7" />
+  <meta name="docsearch:version" content="6.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -567,9 +567,25 @@
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> for one or a few configurations and for interactive
 exploration.</p></li>
 <li><p>Use <code class="docutils literal notranslate"><span class="pre">Experiment</span></code> for Cartesian parameter grids and repeated measurements.</p></li>
-<li><p>Use <code class="docutils literal notranslate"><span class="pre">get(...).as_numpy()</span></code> when plotting and unit metadata are not
+<li><p>Use <code class="docutils literal notranslate"><span class="pre">run(...).as_numpy()</span></code> when plotting and unit metadata are not
 needed; this avoids DataFrame construction.</p></li>
 </ul>
+<section id="request-related-measures-together">
+<h2>Request related measures together<a class="headerlink" href="#request-related-measures-together" title="Link to this heading">#</a></h2>
+<p>For a Cartesian sweep, pass all the measures you need to one call:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">results</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Qsca"</span><span class="p">,</span> <span class="s2">"Qext"</span><span class="p">,</span> <span class="s2">"Qabs"</span><span class="p">)</span>
+<span class="n">scattering</span> <span class="o">=</span> <span class="n">results</span><span class="p">[</span><span class="s2">"Qsca"</span><span class="p">]</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Each source and particle combination is initialized once per call. The
+measures share its scattering coefficients. If the experiment includes
+detectors, the solver repeats detector-independent values along the detector
+axes to preserve the result shape. Adding <code class="docutils literal notranslate"><span class="pre">&quot;coupling&quot;</span></code> evaluates the power
+for each detector using the same initialized particle.</p>
+<p>Separate calls recompute the scattering solution. OpenMP distributes source
+and particle combinations across threads, so a sweep varying only detector
+settings runs on one worker.</p>
+</section>
 <section id="grid-size-and-memory">
 <h2>Grid size and memory<a class="headerlink" href="#grid-size-and-memory" title="Link to this heading">#</a></h2>
 <p>An experiment grid contains the Cartesian product of all non-singleton
@@ -645,6 +661,7 @@ resolved. Do not include plotting in solver benchmarks.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#request-related-measures-together">Request related measures together</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#grid-size-and-memory">Grid size and memory</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#timing-fairly">Timing fairly</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-choices">Output choices</a></li>

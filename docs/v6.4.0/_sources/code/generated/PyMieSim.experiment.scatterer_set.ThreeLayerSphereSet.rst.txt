@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+ThreeLayerSphereSet
+===================
+
+.. currentmodule:: PyMieSim.experiment.scatterer_set
+
+
+.. autoclass:: ThreeLayerSphereSet
+   :member-order: bysource

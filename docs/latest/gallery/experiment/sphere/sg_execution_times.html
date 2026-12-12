@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Computation times — 00:17.523 total execution time for 17 files from gallery/experiment/sphere:"><meta property="og:title" content="Computation times"><meta property="og:description" content="Computation times — 00:17.523 total execution time for 17 files from gallery/experiment/sphere:"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/sphere/sg_execution_times.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Computation times &#8212; PyMieSim 6.3.7 documentation</title>
+<meta name="description" content="Computation times — 00:21.890 total execution time for 17 files from gallery/experiment/sphere:"><meta property="og:title" content="Computation times"><meta property="og:description" content="Computation times — 00:21.890 total execution time for 17 files from gallery/experiment/sphere:"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/sphere/sg_execution_times.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>Computation times &#8212; PyMieSim 6.4.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=779e041c"></script>
+    <script src="../../../_static/documentation_options.js?v=7aa37231"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.7" />
+  <meta name="docsearch:version" content="6.4.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -508,13 +508,15 @@
 <li class="toctree-l3"><a class="reference internal" href="../../single/s1s2.html">S1 S2 Function Computation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../single/spf.html">SPF Computation</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../../single/stokes.html">Stokes Parameters Computation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../single/three_layer_nearfield.html">Electric field inside a three-layer sphere</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="../index.html">Experiment Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="../coreshell/index.html">Core-Shell</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../coreshell/index.html">Coated spheres</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../coreshell/three_layer_spectrum.html">How a second coating changes the scattering spectrum</a></li>
 </ul>
 </details></li>
 <li class="toctree-l3 has-children"><a class="reference internal" href="../cylinder/index.html">Cylinder</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -628,6 +630,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../code/single/scatterers.html">Scatterers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.single.scatterer.Sphere.html">Sphere</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.single.scatterer.CoreShell.html">CoreShell</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.single.scatterer.ThreeLayerSphere.html">ThreeLayerSphere</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html">InfiniteCylinder</a></li>
 </ul>
 </details></li>
@@ -658,6 +661,7 @@
 <li class="toctree-l3 has-children"><a class="reference internal" href="../../../code/experiment/scatterer-sets.html">Scatterer sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.SphereSet.html">SphereSet</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html">CoreShellSet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html">ThreeLayerSphereSet</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html">InfiniteCylinderSet</a></li>
 </ul>
 </details></li>
@@ -761,7 +765,7 @@
   
   <section id="computation-times">
 <span id="sphx-glr-gallery-experiment-sphere-sg-execution-times"></span><h1>Computation times<a class="headerlink" href="#computation-times" title="Link to this heading">#</a></h1>
-<p><strong>00:17.523</strong> total execution time for 17 files <strong>from gallery/experiment/sphere</strong>:</p>
+<p><strong>00:21.890</strong> total execution time for 17 files <strong>from gallery/experiment/sphere</strong>:</p>
 <div class="docutils container">
 <style scoped>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
@@ -783,71 +787,71 @@ $(document).ready( function () {
 </thead>
 <tbody>
 <tr class="row-even"><td><p><a class="reference internal" href="coupling_vs_wavelength.html#sphx-glr-gallery-experiment-sphere-coupling-vs-wavelength-py"><span class="std std-ref">Sphere: Coupling vs wavelength</span></a> (<code class="docutils literal notranslate"><span class="pre">coupling_vs_wavelength.py</span></code>)</p></td>
-<td><p>00:02.365</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="coupling_vs_filter.html#sphx-glr-gallery-experiment-sphere-coupling-vs-filter-py"><span class="std std-ref">Sphere: Coupling vs polarization filter</span></a> (<code class="docutils literal notranslate"><span class="pre">coupling_vs_filter.py</span></code>)</p></td>
-<td><p>00:01.978</p></td>
-<td><p>0.0</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="coupling_vs_sampling.html#sphx-glr-gallery-experiment-sphere-coupling-vs-sampling-py"><span class="std std-ref">Sphere: Coupling vs sampling</span></a> (<code class="docutils literal notranslate"><span class="pre">coupling_vs_sampling.py</span></code>)</p></td>
-<td><p>00:01.869</p></td>
+<td><p>00:02.839</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="Qsca_vs_wavelength_std.html#sphx-glr-gallery-experiment-sphere-qsca-vs-wavelength-std-py"><span class="std std-ref">Sphere: Qsca vs wavelength STD</span></a> (<code class="docutils literal notranslate"><span class="pre">Qsca_vs_wavelength_std.py</span></code>)</p></td>
-<td><p>00:01.774</p></td>
+<td><p>00:02.513</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="coupling_vs_filter.html#sphx-glr-gallery-experiment-sphere-coupling-vs-filter-py"><span class="std std-ref">Sphere: Coupling vs polarization filter</span></a> (<code class="docutils literal notranslate"><span class="pre">coupling_vs_filter.py</span></code>)</p></td>
+<td><p>00:02.414</p></td>
+<td><p>0.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="coupling_vs_sampling.html#sphx-glr-gallery-experiment-sphere-coupling-vs-sampling-py"><span class="std std-ref">Sphere: Coupling vs sampling</span></a> (<code class="docutils literal notranslate"><span class="pre">coupling_vs_sampling.py</span></code>)</p></td>
+<td><p>00:02.263</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="focused_gaussian_position_scans.html#sphx-glr-gallery-experiment-sphere-focused-gaussian-position-scans-py"><span class="std std-ref">Scan a sphere across and around a Gaussian waist</span></a> (<code class="docutils literal notranslate"><span class="pre">focused_gaussian_position_scans.py</span></code>)</p></td>
-<td><p>00:01.532</p></td>
+<td><p>00:01.768</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="coherent_coupling_vs_phioffset.html#sphx-glr-gallery-experiment-sphere-coherent-coupling-vs-phioffset-py"><span class="std std-ref">Sphere: Coherent Goniometer</span></a> (<code class="docutils literal notranslate"><span class="pre">coherent_coupling_vs_phioffset.py</span></code>)</p></td>
-<td><p>00:00.987</p></td>
+<td><p>00:01.430</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="coupling_vs_phioffset.html#sphx-glr-gallery-experiment-sphere-coupling-vs-phioffset-py"><span class="std std-ref">Sphere: Goniometer</span></a> (<code class="docutils literal notranslate"><span class="pre">coupling_vs_phioffset.py</span></code>)</p></td>
-<td><p>00:00.943</p></td>
+<td><p>00:01.213</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="coherent_coupling_vs_sampling.html#sphx-glr-gallery-experiment-sphere-coherent-coupling-vs-sampling-py"><span class="std std-ref">Sphere: coherent coupling vs sampling</span></a> (<code class="docutils literal notranslate"><span class="pre">coherent_coupling_vs_sampling.py</span></code>)</p></td>
-<td><p>00:00.915</p></td>
+<td><p>00:01.174</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="coherent_coupling_vs_rotation.html#sphx-glr-gallery-experiment-sphere-coherent-coupling-vs-rotation-py"><span class="std std-ref">Sphere: Coherent mode field rotation</span></a> (<code class="docutils literal notranslate"><span class="pre">coherent_coupling_vs_rotation.py</span></code>)</p></td>
-<td><p>00:00.894</p></td>
+<td><p>00:01.170</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="Qabs_vs_diameter.html#sphx-glr-gallery-experiment-sphere-qabs-vs-diameter-py"><span class="std std-ref">Sphere: Qabs vs diameter</span></a> (<code class="docutils literal notranslate"><span class="pre">Qabs_vs_diameter.py</span></code>)</p></td>
-<td><p>00:00.892</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="Qsca_vs_diameter.html#sphx-glr-gallery-experiment-sphere-qsca-vs-diameter-py"><span class="std std-ref">Sphere: Qsca vs diameter</span></a> (<code class="docutils literal notranslate"><span class="pre">Qsca_vs_diameter.py</span></code>)</p></td>
+<td><p>00:01.125</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="Qsca_vs_diameter.html#sphx-glr-gallery-experiment-sphere-qsca-vs-diameter-py"><span class="std std-ref">Sphere: Qsca vs diameter</span></a> (<code class="docutils literal notranslate"><span class="pre">Qsca_vs_diameter.py</span></code>)</p></td>
-<td><p>00:00.890</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="Qabs_vs_diameter.html#sphx-glr-gallery-experiment-sphere-qabs-vs-diameter-py"><span class="std std-ref">Sphere: Qabs vs diameter</span></a> (<code class="docutils literal notranslate"><span class="pre">Qabs_vs_diameter.py</span></code>)</p></td>
+<td><p>00:01.097</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="size_distribution_phase_function.html#sphx-glr-gallery-experiment-sphere-size-distribution-phase-function-py"><span class="std std-ref">How distribution width changes the scattering phase function</span></a> (<code class="docutils literal notranslate"><span class="pre">size_distribution_phase_function.py</span></code>)</p></td>
-<td><p>00:00.873</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="Qsca_vs_wavelength.html#sphx-glr-gallery-experiment-sphere-qsca-vs-wavelength-py"><span class="std std-ref">Sphere: Qsca vs wavelength</span></a> (<code class="docutils literal notranslate"><span class="pre">Qsca_vs_wavelength.py</span></code>)</p></td>
+<td><p>00:01.081</p></td>
 <td><p>0.0</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="Qsca_vs_wavelength.html#sphx-glr-gallery-experiment-sphere-qsca-vs-wavelength-py"><span class="std std-ref">Sphere: Qsca vs wavelength</span></a> (<code class="docutils literal notranslate"><span class="pre">Qsca_vs_wavelength.py</span></code>)</p></td>
-<td><p>00:00.858</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="size_distribution_phase_function.html#sphx-glr-gallery-experiment-sphere-size-distribution-phase-function-py"><span class="std std-ref">How distribution width changes the scattering phase function</span></a> (<code class="docutils literal notranslate"><span class="pre">size_distribution_phase_function.py</span></code>)</p></td>
+<td><p>00:00.991</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="coupling_vs_diameter.html#sphx-glr-gallery-experiment-sphere-coupling-vs-diameter-py"><span class="std std-ref">Sphere: Coupling vs diameter</span></a> (<code class="docutils literal notranslate"><span class="pre">coupling_vs_diameter.py</span></code>)</p></td>
-<td><p>00:00.423</p></td>
+<td><p>00:00.408</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="size_distribution_families.html#sphx-glr-gallery-experiment-sphere-size-distribution-families-py"><span class="std std-ref">Compare size distribution families</span></a> (<code class="docutils literal notranslate"><span class="pre">size_distribution_families.py</span></code>)</p></td>
-<td><p>00:00.151</p></td>
+<td><p>00:00.184</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="independent_size_distribution.html#sphx-glr-gallery-experiment-sphere-independent-size-distribution-py"><span class="std std-ref">Size distribution: independent scattering only</span></a> (<code class="docutils literal notranslate"><span class="pre">independent_size_distribution.py</span></code>)</p></td>
-<td><p>00:00.129</p></td>
+<td><p>00:00.157</p></td>
 <td><p>0.0</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="Qsca_vs_index.html#sphx-glr-gallery-experiment-sphere-qsca-vs-index-py"><span class="std std-ref">Sphere: Qsca vs index</span></a> (<code class="docutils literal notranslate"><span class="pre">Qsca_vs_index.py</span></code>)</p></td>
-<td><p>00:00.052</p></td>
+<td><p>00:00.065</p></td>
 <td><p>0.0</p></td>
 </tr>
 </tbody>

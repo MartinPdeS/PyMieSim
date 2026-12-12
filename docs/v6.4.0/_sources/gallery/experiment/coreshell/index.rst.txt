@@ -1,0 +1,103 @@
+
+
+.. _sphx_glr_gallery_experiment_coreshell:
+
+Coated spheres
+~~~~~~~~~~~~~~
+Explore a spherical core surrounded by one or two concentric shells.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the backscattering efficiency (Qback) as functions of core diameter for CoreShell scatterers using PyMieSim.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_Qback_vs_corediameter_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/Qback_vs_corediameter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">CoreShell: Qback vs Core Diameter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Calculate photodiode coupling as the silver core diameter varies from 100 to 600 nm at a wavelength of 1 µm.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_coupling_vs_corediameter_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/coupling_vs_corediameter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Core-shell scattering as a function of core diameter</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Sweep the detector&#x27;s cache numerical aperture from 0 to 0.2 for three silver core diameters at a wavelength of 500 nm.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_coupling_vs_na_cache_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/coupling_vs_na_cache`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Core-shell scattering with a variable detector aperture</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Start with a 200 nm core and a 25 nm inner shell in a transparent medium. Compare the original particle with two outer coatings. All refractive indices are illustrative constants, so the spectral changes here come from the size parameters. A zero outer thickness removes that layer.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_three_layer_spectrum_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/three_layer_spectrum`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How a second coating changes the scattering spectrum</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/experiment/coreshell/Qback_vs_corediameter
+   /gallery/experiment/coreshell/coupling_vs_corediameter
+   /gallery/experiment/coreshell/coupling_vs_na_cache
+   /gallery/experiment/coreshell/three_layer_spectrum
+

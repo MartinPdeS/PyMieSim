@@ -43,9 +43,9 @@ normalization conventions.
 
     </div>
 
-Core-Shell
-~~~~~~~~~~
-Examples of particles composed of a core and shell.
+Coated spheres
+~~~~~~~~~~~~~~
+Explore a spherical core surrounded by one or two concentric shells.
 
 
 .. raw:: html
@@ -107,6 +107,23 @@ Examples of particles composed of a core and shell.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Core-shell scattering with a variable detector aperture</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Start with a 200 nm core and a 25 nm inner shell in a transparent medium. Compare the original particle with two outer coatings. All refractive indices are illustrative constants, so the spectral changes here come from the size parameters. A zero outer thickness removes that layer.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_three_layer_spectrum_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/three_layer_spectrum`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How a second coating changes the scattering spectrum</div>
     </div>
 
 

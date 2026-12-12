@@ -2,9 +2,9 @@
 
 .. _sphx_glr_gallery_experiment_coreshell:
 
-Core-Shell
-~~~~~~~~~~
-Examples of particles composed of a core and shell.
+Coated spheres
+~~~~~~~~~~~~~~
+Explore a spherical core surrounded by one or two concentric shells.
 
 
 .. raw:: html
@@ -69,6 +69,23 @@ Examples of particles composed of a core and shell.
     </div>
 
 
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Start with a 200 nm core and a 25 nm inner shell in a transparent medium. Compare the original particle with two outer coatings. All refractive indices are illustrative constants, so the spectral changes here come from the size parameters. A zero outer thickness removes that layer.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_three_layer_spectrum_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/three_layer_spectrum`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How a second coating changes the scattering spectrum</div>
+    </div>
+
+
 .. thumbnail-parent-div-close
 
 .. raw:: html
@@ -82,4 +99,5 @@ Examples of particles composed of a core and shell.
    /gallery/experiment/coreshell/Qback_vs_corediameter
    /gallery/experiment/coreshell/coupling_vs_corediameter
    /gallery/experiment/coreshell/coupling_vs_na_cache
+   /gallery/experiment/coreshell/three_layer_spectrum
 

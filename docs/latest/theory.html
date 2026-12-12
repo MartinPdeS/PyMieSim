@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:title" content="Theory"><meta property="og:description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/theory.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Theory &#8212; PyMieSim 6.3.7 documentation</title>
+    <title>Theory &#8212; PyMieSim 6.4.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=779e041c"></script>
+    <script src="_static/documentation_options.js?v=7aa37231"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -70,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.7" />
+  <meta name="docsearch:version" content="6.4.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -873,6 +873,35 @@ is <span class="math notranslate nohighlight">\(d_1(E_{0x}, E_{0y}, 0)\)</span>,
 dipole coefficient for the region containing the center. For a core-shell
 sphere, this coefficient includes the effect of the shell.</p>
 </section>
+<section id="three-layer-sphere">
+<h3>Three-layer sphere<a class="headerlink" href="#three-layer-sphere" title="Link to this heading">#</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">ThreeLayerSphere</span></code> for a concentric, nonmagnetic core and two shells.
+For core diameter <span class="math notranslate nohighlight">\(d\)</span> and radial thicknesses <span class="math notranslate nohighlight">\(t_1,t_2\)</span>, the
+interfaces are at <span class="math notranslate nohighlight">\(r_1=d/2\)</span>, <span class="math notranslate nohighlight">\(r_2=r_1+t_1\)</span>, and
+<span class="math notranslate nohighlight">\(r_3=r_2+t_2\)</span>. Supply a positive diameter, nonnegative thicknesses,
+absolute material indices and a transparent host. A zero thickness removes
+the corresponding shell. An outer shell with the same index as the host
+preserves the scattering cross section, but the efficiency still uses the
+full projected area <span class="math notranslate nohighlight">\(\pi r_3^2\)</span>.</p>
+<p>For each electric and magnetic multipole the solver starts with a regular
+core field. At each interface it matches tangential electric and magnetic
+fields in a basis of regular and outgoing Riccati–Bessel functions
+<span class="math notranslate nohighlight">\(\psi_n(z),\xi_n(z)\)</span>, with <span class="math notranslate nohighlight">\(z=2\pi n_j r/\lambda_0\)</span>.
+It computes the regular logarithmic derivative by downward recurrence and
+the outgoing derivative by upward recurrence. For a radial expansion
+<span class="math notranslate nohighlight">\(A\psi_n+B\xi_n\)</span>, propagating <span class="math notranslate nohighlight">\(B\xi_n^2/i\)</span> by ratios across
+each shell avoids evaluating the irregular function at the origin.
+Normalizing by the external regular amplitude gives the scattering
+coefficients. The internal fields are reconstructed on demand.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">PlaneWave</span></code> or the plane-wave approximation <code class="docutils literal notranslate"><span class="pre">GaussianPlaneWave</span></code>.
+Focused Gaussian illumination is limited to homogeneous spheres. For large
+optical thicknesses, check convergence by increasing <code class="docutils literal notranslate"><span class="pre">max_order</span></code>. Internal
+coefficients can exceed floating-point range even for finite exterior fields.</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="gallery/single/three_layer_nearfield.html#sphx-glr-gallery-single-three-layer-nearfield-py"><span class="std std-ref">Electric field inside a three-layer sphere</span></a></p></li>
+<li><p><a class="reference internal" href="gallery/experiment/coreshell/three_layer_spectrum.html#sphx-glr-gallery-experiment-coreshell-three-layer-spectrum-py"><span class="std std-ref">How a second coating changes the scattering spectrum</span></a></p></li>
+</ul>
+</section>
 </section>
 <section id="generalized-lorenz-mie-theory-glmt">
 <h2>Generalized Lorenz-Mie Theory (GLMT)<a class="headerlink" href="#generalized-lorenz-mie-theory-glmt" title="Link to this heading">#</a></h2>
@@ -938,6 +967,7 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sphere">Sphere</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylinder">Cylinder</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#core-shell-sphere">Core/Shell Sphere</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#three-layer-sphere">Three-layer sphere</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-lorenz-mie-theory-glmt">Generalized Lorenz-Mie Theory (GLMT)</a></li>

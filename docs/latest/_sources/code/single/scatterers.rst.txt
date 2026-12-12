@@ -10,4 +10,5 @@ Scatterers
 
    Sphere
    CoreShell
+   ThreeLayerSphere
    InfiniteCylinder

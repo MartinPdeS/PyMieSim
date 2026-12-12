@@ -347,6 +347,37 @@ is :math:`d_1(E_{0x}, E_{0y}, 0)`, where :math:`d_1` is the internal electric
 dipole coefficient for the region containing the center. For a core-shell
 sphere, this coefficient includes the effect of the shell.
 
+Three-layer sphere
+~~~~~~~~~~~~~~~~~~
+
+Use ``ThreeLayerSphere`` for a concentric, nonmagnetic core and two shells.
+For core diameter :math:`d` and radial thicknesses :math:`t_1,t_2`, the
+interfaces are at :math:`r_1=d/2`, :math:`r_2=r_1+t_1`, and
+:math:`r_3=r_2+t_2`. Supply a positive diameter, nonnegative thicknesses,
+absolute material indices and a transparent host. A zero thickness removes
+the corresponding shell. An outer shell with the same index as the host
+preserves the scattering cross section, but the efficiency still uses the
+full projected area :math:`\pi r_3^2`.
+
+For each electric and magnetic multipole the solver starts with a regular
+core field. At each interface it matches tangential electric and magnetic
+fields in a basis of regular and outgoing Riccati–Bessel functions
+:math:`\psi_n(z),\xi_n(z)`, with :math:`z=2\pi n_j r/\lambda_0`.
+It computes the regular logarithmic derivative by downward recurrence and
+the outgoing derivative by upward recurrence. For a radial expansion
+:math:`A\psi_n+B\xi_n`, propagating :math:`B\xi_n^2/i` by ratios across
+each shell avoids evaluating the irregular function at the origin.
+Normalizing by the external regular amplitude gives the scattering
+coefficients. The internal fields are reconstructed on demand.
+
+Use ``PlaneWave`` or the plane-wave approximation ``GaussianPlaneWave``.
+Focused Gaussian illumination is limited to homogeneous spheres. For large
+optical thicknesses, check convergence by increasing ``max_order``. Internal
+coefficients can exceed floating-point range even for finite exterior fields.
+
+* :ref:`sphx_glr_gallery_single_three_layer_nearfield.py`
+* :ref:`sphx_glr_gallery_experiment_coreshell_three_layer_spectrum.py`
+
 Generalized Lorenz-Mie Theory (GLMT)
 ------------------------------------
 

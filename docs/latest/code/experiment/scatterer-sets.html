@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Scatterer sets — SphereSet SphereSet SphereSet.attributes SphereSet.available_measure_list SphereSet.build_sequential() SphereSet.diameter SphereSet.get_mapping()…"><meta property="og:title" content="Scatterer sets"><meta property="og:description" content="Scatterer sets — SphereSet SphereSet SphereSet.attributes SphereSet.available_measure_list SphereSet.build_sequential() SphereSet.diameter SphereSet.get_mapping()…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/experiment/scatterer-sets.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Scatterer sets &#8212; PyMieSim 6.3.7 documentation</title>
+<meta name="description" content="Scatterer sets — Cartesian grid of core diameters, two radial shell thicknesses, three optical materials and a transparent medium."><meta property="og:title" content="Scatterer sets"><meta property="og:description" content="Scatterer sets — Cartesian grid of core diameters, two radial shell thicknesses, three optical materials and a transparent medium."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/experiment/scatterer-sets.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>Scatterer sets &#8212; PyMieSim 6.4.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=779e041c"></script>
+    <script src="../../_static/documentation_options.js?v=7aa37231"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.7" />
+  <meta name="docsearch:version" content="6.4.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -504,6 +504,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../single/scatterers.html">Scatterers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.Sphere.html">Sphere</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.CoreShell.html">CoreShell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.ThreeLayerSphere.html">ThreeLayerSphere</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.InfiniteCylinder.html">InfiniteCylinder</a></li>
 </ul>
 </details></li>
@@ -534,6 +535,7 @@
 <li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">Scatterer sets</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.SphereSet.html">SphereSet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html">CoreShellSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html">ThreeLayerSphereSet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html">InfiniteCylinderSet</a></li>
 </ul>
 </details></li>
@@ -568,6 +570,8 @@
 </ul></div>
   
   <ul class="nav flex-column compact-api-links">
+    
+    <li class="nav-item"><a class="nav-link" href="#two-concentric-shells">Two concentric shells</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#sphere-position-scans">Sphere position scans</a></li>
     
@@ -646,12 +650,25 @@
 <tr class="row-even"><td><p><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html#PyMieSim.experiment.scatterer_set.CoreShellSet" title="PyMieSim.experiment.scatterer_set.CoreShellSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CoreShellSet</span></code></a></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html#PyMieSim.experiment.scatterer_set.InfiniteCylinderSet" title="PyMieSim.experiment.scatterer_set.InfiniteCylinderSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InfiniteCylinderSet</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html#PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet" title="PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThreeLayerSphereSet</span></code></a></p></td>
+<td><p>Cartesian grid of core diameters, two radial shell thicknesses, three optical materials and a transparent medium.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html#PyMieSim.experiment.scatterer_set.InfiniteCylinderSet" title="PyMieSim.experiment.scatterer_set.InfiniteCylinderSet"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InfiniteCylinderSet</span></code></a></p></td>
 <td><p></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<section id="two-concentric-shells">
+<h2>Two concentric shells<a class="headerlink" href="#two-concentric-shells" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ThreeLayerSphereSet</span></code> orders its axes as <code class="docutils literal notranslate"><span class="pre">core_diameter</span></code>,
+<code class="docutils literal notranslate"><span class="pre">inner_shell_thickness</span></code>, <code class="docutils literal notranslate"><span class="pre">outer_shell_thickness</span></code>, <code class="docutils literal notranslate"><span class="pre">core_material</span></code>,
+<code class="docutils literal notranslate"><span class="pre">inner_shell_material</span></code>, <code class="docutils literal notranslate"><span class="pre">outer_shell_material</span></code> and <code class="docutils literal notranslate"><span class="pre">medium</span></code>.
+The length inputs accept scalar or one-dimensional quantities.
+Supply absolute refractive indices or material models. Cartesian sweeps
+evaluate every combination. For paired rows, use <code class="docutils literal notranslate"><span class="pre">build_sequential</span></code> with
+<code class="docutils literal notranslate"><span class="pre">target_size</span></code> and pass sequential source and detector sets.</p>
+</section>
 <section id="sphere-position-scans">
 <h2>Sphere position scans<a class="headerlink" href="#sphere-position-scans" title="Link to this heading">#</a></h2>
 <p>Pass an ordered length array of shape <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> to <code class="docutils literal notranslate"><span class="pre">SphereSet(position=...)</span></code>.
@@ -781,6 +798,7 @@ in <code class="docutils literal notranslate"><span class="pre">result.metadata[
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#two-concentric-shells">Two concentric shells</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sphere-position-scans">Sphere position scans</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyMieSim.PositionSet"><code class="docutils literal notranslate"><span class="pre">PositionSet</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#PyMieSim.PositionSet.circle"><code class="docutils literal notranslate"><span class="pre">PositionSet.circle()</span></code></a></li>

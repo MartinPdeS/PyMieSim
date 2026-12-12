@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Experiment Module — The experiment package is used to build large parameter sweeps. It lets you combine sources, scatterers and detectors to explore how scattering…"><meta property="og:title" content="Experiment Module"><meta property="og:description" content="Experiment Module — The experiment package is used to build large parameter sweeps. It lets you combine sources, scatterers and detectors to explore how scattering…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Experiment Module &#8212; PyMieSim 6.3.7 documentation</title>
+    <title>Experiment Module &#8212; PyMieSim 6.4.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=779e041c"></script>
+    <script src="../../_static/documentation_options.js?v=7aa37231"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -64,12 +64,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Core-Shell" href="coreshell/index.html" />
-    <link rel="prev" title="Stokes Parameters Computation" href="../single/stokes.html" />
+    <link rel="next" title="Coated spheres" href="coreshell/index.html" />
+    <link rel="prev" title="Electric field inside a three-layer sphere" href="../single/three_layer_nearfield.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.7" />
+  <meta name="docsearch:version" content="6.4.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -503,13 +503,15 @@
 <li class="toctree-l2"><a class="reference internal" href="../single/s1s2.html">S1 S2 Function Computation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/spf.html">SPF Computation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/stokes.html">Stokes Parameters Computation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single/three_layer_nearfield.html">Electric field inside a three-layer sphere</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Experiment Module</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="coreshell/index.html">Core-Shell</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="coreshell/index.html">Coated spheres</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coreshell/three_layer_spectrum.html">How a second coating changes the scattering spectrum</a></li>
 </ul>
 </details></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="cylinder/index.html">Cylinder</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -689,9 +691,9 @@ wavelength, refractive index, and the surrounding medium. Compare curves with
 one parameter held fixed before attributing a peak shift to a material change.
 See <a class="reference internal" href="../../code/public_api.html#reading-results"><span class="std std-ref">Read, select, and export results</span></a> for indexing and export, and <a class="reference internal" href="../../measures.html"><span class="doc">Measure reference</span></a> for
 normalization conventions.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div><section id="core-shell">
-<h3>Core-Shell<a class="headerlink" href="#core-shell" title="Link to this heading">#</a></h3>
-<p>Examples of particles composed of a core and shell.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"></div><section id="coated-spheres">
+<h3>Coated spheres<a class="headerlink" href="#coated-spheres" title="Link to this heading">#</a></h3>
+<p>Explore a spherical core surrounded by one or two concentric shells.</p>
 <div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the backscattering efficiency (Qback) as functions of core diameter for CoreShell scatterers using PyMieSim."><img alt="" src="../../_images/sphx_glr_Qback_vs_corediameter_thumb.png" />
 <p><a class="reference internal" href="coreshell/Qback_vs_corediameter.html"><span class="doc">CoreShell: Qback vs Core Diameter</span></a></p>
   <div class="sphx-glr-thumbnail-title">CoreShell: Qback vs Core Diameter</div>
@@ -701,6 +703,9 @@ normalization conventions.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Sweep the detector&#x27;s cache numerical aperture from 0 to 0.2 for three silver core diameters at a wavelength of 500 nm."><img alt="" src="../../_images/sphx_glr_coupling_vs_na_cache_thumb.png" />
 <p><a class="reference internal" href="coreshell/coupling_vs_na_cache.html"><span class="doc">Core-shell scattering with a variable detector aperture</span></a></p>
   <div class="sphx-glr-thumbnail-title">Core-shell scattering with a variable detector aperture</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Start with a 200 nm core and a 25 nm inner shell in a transparent medium. Compare the original particle with two outer coatings. All refractive indices are illustrative constants, so the spectral changes here come from the size parameters. A zero outer thickness removes that layer."><img alt="" src="../../_images/sphx_glr_three_layer_spectrum_thumb.png" />
+<p><a class="reference internal" href="coreshell/three_layer_spectrum.html"><span class="doc">How a second coating changes the scattering spectrum</span></a></p>
+  <div class="sphx-glr-thumbnail-title">How a second coating changes the scattering spectrum</div>
 </div></div></section>
 <section id="cylinder">
 <h3>Cylinder<a class="headerlink" href="#cylinder" title="Link to this heading">#</a></h3>
@@ -815,7 +820,7 @@ normalization conventions.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-a-sweep-plot">Reading a sweep plot</a><ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#core-shell">Core-Shell</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#coated-spheres">Coated spheres</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cylinder">Cylinder</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sphere">Sphere</a></li>
 </ul>

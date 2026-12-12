@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Scatterers — Spherical scatterer for Lorenz Mie simulations."><meta property="og:title" content="Scatterers"><meta property="og:description" content="Scatterers — Spherical scatterer for Lorenz Mie simulations."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/single/scatterers.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Scatterers &#8212; PyMieSim 6.3.7 documentation</title>
+    <title>Scatterers &#8212; PyMieSim 6.4.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=779e041c"></script>
+    <script src="../../_static/documentation_options.js?v=7aa37231"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -55,7 +55,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.3.7';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.3.7" />
+  <meta name="docsearch:version" content="6.4.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -500,6 +500,7 @@
 <li class="toctree-l2 current active has-children"><a aria-current="page" class="current reference internal" href="#">Scatterers</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.Sphere.html">Sphere</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.CoreShell.html">CoreShell</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.ThreeLayerSphere.html">ThreeLayerSphere</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.single.scatterer.InfiniteCylinder.html">InfiniteCylinder</a></li>
 </ul>
 </details></li>
@@ -530,6 +531,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="../experiment/scatterer-sets.html">Scatterer sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.SphereSet.html">SphereSet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html">CoreShellSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html">ThreeLayerSphereSet</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html">InfiniteCylinderSet</a></li>
 </ul>
 </details></li>
@@ -636,7 +638,10 @@
 <tr class="row-even"><td><p><a class="reference internal" href="../generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell" title="PyMieSim.single.scatterer.CoreShell"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CoreShell</span></code></a></p></td>
 <td><p>Core shell spherical scatterer for Lorenz Mie simulations.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="../generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InfiniteCylinder</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="../generated/PyMieSim.single.scatterer.ThreeLayerSphere.html#PyMieSim.single.scatterer.ThreeLayerSphere" title="PyMieSim.single.scatterer.ThreeLayerSphere"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ThreeLayerSphere</span></code></a></p></td>
+<td><p>Concentric, nonmagnetic core and two shells under plane-wave illumination.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="../generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">InfiniteCylinder</span></code></a></p></td>
 <td><p>Infinite cylindrical scatterer for Lorenz Mie simulations.</p></td>
 </tr>
 </tbody>
