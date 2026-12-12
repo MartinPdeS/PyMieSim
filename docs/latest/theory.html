@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:title" content="Theory"><meta property="og:description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/theory.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Theory &#8212; PyMieSim 6.4.0 documentation</title>
+    <title>Theory &#8212; PyMieSim 6.5.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=7aa37231"></script>
+    <script src="_static/documentation_options.js?v=1e6ca275"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.5.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -70,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.4.0" />
+  <meta name="docsearch:version" content="6.5.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -785,13 +785,60 @@ calibrated on the transverse component and predicts the longitudinal component.<
 S_2 &amp;= \sum\limits_{n=1}^{n_{\text{max}}} \frac{2n+1}{n(n+1)} \left( a_n \tau_n + b_n \pi_n \right) \\[1.1em]
 \text{Fields} &amp;= E_{\theta}(\phi, \theta) \hat{\theta} + E_{\phi}(\phi, \theta) \hat{\phi} \\[1.1em]
 \text{SPF} &amp;= |E_{\parallel}(\phi, \theta)|^2 + |E_{\perp}(\phi, \theta)|^2\end{split}\]</div>
-<p><strong>Stokes Parameters:</strong></p>
-<p>These parameters describe the polarization state of the scattered light:</p>
+<section id="stokes-vectors-and-mueller-matrices">
+<span id="mueller-scattering"></span><h3>Stokes vectors and Mueller matrices<a class="headerlink" href="#stokes-vectors-and-mueller-matrices" title="Link to this heading">#</a></h3>
+<p>A Stokes vector describes one beam. A Mueller matrix transforms incident
+Stokes vectors into scattered ones. For <code class="docutils literal notranslate"><span class="pre">Sphere</span></code>, <code class="docutils literal notranslate"><span class="pre">CoreShell</span></code> and
+<code class="docutils literal notranslate"><span class="pre">ThreeLayerSphere</span></code>, use <code class="docutils literal notranslate"><span class="pre">simulation.mueller_matrix()</span></code> with a
+<code class="docutils literal notranslate"><span class="pre">PlaneWave</span></code> or the plane-wave approximation <code class="docutils literal notranslate"><span class="pre">GaussianPlaneWave</span></code>.
+The result excludes detector optics. Focused Gaussian beams and infinite
+cylinders require different response models.</p>
+<p>Use the local scattering plane for both vectors, with the parallel component
+first. For incident laboratory fields <span class="math notranslate nohighlight">\((E_x,E_y)\)</span> at observation
+azimuth <span class="math notranslate nohighlight">\(\beta\)</span>, PyMieSim uses
+<span class="math notranslate nohighlight">\(E_\parallel=E_x\cos\beta+E_y\sin\beta\)</span> and
+<span class="math notranslate nohighlight">\(E_\perp=E_x\sin\beta-E_y\cos\beta\)</span>. The outgoing pair is
+<span class="math notranslate nohighlight">\((E_\phi,E_\theta)\)</span>. For either pair the convention is</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}I &amp;= |E_x|^2 + |E_y|^2 \\[1.1em]
-Q &amp;= |E_x|^2 - |E_y|^2 \\[1.1em]
-U &amp;= 2 \operatorname{Re}(E_x E_y^*) \\[1.1em]
-V &amp;= 2 \operatorname{Im}(E_x E_y^*)\end{split}\]</div>
+\[\begin{split}I &amp;= |E_\parallel|^2 + |E_\perp|^2 \\
+Q &amp;= |E_\parallel|^2 - |E_\perp|^2 \\
+U &amp;= 2 \operatorname{Re}(E_\parallel E_\perp^*) \\
+V &amp;= -2 \operatorname{Im}(E_\parallel E_\perp^*).\end{split}\]</div>
+<p>The existing <code class="docutils literal notranslate"><span class="pre">get_stokes()</span></code> display values scale intensity to its sampled
+peak and divide Q, U and V by local intensity. Supply unnormalized components
+with a common scale to <code class="docutils literal notranslate"><span class="pre">response.apply(stokes=...)</span></code>. For example,
+<code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code> represents unpolarized unit intensity. Rotate laboratory
+Stokes vectors to the local basis before applying the response.</p>
+<p>The scattering angle runs from forward (0°) to backward (180°). For the
+dimensionless Mie response, with <span class="math notranslate nohighlight">\(Z=S_2 S_1^*\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}M = \begin{pmatrix}
+    A &amp; B &amp; 0 &amp; 0 \\
+    B &amp; A &amp; 0 &amp; 0 \\
+    0 &amp; 0 &amp; \operatorname{Re} Z &amp; \operatorname{Im} Z \\
+    0 &amp; 0 &amp; -\operatorname{Im} Z &amp; \operatorname{Re} Z
+\end{pmatrix},\qquad
+A=\tfrac12(|S_2|^2+|S_1|^2),\quad B=\tfrac12(|S_2|^2-|S_1|^2).\end{split}\]</div>
+<p>Only M11, M12, M33 and M34 are stored. Accessing <code class="docutils literal notranslate"><span class="pre">response.matrix</span></code>
+expands them into a real array with units. The last three axes are angle,
+output Stokes component and input Stokes component. Cartesian experiments
+prepend the varying source and scatterer axes. Detector axes are omitted.</p>
+<p>Choose a normalization using <span class="math notranslate nohighlight">\(k_m=2\pi n_m/\lambda_0\)</span>.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;mie&quot;</span></code> returns <span class="math notranslate nohighlight">\(M\)</span>. For an incident irradiance Stokes vector,
+divide the transformed vector by <span class="math notranslate nohighlight">\((k_m r)^2\)</span> for far-field irradiance
+at distance <span class="math notranslate nohighlight">\(r\)</span>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;differential_cross_section&quot;</span></code> returns <span class="math notranslate nohighlight">\(M/k_m^2\)</span> in m²/sr.
+Integrating its first element over solid angle gives the scattering cross section.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;phase_function&quot;</span></code> returns <span class="math notranslate nohighlight">\(M/(k_m^2 C_{sca})\)</span> in inverse steradians.
+Its first element integrates to one over the full sphere.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;relative&quot;</span></code> returns <span class="math notranslate nohighlight">\(M/M_{11}\)</span> and discards absolute intensity.
+For unpolarized input the resulting M12 is signed Q/I.</p></li>
+</ul>
+<p>Division by zero in either normalized response gives NaN. See the
+<a class="reference internal" href="gallery/single/mueller_matrix.html#sphx-glr-gallery-single-mueller-matrix-py"><span class="std std-ref">three-layer example</span></a> and
+<a class="reference internal" href="gallery/experiment/coreshell/mueller_coating.html#sphx-glr-gallery-experiment-coreshell-mueller-coating-py"><span class="std std-ref">coating sweep</span></a>.</p>
+</section>
 </section>
 <section id="scattering-properties">
 <h2>Scattering Properties<a class="headerlink" href="#scattering-properties" title="Link to this heading">#</a></h2>
@@ -961,7 +1008,10 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#far-fields-and-detector-power">Far fields and detector power</a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-relations-governing-pymiesim">Key Relations Governing PyMieSim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#key-relations-governing-pymiesim">Key Relations Governing PyMieSim</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#stokes-vectors-and-mueller-matrices">Stokes vectors and Mueller matrices</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scattering-properties">Scattering Properties</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#an-and-bn-coefficients">An and Bn Coefficients</a><ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#sphere">Sphere</a></li>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Stokes — The Stokes parameters describe the polarization state of the scattered light."><meta property="og:title" content="Stokes"><meta property="og:description" content="Stokes — The Stokes parameters describe the polarization state of the scattered light."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.single.representations.Stokes.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Stokes &#8212; PyMieSim 6.4.0 documentation</title>
+    <title>Stokes &#8212; PyMieSim 6.5.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=7aa37231"></script>
+    <script src="../../_static/documentation_options.js?v=1e6ca275"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.4.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.5.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -65,12 +65,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="SPF" href="PyMieSim.single.representations.SPF.html" />
+    <link rel="next" title="MuellerMatrix" href="PyMieSim.single.representations.MuellerMatrix.html" />
     <link rel="prev" title="FarFields" href="PyMieSim.single.representations.FarFields.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.4.0" />
+  <meta name="docsearch:version" content="6.5.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -501,6 +501,7 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../single/representations.html">Representations</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="PyMieSim.single.representations.FarFields.html">FarFields</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Stokes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PyMieSim.single.representations.MuellerMatrix.html">MuellerMatrix</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PyMieSim.single.representations.SPF.html">SPF</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PyMieSim.single.representations.S1S2.html">S1S2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PyMieSim.single.representations.Footprint.html">Footprint</a></li>
@@ -585,10 +586,10 @@
 <p>Stokes parameter representation.</p>
 <p>The Stokes parameters describe the polarization state of the scattered light.</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}I &amp;= |E_x|^2 + |E_y|^2 \\
-Q &amp;= |E_x|^2 - |E_y|^2 \\
-U &amp;= 2 \operatorname{Re}\{E_x E_y^*\} \\
-V &amp;= 2 \operatorname{Im}\{E_x E_y^*\}\end{split}\]</div>
+\[\begin{split}I &amp;= |E_{\phi}|^2 + |E_{\theta}|^2 \\
+Q &amp;= |E_{\phi}|^2 - |E_{\theta}|^2 \\
+U &amp;= 2 \operatorname{Re}\{E_{\phi} E_{\theta}^*\} \\
+V &amp;= -2 \operatorname{Im}\{E_{\phi} E_{\theta}^*\}\end{split}\]</div>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
@@ -616,8 +617,8 @@ V &amp;= 2 \operatorname{Im}\{E_x E_y^*\}\end{split}\]</div>
 <li><p><strong>setup</strong> (<em>object</em>) – Simulation setup used to compute the Stokes parameters.</p></li>
 <li><p><strong>sampling</strong> (<em>int</em>) – Angular sampling used for the structured Stokes mesh.</p></li>
 <li><p><strong>distance</strong> (<em>pint.Quantity</em>) – Observation distance.</p></li>
-<li><p><strong>I</strong> (<em>pint.Quantity</em>) – Total scattered intensity.</p></li>
-<li><p><strong>Q</strong> (<em>pint.Quantity</em>) – Linear polarization contrast between the x and y axes.</p></li>
+<li><p><strong>I</strong> (<em>pint.Quantity</em>) – Scattered intensity divided by the sampled peak.</p></li>
+<li><p><strong>Q</strong> (<em>pint.Quantity</em>) – Local linear polarization contrast between the elevation and azimuth axes.</p></li>
 <li><p><strong>U</strong> (<em>pint.Quantity</em>) – Linear polarization contrast between the +45 and -45 degree axes.</p></li>
 <li><p><strong>V</strong> (<em>pint.Quantity</em>) – Circular polarization contrast.</p></li>
 <li><p><strong>mesh</strong> (<em>object</em>) – Full spherical mesh returned by the backend.</p></li>

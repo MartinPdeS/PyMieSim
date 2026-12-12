@@ -10,6 +10,7 @@ Representations
 
    FarFields
    Stokes
+   MuellerMatrix
    SPF
    S1S2
    Footprint

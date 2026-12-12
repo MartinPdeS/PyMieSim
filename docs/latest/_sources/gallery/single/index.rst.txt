@@ -91,6 +91,23 @@ interaction can be studied in detail.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="How does a circular input become partly linearly polarized? Calculate the scattering-plane response once, then apply different incident Stokes vectors. Use a 200 nm core, 25 and 45 nm coatings and illustrative real indices. The matrix is independent of the plane wave&#x27;s initial Jones vector.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_mueller_matrix_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/mueller_matrix`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Polarization conversion by a three-layer sphere</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Near-Field Computation and Visualization">
 
 .. only:: html
@@ -205,6 +222,7 @@ interaction can be studied in detail.
    /gallery/single/farfields
    /gallery/single/focused_gaussian_coupling
    /gallery/single/footprint
+   /gallery/single/mueller_matrix
    /gallery/single/nearfields
    /gallery/single/properties
    /gallery/single/s1s2

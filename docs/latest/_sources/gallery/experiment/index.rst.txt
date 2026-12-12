@@ -112,6 +112,23 @@ Explore a spherical core surrounded by one or two concentric shells.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Vary the outer coating of a spherical particle. A zero outer thickness gives the one-shell reference. The signed Q/I contrast is positive for preferential parallel scattering and negative for perpendicular scattering.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_mueller_coating_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/mueller_coating`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Polarization from an unpolarized beam</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Start with a 200 nm core and a 25 nm inner shell in a transparent medium. Compare the original particle with two outer coatings. All refractive indices are illustrative constants, so the spectral changes here come from the size parameters. A zero outer thickness removes that layer.">
 
 .. only:: html
