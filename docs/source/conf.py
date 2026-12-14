@@ -79,6 +79,12 @@ globals().update(
 html_sidebars = {"code/generated/*": ["api-sidebar.html"]}
 
 
+def use_example_sections(app, pagename, templatename, context, doctree):
+    """Keep the homepage gallery link but render the topic grid from examples.rst."""
+    if pagename == "examples":
+        context["mpd_gallery"] = {}
+
+
 def add_api_anchor_redirect(app, pagename, templatename, context, doctree):
     """Forward bookmarks from the former module pages to their class pages."""
     if pagename in {"code/single", "code/experiment", "code/material", "code/polarization"}:
@@ -144,6 +150,7 @@ def write_sitemap(app, exception):
 
 def setup(app):
     """Register HTML documentation hooks."""
+    app.connect("html-page-context", use_example_sections)
     app.connect("html-page-context", add_search_metadata)
     app.connect("build-finished", write_sitemap)
     app.connect("html-page-context", add_api_anchor_redirect)
