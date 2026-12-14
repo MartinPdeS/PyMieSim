@@ -38,7 +38,7 @@ scatterer = SphereSet(
 
 experiment = Experiment(scatterer_set=scatterer, source_set=source)
 
-result = experiment.run(Measure.QSCA)
+result = experiment.run(Measure.QABS)
 
 print("Result dimensions and shape:", result.dims, result.shape)
 print("Measure units:", result.units)

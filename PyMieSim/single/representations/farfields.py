@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from plotly import graph_objects as go
+from PyMieSim._plot_style import TRANSPARENT, StyledFigure
 from ._plotting import (
     add_field_surface,
     finish_figure,
@@ -71,7 +71,7 @@ class FarFields(AngularPlotMixin):
         self,
         field: str = "total_intensity",
         unit_size: Sequence[float] = (5.0, 5.0),
-        background_color: str = "white",
+        background_color: str = TRANSPARENT,
         colormap=None,
         opacity: float = 1.0,
         show_edges: bool = False,
@@ -134,7 +134,7 @@ class FarFields(AngularPlotMixin):
         unit_size : Sequence[float], optional
             Figure size in hundreds of pixels, given as ``(width, height)``.
         background_color : str, optional
-            Figure and axis background color.
+            Figure and scene background color. Defaults to transparent.
         colormap : str or list, optional
             Colormap used for the selected field. If ``None``,
             ``PyMieSim.colormaps.blue_black_red`` is used.
@@ -188,7 +188,7 @@ class FarFields(AngularPlotMixin):
 
         Returns
         -------
-        go.Figure
+        plotly.graph_objects.Figure
             Plotly figure containing the spherical far-field plot.
         """
         field = field.lower().strip()
@@ -201,7 +201,7 @@ class FarFields(AngularPlotMixin):
 
         field_values, field_label, field_type, field_basis = self._get_field_data(field)
 
-        figure = go.Figure()
+        figure = StyledFigure()
         figure.update_layout(width=100 * unit_size[0], height=100 * unit_size[1])
         ax = figure
 
@@ -301,7 +301,7 @@ class FarFields(AngularPlotMixin):
 
         Returns
         -------
-        go.Figure
+        plotly.graph_objects.Figure
             Plotly figure containing the far-field heatmaps.
         """
         kind = kind.lower().strip()

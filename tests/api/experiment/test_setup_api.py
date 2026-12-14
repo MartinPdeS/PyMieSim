@@ -176,7 +176,9 @@ def test_labeled_array_plot_supports_parameter_x_and_measure_y():
 
     assert plotted is figure
     assert len(figure.data) == 2 and figure.layout.showlegend
-    assert all("Qsca |" in trace.name for trace in figure.data)
+    assert [trace.name for trace in figure.data] == ["λ<sub>src</sub>=600 nm", "λ<sub>src</sub>=700 nm"]
+    assert figure.layout.xaxis.title.text == "Scatterer diameter (µm)"
+    np.testing.assert_allclose(figure.data[0].x, [0.1, 0.2])
     np.testing.assert_allclose(figure.data[0].y, result.values[0])
 
 
@@ -211,7 +213,7 @@ def test_labeled_array_plot_supports_standard_deviation_band():
     assert plotted is figure
     line, band = figure.data
     assert band.fill == "toself" and figure.layout.showlegend
-    assert figure.layout.xaxis.title.text == "source:wavelength (m)"
+    assert figure.layout.xaxis.title.text == "Source wavelength (nm)"
     assert figure.layout.yaxis.title.text == "Qsca"
     np.testing.assert_allclose(line.y, result.values.mean(axis=1))
     np.testing.assert_allclose(band.y[: len(line.y)], line.y - result.values.std(axis=1, ddof=1))
@@ -262,6 +264,63 @@ def test_labeled_array_plot_supports_remaining_parameter_sweeps():
     assert len(figure.data) == 8
     for index, trace in enumerate(figure.data[::2]):
         np.testing.assert_allclose(trace.y, values[:, :, index].mean(axis=0))
+
+
+@pytest.mark.parametrize("source_na", ["source:NA", "source:numerical_aperture"])
+def test_plot_preserves_numerical_aperture_ownership(source_na):
+    """Distinguish source and detector NA in the legend and hover labels."""
+    coords = {"source:wavelength": [950e-9, 1050e-9], source_na: [0.1, 0.2], "detector:NA": [0.03, 0.05]}
+    attrs = {"coordinate_units": {"source:wavelength": ureg.meter}, "units": {"coupling": ureg.watt}}
+    values = np.arange(8).reshape(2, 2, 2) * 1e-15
+    result = LabeledArray(values, list(coords), coords, attrs, "coupling")
+    figure = result.plot(x="source:wavelength", show=False)
+    first = figure.data[0]
+    assert first.name == "NA<sub>src</sub>=0.1 · NA<sub>det</sub>=0.03"
+    assert "Source numerical aperture: 0.1" in first.hovertemplate
+    assert "Detector numerical aperture: 0.03" in first.hovertemplate
+    assert figure.layout.legend.orientation == "h"
+    assert figure.layout.legend.y > 1
+    assert figure.layout.yaxis.title.text == "Coupled power (fW)"
+    np.testing.assert_allclose(first.x, [950, 1050])
+    np.testing.assert_allclose(first.y, [0, 4])
+    np.testing.assert_array_equal(result.values, values)
+    np.testing.assert_array_equal(result.coords["source:wavelength"], coords["source:wavelength"])
+
+
+def test_sweep_legend_style_in_html(tmp_path):
+    """Keep the canvas transparent and preserve custom scripts during HTML export."""
+    coords = {"x": [1, 2], "detector:NA": [0.1, 0.2]}
+    result = LabeledArray(np.ones((2, 2)), list(coords), coords, {}, "Qsca")
+    figure = result.plot(x="x", show=False)
+    assert figure.layout.paper_bgcolor == figure.layout.plot_bgcolor == "rgba(0,0,0,0)"
+    assert figure.layout.legend.borderwidth == 1
+    assert figure.layout.legend.bgcolor != figure.layout.paper_bgcolor
+    html = figure.to_html(include_plotlyjs=False, div_id="sweep", post_script="window.example = true;")
+    assert "getElementById('sweep')" in html
+    assert "drop-shadow(" in html and "window.example = true;" in html
+    destination = tmp_path / "plot.html"
+    figure.write_html(destination, include_plotlyjs=False)
+    assert "drop-shadow(" in destination.read_text(encoding="utf-8")
+
+
+def test_plot_converts_filter_angles_and_scales_bands_and_overlays_together():
+    """Power overlays share the initial unit even when their magnitudes differ."""
+    coords = {"detector:NA": [0.03, 0.05], "detector:polarization_filter": [0, np.pi / 2], "sample": [1, 2]}
+    attrs = {"units": {"coupling": ureg.watt}}
+    values = np.arange(8).reshape(2, 2, 2) * 1e-15
+    result = LabeledArray(values, list(coords), coords, attrs, "coupling")
+    figure = result.plot(x="detector:NA", std="sample", show=False)
+    line, band = figure.data[2:4]
+    assert line.name == "θ<sub>filter</sub>=90°"
+    assert line.legendgroup == band.legendgroup and not band.showlegend
+    np.testing.assert_allclose(band.y[:2], line.y - np.sqrt(0.5))
+    larger = LabeledArray(values * 1000, list(coords), coords, attrs, "coupling")
+    larger.plot(x="detector:NA", std="sample", ax=figure, show=False)
+    np.testing.assert_allclose(figure.data[6].y, line.y * 1000)
+    assert figure.layout.yaxis.title.text == "Coupled power (fW)"
+    angles = result.plot(x="detector:polarization_filter", show=False)
+    np.testing.assert_allclose(angles.data[0].x, [0, 90])
+    assert angles.layout.xaxis.title.text == "Detector polarization filter (°)"
 
 
 def test_experiment_exposes_available_measures_and_accepts_enum():

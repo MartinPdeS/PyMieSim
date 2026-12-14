@@ -1,7 +1,7 @@
 """Plotly geometry for the single-scatterer system plot."""
 
 import numpy as np
-from plotly import graph_objects as go
+from PyMieSim._plot_style import COLORBAR_STYLE, LEGEND_STYLE, TRANSPARENT, StyledFigure
 from PyMieSim.colormaps import blue_black_red
 from .detector import CoherentMode, IntegratingSphere
 from .source import Gaussian
@@ -143,7 +143,7 @@ def _draw_directional_detector(*, ax, setup, scatterer_index, detector_index, sh
             cmax=limit,
             size=3,
             showscale=show_colorbar,
-            colorbar_title="Collecting field real part",
+            colorbar=dict(**COLORBAR_STYLE, title_text="Collecting field<br>real part"),
         )
     else:
         marker = dict(color="#273739", size=2)
@@ -187,7 +187,7 @@ def plot_system(
 ):
     """Render the prepared setup using indices resolved at the source wavelength."""
     detector = setup.detector
-    ax = go.Figure()
+    ax = StyledFigure()
     origin_z = -0.90
     vector_length = 0.78
     focused = isinstance(setup.source, Gaussian)
@@ -233,8 +233,10 @@ def plot_system(
         width=figure_size * 100,
         height=figure_size * 100,
         showlegend=False,
-        margin=dict(l=0, r=0, t=0, b=0),
-        scene=equal_scale_scene(axes=axes, eye=camera * 1.65),
+        legend=LEGEND_STYLE,
+        paper_bgcolor=TRANSPARENT,
+        margin=dict(l=0, r=12, t=0, b=0),
+        scene=dict(**equal_scale_scene(axes=axes, eye=camera * 1.65), bgcolor=TRANSPARENT),
     )
     if show:
         ax.show()

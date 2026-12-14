@@ -56,6 +56,16 @@ def test_source_vectors(mock_show, representation):
     data = Setup(scatterer=sphere, source=source).get_representation(representation, sampling=25)
     figure = data.plot(show_axis_label=True, show_grid=True)
     scene = figure.layout.scene
+    assert figure.layout.title.text is None
+    assert figure.layout.margin.t == 0
+    assert figure.data[0].name
+    assert figure.layout.paper_bgcolor == scene.bgcolor == "rgba(0,0,0,0)"
+    assert all(scene[key + "axis"].showbackground is False for key in "xyz")
+    assert figure.layout.legend.borderwidth == 1
+    assert figure.data[0].colorbar.borderwidth == 1
+    assert "rect.cbbg" in figure.to_html(include_plotlyjs=False)
+    custom = data.plot(background_color="ivory", show=False)
+    assert custom.layout.paper_bgcolor == custom.layout.scene.bgcolor == "ivory"
     assert scene.aspectmode == "manual"
     assert scene.camera.projection.type == "orthographic"
     scales = [scene.aspectratio[key] / np.ptp(scene[key + "axis"].range) for key in "xyz"]

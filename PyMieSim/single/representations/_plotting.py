@@ -2,6 +2,7 @@
 
 import numpy
 from dataclasses import dataclass
+from PyMieSim._plot_style import COLORBAR_STYLE, LEGEND_STYLE
 from ..source import Gaussian
 from ..source_plot import add_source_geometry, add_source_vectors, equal_scale_scene, scatterer_center
 
@@ -63,12 +64,11 @@ def add_field_surface(
         cmax=upper,
         opacity=opacity,
         showscale=show_colorbar,
-        colorbar=ticks,
+        colorbar=dict(**COLORBAR_STYLE, **ticks),
         lighting=dict(ambient=1, diffuse=0, specular=0, fresnel=0),
         name=label,
         hovertemplate="%{customdata:.5g}<extra>%{fullData.name}</extra>",
     )
-    figure.update_layout(title=label)
     if show_edges or linewidth > 0:
         paths = []
         for grid in coordinates:
@@ -204,8 +204,9 @@ class AngularPlotMixin:
         }
         ax.update_layout(
             showlegend=False,
+            legend=LEGEND_STYLE,
             paper_bgcolor=background_color,
-            margin=dict(l=0, r=0, b=0, t=50),
+            margin=dict(l=0, r=12, b=0, t=0),
             scene=dict(**equal_scale_scene(axes=axes, eye=eye), bgcolor=background_color),
         )
 

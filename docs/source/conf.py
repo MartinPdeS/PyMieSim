@@ -25,9 +25,11 @@ if not (user_data_path / "rii" / "catalog-nk.yml").is_file():
 class GalleryRenderer(ExternalRenderer):
     """Keep interactive figures until Sphinx Gallery finishes the current block."""
 
+    post_script = None
+
     def render(self, fig_dict):
         """Collect one standalone plot without starting a browser."""
-        fragments.append(pio.to_html(fig_dict, full_html=False, include_plotlyjs=False,
+        fragments.append(pio.to_html(fig_dict, full_html=False, include_plotlyjs=False, post_script=self.post_script,
                                      config={"responsive": True, "displaylogo": False}))
 
 

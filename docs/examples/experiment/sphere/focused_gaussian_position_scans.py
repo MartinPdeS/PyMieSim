@@ -26,10 +26,7 @@ spheres = SphereSet(position=line, **geometry)
 power = Experiment(source_set=source, scatterer_set=spheres, detector_set=detector).run("coupling")
 
 # %%
-figure = power.to("nW").plot(x="scatterer:x", show=False, legend=False)
-figure.update_traces(x=power.coords["scatterer:x"] * 1e9)
-figure.update_layout(xaxis_title="Sphere x position (nm)", yaxis_title="Collected power (nW)")
-figure.show()
+power.to("nW").plot(x="scatterer:x", legend=False)
 
 # %%
 # A circular scan changes both x and y. The result uses one ordered position

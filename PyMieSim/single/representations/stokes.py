@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from plotly import graph_objects as go
+from PyMieSim._plot_style import TRANSPARENT, StyledFigure
 from ._plotting import add_field_surface, finish_figure, AngularPlotMixin, resolve_colormap, signed_normalization
 from typing import Sequence
 import numpy
@@ -82,7 +82,7 @@ class Stokes(AngularPlotMixin):
         self,
         field: str = "I",
         unit_size: Sequence[float] = (5.0, 5.0),
-        background_color: str = "white",
+        background_color: str = TRANSPARENT,
         show_edges: bool = False,
         edge_color: str = "black",
         colormap=blue_black_red,
@@ -120,7 +120,7 @@ class Stokes(AngularPlotMixin):
         unit_size : Sequence[float], optional
             Figure size in hundreds of pixels, given as ``(width, height)``.
         background_color : str, optional
-            Figure and axis background color.
+            Figure and scene background color. Defaults to transparent.
         show_edges : bool, optional
             If ``True``, draw surface mesh edges. Edges are also drawn
             automatically when ``surface_linewidth`` is greater than zero.
@@ -163,7 +163,7 @@ class Stokes(AngularPlotMixin):
 
         Returns
         -------
-        go.Figure
+        plotly.graph_objects.Figure
             Plotly figure containing the selected Stokes parameter.
         """
         field_values, field_label = self._get_field_data(field)
@@ -174,7 +174,7 @@ class Stokes(AngularPlotMixin):
         y_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.y, "meter"))
         z_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.z, "meter"))
 
-        figure = go.Figure()
+        figure = StyledFigure()
         figure.update_layout(width=100 * unit_size[0], height=100 * unit_size[1])
         ax = figure
 

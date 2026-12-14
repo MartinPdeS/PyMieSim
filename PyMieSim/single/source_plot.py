@@ -30,7 +30,10 @@ def equal_scale_scene(*, axes, eye):
     spans = np.array([np.ptp(axes[key + "axis"]["range"]) for key in "xyz"])
     scale = max(np.cbrt(np.prod(spans)), np.max(spans) / 1.35)
     return dict(
-        **axes,
+        **{
+            key: dict(axis, showbackground=False, gridcolor="rgba(80,105,135,0.18)", zerolinecolor="rgba(80,105,135,0.32)")
+            for key, axis in axes.items()
+        },
         aspectmode="manual",
         aspectratio=dict(zip("xyz", spans / scale)),
         camera=dict(eye=dict(zip("xyz", eye)), projection=dict(type="orthographic")),

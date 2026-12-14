@@ -157,6 +157,8 @@ def test_refracted_samples_on_unit_sphere(detector_index):
         detector_index * np.cross(normal, outgoing), 1.333 * np.cross(normal, incident), atol=1e-14
     )
     scene = figure.layout.scene
+    assert figure.layout.paper_bgcolor == scene.bgcolor == "rgba(0,0,0,0)"
+    assert all(scene[key + "axis"].showbackground is False for key in "xyz")
     assert scene.aspectmode == "manual"
     assert scene.camera.projection.type == "orthographic"
     scales = [scene.aspectratio[key] / np.ptp(scene[key + "axis"].range) for key in "xyz"]
@@ -196,7 +198,9 @@ def test_refracted_coherent_mode_display_options(show_colorbar):
         )
     ax = figure.layout.scene
 
-    assert next(t for t in figure.data if t.name == "Detector samples").marker.showscale == show_colorbar
+    marker = next(t for t in figure.data if t.name == "Detector samples").marker
+    assert marker.showscale == show_colorbar
+    assert marker.colorbar.borderwidth == figure.layout.legend.borderwidth == 1
     assert not any(t.name in ("Cone outline", "Unit sphere") for t in figure.data) and ax.xaxis.title.text == "x"
     np.testing.assert_allclose((figure.layout.width, figure.layout.height), (600, 600))
     points = next(trace for trace in figure.data if trace.name == "Detector samples")

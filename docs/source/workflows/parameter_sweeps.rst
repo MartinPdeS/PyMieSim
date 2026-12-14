@@ -39,6 +39,12 @@ This grid contains five wavelengths and ten diameters. The result maps each requ
 have lengths five and ten. ``Qsca`` and ``Qext`` are dimensionless. Curves at different diameters
 can move spectral resonances even when the refractive index is fixed.
 
+The plot displays source wavelengths in nanometers and scatterer diameters
+in micrometers. Hover over a curve for the full parameter names and values.
+For sweeps with two numerical apertures, the subscripts in
+NA\ :sub:`src` and NA\ :sub:`det` identify the source and detector.
+Display conversions leave the stored result and coordinates unchanged.
+
 Each entry is a unit-aware ``SimulationResult``.  Use ``.as_numpy()`` when a
 raw NumPy array is preferable, ``.as_dataframe()`` for tabular interoperability,
 or ``get_sequential`` for aligned sequential configurations.

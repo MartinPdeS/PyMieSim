@@ -124,7 +124,7 @@ class SimulationResult:
         Parameters
         ----------
         x, y : str or None
-            Parameter dimension and computed measure, in stored units.
+            Parameter dimension and computed measure. Display units are chosen\n            for readability without changing the stored values.
         ax : plotly.graph_objects.Figure or None
             Plotly figure to extend. A new figure is created by default.
         cmap : str
