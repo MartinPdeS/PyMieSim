@@ -12,17 +12,18 @@
 | PyMieSim/materials.py                         |       30 |        0 |       14 |        1 |     97.73% |   45-\>48 |
 | PyMieSim/measures.py                          |       80 |        1 |       18 |        0 |     98.98% |        38 |
 | PyMieSim/optics.py                            |       45 |        3 |       16 |        3 |     90.16% |84, 90, 96 |
-| PyMieSim/results.py                           |       93 |        5 |       18 |        5 |     90.99% |32-\>37, 39, 139, 169, 173, 200 |
-| PyMieSim/single/api.py                        |       53 |        1 |        4 |        0 |     98.25% |       102 |
-| PyMieSim/single/representations/\_plotting.py |       78 |        2 |       32 |        3 |     95.45% |49, 51, 117-\>exit |
-| PyMieSim/single/representations/farfields.py  |      152 |       77 |       28 |        6 |     46.11% |224-235, 302-334, 358-370, 404-416, 487-\>exit, 515-534, 559-576, 600-619, 648-687, 704-730, 810, 819, 823, 826-827, 848-854, 871-875 |
-| PyMieSim/single/representations/mueller.py    |       95 |        7 |       30 |        5 |     90.40% |161, 167-169, 175, 192, 202 |
-| PyMieSim/single/representations/nearfields.py |      261 |       68 |       94 |       19 |     67.04% |25-26, 47, 119-141, 217, 257-\>264, 259-\>261, 261-\>264, 280, 339-344, 375, 407, 424, 431-436, 445, 447, 451, 461, 513-\>483, 517, 560, 641-711 |
-| PyMieSim/single/representations/s1s2.py       |       36 |        4 |       14 |        5 |     78.00% |109-110, 112-\>115, 116, 118-\>121, 160 |
-| PyMieSim/single/representations/spf.py        |       47 |        2 |        4 |        2 |     92.16% |  201, 205 |
-| PyMieSim/single/representations/stokes.py     |       53 |        1 |        4 |        2 |     94.74% |273-\>exit, 305 |
-| PyMieSim/single/system\_plot.py               |      111 |        0 |       20 |        2 |     98.47% |144-\>146, 176-\>181 |
-| **TOTAL**                                     | **1540** |  **215** |  **408** |   **62** | **82.70%** |           |
+| PyMieSim/result\_plot.py                      |       60 |        6 |       28 |        6 |     86.36% |33, 38, 42, 46, 58, 111 |
+| PyMieSim/results.py                           |       92 |        5 |       18 |        5 |     90.91% |29-\>34, 36, 153, 183, 187, 214 |
+| PyMieSim/single/api.py                        |       53 |        1 |        4 |        0 |     98.25% |        99 |
+| PyMieSim/single/representations/\_plotting.py |       95 |       10 |       44 |        5 |     86.33% |73-80, 94, 98-101, 143, 145 |
+| PyMieSim/single/representations/farfields.py  |      138 |       30 |       24 |        5 |     75.93% |227-238, 342, 363-375, 403-415, 740, 746, 753-754, 774-780, 797-801 |
+| PyMieSim/single/representations/mueller.py    |       90 |        5 |       26 |        3 |     93.10% |162, 168-170, 199 |
+| PyMieSim/single/representations/nearfields.py |      249 |       58 |       84 |       19 |     70.87% |24-25, 46, 153, 193-\>200, 195-\>197, 197-\>200, 216, 275-280, 311, 343, 360, 367-372, 381, 383, 387, 397, 460-\>434, 464, 510, 589-658 |
+| PyMieSim/single/representations/s1s2.py       |       21 |        1 |        4 |        1 |     92.00% |       117 |
+| PyMieSim/single/representations/spf.py        |       41 |        2 |        4 |        2 |     91.11% |  199, 203 |
+| PyMieSim/single/representations/stokes.py     |       41 |        1 |        2 |        1 |     95.35% |       273 |
+| PyMieSim/single/system\_plot.py               |      123 |        6 |       32 |        3 |     92.90% |40-45, 48, 171-\>173 |
+| **TOTAL**                                     | **1588** |  **173** |  **434** |   **63** | **86.15%** |           |
 
 6 files skipped due to complete coverage.
 
