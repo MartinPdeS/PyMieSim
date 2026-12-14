@@ -5,10 +5,11 @@ wordmark and the underlined subtitle “Light scattering simulations”. The hea
 and documentation home page use the same light and dark variants. Both variants have transparent backgrounds. The dark variant
 uses lighter lettering for contrast.
 
-Assets live in `docs/source/_static/`:
+The README and documentation share `docs/images/logo-light.svg` and
+`docs/images/logo-dark.svg`. Each SVG contains the original transparent PNG.
 
-- `logo.png`: light-mode logo, also available at `docs/images/logo.png` for the README.
-- `logo-dark.png`: dark-mode logo.
+Other assets live in `docs/source/_static/`:
+
 - `favicon.png` and `favicon.ico`: browser icons.
 - `gallery-default.svg` and `gallery-default.png`: the layout and export used for gallery examples without plots.
 

@@ -12,7 +12,7 @@ validation_data_path = root_path.joinpath("validation_data")
 
 doc_path = root_path.parents[0].joinpath("docs")
 
-logo_path = doc_path.joinpath("images/logo.png")
+logo_path = doc_path.joinpath("images/logo-light.svg")
 
 doc_css_path = doc_path.joinpath("source/_static/default.css")
 

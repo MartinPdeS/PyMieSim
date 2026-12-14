@@ -88,7 +88,7 @@ globals().update(
         version="auto",
         author="Martin Poinsinet de Sivry-Houle",
         repository=f"MartinPdeS/{package_name}",
-        logo="_static/logo.png",
+        logo="../images/logo-light.svg",
         favicon="_static/favicon.png",
         prefer_installed_package=True,
         docs_root=docs_source,
@@ -108,7 +108,7 @@ globals().update(
         gallery_options={"capture_repr": (), "image_scrapers": (scrape_plotly,), "reset_modules": ()},
         logo_text="",
         logo_alt_text=f"{package_name} light-scattering logo",
-        html_theme_options={"logo": {"image_dark": "_static/logo-dark.png"}},
+        html_theme_options={"logo": {"image_dark": "../images/logo-dark.svg"}},
         html_css_files=["layout.css"],
     )
 )
