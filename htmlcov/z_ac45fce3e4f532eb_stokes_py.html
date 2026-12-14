@@ -67,7 +67,7 @@
             <a id="nextFileLink" class="nav" href="z_504aa9835c865e38_system_plot_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-14 16:38 +0000
+            created at 2026-12-14 17:35 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -85,7 +85,7 @@
     <p class="pln"><span class="n"><a id="t1" href="#t1">1</a></span><span class="t"><span class="com">#!/usr/bin/env python</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t2" href="#t2">2</a></span><span class="t"><span class="com"># -*- coding: utf-8 -*-</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t3" href="#t3">3</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t4" href="#t4">4</a></span><span class="t"><span class="key">from</span> <span class="nam">plotly</span> <span class="key">import</span> <span class="nam">graph_objects</span> <span class="key">as</span> <span class="nam">go</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t4" href="#t4">4</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">_plot_style</span> <span class="key">import</span> <span class="nam">TRANSPARENT</span><span class="op">,</span> <span class="nam">StyledFigure</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t5" href="#t5">5</a></span><span class="t"><span class="key">from</span> <span class="op">.</span><span class="nam">_plotting</span> <span class="key">import</span> <span class="nam">add_field_surface</span><span class="op">,</span> <span class="nam">finish_figure</span><span class="op">,</span> <span class="nam">AngularPlotMixin</span><span class="op">,</span> <span class="nam">resolve_colormap</span><span class="op">,</span> <span class="nam">signed_normalization</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t6" href="#t6">6</a></span><span class="t"><span class="key">from</span> <span class="nam">typing</span> <span class="key">import</span> <span class="nam">Sequence</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t7" href="#t7">7</a></span><span class="t"><span class="key">import</span> <span class="nam">numpy</span>&nbsp;</span><span class="r"></span></p>
@@ -166,7 +166,7 @@
     <p class="run run2"><span class="n"><a id="t82" href="#t82">82</a></span><span class="t">        <span class="nam">self</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t83" href="#t83">83</a></span><span class="t">        <span class="nam">field</span><span class="op">:</span> <span class="nam">str</span> <span class="op">=</span> <span class="str">&quot;I&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t84" href="#t84">84</a></span><span class="t">        <span class="nam">unit_size</span><span class="op">:</span> <span class="nam">Sequence</span><span class="op">[</span><span class="nam">float</span><span class="op">]</span> <span class="op">=</span> <span class="op">(</span><span class="num">5.0</span><span class="op">,</span> <span class="num">5.0</span><span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run run2"><span class="n"><a id="t85" href="#t85">85</a></span><span class="t">        <span class="nam">background_color</span><span class="op">:</span> <span class="nam">str</span> <span class="op">=</span> <span class="str">&quot;white&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run run2"><span class="n"><a id="t85" href="#t85">85</a></span><span class="t">        <span class="nam">background_color</span><span class="op">:</span> <span class="nam">str</span> <span class="op">=</span> <span class="nam">TRANSPARENT</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t86" href="#t86">86</a></span><span class="t">        <span class="nam">show_edges</span><span class="op">:</span> <span class="nam">bool</span> <span class="op">=</span> <span class="key">False</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t87" href="#t87">87</a></span><span class="t">        <span class="nam">edge_color</span><span class="op">:</span> <span class="nam">str</span> <span class="op">=</span> <span class="str">&quot;black&quot;</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t88" href="#t88">88</a></span><span class="t">        <span class="nam">colormap</span><span class="op">=</span><span class="nam">blue_black_red</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
@@ -204,7 +204,7 @@
     <p class="pln"><span class="n"><a id="t120" href="#t120">120</a></span><span class="t"><span class="str">        unit_size : Sequence[float], optional</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t121" href="#t121">121</a></span><span class="t"><span class="str">            Figure size in hundreds of pixels, given as ``(width, height)``.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t122" href="#t122">122</a></span><span class="t"><span class="str">        background_color : str, optional</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t123" href="#t123">123</a></span><span class="t"><span class="str">            Figure and axis background color.</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t123" href="#t123">123</a></span><span class="t"><span class="str">            Figure and scene background color. Defaults to transparent.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t124" href="#t124">124</a></span><span class="t"><span class="str">        show_edges : bool, optional</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t125" href="#t125">125</a></span><span class="t"><span class="str">            If ``True``, draw surface mesh edges. Edges are also drawn</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t126" href="#t126">126</a></span><span class="t"><span class="str">            automatically when ``surface_linewidth`` is greater than zero.</span>&nbsp;</span><span class="r"></span></p>
@@ -247,7 +247,7 @@
     <p class="pln"><span class="n"><a id="t163" href="#t163">163</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t164" href="#t164">164</a></span><span class="t"><span class="str">        Returns</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t165" href="#t165">165</a></span><span class="t"><span class="str">        -------</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t166" href="#t166">166</a></span><span class="t"><span class="str">        go.Figure</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t166" href="#t166">166</a></span><span class="t"><span class="str">        plotly.graph_objects.Figure</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t167" href="#t167">167</a></span><span class="t"><span class="str">            Plotly figure containing the selected Stokes parameter.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t168" href="#t168">168</a></span><span class="t"><span class="str">        &quot;&quot;&quot;</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t169" href="#t169">169</a></span><span class="t">        <span class="nam">field_values</span><span class="op">,</span> <span class="nam">field_label</span> <span class="op">=</span> <span class="nam">self</span><span class="op">.</span><span class="nam">_get_field_data</span><span class="op">(</span><span class="nam">field</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
@@ -258,7 +258,7 @@
     <p class="run"><span class="n"><a id="t174" href="#t174">174</a></span><span class="t">        <span class="nam">y_coordinates</span> <span class="op">=</span> <span class="nam">self</span><span class="op">.</span><span class="nam">_as_square_array</span><span class="op">(</span><span class="nam">self</span><span class="op">.</span><span class="nam">_quantity_to_magnitude_array</span><span class="op">(</span><span class="nam">cartesian</span><span class="op">.</span><span class="nam">y</span><span class="op">,</span> <span class="str">&quot;meter&quot;</span><span class="op">)</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t175" href="#t175">175</a></span><span class="t">        <span class="nam">z_coordinates</span> <span class="op">=</span> <span class="nam">self</span><span class="op">.</span><span class="nam">_as_square_array</span><span class="op">(</span><span class="nam">self</span><span class="op">.</span><span class="nam">_quantity_to_magnitude_array</span><span class="op">(</span><span class="nam">cartesian</span><span class="op">.</span><span class="nam">z</span><span class="op">,</span> <span class="str">&quot;meter&quot;</span><span class="op">)</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t176" href="#t176">176</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t177" href="#t177">177</a></span><span class="t">        <span class="nam">figure</span> <span class="op">=</span> <span class="nam">go</span><span class="op">.</span><span class="nam">Figure</span><span class="op">(</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t177" href="#t177">177</a></span><span class="t">        <span class="nam">figure</span> <span class="op">=</span> <span class="nam">StyledFigure</span><span class="op">(</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t178" href="#t178">178</a></span><span class="t">        <span class="nam">figure</span><span class="op">.</span><span class="nam">update_layout</span><span class="op">(</span><span class="nam">width</span><span class="op">=</span><span class="num">100</span> <span class="op">*</span> <span class="nam">unit_size</span><span class="op">[</span><span class="num">0</span><span class="op">]</span><span class="op">,</span> <span class="nam">height</span><span class="op">=</span><span class="num">100</span> <span class="op">*</span> <span class="nam">unit_size</span><span class="op">[</span><span class="num">1</span><span class="op">]</span><span class="op">)</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t179" href="#t179">179</a></span><span class="t">        <span class="nam">ax</span> <span class="op">=</span> <span class="nam">figure</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t180" href="#t180">180</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
@@ -389,7 +389,7 @@
             <a class="nav" href="z_504aa9835c865e38_system_plot_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-14 16:38 +0000
+            created at 2026-12-14 17:35 +0000
         </p>
     </div>
 </footer>

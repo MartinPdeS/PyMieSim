@@ -12,7 +12,7 @@
 | PyMieSim/materials.py                         |       30 |        0 |       14 |        1 |     97.73% |   45-\>48 |
 | PyMieSim/measures.py                          |       80 |        1 |       18 |        0 |     98.98% |        38 |
 | PyMieSim/optics.py                            |       45 |        3 |       16 |        3 |     90.16% |84, 90, 96 |
-| PyMieSim/result\_plot.py                      |       60 |        6 |       28 |        6 |     86.36% |33, 38, 42, 46, 58, 111 |
+| PyMieSim/result\_plot.py                      |      129 |       11 |       66 |       12 |     87.18% |75, 80-\>82, 119, 124, 128, 132, 144, 153-\>152, 183, 186, 226-\>239, 240-243 |
 | PyMieSim/results.py                           |       92 |        5 |       18 |        5 |     90.91% |29-\>34, 36, 153, 183, 187, 214 |
 | PyMieSim/single/api.py                        |       53 |        1 |        4 |        0 |     98.25% |        99 |
 | PyMieSim/single/representations/\_plotting.py |       95 |       10 |       44 |        5 |     86.33% |73-80, 94, 98-101, 143, 145 |
@@ -23,9 +23,9 @@
 | PyMieSim/single/representations/spf.py        |       41 |        2 |        4 |        2 |     91.11% |  199, 203 |
 | PyMieSim/single/representations/stokes.py     |       41 |        1 |        2 |        1 |     95.35% |       273 |
 | PyMieSim/single/system\_plot.py               |      123 |        6 |       32 |        3 |     92.90% |40-45, 48, 171-\>173 |
-| **TOTAL**                                     | **1588** |  **173** |  **434** |   **63** | **86.15%** |           |
+| **TOTAL**                                     | **1673** |  **178** |  **472** |   **69** | **86.34%** |           |
 
-6 files skipped due to complete coverage.
+7 files skipped due to complete coverage.
 
 
 ## Setup coverage badge
