@@ -11,6 +11,12 @@ result names and table column names remain strings such as ``"Qsca"``.
 .. grid:: 1 2 3 3
    :gutter: 2
 
+   .. grid-item-card:: Scientific applications
+      :link: /gallery/applications/index
+      :link-type: doc
+
+      Explore vesicle detection, nanoparticle sizing, coatings, beams, detectors and size distributions.
+
    .. grid-item-card:: Single particle
       :link: /gallery/single/index
       :link-type: doc
@@ -70,6 +76,7 @@ Sweep the sphere along a :ref:`line or circle through the focal plane
    :hidden:
    :maxdepth: 2
 
+   /gallery/applications/index
    /gallery/single/index
    /gallery/experiment/index
    /gallery/inverse/index

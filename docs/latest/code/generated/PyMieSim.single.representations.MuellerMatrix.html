@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="MuellerMatrix — Angular polarization response for a sphere in the scattering-plane basis."><meta property="og:title" content="MuellerMatrix"><meta property="og:description" content="MuellerMatrix — Angular polarization response for a sphere in the scattering-plane basis."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.single.representations.MuellerMatrix.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>MuellerMatrix &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>MuellerMatrix &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,21 +46,24 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
+    <script src="../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/generated/PyMieSim.single.representations.MuellerMatrix';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.single.representations.MuellerMatrix.html" />
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -70,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -87,10 +90,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -165,8 +168,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -326,6 +329,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -580,6 +585,7 @@
                   
   
   
+  
   <section class="reference-page" id="muellermatrix">
 <h1>MuellerMatrix<a class="headerlink" href="#muellermatrix" title="Link to this heading">#</a></h1>
 <dl class="py class">
@@ -634,12 +640,14 @@ excludes incident intensity and propagation to an observation distance.</p>
 <dt class="sig sig-object py" id="PyMieSim.single.representations.MuellerMatrix.shape">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">shape</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#PyMieSim.single.representations.MuellerMatrix.shape" title="Link to this definition">#</a></dt>
 <dd><p>Full matrix shape, including angle, output and input Stokes axes.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/experiment/coreshell/mueller_coating.html">Polarization from an unpolarized beam</a> · <a class="reference internal" href="../../gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></p>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="PyMieSim.single.representations.MuellerMatrix.matrix">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">matrix</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Quantity</span></span><a class="headerlink" href="#PyMieSim.single.representations.MuellerMatrix.matrix" title="Link to this definition">#</a></dt>
 <dd><p>Expand the four stored elements to shape <code class="docutils literal notranslate"><span class="pre">(*sweep_shape,</span> <span class="pre">n_angles,</span> <span class="pre">4,</span> <span class="pre">4)</span></code>.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -659,6 +667,7 @@ units. No propagation factor or output normalization is applied.</p>
 <dd class="field-odd"><p>pint.Quantity</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -688,9 +697,10 @@ units. No propagation factor or output normalization is applied.</p>
 <dd class="field-even"><p>Four angular traces in degrees.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib.figure.Figure</p>
+<dd class="field-odd"><p>plotly.graph_objects.Figure</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -705,16 +715,19 @@ units. No propagation factor or output normalization is applied.</p>
 <dd class="field-even"><p>Matrix with output Stokes components in rows and inputs in columns.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>matplotlib.figure.Figure</p>
+<dd class="field-odd"><p>plotly.graph_objects.Figure</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/experiment/coreshell/mueller_coating.html">Polarization from an unpolarized beam</a> · <a class="reference internal" href="../../gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></p>
 </dd></dl>
 
 </section>
 
 
+  
 
                 </article>
               

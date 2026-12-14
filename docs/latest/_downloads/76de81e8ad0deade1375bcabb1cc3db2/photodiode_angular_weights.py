@@ -7,24 +7,22 @@ single-detector Fibonacci mesh using ``angular_weights``.
 """
 
 import numpy as np
-import matplotlib.pyplot as plt
-
+from plotly.subplots import make_subplots
 from PyMieSim import (
     Measure,
     ureg,
     PolarizationState,
-    GaussianPlaneWave,
+    PlaneWave,
     Sphere,
     Photodiode,
     Simulation,
 )
 
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=1064 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.25,
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 scatterer = Sphere(
@@ -67,73 +65,26 @@ weighted_active_points = np.abs(detector.angular_weights) > 0.0
 masked_coupling = setup.run(Measure.COUPLING)
 
 # %%
-figure = plt.figure(figsize=(15, 5))
-
-full_mesh_axis = figure.add_subplot(1, 3, 1, projection="3d")
-full_mesh_axis.scatter(
-    x_coordinates,
-    y_coordinates,
-    z_coordinates,
-    s=18,
-    c="#1f77b4",
-    label="full detector",
+figure = make_subplots(
+    rows=1, cols=3, specs=[[{"type": "scene"}, {"type": "scene"}, {"type": "xy"}]],
+    subplot_titles=("Full detector", "Masked detector", "Coupled power"),
 )
-full_mesh_axis.set(
-    title="Full detector mesh",
-    xlabel="x",
-    ylabel="y",
-    zlabel="z",
+active = weighted_active_points
+for column, mask, color, label in [
+    (1, slice(None), "#4c72b0", "Full"),
+    (2, active, "#4c72b0", "Active"),
+    (2, ~active, "#d9d9d9", "Blocked"),
+]:
+    figure.add_scatter3d(
+        x=x_coordinates[mask], y=y_coordinates[mask], z=z_coordinates[mask],
+        mode="markers", marker=dict(color=color, size=2), name=label, row=1, col=column,
+    )
+figure.update_scenes(
+    xaxis_range=[-1, 1], yaxis_range=[-1, 1], zaxis_range=[-1, 1], aspectmode="cube",
+    camera=dict(projection_type="orthographic", eye=dict(x=1.3, y=1, z=0.67)),
 )
-full_mesh_axis.legend(loc="upper left")
-
-masked_mesh_axis = figure.add_subplot(1, 3, 2, projection="3d")
-masked_mesh_axis.scatter(
-    x_coordinates[weighted_active_points],
-    y_coordinates[weighted_active_points],
-    z_coordinates[weighted_active_points],
-    s=18,
-    c="#1f77b4",
-    label="active",
-)
-masked_mesh_axis.scatter(
-    x_coordinates[~weighted_active_points],
-    y_coordinates[~weighted_active_points],
-    z_coordinates[~weighted_active_points],
-    s=18,
-    c="#d9d9d9",
-    label="masked",
-)
-masked_mesh_axis.set(
-    title="Masked detector mesh",
-    xlabel="x",
-    ylabel="y",
-    zlabel="z",
-)
-masked_mesh_axis.legend(loc="upper left")
-
-for axis in (full_mesh_axis, masked_mesh_axis):
-    axis.set_xlim(-1.0, 1.0)
-    axis.set_ylim(-1.0, 1.0)
-    axis.set_zlim(-1.0, 1.0)
-    axis.view_init(elev=22, azim=38)
-
-coupling_axis = figure.add_subplot(1, 3, 3)
-coupling_values = [
-    baseline_coupling.to("microwatt").magnitude,
-    masked_coupling.to("microwatt").magnitude,
-]
-coupling_axis.bar(
-    ["full detector", "masked detector"],
-    coupling_values,
-    color=["#4c72b0", "#dd8452"],
-)
-coupling_axis.set(
-    ylabel="Coupling [$\\mu$W]",
-    title="Effect of the angular mask",
-)
-
-figure.suptitle("Single photodiode with custom angular weights")
-figure.tight_layout()
-
-if plt.get_backend().lower() != "agg":
-    plt.show()
+power = [baseline_coupling.to("microwatt").magnitude, masked_coupling.to("microwatt").magnitude]
+figure.add_bar(x=["Full", "Masked"], y=power, marker_color=["#4c72b0", "#dd8452"], name="Power (µW)", row=1, col=3)
+figure.update_yaxes(title_text="Coupling (µW)", row=1, col=3)
+figure.update_layout(template="plotly_white", showlegend=False, height=420)
+figure.show()

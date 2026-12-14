@@ -2,37 +2,33 @@
 Coupling heatmap of a sphere
 =================================
 
-PyMieSim makes it easy to create a source and a scatterer. With these objects
-defined, it is possible to use PyMieSim to find the scattering efficiency of the
-scatterer. This feature can be used to plot a graph of the scattering efficiency
-of a sphere as a function of the permittivity and the size parameter.
+Sweep sphere diameter and refractive index in water. The color scale shows
+the power collected by the photodiode at a vacuum wavelength of 400 nm.
 """
 
 import PyOptik
 from PyMieSim import from_pyoptik
-
 import numpy
 from PyMieSim import (
     Measure,
     ureg,
     PhotodiodeSet,
     SphereSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 
 
 polarization_state = PolarizationSet(
     angles=[90] * ureg.degree,
 )
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[400] * ureg.nanometer,
     polarization=polarization_state,
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 material_values = numpy.linspace(1.3, 2.1, 100)
@@ -57,19 +53,10 @@ values = experiment.run(Measure.COUPLING).as_numpy()
 
 
 # %%
-figure, ax = plt.subplots(1, 1)
-
-image = ax.pcolormesh(
-    material_values,
-    scatterer.diameter,
-    values,
-    shading="auto"
+figure = go.Figure()
+figure.add_heatmap(
+    x=material_values, y=scatterer.diameter.to("micrometer").magnitude, z=values,
+    colorscale="Viridis", colorbar_title="Power (W)",
 )
-ax.set(
-    xlabel="Permittivity",
-    ylabel=r"Diameter [$\mu$m]",
-    title="Coupling power [Watt]"
-)
-plt.colorbar(mappable=image)
-
-plt.show()
+figure.update_layout(template="plotly_white", xaxis_title="Refractive index", yaxis_title="Diameter (µm)")
+figure.show()

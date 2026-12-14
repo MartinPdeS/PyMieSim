@@ -7,9 +7,8 @@ No interparticle coupling, multiple scattering, or interparticle interference
 is included. Refer to PackLab for correlation-based dependent-scattering
 approximations when particle correlations matter.
 """
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
-
 from PyMieSim import Measure, Experiment, ParticleSizeDistribution, PlaneWaveSet, PolarizationSet, SphereSet, ureg
 
 sizes = ParticleSizeDistribution
@@ -33,16 +32,14 @@ source = PlaneWaveSet(
 )
 
 # %%
-figure, axis = plt.subplots()
+figure = go.Figure()
 for label, distribution in populations.items():
     experiment = Experiment(
         source_set=source,
         scatterer_set=SphereSet(diameter=distribution.diameters, material=[1.5], medium=[1.0]),
     )
     result = experiment.average_size_distribution(distribution, Measure.CSCA, as_result=True).to("nanometer ** 2")
-    axis.plot(result.coords["source:wavelength"] * 1e9, result.magnitude, label=label)
-axis.set(xlabel="Wavelength [nm]", ylabel="Mean scattering cross section per particle [nm²]",
+    figure.add_scatter(x=result.coords["source:wavelength"] * 1e9, y=result.magnitude, mode="lines", name=label)
+figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25), xaxis_title="Wavelength [nm]", yaxis_title="Mean scattering cross section per particle [nm²]",
          title="Size distributions — non-interacting particles")
-axis.legend()
-figure.tight_layout()
-plt.show()
+figure.show()

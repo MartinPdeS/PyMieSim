@@ -13,28 +13,27 @@ from PyMieSim import (
     Measure,
     ureg,
     SphereSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 
 
 polarization_state = PolarizationSet(
     angles=90 * ureg.degree,
 )
 
-permitivity = numpy.linspace(-10, 50, 400)
+permittivity = numpy.linspace(-10, 50, 400)
 
-index = numpy.sqrt(permitivity.astype(complex))
+index = numpy.sqrt(permittivity.astype(complex))
 
 diameter = numpy.linspace(1, 200, 400) * ureg.nanometer
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[400] * ureg.nanometer,
     polarization=polarization_state,
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 scatterer = SphereSet(
@@ -48,15 +47,10 @@ experiment = Experiment(scatterer_set=scatterer, source_set=source)
 data = experiment.run(Measure.QSCA).as_numpy()
 
 # %%
-figure, ax = plt.subplots(1, 1)
-ax.set(
-    xlabel="Permittivity",
-    ylabel=r"Diameter [$\mu$ m]",
-    title="Scattering efficiency of a sphere",
+figure = go.Figure()
+figure.add_heatmap(
+    x=permittivity, y=diameter.to("nanometer").magnitude, z=numpy.log(data),
+    colorscale="Viridis", colorbar_title="ln(Qsca)",
 )
-
-image = ax.pcolormesh(permitivity, diameter, numpy.log(data))
-
-plt.colorbar(mappable=image)
-
-plt.show()
+figure.update_layout(template="plotly_white", xaxis_title="Relative permittivity", yaxis_title="Diameter (nm)")
+figure.show()

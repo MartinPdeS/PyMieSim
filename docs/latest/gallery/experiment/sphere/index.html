@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Sphere — Scan a sphere across and around a Gaussian waist"><meta property="og:title" content="Sphere"><meta property="og:description" content="Sphere — Scan a sphere across and around a Gaussian waist"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/sphere/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Sphere &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>Sphere &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,20 +46,23 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/plotly.min.js"></script>
+    <script src="../../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/experiment/sphere/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/sphere/index.html" />
     <link rel="icon" href="../../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -69,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -86,10 +89,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -164,8 +167,8 @@
       
     
     
-    <img src="../../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -325,6 +328,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -489,6 +494,15 @@
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../applications/index.html">Optical scattering applications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/characterization.html">Can one scattering measurement determine nanoparticle size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/coatings.html">How much of a coating signal comes from increased size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/distributions.html">How does size dispersion change spectral resonances?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/illumination.html">How sensitive is a Gaussian beam measurement to misalignment?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/positioning.html">Where should a detector sit to separate two particle sizes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/vesicles.html">Can a bead calibration predict vesicle detectability?</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../single/coupling.html">Coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../single/farfields.html">Far-Fields Computation and Visualization</a></li>
@@ -675,61 +689,62 @@
                   
   
   
+  
   <section id="sphere">
 <span id="sphx-glr-gallery-experiment-sphere"></span><h1>Sphere<a class="headerlink" href="#sphere" title="Link to this heading">#</a></h1>
 <p>Examples focused on spherical scatterers.</p>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qabs vs diameter"><img alt="" src="../../../_images/sphx_glr_Qabs_vs_diameter_thumb1.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qabs vs diameter"><img alt="" src="../../../_images/Qabs_vs_diameter1.png" />
 <p><a class="reference internal" href="Qabs_vs_diameter.html"><span class="doc">Sphere: Qabs vs diameter</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Qabs vs diameter</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qsca vs diameter"><img alt="" src="../../../_images/sphx_glr_Qsca_vs_diameter_thumb1.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qsca vs diameter"><img alt="" src="../../../_images/Qsca_vs_diameter1.png" />
 <p><a class="reference internal" href="Qsca_vs_diameter.html"><span class="doc">Sphere: Qsca vs diameter</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Qsca vs diameter</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qsca vs index"><img alt="" src="../../../_images/sphx_glr_Qsca_vs_index_thumb1.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compare the scattering efficiency of an 800 nm diameter sphere at wavelengths of 500, 1000 and 1500 nm. The material is lossless, so the horizontal axis shows its real refractive index from 1.3 to 1.9. Hover over a curve to read the efficiency at a sampled index."><img alt="" src="../../../_images/Qsca_vs_index1.png" />
 <p><a class="reference internal" href="Qsca_vs_index.html"><span class="doc">Sphere: Qsca vs index</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Qsca vs index</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qsca vs wavelength"><img alt="" src="../../../_images/sphx_glr_Qsca_vs_wavelength_thumb1.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qsca vs wavelength"><img alt="" src="../../../_images/Qsca_vs_wavelength1.png" />
 <p><a class="reference internal" href="Qsca_vs_wavelength.html"><span class="doc">Sphere: Qsca vs wavelength</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Qsca vs wavelength</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qsca vs wavelength STD"><img alt="" src="../../../_images/sphx_glr_Qsca_vs_wavelength_std_thumb1.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Qsca vs wavelength STD"><img alt="" src="../../../_images/Qsca_vs_wavelength_std1.png" />
 <p><a class="reference internal" href="Qsca_vs_wavelength_std.html"><span class="doc">Sphere: Qsca vs wavelength STD</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Qsca vs wavelength STD</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coherent Goniometer"><img alt="" src="../../../_images/sphx_glr_coherent_coupling_vs_phioffset_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coherent Goniometer"><img alt="" src="../../../_images/coherent_coupling_vs_phioffset.png" />
 <p><a class="reference internal" href="coherent_coupling_vs_phioffset.html"><span class="doc">Sphere: Coherent Goniometer</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Coherent Goniometer</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coherent mode field rotation"><img alt="" src="../../../_images/sphx_glr_coherent_coupling_vs_rotation_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coherent mode field rotation"><img alt="" src="../../../_images/coherent_coupling_vs_rotation.png" />
 <p><a class="reference internal" href="coherent_coupling_vs_rotation.html"><span class="doc">Sphere: Coherent mode field rotation</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Coherent mode field rotation</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: coherent coupling vs sampling"><img alt="" src="../../../_images/sphx_glr_coherent_coupling_vs_sampling_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: coherent coupling vs sampling"><img alt="" src="../../../_images/coherent_coupling_vs_sampling.png" />
 <p><a class="reference internal" href="coherent_coupling_vs_sampling.html"><span class="doc">Sphere: coherent coupling vs sampling</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: coherent coupling vs sampling</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs diameter"><img alt="" src="../../../_images/sphx_glr_coupling_vs_diameter_thumb1.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs diameter"><img alt="" src="../../../_images/coupling_vs_diameter1.png" />
 <p><a class="reference internal" href="coupling_vs_diameter.html"><span class="doc">Sphere: Coupling vs diameter</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Coupling vs diameter</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs polarization filter"><img alt="" src="../../../_images/sphx_glr_coupling_vs_filter_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs polarization filter"><img alt="" src="../../../_images/coupling_vs_filter.png" />
 <p><a class="reference internal" href="coupling_vs_filter.html"><span class="doc">Sphere: Coupling vs polarization filter</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Coupling vs polarization filter</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Goniometer"><img alt="" src="../../../_images/sphx_glr_coupling_vs_phioffset_thumb1.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Goniometer"><img alt="" src="../../../_images/coupling_vs_phioffset1.png" />
 <p><a class="reference internal" href="coupling_vs_phioffset.html"><span class="doc">Sphere: Goniometer</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Goniometer</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs sampling"><img alt="" src="../../../_images/sphx_glr_coupling_vs_sampling_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs sampling"><img alt="" src="../../../_images/coupling_vs_sampling.png" />
 <p><a class="reference internal" href="coupling_vs_sampling.html"><span class="doc">Sphere: Coupling vs sampling</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Coupling vs sampling</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs wavelength"><img alt="" src="../../../_images/sphx_glr_coupling_vs_wavelength_thumb1.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs wavelength"><img alt="" src="../../../_images/coupling_vs_wavelength1.png" />
 <p><a class="reference internal" href="coupling_vs_wavelength.html"><span class="doc">Sphere: Coupling vs wavelength</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Coupling vs wavelength</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Move a 100 nm sphere through an x-polarized beam. A fixed photodiode collects scattered power while the beam waist stays at the origin. Each point represents a separate sphere configuration."><img alt="" src="../../../_images/sphx_glr_focused_gaussian_position_scans_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Move a 100 nm sphere through an x-polarized beam. A fixed photodiode collects scattered power while the beam waist stays at the origin. Each point represents a separate sphere configuration."><img alt="" src="../../../_images/focused_gaussian_position_scans.png" />
 <p><a class="reference internal" href="focused_gaussian_position_scans.html"><span class="doc">Scan a sphere across and around a Gaussian waist</span></a></p>
   <div class="sphx-glr-thumbnail-title">Scan a sphere across and around a Gaussian waist</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Average isolated-sphere cross sections over a lognormal number distribution. This is the non-interacting approximation: no interparticle electromagnetic coupling, multiple scattering, positional correlations, or interference between particles is modeled. The result is a mean per particle, not a sample total."><img alt="" src="../../../_images/sphx_glr_independent_size_distribution_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Average isolated-sphere cross sections over a lognormal number distribution. This is the non-interacting approximation: no interparticle electromagnetic coupling, multiple scattering, positional correlations, or interference between particles is modeled. The result is a mean per particle, not a sample total."><img alt="" src="../../../_images/independent_size_distribution.png" />
 <p><a class="reference internal" href="independent_size_distribution.html"><span class="doc">Size distribution: independent scattering only</span></a></p>
   <div class="sphx-glr-thumbnail-title">Size distribution: independent scattering only</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="How much power reaches a photodiode behind two ideal linear polarizers? Sweep both angles independently, then compare a slice with Malus&#x27;s law."><img alt="" src="../../../_images/sphx_glr_rotating_polarizers_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="How much power reaches a photodiode behind two ideal linear polarizers? Sweep both angles independently, then compare a slice with Malus&#x27;s law."><img alt="" src="../../../_images/rotating_polarizers.png" />
 <p><a class="reference internal" href="rotating_polarizers.html"><span class="doc">Two rotating polarizers</span></a></p>
   <div class="sphx-glr-thumbnail-title">Two rotating polarizers</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Number-based size populations averaged in the non-interacting approximation. No interparticle coupling, multiple scattering, or interparticle interference is included. Refer to PackLab for correlation-based dependent-scattering approximations when particle correlations matter."><img alt="" src="../../../_images/sphx_glr_size_distribution_families_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Number-based size populations averaged in the non-interacting approximation. No interparticle coupling, multiple scattering, or interparticle interference is included. Refer to PackLab for correlation-based dependent-scattering approximations when particle correlations matter."><img alt="" src="../../../_images/size_distribution_families.png" />
 <p><a class="reference internal" href="size_distribution_families.html"><span class="doc">Compare size distribution families</span></a></p>
   <div class="sphx-glr-thumbnail-title">Compare size distribution families</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Compare lognormal number distributions at the same median diameter. The right panel shows the unpolarized phase function per unit solid angle, normalized so its integral over the sphere is one. Intensities are averaged before normalization; averaging complex amplitudes or equally weighted normalized single-particle phase functions would give a different result."><img alt="" src="../../../_images/sphx_glr_size_distribution_phase_function_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Compare lognormal number distributions at a 1 µm median diameter under 532 nm unpolarized light. The sphere and medium indices are 1.59 and 1.33. The right panel shows the unpolarized phase function per unit solid angle, normalized so its integral over the sphere is one. Intensities are averaged before normalization; averaging complex amplitudes or equally weighted normalized single-particle phase functions would give a different result."><img alt="" src="../../../_images/size_distribution_phase_function.png" />
 <p><a class="reference internal" href="size_distribution_phase_function.html"><span class="doc">How distribution width changes the scattering phase function</span></a></p>
   <div class="sphx-glr-thumbnail-title">How distribution width changes the scattering phase function</div>
 </div></div><div class="toctree-wrapper compound">
@@ -737,6 +752,7 @@
 </section>
 
 
+  
 
                 </article>
               

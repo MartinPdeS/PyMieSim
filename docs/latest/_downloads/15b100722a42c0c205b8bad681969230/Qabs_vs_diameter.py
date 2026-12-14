@@ -11,7 +11,7 @@ from PyMieSim import (
     Measure,
     ureg,
     SphereSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -22,11 +22,10 @@ polarization_set = PolarizationSet(
     angles=[0] * ureg.degree
 )
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[400, 700] * ureg.nanometer,
     polarization=polarization_set,
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 silver = from_pyoptik(PyOptik.load_material(name="main/Ag/Johnson"))
@@ -39,7 +38,7 @@ scatterer = SphereSet(
 
 experiment = Experiment(scatterer_set=scatterer, source_set=source)
 
-result = experiment.run(Measure.QSCA)
+result = experiment.run(Measure.QABS)
 
 print("Result dimensions and shape:", result.dims, result.shape)
 print("Measure units:", result.units)

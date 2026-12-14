@@ -7,6 +7,8 @@ with a photodiode oriented at 90 degrees. The waist sets the Gaussian
 envelope radius (the paraxial 1/e field radius). The optical power is the
 total incident beam power in the host medium.
 """
+
+# sphinx_gallery_thumbnail_path = "_static/code-output.png"
 from PyMieSim import Gaussian, Measure, Photodiode, Simulation, Sphere, ureg
 
 source = Gaussian(

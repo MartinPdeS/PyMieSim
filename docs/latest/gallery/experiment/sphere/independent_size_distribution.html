@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Size distribution: independent scattering only — Average isolated-sphere cross sections over a lognormal number distribution. This is the non-interacting…"><meta property="og:title" content="Size distribution: independent scattering only"><meta property="og:description" content="Size distribution: independent scattering only — Average isolated-sphere cross sections over a lognormal number distribution. This is the non-interacting…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/sphere/independent_size_distribution.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Size distribution: independent scattering only &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>Size distribution: independent scattering only &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,20 +46,23 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/plotly.min.js"></script>
+    <script src="../../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/experiment/sphere/independent_size_distribution';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/sphere/independent_size_distribution.html" />
     <link rel="icon" href="../../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../../genindex.html" />
@@ -69,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -86,10 +89,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -164,8 +167,8 @@
       
     
     
-    <img src="../../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -325,6 +328,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -489,6 +494,15 @@
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../applications/index.html">Optical scattering applications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/characterization.html">Can one scattering measurement determine nanoparticle size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/coatings.html">How much of a coating signal comes from increased size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/distributions.html">How does size dispersion change spectral resonances?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/illumination.html">How sensitive is a Gaussian beam measurement to misalignment?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/positioning.html">Where should a detector sit to separate two particle sizes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/vesicles.html">Can a bead calibration predict vesicle detectability?</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../single/coupling.html">Coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../single/farfields.html">Far-Fields Computation and Visualization</a></li>
@@ -678,6 +692,7 @@
                   
   
   
+  
   <div class="sphx-glr-download-link-note admonition note">
 <p class="admonition-title">Note</p>
 <p><a class="reference internal" href="#sphx-glr-download-gallery-experiment-sphere-independent-size-distribution-py"><span class="std std-ref">Go to the end</span></a>
@@ -690,8 +705,7 @@ This is the non-interacting approximation: no interparticle electromagnetic
 coupling, multiple scattering, positional correlations, or interference between
 particles is modeled. The result is a mean per particle, not a sample total.</p>
 <div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
-</span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span><span class="nn">.</span><span class="nn">pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span><span class="w">
-</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">plotly</span><span class="nn">.</span><span class="nn">graph_objects</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">go</span><span class="w">
 </span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="w">
 </span>    <span class="n">Measure</span><span class="p">,</span><span class="w">
 </span>    <span class="n">Experiment</span><span class="p">,</span> <span class="n">ParticleSizeDistribution</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-source_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet" title="PyMieSim.experiment.source_set.PlaneWaveSet"><span class="n">PlaneWaveSet</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-polarization_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.polarization_set.PolarizationSet.html#PyMieSim.experiment.polarization_set.PolarizationSet" title="PyMieSim.experiment.polarization_set.PolarizationSet"><span class="n">PolarizationSet</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-scatterer_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.SphereSet.html#PyMieSim.experiment.scatterer_set.SphereSet" title="PyMieSim.experiment.scatterer_set.SphereSet"><span class="n">SphereSet</span></a><span class="p">,</span> <span class="n">ureg</span><span class="p">,</span><span class="w">
@@ -703,7 +717,7 @@ particles is modeled. The result is a mean per particle, not a sample total.</p>
 </span>    <span class="n">amplitude</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="p">)</span><span class="w">
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">go</span><span class="o">.</span><span class="n">Figure</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span><span class="k">for</span> <span class="n">sampling</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">64</span><span class="p">)</span><span class="p">:</span><span class="w">
 </span>    <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution" title="PyMieSim.ParticleSizeDistribution"><span class="n">distribution</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-ParticleSizeDistribution sphx-glr-backref-type-py-method reference internal" href="../../../workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution.lognormal" title="PyMieSim.ParticleSizeDistribution.lognormal"><span class="n">ParticleSizeDistribution</span><span class="o">.</span><span class="n">lognormal</span></a><span class="p">(</span><span class="w">
 </span>        <span class="n">median_diameter</span><span class="o">=</span><span class="mi">150</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
@@ -717,19 +731,17 @@ particles is modeled. The result is a mean per particle, not a sample total.</p>
 </span>    <span class="n">result</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-method reference internal" href="../../../workflows/particle_size_distributions.html#PyMieSim.Experiment.average_size_distribution" title="PyMieSim.Experiment.average_size_distribution"><span class="n">experiment</span><span class="o">.</span><span class="n">average_size_distribution</span></a><span class="p">(</span><span class="w">
 </span>        <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution" title="PyMieSim.ParticleSizeDistribution"><span class="n">distribution</span></a><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">CSCA</span><span class="p">,</span> <span class="n">as_result</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="w">
 </span>    <span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">nanometer ** 2</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
-</span>    <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">source:wavelength</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">sampling</span><span class="si">}</span><span class="s2"> quadrature nodes</span><span class="s2">&quot;</span><span class="w">
-</span>            <span class="p">)</span><span class="w">
+</span>    <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">coords</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">source:wavelength</span><span class="s2">&quot;</span><span class="p">]</span> <span class="o">*</span> <span class="mf">1e9</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">result</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lines</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">sampling</span><span class="si">}</span><span class="s2"> quadrature nodes</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><span class="n">axis</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="w">
-</span>    <span class="n">xlabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Wavelength [nm]</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
-</span>    <span class="n">ylabel</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Mean scattering cross section per particle [nm²]</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="w">
+</span>    <span class="n">template</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">plotly_white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">orientation</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">h</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="o">-</span><span class="mf">0.25</span><span class="p">)</span><span class="p">,</span><span class="w">
+</span>    <span class="n">xaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Wavelength [nm]</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>    <span class="n">yaxis_title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Mean scattering cross section per particle [nm²]</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
 </span>    <span class="n">title</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Lognormal sizes — non-interacting particles only</span><span class="s2">&quot;</span><span class="w">
 </span><span class="p">)</span><span class="w">
-</span><span class="n">axis</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">(</span><span class="p">)</span><span class="w">
-</span><span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<img src="../../../_images/sphx_glr_independent_size_distribution_001.png" srcset="../../../_images/sphx_glr_independent_size_distribution_001.png" alt="Lognormal sizes — non-interacting particles only" class = "sphx-glr-single-img"/><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.159 seconds)</p>
+<div style="height:100%; width:100%;">                            <div id="2d4bf843-54b1-478a-b99f-59c8820fdc56" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("2d4bf843-54b1-478a-b99f-59c8820fdc56")) {                    Plotly.newPlot(                        "2d4bf843-54b1-478a-b99f-59c8820fdc56",                        [{"mode":"lines","name":"16 quadrature nodes","x":{"dtype":"f8","bdata":"AQAAAAAAeUBCGqRBGqR5QIQ0SIM0SHpAxU7sxE7sekAHaZAGaZB7QEmDNEiDNHxAip3YiZ3YfEDNt3zLt3x9QA7SIA3SIH5AT+zETuzEfkCQBmmQBml\u002fQGmQBmmQBoBAip3YiZ1YgECsqqqqqqqAQMy3fMu3\u002fIBA7MRO7MROgUAO0iAN0qCBQC7f8i3f8oFAT+zETuxEgkBx+ZZv+ZaCQJAGaZAG6YJAshM7sRM7g0DSIA3SII2DQPQt3\u002fIt34NAFDuxEzsxhEA0SIM0SIOEQFdVVVVV1YRAdmIndmInhUCXb\u002fmWb3mFQLl8y7d8y4VA2omd2IkdhkD6lm\u002f5lm+GQBukQRqkwYZAPbETO7ETh0BcvuVbvmWHQH3Lt3zLt4dAn9iJndgJiEC+5Vu+5VuIQODyLd\u002fyrYhAAQAAAAAAiUA="},"y":{"dtype":"f8","bdata":"oq1M0iNhx0DW5hyO+bPFQHPRv0BYK8RATLO\u002f2QvEwkDHior9v3rBQHqzS5hSTMBAtP6atgpsvkAmdineCmu8QE4UzPSxkbpA3pusQovcuEDQMHjIeEi3QKlT8IOd0rVARrVQelZ4tECLdK7WOjezQB1UpcscDbJASk\u002fNHQj4sEAzHDDXe+yvQJuxiFxdDK5Ar1xNfOdMrECY3PKpkquqQLiqShUTJqlAXNUuwFC6p0DZY6dfYWamQJV0y4+DKKVAlNp36hr\u002fo0C2rFiurOiiQLt\u002fPcPc46FAKi5iAWvvoEA12f6wMAqgQA\u002fUlH48Zp5ANjApUXLSnEDTF0UtNFebQFbHzWHW8plA1gFVNc2jmEDnyps0qmiXQCRbEckZQJZApZueDeEolUB0QizZ2yGUQARXpff6KZNA7+d\u002fi0JAkkA="},"type":"scatter"},{"mode":"lines","name":"32 quadrature nodes","x":{"dtype":"f8","bdata":"AQAAAAAAeUBCGqRBGqR5QIQ0SIM0SHpAxU7sxE7sekAHaZAGaZB7QEmDNEiDNHxAip3YiZ3YfEDNt3zLt3x9QA7SIA3SIH5AT+zETuzEfkCQBmmQBml\u002fQGmQBmmQBoBAip3YiZ1YgECsqqqqqqqAQMy3fMu3\u002fIBA7MRO7MROgUAO0iAN0qCBQC7f8i3f8oFAT+zETuxEgkBx+ZZv+ZaCQJAGaZAG6YJAshM7sRM7g0DSIA3SII2DQPQt3\u002fIt34NAFDuxEzsxhEA0SIM0SIOEQFdVVVVV1YRAdmIndmInhUCXb\u002fmWb3mFQLl8y7d8y4VA2omd2IkdhkD6lm\u002f5lm+GQBukQRqkwYZAPbETO7ETh0BcvuVbvmWHQH3Lt3zLt4dAn9iJndgJiEC+5Vu+5VuIQODyLd\u002fyrYhAAQAAAAAAiUA="},"y":{"dtype":"f8","bdata":"AeHI0TRgx0A4L2s5QLTFQJ7Gli9ELMRAw31T0vDEwkCfFAkMNnvBQCpwALpLTMBAjSa2qF9rvkByf3RBPmq8QO46z3QdkbpAcMHU80\u002fcuED+hFkOiki3QL7hdEbZ0rVAgDzxeJp4tEDlCb4xcDezQEK6Jkw6DbJAap6eAQ\u002f4sEByn4T4aeyvQHGY8gU8DK5Aryb7KMRMrECp1HzvdauqQNH2cqUAJqlANrWglki6p0ADnhxKYWamQMnz64yIKKVAstLbISL\u002fo0BQNvP2s+iiQLtNncvi46FAJMqzOW\u002fvoEDnRZkWMwqgQKf\u002fk0Q+Zp5AVo\u002fO9HHSnEDyAHSPMlebQEQ1UzvU8plAEQHtCMujmEA3NLlQqGiXQE4zz1EYQJZA1lxICeAolUDjafk72yGUQIKTDK36KZNAjXy6fEJAkkA="},"type":"scatter"},{"mode":"lines","name":"64 quadrature nodes","x":{"dtype":"f8","bdata":"AQAAAAAAeUBCGqRBGqR5QIQ0SIM0SHpAxU7sxE7sekAHaZAGaZB7QEmDNEiDNHxAip3YiZ3YfEDNt3zLt3x9QA7SIA3SIH5AT+zETuzEfkCQBmmQBml\u002fQGmQBmmQBoBAip3YiZ1YgECsqqqqqqqAQMy3fMu3\u002fIBA7MRO7MROgUAO0iAN0qCBQC7f8i3f8oFAT+zETuxEgkBx+ZZv+ZaCQJAGaZAG6YJAshM7sRM7g0DSIA3SII2DQPQt3\u002fIt34NAFDuxEzsxhEA0SIM0SIOEQFdVVVVV1YRAdmIndmInhUCXb\u002fmWb3mFQLl8y7d8y4VA2omd2IkdhkD6lm\u002f5lm+GQBukQRqkwYZAPbETO7ETh0BcvuVbvmWHQH3Lt3zLt4dAn9iJndgJiEC+5Vu+5VuIQODyLd\u002fyrYhAAQAAAAAAiUA="},"y":{"dtype":"f8","bdata":"NORUjS5gx0DdthPyQLTFQMs3KclGLMRAJE2i1\u002fDEwkDRqGhgNHvBQL\u002fYEOdKTMBAacXgMWFrvkDWUbvEQGq8QIBaX3cekbpAIU37BE\u002fcuEAZNkdxiEi3QOetNljY0rVA2XGOopp4tECpEnj6cDezQO4rjQI7DbJAYO\u002f5Qg\u002f4sECCIUGfaeyvQCJMslE7DK5AY+mylsNMrEA3DdO4dauqQNK1usAAJqlAg7Mq2Ei6p0DIC9eGYWamQAV+VK2IKKVAs7jYIyL\u002fo0BAa5zls+iiQElKHLXi46FAy5FbKG\u002fvoEDh8pIOMwqgQBRgV0U+Zp5AjtBv\u002f3HSnEC+PIucMlebQMQOv0XU8plAV7GKDsujmECAFchRqGiXQLHO008YQJZA3AAJBuAolUDvYds42yGUQGt116r6KZNASF2ke0JAkkA="},"type":"scatter"}],                        {"legend":{"orientation":"h","y":-0.25},"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"title":{"text":"Lognormal sizes \u2014 non-interacting particles only"},"xaxis":{"title":{"text":"Wavelength [nm]"}},"yaxis":{"title":{"text":"Mean scattering cross section per particle [nm\u00b2]"}}},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.070 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-experiment-sphere-independent-size-distribution-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../../_downloads/9fcf7e07a80b45bd539641a7d48426ec/independent_size_distribution.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">independent_size_distribution.ipynb</span></code></a></p>
@@ -744,6 +756,7 @@ particles is modeled. The result is a mean per particle, not a sample total.</p>
 </section>
 
 
+  
 
                 </article>
               

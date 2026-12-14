@@ -5,17 +5,15 @@ InfiniteCylinder Scatterer Bohren-Huffman figure 8.10
 """
 
 # %%
-# Importing the dependencies: numpy, matplotlib, PyMieSim
 import numpy
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 from PyMieSim import (
-    GaussianPlaneWave,
+    PlaneWave,
     InfiniteCylinder,
     PolarizationState,
     Simulation,
     ureg,
 )
-
 from PyMieSim.directories import validation_data_path
 
 theoretical = numpy.genfromtxt(
@@ -27,11 +25,10 @@ y = theoretical[:, 1]
 
 polarization_state = PolarizationState(angle=90 * ureg.degree)
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=470 * ureg.nanometer,
     polarization=polarization_state,
-    optical_power=1e-3 * ureg.watt,
-    numerical_aperture=0.1,
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 scatterer = InfiniteCylinder(
@@ -53,19 +50,11 @@ data = (numpy.abs(s1s2.S1) ** 2 + numpy.abs(s1s2.S2) ** 2) * (
 
 
 # %%
-figure, ax = plt.subplots(1, 1)
-
-ax.plot(s1s2.phi.to("degree").magnitude, data, "C1-", linewidth=3, label="PyMieSim")
-ax.plot(x, y, "k--", linewidth=1, label="B&H [8.10]")
-
-ax.set(
-    xlabel="scattering angle [degree]",
-    ylabel="Phase function",
-    yscale="log",
-)
-
-ax.legend()
-plt.show()
+figure = go.Figure()
+figure.add_scatter(x=s1s2.phi.to("degree").magnitude, y=data.magnitude, mode="lines", name="PyMieSim")
+figure.add_scatter(x=x, y=y, mode="lines", line_dash="dash", name="Bohren & Huffman 8.10")
+figure.update_layout(template="plotly_white", xaxis_title="Scattering angle (°)", yaxis_title="Phase function", yaxis_type="log")
+figure.show()
 
 
 # -

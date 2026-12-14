@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Troubleshooting — Install a wheel matching your Python version and platform first:"><meta property="og:title" content="Troubleshooting"><meta property="og:description" content="Troubleshooting — Install a wheel matching your Python version and platform first:"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/troubleshooting.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Troubleshooting &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>Troubleshooting &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,30 +46,33 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="_static/documentation_options.js?v=f7429816"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/plotly.min.js"></script>
+    <script src="_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'troubleshooting';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/troubleshooting.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Reproducible studies" href="reproducibility.html" />
-    <link rel="prev" title="Performance and scaling" href="performance.html" />
+    <link rel="prev" title="PyMieSim, miepython and PyMieScatt for homogeneous spheres" href="sphere-comparison.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -86,10 +89,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -164,8 +167,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -329,6 +332,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -494,6 +499,7 @@
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="performance.html">Performance and scaling</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sphere-comparison.html">PyMieSim, miepython and PyMieScatt for homogeneous spheres</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="reproducibility.html">Reproducible studies</a></li>
 <li class="toctree-l1"><a class="reference internal" href="compatibility.html">Compatibility matrix</a></li>
@@ -558,6 +564,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
   
   
   <section id="troubleshooting">
@@ -671,15 +678,14 @@ start with a coarse sampling value.</p>
 </section>
 <section id="plots-and-headless-environments">
 <h2>Plots and headless environments<a class="headerlink" href="#plots-and-headless-environments" title="Link to this heading">#</a></h2>
-<p>For servers and CI, select a non-interactive Matplotlib backend before
-importing plotting code:</p>
-<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
-<span class="n">matplotlib</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">"Agg"</span><span class="p">)</span>
+<p>On servers and in CI, pass <code class="docutils literal notranslate"><span class="pre">show=False</span></code> to the plotting method. Save a
+self-contained interactive figure that you can open offline in a browser:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">figure</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">plot_system</span><span class="p">(</span><span class="n">show</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">figure</span><span class="o">.</span><span class="n">write_html</span><span class="p">(</span><span class="s2">"system.html"</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>Save figures explicitly instead of relying on <code class="docutils literal notranslate"><span class="pre">show()</span></code>. Matplotlib font or
-cache warnings are environment warnings and do not generally indicate a
-scattering failure.</p>
+<p>For static export, install Kaleido and make Chrome available to it.
+Then call <code class="docutils literal notranslate"><span class="pre">figure.write_image(&quot;system.png&quot;)</span></code>.</p>
 </section>
 <section id="reporting-a-bug">
 <h2>Reporting a bug<a class="headerlink" href="#reporting-a-bug" title="Link to this heading">#</a></h2>
@@ -691,6 +697,7 @@ and sampling settings.</p>
 </section>
 
 
+  
 
                 </article>
               

@@ -7,16 +7,15 @@ from PyMieSim import (
     ureg,
     PolarizationState,
     CoreShell,
-    GaussianPlaneWave,
+    PlaneWave,
     Simulation,
 )
 
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=100 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.3,
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 scatterer = CoreShell(

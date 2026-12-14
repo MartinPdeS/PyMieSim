@@ -54,7 +54,7 @@ Examples demonstrating infinite cylindrical scatterers.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the scattering efficiency (Qsca) as a function of refractive index for cylindrical scatterers using PyMieSim, considering multiple wavelengths.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the scattering efficiency of an 800 nm diameter infinite cylinder at wavelengths of 500, 1000 and 1500 nm. The material is lossless, so the horizontal axis shows its real refractive index from 1.3 to 1.9. Hover over a curve to read the efficiency at a sampled index.">
 
 .. only:: html
 

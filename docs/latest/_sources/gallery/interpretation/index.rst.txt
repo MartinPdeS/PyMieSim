@@ -40,7 +40,7 @@ assumptions remain part of each interpretation.
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="How much does focusing change the angular pattern for a 600 nm sphere? Compare the GaussianPlaneWave approximation with the waist-defined Gaussian source at two waists. Each curve integrates to one over solid angle. The lower panel shows the percentage change in the fraction of light scattered per steradian at each angle.">
+    <div class="sphx-glr-thumbcontainer" tooltip="How much does focusing change the angular pattern for a 600 nm sphere? Compare the PlaneWave approximation with the waist-defined Gaussian source at two waists. Each curve integrates to one over solid angle. The lower panel shows the percentage change in the fraction of light scattered per steradian at each angle.">
 
 .. only:: html
 

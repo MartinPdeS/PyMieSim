@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Footprint — Compute the footprint of the scattered light coupling with the detector."><meta property="og:title" content="Footprint"><meta property="og:description" content="Footprint — Compute the footprint of the scattered light coupling with the detector."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.single.representations.Footprint.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Footprint &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>Footprint &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,21 +46,24 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
+    <script src="../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/generated/PyMieSim.single.representations.Footprint';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.single.representations.Footprint.html" />
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -70,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -87,10 +90,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -165,8 +168,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -326,6 +329,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -580,6 +585,7 @@
                   
   
   
+  
   <section class="reference-page" id="footprint">
 <h1>Footprint<a class="headerlink" href="#footprint" title="Link to this heading">#</a></h1>
 <dl class="py class">
@@ -690,25 +696,41 @@ to center the zero-frequency component, and a central portion is extracted to ma
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyMieSim.single.representations.Footprint.plot">
-<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gray'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/PyMieSim/single/representations/footprint.html#Footprint.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyMieSim.single.representations.Footprint.plot" title="Link to this definition">#</a></dt>
-<dd><p>Plot the scatterer footprint using a two-dimensional colormap.</p>
-<p>The method generates a plot representing the footprint of the scatterer, with the X and Y axes showing
-offset distances in micrometers, and the colormap depicting the mapping values.</p>
-<dl class="field-list simple">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colormap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gray'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/PyMieSim/single/representations/footprint.html#Footprint.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#PyMieSim.single.representations.Footprint.plot" title="Link to this definition">#</a></dt>
+<dd><p>Return the detector footprint as a heatmap in micrometers.</p>
+<dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>colormap</strong> (<em>str</em>) – Matplotlib colormap name. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;gray&quot;</span></code>.</p>
+<dd class="field-odd"><div class="pst-scrollable-table-container"><table class="api-fields api-parameters table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>colormap</strong> (<em>str</em>)</p></td>
+<td><p>Plotly colorscale for the detector response.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>show</strong> (<em>bool</em>)</p></td>
+<td><p>Display the returned figure.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p>None</p>
+<dd class="field-even"><p><em>Figure</em></p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/single/footprint.html">Scatterer Footprint Calculation and Visualization</a></p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/single/footprint.html">Scatterer Footprint Calculation and Visualization</a></p>
 </dd></dl>
 
 </section>
 
 
+  
 
                 </article>
               

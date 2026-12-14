@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyMieSim.single.representations.nearfields &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>PyMieSim.single.representations.nearfields &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -35,9 +35,9 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,20 +45,23 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../_static/plotly.min.js"></script>
+    <script src="../../../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyMieSim/single/representations/nearfields';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/_modules/PyMieSim/single/representations/nearfields.html" />
     <link rel="icon" href="../../../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
@@ -66,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -83,10 +86,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -161,8 +164,8 @@
       
     
     
-    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -322,6 +325,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -523,17 +528,17 @@
                   
   
   
+  
   <h1>Source code for PyMieSim.single.representations.nearfields</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Tuple</span><span class="p">,</span> <span class="n">Optional</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">List</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.patches</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ellipse</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mpl_toolkits.axes_grid1</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_axes_locatable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plotly.subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">plotly.graph_objects</span><span class="w"> </span><span class="kn">import</span> <span class="n">Figure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">finish_figure</span><span class="p">,</span> <span class="n">resolve_colormap</span><span class="p">,</span> <span class="n">signed_normalization</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.colormaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">blue_black_red</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span>
 
 
@@ -544,7 +549,7 @@
 <span class="w">    </span><span class="sd">"""Return coordinate values as a plain floating-point array.</span>
 
 <span class="sd">    Near-field coordinates are stored as Pint quantities so they can be passed</span>
-<span class="sd">    to the field solver.  Matplotlib does not need (or consistently support)</span>
+<span class="sd">    to the field solver.  Plotly does not need (or consistently support)</span>
 <span class="sd">    those units for a two-dimensional mesh, and converting them explicitly</span>
 <span class="sd">    avoids Pint's ``UnitStrippedWarning`` during rendering.</span>
 <span class="sd">    """</span>
@@ -602,69 +607,6 @@
     <span class="n">v_hat</span> <span class="o">=</span> <span class="n">_normalize_vector</span><span class="p">(</span><span class="n">v_hat</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">n_hat</span><span class="p">,</span> <span class="n">u_hat</span><span class="p">,</span> <span class="n">v_hat</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_finalize_figure</span><span class="p">(</span>
-    <span class="n">figure</span><span class="p">:</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">,</span>
-    <span class="o">*</span><span class="p">,</span>
-    <span class="n">tight_layout</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">save_as</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-    <span class="n">xscale</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">yscale</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">xlim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">ylim</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">plt</span><span class="o">.</span><span class="n">Figure</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Apply common Matplotlib figure finalization options.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    figure</span>
-<span class="sd">        Figure returned by the plotting routine.</span>
-<span class="sd">    tight_layout</span>
-<span class="sd">        If True, call ``figure.tight_layout()`` before returning.</span>
-<span class="sd">    save_as</span>
-<span class="sd">        Optional output path used to save the figure.</span>
-<span class="sd">    show</span>
-<span class="sd">        If True, display the figure with ``plt.show()``.</span>
-<span class="sd">    xscale</span>
-<span class="sd">        Optional x-axis scale applied to every axes in the figure.</span>
-<span class="sd">    yscale</span>
-<span class="sd">        Optional y-axis scale applied to every axes in the figure.</span>
-<span class="sd">    xlim</span>
-<span class="sd">        Optional x-axis limits applied to every axes in the figure.</span>
-<span class="sd">    ylim</span>
-<span class="sd">        Optional y-axis limits applied to every axes in the figure.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    plt.Figure</span>
-<span class="sd">        Finalized figure.</span>
-<span class="sd">    """</span>
-    <span class="k">for</span> <span class="n">ax</span> <span class="ow">in</span> <span class="n">figure</span><span class="o">.</span><span class="n">axes</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">xscale</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_xscale</span><span class="p">(</span><span class="n">xscale</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">yscale</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="n">yscale</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">xlim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">*</span><span class="n">xlim</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">ylim</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="o">*</span><span class="n">ylim</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">tight_layout</span><span class="p">:</span>
-        <span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-
-    <span class="k">if</span> <span class="n">save_as</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">figure</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">save_as</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
-
-    <span class="k">if</span> <span class="n">show</span><span class="p">:</span>
-        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
-    <span class="k">return</span> <span class="n">figure</span>
 
 
 <div class="viewcode-block" id="NearFields">
@@ -942,7 +884,7 @@
             <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">part</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">components</span><span class="p">,</span> <span class="n">parts</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_add_scatterer_outline_on_plane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_add_scatterer_outline_on_plane</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Draw the scatterer intersection with the current plane.</span>
 
@@ -1001,13 +943,28 @@
         <span class="n">u_hat</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">plane_u_hat</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
         <span class="n">v_hat</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">plane_v_hat</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
 
+        <span class="k">def</span><span class="w"> </span><span class="nf">outline</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">linestyle</span><span class="p">,</span> <span class="n">linewidth</span><span class="p">):</span>
+<span class="w">            </span><span class="sd">"""Add the sampled intersection in the same units as the heatmap."""</span>
+            <span class="n">dash</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"--"</span><span class="p">:</span> <span class="s2">"dash"</span><span class="p">,</span> <span class="s2">":"</span><span class="p">:</span> <span class="s2">"dot"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">:</span> <span class="s2">"solid"</span><span class="p">}[</span><span class="n">linestyle</span><span class="p">]</span>
+            <span class="n">ax</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span>
+                <span class="n">y</span><span class="o">=</span><span class="n">y</span><span class="p">,</span>
+                <span class="n">mode</span><span class="o">=</span><span class="s2">"lines"</span><span class="p">,</span>
+                <span class="n">line</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">dash</span><span class="o">=</span><span class="n">dash</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">linewidth</span><span class="p">),</span>
+                <span class="n">showlegend</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                <span class="n">hoverinfo</span><span class="o">=</span><span class="s2">"skip"</span><span class="p">,</span>
+                <span class="n">name</span><span class="o">=</span><span class="s2">"Boundary"</span><span class="p">,</span>
+                <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                <span class="n">col</span><span class="o">=</span><span class="n">column</span><span class="p">,</span>
+            <span class="p">)</span>
+
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="mi">257</span><span class="p">)</span>
         <span class="n">is_cylinder</span> <span class="o">=</span> <span class="n">scatterer</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"InfiniteCylinder"</span>
 
         <span class="k">if</span> <span class="n">is_cylinder</span><span class="p">:</span>
             <span class="n">cylinder_axis</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">])</span>
             <span class="n">axis_normal_component</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">cylinder_axis</span><span class="p">,</span> <span class="n">n_hat</span><span class="p">))</span>
-            <span class="n">axis_in_plane</span> <span class="o">=</span> <span class="n">cylinder_axis</span> <span class="o">-</span> <span class="n">axis_normal_component</span> <span class="o">*</span> <span class="n">n_hat</span>
-            <span class="n">axis_in_plane_norm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">axis_in_plane</span><span class="p">))</span>
+
             <span class="n">transverse_direction</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="n">cylinder_axis</span><span class="p">,</span> <span class="n">n_hat</span><span class="p">)</span>
             <span class="n">transverse_norm</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">transverse_direction</span><span class="p">))</span>
 
@@ -1022,25 +979,21 @@
                     <span class="n">u0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">u_hat</span><span class="p">))</span>
                     <span class="n">v0</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">relative</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">))</span>
 
-                    <span class="n">transverse_direction</span> <span class="o">/=</span> <span class="n">transverse_norm</span>
-                    <span class="n">axis_in_plane</span> <span class="o">/=</span> <span class="n">axis_in_plane_norm</span>
-                    <span class="n">transverse_angle</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span>
-                        <span class="n">numpy</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span>
-                            <span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">transverse_direction</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">),</span>
-                            <span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">transverse_direction</span><span class="p">,</span> <span class="n">u_hat</span><span class="p">),</span>
-                        <span class="p">)</span>
+                    <span class="c1"># A perpendicular cut is circular and has no preferred transverse axis.</span>
+                    <span class="n">rotation</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="n">numpy</span><span class="o">.</span><span class="n">arctan2</span><span class="p">(</span><span class="n">transverse_direction</span> <span class="o">@</span> <span class="n">v_hat</span><span class="p">,</span> <span class="n">transverse_direction</span> <span class="o">@</span> <span class="n">u_hat</span><span class="p">)</span>
+                        <span class="k">if</span> <span class="n">transverse_norm</span>
+                        <span class="k">else</span> <span class="mi">0</span>
                     <span class="p">)</span>
-                    <span class="n">ellipse</span> <span class="o">=</span> <span class="n">Ellipse</span><span class="p">(</span>
-                        <span class="p">(</span><span class="n">u0</span><span class="p">,</span> <span class="n">v0</span><span class="p">),</span>
-                        <span class="mf">2.0</span> <span class="o">*</span> <span class="n">radius</span><span class="p">,</span>
-                        <span class="mf">2.0</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">axis_normal_component</span><span class="p">),</span>
-                        <span class="n">angle</span><span class="o">=</span><span class="n">transverse_angle</span><span class="p">,</span>
-                        <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+                    <span class="n">a</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+                    <span class="n">b</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">/</span> <span class="nb">abs</span><span class="p">(</span><span class="n">axis_normal_component</span><span class="p">)</span>
+                    <span class="n">outline</span><span class="p">(</span>
+                        <span class="n">x</span><span class="o">=</span><span class="n">u0</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">rotation</span><span class="p">)</span> <span class="o">-</span> <span class="n">b</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">rotation</span><span class="p">),</span>
+                        <span class="n">y</span><span class="o">=</span><span class="n">v0</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">rotation</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">rotation</span><span class="p">),</span>
                         <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
                         <span class="n">linestyle</span><span class="o">=</span><span class="n">linestyle</span><span class="p">,</span>
                         <span class="n">linewidth</span><span class="o">=</span><span class="n">linewidth</span><span class="p">,</span>
                     <span class="p">)</span>
-                    <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">ellipse</span><span class="p">)</span>
                 <span class="k">elif</span> <span class="n">transverse_norm</span> <span class="o">&gt;</span> <span class="mf">1e-12</span><span class="p">:</span>
                     <span class="c1"># A parallel plane intersects the cylinder in a strip.</span>
                     <span class="n">distance</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">plane_offset</span><span class="p">)</span>
@@ -1056,23 +1009,26 @@
                     <span class="n">transverse_v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">transverse_direction</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">))</span>
                     <span class="n">axis_u</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">cylinder_axis</span><span class="p">,</span> <span class="n">u_hat</span><span class="p">))</span>
                     <span class="n">axis_v</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">cylinder_axis</span><span class="p">,</span> <span class="n">v_hat</span><span class="p">))</span>
-                    <span class="n">span</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>
-                        <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span>
-                        <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])),</span>
-                        <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span>
-                        <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])),</span>
-                    <span class="p">)</span> <span class="o">*</span> <span class="mf">2.0</span>
+                    <span class="n">span</span> <span class="o">=</span> <span class="p">(</span>
+                        <span class="nb">max</span><span class="p">(</span>
+                            <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span>
+                            <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])),</span>
+                            <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">[</span><span class="mi">0</span><span class="p">])),</span>
+                            <span class="nb">abs</span><span class="p">(</span><span class="n">coordinate_value</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">])),</span>
+                        <span class="p">)</span>
+                        <span class="o">*</span> <span class="mf">2.0</span>
+                    <span class="p">)</span>
                     <span class="k">for</span> <span class="n">sign</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">):</span>
                         <span class="n">offset_u</span> <span class="o">=</span> <span class="n">center_u</span> <span class="o">+</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">half_width</span> <span class="o">*</span> <span class="n">transverse_u</span>
                         <span class="n">offset_v</span> <span class="o">=</span> <span class="n">center_v</span> <span class="o">+</span> <span class="n">sign</span> <span class="o">*</span> <span class="n">half_width</span> <span class="o">*</span> <span class="n">transverse_v</span>
-                        <span class="n">line</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span>
-                            <span class="p">[</span><span class="n">offset_u</span> <span class="o">-</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_u</span><span class="p">,</span> <span class="n">offset_u</span> <span class="o">+</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_u</span><span class="p">],</span>
-                            <span class="p">[</span><span class="n">offset_v</span> <span class="o">-</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_v</span><span class="p">,</span> <span class="n">offset_v</span> <span class="o">+</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_v</span><span class="p">],</span>
+                        <span class="n">outline</span><span class="p">(</span>
+                            <span class="n">x</span><span class="o">=</span><span class="p">[</span><span class="n">offset_u</span> <span class="o">-</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_u</span><span class="p">,</span> <span class="n">offset_u</span> <span class="o">+</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_u</span><span class="p">],</span>
+                            <span class="n">y</span><span class="o">=</span><span class="p">[</span><span class="n">offset_v</span> <span class="o">-</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_v</span><span class="p">,</span> <span class="n">offset_v</span> <span class="o">+</span> <span class="n">span</span> <span class="o">*</span> <span class="n">axis_v</span><span class="p">],</span>
                             <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
                             <span class="n">linestyle</span><span class="o">=</span><span class="n">linestyle</span><span class="p">,</span>
                             <span class="n">linewidth</span><span class="o">=</span><span class="n">linewidth</span><span class="p">,</span>
                         <span class="p">)</span>
-                        <span class="n">line</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_clip_on</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
             <span class="k">return</span>
 
         <span class="n">sphere_center</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
@@ -1091,15 +1047,13 @@
                 <span class="k">continue</span>
 
             <span class="n">intersection_radius</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">radius</span> <span class="o">*</span> <span class="n">radius</span> <span class="o">-</span> <span class="n">abs_distance</span> <span class="o">*</span> <span class="n">abs_distance</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
-            <span class="n">circle</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">Circle</span><span class="p">(</span>
-                <span class="p">(</span><span class="n">u0</span><span class="p">,</span> <span class="n">v0</span><span class="p">),</span>
-                <span class="n">intersection_radius</span><span class="p">,</span>
-                <span class="n">fill</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+            <span class="n">outline</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">u0</span> <span class="o">+</span> <span class="n">intersection_radius</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+                <span class="n">y</span><span class="o">=</span><span class="n">v0</span> <span class="o">+</span> <span class="n">intersection_radius</span> <span class="o">*</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
                 <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span>
                 <span class="n">linestyle</span><span class="o">=</span><span class="n">linestyle</span><span class="p">,</span>
                 <span class="n">linewidth</span><span class="o">=</span><span class="n">linewidth</span><span class="p">,</span>
             <span class="p">)</span>
-            <span class="n">ax</span><span class="o">.</span><span class="n">add_patch</span><span class="p">(</span><span class="n">circle</span><span class="p">)</span>
 
 <div class="viewcode-block" id="NearFields.plot">
 <a class="viewcode-back" href="../../../../code/generated/PyMieSim.single.representations.NearFields.html#PyMieSim.single.representations.NearFields.plot">[docs]</a>
@@ -1148,13 +1102,13 @@
 <span class="sd">        colormap</span>
 <span class="sd">            Colormap to use for plotting.</span>
 <span class="sd">        figure_size</span>
-<span class="sd">            Size of the matplotlib figure.</span>
+<span class="sd">            Width and height per panel in hundreds of pixels.</span>
 <span class="sd">        tight_layout</span>
-<span class="sd">            If True, call ``figure.tight_layout()`` before returning.</span>
+<span class="sd">            If True, reduce outer margins.</span>
 <span class="sd">        save_as</span>
-<span class="sd">            Optional output path used to save the figure.</span>
+<span class="sd">            HTML path or static image path (requires Kaleido for images).</span>
 <span class="sd">        show</span>
-<span class="sd">            If True, display the figure with ``plt.show()``.</span>
+<span class="sd">            If True, display the figure with ``figure.show()``.</span>
 <span class="sd">        xscale</span>
 <span class="sd">            Optional x-axis scale applied to every subplot.</span>
 <span class="sd">        yscale</span>
@@ -1164,11 +1118,11 @@
 <span class="sd">        ylim</span>
 <span class="sd">            Optional y-axis limits applied to every subplot.</span>
 <span class="sd">        style</span>
-<span class="sd">            Matplotlib style applied while constructing the figure.</span>
+<span class="sd">            Plotly template applied while constructing the figure.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        plt.Figure</span>
+<span class="sd">        Figure</span>
 <span class="sd">            Figure containing the requested near-field plots.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">field_components</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -1189,72 +1143,63 @@
         <span class="n">unique_components</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">requested_components</span><span class="p">))</span>
         <span class="n">fields</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_compute_fields</span><span class="p">(</span><span class="n">unique_components</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">type</span><span class="p">)</span>
 
-        <span class="c1"># The shared scientific style lists a number of editorial fonts that</span>
-        <span class="c1"># are not installed on Linux CI runners.  Use Matplotlib's bundled</span>
-        <span class="c1"># font explicitly so gallery generation is deterministic and quiet.</span>
-        <span class="k">with</span> <span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">context</span><span class="p">({}</span> <span class="k">if</span> <span class="n">style</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">style</span><span class="p">),</span> <span class="n">plt</span><span class="o">.</span><span class="n">rc_context</span><span class="p">(</span>
-            <span class="p">{</span>
-                <span class="s2">"font.family"</span><span class="p">:</span> <span class="s2">"DejaVu Sans"</span><span class="p">,</span>
-                <span class="s2">"font.sans-serif"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"DejaVu Sans"</span><span class="p">],</span>
-                <span class="s2">"font.cursive"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"DejaVu Sans"</span><span class="p">],</span>
-                <span class="s2">"mathtext.rm"</span><span class="p">:</span> <span class="s2">"DejaVu Sans"</span><span class="p">,</span>
-                <span class="s2">"mathtext.it"</span><span class="p">:</span> <span class="s2">"DejaVu Sans:italic"</span><span class="p">,</span>
-                <span class="s2">"mathtext.bf"</span><span class="p">:</span> <span class="s2">"DejaVu Sans:bold"</span><span class="p">,</span>
-            <span class="p">}</span>
-        <span class="p">):</span>
-            <span class="n">figure</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span>
-                <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">figure_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">field_components</span><span class="p">),</span> <span class="n">figure_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
-                <span class="n">nrows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-                <span class="n">ncols</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="n">field_components</span><span class="p">),</span>
-                <span class="n">squeeze</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">field_components</span><span class="p">)</span>
+        <span class="n">figure</span> <span class="o">=</span> <span class="n">make_subplots</span><span class="p">(</span>
+            <span class="n">rows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+            <span class="n">cols</span><span class="o">=</span><span class="n">count</span><span class="p">,</span>
+            <span class="n">subplot_titles</span><span class="o">=</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">field_components</span><span class="p">],</span>
+            <span class="n">horizontal_spacing</span><span class="o">=</span><span class="mf">0.35</span> <span class="o">/</span> <span class="n">count</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">figure_size</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">count</span> <span class="o">*</span> <span class="mi">100</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">figure_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="n">horizontal</span> <span class="o">=</span> <span class="n">_plot_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">)</span>
+        <span class="n">vertical</span> <span class="o">=</span> <span class="n">_plot_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="p">(</span><span class="n">component</span><span class="p">,</span> <span class="n">part</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">requested_components</span><span class="p">,</span> <span class="n">requested_parts</span><span class="p">),</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="n">fields</span><span class="p">[</span><span class="n">component</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">part</span> <span class="o">==</span> <span class="s2">"abs"</span><span class="p">:</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"real"</span><span class="p">,</span> <span class="s2">"imag"</span><span class="p">):</span>
+                <span class="n">data</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">part</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown field component part: </span><span class="si">{</span><span class="n">part</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">limit</span> <span class="o">=</span> <span class="n">signed_normalization</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">vmax</span> <span class="k">if</span> <span class="n">part</span> <span class="o">!=</span> <span class="s2">"abs"</span> <span class="k">else</span> <span class="kc">None</span>
+            <span class="n">domain</span> <span class="o">=</span> <span class="n">figure</span><span class="o">.</span><span class="n">get_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">domain</span>
+            <span class="n">figure</span><span class="o">.</span><span class="n">add_heatmap</span><span class="p">(</span>
+                <span class="n">x</span><span class="o">=</span><span class="n">horizontal</span><span class="p">,</span>
+                <span class="n">y</span><span class="o">=</span><span class="n">vertical</span><span class="p">,</span>
+                <span class="n">z</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
+                <span class="n">colorscale</span><span class="o">=</span><span class="n">resolve_colormap</span><span class="p">(</span><span class="n">colormap</span><span class="p">),</span>
+                <span class="n">zmin</span><span class="o">=-</span><span class="n">limit</span> <span class="k">if</span> <span class="n">limit</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
+                <span class="n">zmax</span><span class="o">=</span><span class="n">limit</span><span class="p">,</span>
+                <span class="n">colorbar</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">domain</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">thickness</span><span class="o">=</span><span class="mi">12</span><span class="p">),</span>
+                <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
+                <span class="n">col</span><span class="o">=</span><span class="n">column</span><span class="p">,</span>
             <span class="p">)</span>
-
-            <span class="k">for</span> <span class="n">requested_component</span><span class="p">,</span> <span class="n">requested_part</span><span class="p">,</span> <span class="n">ax</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">requested_components</span><span class="p">,</span> <span class="n">requested_parts</span><span class="p">,</span> <span class="n">axes</span><span class="o">.</span><span class="n">flatten</span><span class="p">()):</span>
-                <span class="n">values</span> <span class="o">=</span> <span class="n">fields</span><span class="p">[</span><span class="n">requested_component</span><span class="p">]</span>
-
-                <span class="k">if</span> <span class="n">requested_part</span> <span class="o">==</span> <span class="s2">"real"</span><span class="p">:</span>
-                    <span class="n">field_data</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">real</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
-                <span class="k">elif</span> <span class="n">requested_part</span> <span class="o">==</span> <span class="s2">"imag"</span><span class="p">:</span>
-                    <span class="n">field_data</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">imag</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
-                <span class="k">elif</span> <span class="n">requested_part</span> <span class="o">==</span> <span class="s2">"abs"</span><span class="p">:</span>
-                    <span class="n">field_data</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">values</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">float</span><span class="p">)</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unknown field component part: </span><span class="si">{</span><span class="n">requested_part</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-
-                <span class="n">im</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">pcolormesh</span><span class="p">(</span>
-                    <span class="n">_plot_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="p">),</span>
-                    <span class="n">_plot_coordinates</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">),</span>
-                    <span class="n">field_data</span><span class="o">.</span><span class="n">T</span><span class="p">,</span>
-                    <span class="n">cmap</span><span class="o">=</span><span class="n">colormap</span><span class="p">,</span>
-                    <span class="n">shading</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_add_scatterer_outline_on_plane</span><span class="p">(</span><span class="n">figure</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="n">column</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">axis</span><span class="p">,</span> <span class="n">coordinates</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="n">unit</span> <span class="ow">in</span> <span class="p">[</span>
+                <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">horizontal</span><span class="p">,</span> <span class="n">xlim</span><span class="p">,</span> <span class="n">xscale</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">u</span><span class="o">.</span><span class="n">units</span><span class="p">),</span>
+                <span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">vertical</span><span class="p">,</span> <span class="n">ylim</span><span class="p">,</span> <span class="n">yscale</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="o">.</span><span class="n">units</span><span class="p">),</span>
+            <span class="p">]:</span>
+                <span class="n">bounds</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">limits</span><span class="p">)</span> <span class="k">if</span> <span class="n">limits</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="n">coordinates</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">coordinates</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+                <span class="k">if</span> <span class="n">scale</span> <span class="o">==</span> <span class="s2">"log"</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="nb">min</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+                        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Log axis limits must be positive"</span><span class="p">)</span>
+                    <span class="n">bounds</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">log10</span><span class="p">(</span><span class="n">bounds</span><span class="p">)</span>
+                <span class="n">layout</span> <span class="o">=</span> <span class="n">figure</span><span class="o">.</span><span class="n">get_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span>
+                <span class="n">target</span> <span class="o">=</span> <span class="n">layout</span><span class="o">.</span><span class="n">xaxis</span> <span class="k">if</span> <span class="n">axis</span> <span class="o">==</span> <span class="s2">"x"</span> <span class="k">else</span> <span class="n">layout</span><span class="o">.</span><span class="n">yaxis</span>
+                <span class="n">target</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+                    <span class="n">title</span><span class="o">=</span><span class="sa">f</span><span class="s2">"plane </span><span class="si">{</span><span class="s1">'u'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">axis</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">'x'</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'v'</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">unit</span><span class="si">:</span><span class="s2">~P</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+                    <span class="nb">range</span><span class="o">=</span><span class="n">bounds</span><span class="p">,</span>
+                    <span class="nb">type</span><span class="o">=</span><span class="n">scale</span> <span class="ow">or</span> <span class="s2">"linear"</span><span class="p">,</span>
+                    <span class="n">constrain</span><span class="o">=</span><span class="s2">"domain"</span><span class="p">,</span>
                 <span class="p">)</span>
-
-                <span class="bp">self</span><span class="o">.</span><span class="n">_add_scatterer_outline_on_plane</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
-
-                <span class="n">divider</span> <span class="o">=</span> <span class="n">make_axes_locatable</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span>
-                <span class="n">cax</span> <span class="o">=</span> <span class="n">divider</span><span class="o">.</span><span class="n">append_axes</span><span class="p">(</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"3%"</span><span class="p">,</span> <span class="n">pad</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
-                <span class="n">plt</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span><span class="n">im</span><span class="p">,</span> <span class="n">cax</span><span class="o">=</span><span class="n">cax</span><span class="p">)</span>
-
-                <span class="n">ax</span><span class="o">.</span><span class="n">set_aspect</span><span class="p">(</span><span class="s2">"equal"</span><span class="p">)</span>
-                <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"plane u"</span><span class="p">)</span>
-                <span class="n">ax</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"plane v"</span><span class="p">)</span>
-                <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">requested_component</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">requested_part</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-                <span class="n">ax</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">which</span><span class="o">=</span><span class="s2">"both"</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="s2">"both"</span><span class="p">)</span>
-
-            <span class="k">return</span> <span class="n">_finalize_figure</span><span class="p">(</span>
-                <span class="n">figure</span><span class="p">,</span>
-                <span class="n">tight_layout</span><span class="o">=</span><span class="n">tight_layout</span><span class="p">,</span>
-                <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span>
-                <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">,</span>
-                <span class="n">xscale</span><span class="o">=</span><span class="n">xscale</span><span class="p">,</span>
-                <span class="n">yscale</span><span class="o">=</span><span class="n">yscale</span><span class="p">,</span>
-                <span class="n">xlim</span><span class="o">=</span><span class="n">xlim</span><span class="p">,</span>
-                <span class="n">ylim</span><span class="o">=</span><span class="n">ylim</span><span class="p">,</span>
-            <span class="p">)</span></div>
+            <span class="k">if</span> <span class="p">(</span><span class="n">xscale</span> <span class="ow">or</span> <span class="s2">"linear"</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">yscale</span> <span class="ow">or</span> <span class="s2">"linear"</span><span class="p">):</span>
+                <span class="n">figure</span><span class="o">.</span><span class="n">update_yaxes</span><span class="p">(</span><span class="n">scaleanchor</span><span class="o">=</span><span class="s2">"x"</span> <span class="o">+</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">column</span><span class="p">)</span> <span class="k">if</span> <span class="n">column</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="n">column</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">finish_figure</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">figure</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">,</span> <span class="n">save_as</span><span class="o">=</span><span class="n">save_as</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="n">style</span><span class="p">,</span> <span class="n">tight_layout</span><span class="o">=</span><span class="n">tight_layout</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
 
+  
 
                 </article>
               

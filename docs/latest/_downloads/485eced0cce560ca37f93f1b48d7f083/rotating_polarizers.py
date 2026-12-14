@@ -6,16 +6,15 @@ How much power reaches a photodiode behind two ideal linear polarizers?
 Sweep both angles independently, then compare a slice with Malus's law.
 """
 
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
-from PyMieSim import Experiment, GaussianPlaneWaveSet, LinearPolarizer, PhotodiodeSet, SphereSet, ureg
+from PyMieSim import Experiment, PlaneWaveSet, LinearPolarizer, PhotodiodeSet, SphereSet, ureg
 
 angles = np.arange(181) * ureg.degree
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=532 * ureg.nm,
     polarization=30 * ureg.degree,
-    optical_power=1 * ureg.milliwatt,
-    numerical_aperture=0.2,
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 particles = SphereSet(diameter=400 * ureg.nm, material=1.6, medium=1.0)
 detectors = PhotodiodeSet(
@@ -34,10 +33,13 @@ print(power.dims, power.shape)
 # shows aligned polarizers. Its brightness varies because the first polarizer
 # selects a different component of the scattered light at each angle.
 
-figure, axes = plt.subplots(ncols=2, figsize=(10, 4), layout="constrained")
-image = axes[0].pcolormesh(angles.magnitude, angles.magnitude, power.magnitude.T, shading="nearest", cmap="inferno")
-axes[0].set(xlabel="First polarizer (°)", ylabel="Second polarizer (°)", aspect="equal")
-figure.colorbar(image, ax=axes[0], label="Power (nW)")
+figure = make_subplots(rows=1, cols=2, horizontal_spacing=0.24, subplot_titles=("Transmitted power", "First polarizer fixed at 30°"))
+figure.add_heatmap(
+    x=angles.magnitude, y=angles.magnitude, z=power.magnitude.T, colorscale="Inferno",
+    colorbar=dict(title="nW", x=0.39, thickness=12), row=1, col=1,
+)
+figure.update_xaxes(title_text="First polarizer (°)", constrain="domain", row=1, col=1)
+figure.update_yaxes(title_text="Second polarizer (°)", scaleanchor="x", row=1, col=1)
 
 # With the first angle fixed at 30°, the second polarizer transmits half the
 # aligned power at 75° and extinguishes the signal at 120°.
@@ -45,8 +47,9 @@ figure.colorbar(image, ax=axes[0], label="Power (nW)")
 relative = power.magnitude[30] / power.magnitude[30, 30]
 prediction = np.cos(np.deg2rad(angles.magnitude - 30)) ** 2
 np.testing.assert_allclose(relative, prediction, atol=1e-14)
-axes[1].plot(angles.magnitude, prediction, label="Malus’s law")
-axes[1].plot(angles.magnitude[::10], relative[::10], "o", label="PyMieSim", fillstyle="none")
-axes[1].set(xlabel="Second polarizer (°)", ylabel="Fraction of aligned power", title="First polarizer fixed at 30°")
-axes[1].legend()
-plt.show()
+figure.add_scatter(x=angles.magnitude, y=prediction, mode="lines", name="Malus’s law", row=1, col=2)
+figure.add_scatter(x=angles.magnitude[::10], y=relative[::10], mode="markers", marker_symbol="circle-open", name="PyMieSim", row=1, col=2)
+figure.update_xaxes(title_text="Second polarizer (°)", row=1, col=2)
+figure.update_yaxes(title_text="Fraction of aligned power", row=1, col=2)
+figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25))
+figure.show()

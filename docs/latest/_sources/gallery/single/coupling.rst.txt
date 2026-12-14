@@ -32,9 +32,9 @@ This example demonstrates the process of computing the coupling efficiency of a 
 
  .. code-block:: none
 
-    Side coupling: Collected power (coupling) = 0.003955 W 
-     Forward coupling: Collected power (coupling) = 1.1293 W  
-     Ratio: 0.3502134951766023 dimensionless %
+    Side coupling: Collected power (coupling) = 3.409×10⁻⁷ W 
+     Forward coupling: Collected power (coupling) = 9.734×10⁻⁵ W  
+     Ratio: 0.35021349517660283 dimensionless %
 
 
 
@@ -46,10 +46,11 @@ This example demonstrates the process of computing the coupling efficiency of a 
 .. code-block:: Python
 
 
+
     from PyMieSim import (
         Measure,
         ureg,
-        GaussianPlaneWave,
+        PlaneWave,
         PolarizationState,
         Sphere,
         Photodiode,
@@ -60,11 +61,10 @@ This example demonstrates the process of computing the coupling efficiency of a 
 
     polarization = PolarizationState(angle=30 * ureg.degree)
 
-    source = GaussianPlaneWave(
+    source = PlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=polarization,
-        optical_power=1 * ureg.watt,
-        numerical_aperture=0.3,
+        amplitude=1e5 * ureg.volt / ureg.meter,
     )
 
     scatterer = Sphere(
@@ -112,7 +112,7 @@ This example demonstrates the process of computing the coupling efficiency of a 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.006 seconds)
+   **Total running time of the script:** (0 minutes 0.003 seconds)
 
 
 .. _sphx_glr_download_gallery_single_coupling.py:

@@ -3,7 +3,7 @@ Compare Gaussian and plane-wave phase functions
 =====================================================
 
 How much does focusing change the angular pattern for a 600 nm sphere?
-Compare the GaussianPlaneWave approximation with the waist-defined Gaussian source
+Compare the PlaneWave approximation with the waist-defined Gaussian source
 at two waists. Each curve integrates to one over solid angle. The lower
 panel shows the percentage change in the fraction of light scattered per
 steradian at each angle.
@@ -12,9 +12,9 @@ Circular polarization and a sphere centered on the beam axis give an
 azimuth-independent intensity, so one meridian suffices. Zero degrees is
 the forward direction.
 """
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
-from PyMieSim import Gaussian, GaussianPlaneWave, LeftCircular, Simulation, Sphere, ureg
+from PyMieSim import Gaussian, PlaneWave, LeftCircular, Simulation, Sphere, ureg
 
 sphere = Sphere(diameter=600 * ureg.nanometer, material=1.59, medium=1.33)
 wavelength = 532 * ureg.nanometer
@@ -35,27 +35,29 @@ def phase_function(*, source):
     return intensity / (2 * np.pi * np.trapezoid(intensity * np.sin(angle), angle))
 
 
-# GaussianPlaneWave uses waist = 0.61 * wavelength / NA. Its normalized angular
-# pattern is independent of NA, so one reference curve serves both waists.
-reference_waist = 2 * ureg.micrometer
-reference = phase_function(source=GaussianPlaneWave(
-    **illumination, numerical_aperture=(0.61 * wavelength / reference_waist).to("").magnitude,
+# Normalization cancels the plane-wave amplitude.
+reference = phase_function(source=PlaneWave(
+    wavelength=wavelength, polarization=LeftCircular(), amplitude=1 * ureg.volt / ureg.meter,
 ))
 
 # %%
-figure, (pattern, change) = plt.subplots(2, 1, sharex=True, figsize=(8, 6), layout="constrained")
-pattern.semilogy(angle_degrees, reference, color="black", label="GaussianPlaneWave")
-change.axhline(0, color="black", linewidth=0.8)
-for waist_um, color, style in [(2.0, "teal", "--"), (0.35, "sienna", "-")]:
+figure = make_subplots(rows=2, cols=1, shared_xaxes=True)
+figure.add_scatter(x=angle_degrees, y=reference, mode="lines", line_color="black", name="Plane wave", row=1, col=1)
+figure.add_hline(y=0, line_color="black", line_width=1, row=2, col=1)
+for waist_um, color, style in [(2.0, "teal", "dash"), (0.35, "sienna", "solid")]:
     focused = phase_function(source=Gaussian(**illumination, waist=waist_um * ureg.micrometer))
-    pattern.semilogy(angle_degrees, focused, color=color, linestyle=style, label=f"Gaussian · {waist_um:g} µm")
-    change.plot(angle_degrees, 100 * (focused / reference - 1), color=color, linestyle=style)
-
-pattern.set_ylabel("Phase function [sr⁻¹]")
-pattern.legend()
-change.set(xlabel="Scattering angle [degrees]", ylabel="Change from GaussianPlaneWave [%]", xlim=(0, 180))
-change.set_xticks(np.arange(0, 181, 30))
-plt.show()
+    label = f"Gaussian · {waist_um:g} µm"
+    for row, values in enumerate((focused, 100 * (focused / reference - 1)), start=1):
+        figure.add_scatter(
+            x=angle_degrees, y=values, mode="lines", line_color=color, line_dash=style,
+            name=label, legendgroup=label, showlegend=row == 1, row=row, col=1,
+        )
+figure.update_yaxes(title_text="Phase function [sr⁻¹]", type="log", row=1, col=1)
+figure.update_yaxes(title_text="Change from plane wave [%]", row=2, col=1)
+figure.update_xaxes(range=[0, 180], dtick=30)
+figure.update_xaxes(title_text="Scattering angle [degrees]", row=2, col=1)
+figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25), height=600)
+figure.show()
 
 # %%
 # For this sphere, the 2 µm waist gives nearly the same angular pattern as

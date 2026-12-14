@@ -26,18 +26,32 @@ isolated sphere. Efficiencies and asymmetry are dimensionless; cross sections
 carry area units. The real refractive index gives negligible absorption, so
 ``Qext`` and ``Qsca`` agree.
 
-.. GENERATED FROM PYTHON SOURCE LINES 12-13
+.. GENERATED FROM PYTHON SOURCE LINES 10-12
+
+.. code-block:: Python
+   :dedent: 1
+
+
+
+
+
+
+
+
+
+
+.. GENERATED FROM PYTHON SOURCE LINES 14-15
 
 Importing the package: PyMieSim
 
-.. GENERATED FROM PYTHON SOURCE LINES 13-50
+.. GENERATED FROM PYTHON SOURCE LINES 15-51
 
 .. code-block:: Python
 
     from PyMieSim import (
         Measure,
         ureg,
-        GaussianPlaneWave,
+        PlaneWave,
         PolarizationState,
         Sphere,
         Simulation,
@@ -45,11 +59,10 @@ Importing the package: PyMieSim
 
     polarization = PolarizationState(angle=30 * ureg.degree)
 
-    source = GaussianPlaneWave(
+    source = PlaneWave(
         wavelength=1000 * ureg.nanometer,
         polarization=polarization,
-        optical_power=1 * ureg.watt,
-        numerical_aperture=0.3,
+        amplitude=1 * ureg.volt / ureg.meter,
     )
 
     scatterer = Sphere(
@@ -95,7 +108,7 @@ Importing the package: PyMieSim
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.004 seconds)
+   **Total running time of the script:** (0 minutes 0.003 seconds)
 
 
 .. _sphx_glr_download_gallery_single_properties.py:

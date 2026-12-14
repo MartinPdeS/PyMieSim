@@ -3,6 +3,9 @@ Performance and scaling
 
 .. _benchmark_examples:
 
+See :doc:`sphere-comparison` for measurements against miepython and PyMieScatt.
+
+
 Choose the API based on the shape of the problem:
 
 * Use ``Simulation`` for one or a few configurations and for interactive

@@ -12,13 +12,12 @@ At the moment, experiment-side angular weights are supported only through
 """
 
 import numpy as np
-import matplotlib.pyplot as plt
-
+from plotly.subplots import make_subplots
 from PyMieSim import (
     Measure,
     Experiment,
-    GaussianPlaneWave as SingleGaussian,
-    GaussianPlaneWaveSet,
+    PlaneWave,
+    PlaneWaveSet,
     Photodiode as SinglePhotodiode,
     PhotodiodeSet,
     PolarizationSet,
@@ -42,11 +41,10 @@ def normalize(vector: np.ndarray) -> np.ndarray:
 
 # Build one reference single detector so the mesh ordering can be used to create
 # explicit experiment-side angular weight vectors.
-single_source = SingleGaussian(
+single_source = PlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.2,
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 single_scatterer = SingleSphere(
@@ -89,12 +87,11 @@ mirror_kept_side = np.zeros(sampling, dtype=np.complex128)
 mirror_kept_side[local_vertical_coordinates >= 0.0] = 1.0
 blocked_weights = np.zeros(sampling, dtype=np.complex128)
 
-source_set = GaussianPlaneWaveSet.build_sequential(
+source_set = PlaneWaveSet.build_sequential(
     target_size=3,
     wavelength=[1000, 1000, 1000] * ureg.nanometer,
     polarization=PolarizationSet(angles=[0, 0, 0] * ureg.degree),
-    optical_power=[1, 1, 1] * ureg.watt,
-    numerical_aperture=[0.2, 0.2, 0.2],
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 scatterer_set = SphereSet.build_sequential(
@@ -128,49 +125,26 @@ experiment = Experiment(
 coupling = experiment.get_sequential(Measure.COUPLING)
 
 # %%
-figure = plt.figure(figsize=(14, 4.5))
-
-axis_full = figure.add_subplot(1, 3, 1, projection="3d")
-axis_full.scatter(x_coordinates, y_coordinates, z_coordinates, s=10, c="#4c72b0")
-axis_full.set(title="Full NA=1.2 lens", xlabel="x", ylabel="y", zlabel="z")
-
-axis_half = figure.add_subplot(1, 3, 2, projection="3d")
-active_half = np.abs(mirror_kept_side) > 0.0
-axis_half.scatter(
-    x_coordinates[active_half],
-    y_coordinates[active_half],
-    z_coordinates[active_half],
-    s=10,
-    c="#4c72b0",
+figure = make_subplots(
+    rows=1, cols=3, specs=[[{"type": "scene"}, {"type": "scene"}, {"type": "xy"}]],
+    subplot_titles=("Full detector", "Masked detector", "Coupled power"),
 )
-axis_half.scatter(
-    x_coordinates[~active_half],
-    y_coordinates[~active_half],
-    z_coordinates[~active_half],
-    s=10,
-    c="#d9d9d9",
+active = np.abs(mirror_kept_side) > 0
+for column, mask, color, label in [
+    (1, slice(None), "#4c72b0", "Full"),
+    (2, active, "#4c72b0", "Active"),
+    (2, ~active, "#d9d9d9", "Blocked"),
+]:
+    figure.add_scatter3d(
+        x=x_coordinates[mask], y=y_coordinates[mask], z=z_coordinates[mask],
+        mode="markers", marker=dict(color=color, size=2), name=label, row=1, col=column,
+    )
+figure.update_scenes(
+    xaxis_range=[-1, 1], yaxis_range=[-1, 1], zaxis_range=[-1, 1], aspectmode="cube",
+    camera=dict(projection_type="orthographic", eye=dict(x=1.3, y=1, z=0.67)),
 )
-axis_half.set(title="Mirror keeps one side", xlabel="x", ylabel="y", zlabel="z")
-
-for axis in (axis_full, axis_half):
-    axis.set_xlim(-1.0, 1.0)
-    axis.set_ylim(-1.0, 1.0)
-    axis.set_zlim(-1.0, 1.0)
-    axis.view_init(elev=22, azim=38)
-
-axis_bar = figure.add_subplot(1, 3, 3)
-axis_bar.bar(
-    ["full", "kept side", "blocked"],
-    coupling * 1e6,
-    color=["#4c72b0", "#dd8452", "#9a9a9a"],
-)
-axis_bar.set(
-    title="Coupling after mirror split",
-    ylabel="Coupling [$\\mu$W]",
-)
-
-figure.suptitle("NA=1.2 lens at phi=45 degree split by a mirror")
-figure.tight_layout()
-
-if plt.get_backend().lower() != "agg":
-    plt.show()
+power = coupling * 1e6
+figure.add_bar(x=["Full", "Kept side", "Blocked"], y=power, marker_color=["#4c72b0", "#dd8452", "#9a9a9a"], name="Power (µW)", row=1, col=3)
+figure.update_yaxes(title_text="Coupling (µW)", row=1, col=3)
+figure.update_layout(template="plotly_white", showlegend=False, height=420)
+figure.show()

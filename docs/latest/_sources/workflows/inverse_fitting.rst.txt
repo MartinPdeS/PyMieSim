@@ -69,7 +69,7 @@ No material catalog or external measurements are needed.
 
 .. literalinclude:: ../../examples/interpretation/inverse_spectrum_diagnostics.py
    :language: python
-   :start-at: import matplotlib.pyplot
+   :start-at: from plotly.subplots
 
 The minimized objective is the sum of squared standardized residuals:
 

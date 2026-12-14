@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyMieSim.single.representations.stokes &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>PyMieSim.single.representations.stokes &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -35,9 +35,9 @@
     <link rel="stylesheet" type="text/css" href="../../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -45,20 +45,23 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../../_static/plotly.min.js"></script>
+    <script src="../../../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_modules/PyMieSim/single/representations/stokes';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/_modules/PyMieSim/single/representations/stokes.html" />
     <link rel="icon" href="../../../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../../../genindex.html" />
@@ -66,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -83,10 +86,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -161,8 +164,8 @@
       
     
     
-    <img src="../../../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -322,6 +325,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -523,15 +528,15 @@
                   
   
   
+  
   <h1>Source code for PyMieSim.single.representations.stokes</h1><div class="highlight"><pre>
 <span></span><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">._plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngularPlotMixin</span><span class="p">,</span> <span class="n">resolve_colormap</span><span class="p">,</span> <span class="n">signed_normalization</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim._plot_style</span><span class="w"> </span><span class="kn">import</span> <span class="n">TRANSPARENT</span><span class="p">,</span> <span class="n">StyledFigure</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">add_field_surface</span><span class="p">,</span> <span class="n">finish_figure</span><span class="p">,</span> <span class="n">AngularPlotMixin</span><span class="p">,</span> <span class="n">resolve_colormap</span><span class="p">,</span> <span class="n">signed_normalization</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pyplot</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.colormaps</span><span class="w"> </span><span class="kn">import</span> <span class="n">blue_black_red</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">ureg</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.mesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">FullMesh</span>  <span class="c1"># noqa: F401 - Necessary for loading the class, even if not directly used in this file</span>
@@ -613,7 +618,7 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">field</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"I"</span><span class="p">,</span>
         <span class="n">unit_size</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">5.0</span><span class="p">,</span> <span class="mf">5.0</span><span class="p">),</span>
-        <span class="n">background_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"white"</span><span class="p">,</span>
+        <span class="n">background_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">TRANSPARENT</span><span class="p">,</span>
         <span class="n">show_edges</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">edge_color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"black"</span><span class="p">,</span>
         <span class="n">colormap</span><span class="o">=</span><span class="n">blue_black_red</span><span class="p">,</span>
@@ -629,9 +634,10 @@
         <span class="n">show_grid</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">show_source_vectors</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">show_source_geometry</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">show</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
-<span class="sd">        Plot one Stokes parameter on a Matplotlib 3D spherical surface.</span>
+<span class="sd">        Plot one Stokes parameter on a Plotly 3D spherical surface.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -648,15 +654,15 @@
 <span class="sd">            Stokes parameter to plot. Supported values are ``"I"``, ``"Q"``,</span>
 <span class="sd">            ``"U"``, and ``"V"``.</span>
 <span class="sd">        unit_size : Sequence[float], optional</span>
-<span class="sd">            Figure size in inches, given as ``(width, height)``.</span>
+<span class="sd">            Figure size in hundreds of pixels, given as ``(width, height)``.</span>
 <span class="sd">        background_color : str, optional</span>
-<span class="sd">            Figure and axis background color.</span>
+<span class="sd">            Figure and scene background color. Defaults to transparent.</span>
 <span class="sd">        show_edges : bool, optional</span>
 <span class="sd">            If ``True``, draw surface mesh edges. Edges are also drawn</span>
 <span class="sd">            automatically when ``surface_linewidth`` is greater than zero.</span>
 <span class="sd">        edge_color : str, optional</span>
 <span class="sd">            Color used for surface mesh edges.</span>
-<span class="sd">        colormap : str or matplotlib.colors.Colormap, optional</span>
+<span class="sd">        colormap : str or list, optional</span>
 <span class="sd">            Colormap used for the Stokes parameter values.</span>
 <span class="sd">        opacity : float, optional</span>
 <span class="sd">            Surface opacity.</span>
@@ -671,11 +677,11 @@
 <span class="sd">            Line width used for surface edges. Values greater than zero enable</span>
 <span class="sd">            mesh edges even if ``show_edges`` is ``False``.</span>
 <span class="sd">        surface_antialiased : bool, optional</span>
-<span class="sd">            Matplotlib antialiasing flag for surfaces.</span>
+<span class="sd">            Retained for compatibility. WebGL controls antialiasing.</span>
 <span class="sd">        elevation : float, optional</span>
-<span class="sd">            Matplotlib 3D view elevation angle in degrees.</span>
+<span class="sd">            Plotly 3D view elevation angle in degrees.</span>
 <span class="sd">        azimuth : float, optional</span>
-<span class="sd">            Matplotlib 3D view azimuth angle in degrees.</span>
+<span class="sd">            Plotly 3D view azimuth angle in degrees.</span>
 <span class="sd">        show_grid : bool, optional</span>
 <span class="sd">            Show Cartesian grid lines with ticks and panes. Defaults to False.</span>
 <span class="sd">        show_source_vectors : bool, optional</span>
@@ -688,31 +694,25 @@
 <span class="sd">            use parallel wavefronts. An orange point marks the scatterer center.</span>
 <span class="sd">            Gaussian offsets are scaled to the drawn beam waist.</span>
 
+<span class="sd">        show : bool</span>
+<span class="sd">            Display the returned figure.</span>
+
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        matplotlib.figure.Figure</span>
-<span class="sd">            Matplotlib figure containing the selected Stokes parameter.</span>
+<span class="sd">        plotly.graph_objects.Figure</span>
+<span class="sd">            Plotly figure containing the selected Stokes parameter.</span>
 <span class="sd">        """</span>
         <span class="n">field_values</span><span class="p">,</span> <span class="n">field_label</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_field_data</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
 
         <span class="n">cartesian</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">mesh</span><span class="o">.</span><span class="n">spherical_mesh</span><span class="o">.</span><span class="n">to_cartesian</span><span class="p">()</span>
 
-        <span class="n">x_coordinates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_as_square_array</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_quantity_to_magnitude_array</span><span class="p">(</span><span class="n">cartesian</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">y_coordinates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_as_square_array</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_quantity_to_magnitude_array</span><span class="p">(</span><span class="n">cartesian</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">)</span>
-        <span class="p">)</span>
-        <span class="n">z_coordinates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_as_square_array</span><span class="p">(</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_quantity_to_magnitude_array</span><span class="p">(</span><span class="n">cartesian</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">)</span>
-        <span class="p">)</span>
+        <span class="n">x_coordinates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_as_square_array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_quantity_to_magnitude_array</span><span class="p">(</span><span class="n">cartesian</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">))</span>
+        <span class="n">y_coordinates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_as_square_array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_quantity_to_magnitude_array</span><span class="p">(</span><span class="n">cartesian</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">))</span>
+        <span class="n">z_coordinates</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_as_square_array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_quantity_to_magnitude_array</span><span class="p">(</span><span class="n">cartesian</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="s2">"meter"</span><span class="p">))</span>
 
-        <span class="n">figure</span> <span class="o">=</span> <span class="n">pyplot</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span>
-            <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="n">unit_size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">unit_size</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
-            <span class="n">facecolor</span><span class="o">=</span><span class="n">background_color</span><span class="p">,</span>
-        <span class="p">)</span>
-
-        <span class="n">ax</span> <span class="o">=</span> <span class="n">figure</span><span class="o">.</span><span class="n">add_subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">projection</span><span class="o">=</span><span class="s2">"3d"</span><span class="p">)</span>
+        <span class="n">figure</span> <span class="o">=</span> <span class="n">StyledFigure</span><span class="p">()</span>
+        <span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="n">unit_size</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span> <span class="o">*</span> <span class="n">unit_size</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+        <span class="n">ax</span> <span class="o">=</span> <span class="n">figure</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_add_to_3d_ax</span><span class="p">(</span>
             <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
@@ -742,10 +742,7 @@
             <span class="n">azimuth</span><span class="o">=</span><span class="n">azimuth</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="n">figure</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
-        <span class="n">pyplot</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
-
-        <span class="k">return</span> <span class="n">figure</span></div>
+        <span class="k">return</span> <span class="n">finish_figure</span><span class="p">(</span><span class="n">figure</span><span class="o">=</span><span class="n">figure</span><span class="p">,</span> <span class="n">show</span><span class="o">=</span><span class="n">show</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_add_to_3d_ax</span><span class="p">(</span>
@@ -766,7 +763,7 @@
         <span class="n">surface_antialiased</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sa">r</span><span class="sd">"""</span>
-<span class="sd">        Add one Stokes field to a Matplotlib 3D axis.</span>
+<span class="sd">        Add one Stokes field to a Plotly 3D axis.</span>
 
 <span class="sd">        The scalar ordering follows the previous PyVista implementation, where</span>
 <span class="sd">        each field was attached to the ``StructuredGrid`` as</span>
@@ -779,42 +776,19 @@
             <span class="n">percentile_clip</span><span class="o">=</span><span class="n">percentile_clip</span><span class="p">,</span>
         <span class="p">)</span>
 
-        <span class="n">facecolors</span> <span class="o">=</span> <span class="n">colormap_object</span><span class="p">(</span><span class="n">normalization</span><span class="p">(</span><span class="n">field</span><span class="p">))</span>
-        <span class="n">facecolors</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">opacity</span>
-
-        <span class="n">draw_edges</span> <span class="o">=</span> <span class="n">show_edges</span> <span class="ow">or</span> <span class="n">surface_linewidth</span> <span class="o">&gt;</span> <span class="mf">0.0</span>
-        <span class="n">effective_edge_color</span> <span class="o">=</span> <span class="n">edge_color</span> <span class="k">if</span> <span class="n">draw_edges</span> <span class="k">else</span> <span class="s2">"none"</span>
-        <span class="n">effective_linewidth</span> <span class="o">=</span> <span class="n">surface_linewidth</span> <span class="k">if</span> <span class="n">draw_edges</span> <span class="k">else</span> <span class="mf">0.0</span>
-
-        <span class="n">ax</span><span class="o">.</span><span class="n">plot_surface</span><span class="p">(</span>
-            <span class="n">x_coordinates</span><span class="p">,</span>
-            <span class="n">y_coordinates</span><span class="p">,</span>
-            <span class="n">z_coordinates</span><span class="p">,</span>
-            <span class="n">facecolors</span><span class="o">=</span><span class="n">facecolors</span><span class="p">,</span>
-            <span class="n">rstride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">cstride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
-            <span class="n">linewidth</span><span class="o">=</span><span class="n">effective_linewidth</span><span class="p">,</span>
-            <span class="n">edgecolor</span><span class="o">=</span><span class="n">effective_edge_color</span><span class="p">,</span>
-            <span class="n">antialiased</span><span class="o">=</span><span class="n">surface_antialiased</span><span class="p">,</span>
-            <span class="n">shade</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+        <span class="n">add_field_surface</span><span class="p">(</span>
+            <span class="n">figure</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
+            <span class="n">coordinates</span><span class="o">=</span><span class="p">(</span><span class="n">x_coordinates</span><span class="p">,</span> <span class="n">y_coordinates</span><span class="p">,</span> <span class="n">z_coordinates</span><span class="p">),</span>
+            <span class="n">normalization</span><span class="o">=</span><span class="n">normalization</span><span class="p">,</span>
+            <span class="n">colormap</span><span class="o">=</span><span class="n">colormap_object</span><span class="p">,</span>
+            <span class="n">opacity</span><span class="o">=</span><span class="n">opacity</span><span class="p">,</span>
+            <span class="n">show_edges</span><span class="o">=</span><span class="n">show_edges</span><span class="p">,</span>
+            <span class="n">linewidth</span><span class="o">=</span><span class="n">surface_linewidth</span><span class="p">,</span>
+            <span class="n">field</span><span class="o">=</span><span class="n">field</span><span class="p">,</span>
+            <span class="n">label</span><span class="o">=</span><span class="n">field_label</span><span class="p">,</span>
+            <span class="n">edge_color</span><span class="o">=</span><span class="n">edge_color</span><span class="p">,</span>
+            <span class="n">show_colorbar</span><span class="o">=</span><span class="n">show_colorbar</span><span class="p">,</span>
         <span class="p">)</span>
-
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field_label</span><span class="si">}</span><span class="s2"> field"</span><span class="p">)</span>
-
-        <span class="k">if</span> <span class="n">show_colorbar</span><span class="p">:</span>
-            <span class="n">scalar_mappable</span> <span class="o">=</span> <span class="n">matplotlib</span><span class="o">.</span><span class="n">cm</span><span class="o">.</span><span class="n">ScalarMappable</span><span class="p">(</span>
-                <span class="n">norm</span><span class="o">=</span><span class="n">normalization</span><span class="p">,</span>
-                <span class="n">cmap</span><span class="o">=</span><span class="n">colormap_object</span><span class="p">,</span>
-            <span class="p">)</span>
-            <span class="n">scalar_mappable</span><span class="o">.</span><span class="n">set_array</span><span class="p">([])</span>
-
-            <span class="n">ax</span><span class="o">.</span><span class="n">figure</span><span class="o">.</span><span class="n">colorbar</span><span class="p">(</span>
-                <span class="n">scalar_mappable</span><span class="p">,</span>
-                <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">,</span>
-                <span class="n">fraction</span><span class="o">=</span><span class="mf">0.046</span><span class="p">,</span>
-                <span class="n">pad</span><span class="o">=</span><span class="mf">0.04</span><span class="p">,</span>
-                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">field_label</span><span class="si">}</span><span class="s2"> field"</span><span class="p">,</span>
-            <span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_field_data</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
@@ -845,7 +819,6 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_resolve_colormap</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">colormap</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">resolve_colormap</span><span class="p">(</span><span class="n">colormap</span><span class="p">)</span>
 
-
     <span class="k">def</span><span class="w"> </span><span class="nf">_stokes_array</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">value</span><span class="p">,</span>
@@ -863,6 +836,7 @@
 
 </pre></div>
 
+  
 
                 </article>
               

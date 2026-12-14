@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Extra Examples — This gallery gathers additional examples of PyMieSim usage. They illustrate more specialised setups such as coupling efficiency heatmaps or system…"><meta property="og:title" content="Extra Examples"><meta property="og:description" content="Extra Examples — This gallery gathers additional examples of PyMieSim usage. They illustrate more specialised setups such as coupling efficiency heatmaps or system…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/extras/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Extra Examples &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>Extra Examples &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,20 +46,23 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
+    <script src="../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/extras/index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/extras/index.html" />
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -69,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -86,10 +89,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -164,8 +167,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -329,6 +332,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -493,6 +498,15 @@
     
   </p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../applications/index.html">Optical scattering applications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../applications/characterization.html">Can one scattering measurement determine nanoparticle size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../applications/coatings.html">How much of a coating signal comes from increased size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../applications/distributions.html">How does size dispersion change spectral resonances?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../applications/illumination.html">How sensitive is a Gaussian beam measurement to misalignment?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../applications/positioning.html">Where should a detector sit to separate two particle sizes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../applications/vesicles.html">Can a bead calibration predict vesicle detectability?</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../single/coupling.html">Coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/farfields.html">Far-Fields Computation and Visualization</a></li>
@@ -676,6 +690,7 @@
                   
   
   
+  
   <section id="extra-examples">
 <span id="extras-index"></span><h1>Extra Examples<a class="headerlink" href="#extra-examples" title="Link to this heading">#</a></h1>
 <p>This gallery gathers additional examples of PyMieSim usage.  They illustrate more
@@ -691,49 +706,49 @@ specialised setups such as coupling efficiency heatmaps or system visualisation.
 <li><p><code class="docutils literal notranslate"><span class="pre">photodiode_angular_weights.py</span></code> - apply a custom angular mask on a single photodiode detector.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">experiment_photodiode_angular_weights.py</span></code> - use explicit angular weight vectors in a sequential experiment detector set.</p></li>
 </ul>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of HG01 Mode detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_HG01_thumb.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates an infinite cylinder. The three grids show the incident wavefronts. Rotate the scene to see how the HG01 mode detector is positioned relative to the particle."><img alt="" src="../../_images/HG01.png" />
 <p><a class="reference internal" href="HG01.html"><span class="doc">Hermite-Gauss 01 Mode Detector</span></a></p>
   <div class="sphx-glr-thumbnail-title">Hermite-Gauss 01 Mode Detector</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of HG31 Mode detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_HG11_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the HG11 mode detector is positioned relative to the particle."><img alt="" src="../../_images/HG11.png" />
 <p><a class="reference internal" href="HG11.html"><span class="doc">Hermite-Gauss 31 Mode Detector</span></a></p>
   <div class="sphx-glr-thumbnail-title">Hermite-Gauss 31 Mode Detector</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of HG01 Mode detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_LG11_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LG11 mode detector is positioned relative to the particle."><img alt="" src="../../_images/LG11.png" />
 <p><a class="reference internal" href="LG11.html"><span class="doc">Laguerre-Gauss 2-3 Mode Detector</span></a></p>
   <div class="sphx-glr-thumbnail-title">Laguerre-Gauss 2-3 Mode Detector</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an LP01 Mode detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_LP01_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LP01 mode detector is positioned relative to the particle."><img alt="" src="../../_images/LP01.png" />
 <p><a class="reference internal" href="LP01.html"><span class="doc">LP01 Mode Detector</span></a></p>
   <div class="sphx-glr-thumbnail-title">LP01 Mode Detector</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an LP02 Mode detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_LP02_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LP02 mode detector is positioned relative to the particle."><img alt="" src="../../_images/LP02.png" />
 <p><a class="reference internal" href="LP02.html"><span class="doc">LP02 Mode Detector</span></a></p>
   <div class="sphx-glr-thumbnail-title">LP02 Mode Detector</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an LP11 Mode detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_LP11_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LP11 mode detector is positioned relative to the particle."><img alt="" src="../../_images/LP11.png" />
 <p><a class="reference internal" href="LP11.html"><span class="doc">LP11 Mode Detector</span></a></p>
   <div class="sphx-glr-thumbnail-title">LP11 Mode Detector</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="PyMieSim makes it easy to create a source and a scatterer. With these objects defined, it is possible to use PyMieSim to find the scattering efficiency of the scatterer. This feature can be used to plot a graph of the scattering efficiency of a sphere as a function of the permittivity and the size parameter."><img alt="" src="../../_images/sphx_glr_Qsca_vs_permittivity_vs_size_parameter_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="PyMieSim makes it easy to create a source and a scatterer. With these objects defined, it is possible to use PyMieSim to find the scattering efficiency of the scatterer. This feature can be used to plot a graph of the scattering efficiency of a sphere as a function of the permittivity and the size parameter."><img alt="" src="../../_images/Qsca_vs_permittivity_vs_size_parameter.png" />
 <p><a class="reference internal" href="Qsca_vs_permittivity_vs_size_parameter.html"><span class="doc">Scattering efficiency of a sphere</span></a></p>
   <div class="sphx-glr-thumbnail-title">Scattering efficiency of a sphere</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute far fields, S1/S2 amplitudes and Stokes parameters using arbitrary phi and theta arrays."><img alt="" src="../../_images/sphx_glr_array_scattering_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute far fields, S1/S2 amplitudes and Stokes parameters using arbitrary phi and theta arrays."><img alt="" src="../../_images/array_scattering.png" />
 <p><a class="reference internal" href="array_scattering.html"><span class="doc">Array-based scattering calculations</span></a></p>
   <div class="sphx-glr-thumbnail-title">Array-based scattering calculations</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="PyMieSim makes it easy to create a source and a scatterer. With these objects defined, it is possible to use PyMieSim to find the scattering efficiency of the scatterer. This feature can be used to plot a graph of the scattering efficiency of a sphere as a function of the permittivity and the size parameter."><img alt="" src="../../_images/sphx_glr_coupling_heatmap_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sweep sphere diameter and refractive index in water. The color scale shows the power collected by the photodiode at a vacuum wavelength of 400 nm."><img alt="" src="../../_images/coupling_heatmap.png" />
 <p><a class="reference internal" href="coupling_heatmap.html"><span class="doc">Coupling heatmap of a sphere</span></a></p>
   <div class="sphx-glr-thumbnail-title">Coupling heatmap of a sphere</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs numerical aperture"><img alt="" src="../../_images/sphx_glr_coupling_vs_NA_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="Sphere: Coupling vs numerical aperture"><img alt="" src="../../_images/coupling_vs_NA.png" />
 <p><a class="reference internal" href="coupling_vs_NA.html"><span class="doc">Sphere: Coupling vs numerical aperture</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere: Coupling vs numerical aperture</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to model a large lens with NA=1.2 oriented at phi=45 degree and split by a mirror plane. Only one side of the lens is kept by building explicit angular_weights arrays for a sequential PhotodiodeSet experiment."><img alt="" src="../../_images/sphx_glr_experiment_photodiode_angular_weights_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to model a large lens with NA=1.2 oriented at phi=45 degree and split by a mirror plane. Only one side of the lens is kept by building explicit angular_weights arrays for a sequential PhotodiodeSet experiment."><img alt="" src="../../_images/experiment_photodiode_angular_weights.png" />
 <p><a class="reference internal" href="experiment_photodiode_angular_weights.html"><span class="doc">Experiment Photodiode Angular Weights</span></a></p>
   <div class="sphx-glr-thumbnail-title">Experiment Photodiode Angular Weights</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an Integrating Sphere detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_integrating_sphere_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how an integrating sphere is positioned relative to the particle."><img alt="" src="../../_images/integrating_sphere.png" />
 <p><a class="reference internal" href="integrating_sphere.html"><span class="doc">Integrating sphere</span></a></p>
   <div class="sphx-glr-thumbnail-title">Integrating sphere</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of a Photodiode detector using PyMieSim."><img alt="" src="../../_images/sphx_glr_photodiode_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how a photodiode is positioned relative to the particle."><img alt="" src="../../_images/photodiode.png" />
 <p><a class="reference internal" href="photodiode.html"><span class="doc">Photodiode Detector</span></a></p>
   <div class="sphx-glr-thumbnail-title">Photodiode Detector</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to build a custom angular mask on top of the single-detector Fibonacci mesh using angular_weights."><img alt="" src="../../_images/sphx_glr_photodiode_angular_weights_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to build a custom angular mask on top of the single-detector Fibonacci mesh using angular_weights."><img alt="" src="../../_images/photodiode_angular_weights.png" />
 <p><a class="reference internal" href="photodiode_angular_weights.html"><span class="doc">Photodiode Angular Weights</span></a></p>
   <div class="sphx-glr-thumbnail-title">Photodiode Angular Weights</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="A photodiode in air collects light from a sphere in water. The marginal ray bends away from the interface normal as it enters air. The dots show where the refracted sampling rays meet the unit sphere centered on the scatterer. The finite interface position is schematic."><img alt="" src="../../_images/sphx_glr_plot_system_thumb.png" />
+</div><div class="sphx-glr-thumbcontainer" tooltip="A plane wave illuminates a sphere in water. A photodiode in air collects the scattered light. The marginal ray bends away from the interface normal as it enters air. The dots show where the refracted sampling rays meet the unit sphere centered on the scatterer. The finite interface position is schematic."><img alt="" src="../../_images/plot_system.png" />
 <p><a class="reference internal" href="plot_system.html"><span class="doc">Plot the system across a medium interface</span></a></p>
   <div class="sphx-glr-thumbnail-title">Plot the system across a medium interface</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Initialize the scatterer with a source, then call print_properties(). The printed table uses four decimal places in scientific notation by default. Efficiencies are dimensionless; geometric lengths and cross sections include their units in the table. This example produces text rather than a plot."><img alt="" src="../../_images/sphx_glr_properties_cylinder_thumb.png" />
@@ -748,6 +763,7 @@ specialised setups such as coupling efficiency heatmaps or system visualisation.
 </section>
 
 
+  
 
                 </article>
               

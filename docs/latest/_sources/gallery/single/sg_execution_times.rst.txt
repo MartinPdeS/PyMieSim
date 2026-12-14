@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:16.698** total execution time for 11 files **from gallery/single**:
+**00:06.205** total execution time for 11 files **from gallery/single**:
 
 .. container::
 
@@ -32,36 +32,36 @@ Computation times
    * - Example
      - Time
      - Mem (MB)
-   * - :ref:`sphx_glr_gallery_single_farfields.py` (``farfields.py``)
-     - 00:04.915
-     - 0.0
    * - :ref:`sphx_glr_gallery_single_nearfields.py` (``nearfields.py``)
-     - 00:04.108
+     - 00:03.324
      - 0.0
    * - :ref:`sphx_glr_gallery_single_three_layer_nearfield.py` (``three_layer_nearfield.py``)
-     - 00:01.670
-     - 0.0
-   * - :ref:`sphx_glr_gallery_single_stokes.py` (``stokes.py``)
-     - 00:01.557
-     - 0.0
-   * - :ref:`sphx_glr_gallery_single_spf.py` (``spf.py``)
-     - 00:01.456
-     - 0.0
-   * - :ref:`sphx_glr_gallery_single_mueller_matrix.py` (``mueller_matrix.py``)
-     - 00:01.362
+     - 00:01.282
      - 0.0
    * - :ref:`sphx_glr_gallery_single_s1s2.py` (``s1s2.py``)
-     - 00:01.342
+     - 00:00.901
      - 0.0
    * - :ref:`sphx_glr_gallery_single_footprint.py` (``footprint.py``)
-     - 00:00.274
+     - 00:00.322
      - 0.0
-   * - :ref:`sphx_glr_gallery_single_coupling.py` (``coupling.py``)
-     - 00:00.006
+   * - :ref:`sphx_glr_gallery_single_farfields.py` (``farfields.py``)
+     - 00:00.153
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_mueller_matrix.py` (``mueller_matrix.py``)
+     - 00:00.116
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_stokes.py` (``stokes.py``)
+     - 00:00.049
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_spf.py` (``spf.py``)
+     - 00:00.049
      - 0.0
    * - :ref:`sphx_glr_gallery_single_properties.py` (``properties.py``)
-     - 00:00.004
+     - 00:00.003
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_coupling.py` (``coupling.py``)
+     - 00:00.003
      - 0.0
    * - :ref:`sphx_glr_gallery_single_focused_gaussian_coupling.py` (``focused_gaussian_coupling.py``)
-     - 00:00.004
+     - 00:00.003
      - 0.0

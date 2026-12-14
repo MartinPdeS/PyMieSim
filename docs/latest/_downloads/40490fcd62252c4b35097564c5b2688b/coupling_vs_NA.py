@@ -10,8 +10,8 @@ import numpy as np
 from PyMieSim import (
     Measure,
     Experiment,
-    GaussianPlaneWave,
-    GaussianPlaneWaveSet,
+    PlaneWave,
+    PlaneWaveSet,
     PhotodiodeSet,
     PolarizationSet,
     PolarizationState,
@@ -22,11 +22,10 @@ from PyMieSim import (
     ureg,
 )
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[500] * ureg.nanometer,
     polarization=PolarizationSet(angles=[0] * ureg.degree),
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 scatterer = SphereSet(
@@ -57,11 +56,10 @@ print("Measure units:", result.units)
 result.plot(x="detector:NA")
 
 # %%
-single_source = GaussianPlaneWave(
+single_source = PlaneWave(
     wavelength=950 * ureg.nanometer,
     polarization=PolarizationState(angle=0 * ureg.degree),
-    optical_power=1e-3 * ureg.watt,
-    numerical_aperture=0.2,
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 single_scatterer = Sphere(

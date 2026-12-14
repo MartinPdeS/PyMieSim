@@ -7,19 +7,16 @@ material refractive index.
 """
 
 import time
-
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
-
-from PyMieSim import Measure, Experiment, GaussianPlaneWaveSet, PolarizationSet, SphereSet, ureg
+from PyMieSim import Measure, Experiment, PlaneWaveSet, PolarizationSet, SphereSet, ureg
 
 
 def run_grid(size: int) -> tuple[float, int]:
-    source = GaussianPlaneWaveSet(
+    source = PlaneWaveSet(
         wavelength=[600] * ureg.nanometer,
         polarization=PolarizationSet(angles=[0] * ureg.degree),
-        optical_power=[1e-3] * ureg.watt,
-        numerical_aperture=[0.2],
+        amplitude=1 * ureg.volt / ureg.meter,
     )
     scatterer = SphereSet(
         diameter=np.linspace(100, 1000, size) * ureg.nanometer,
@@ -39,19 +36,18 @@ runtime_seconds, result_sizes = np.asarray(measurements).T
 configuration_counts = np.square(grid_sizes)
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(configuration_counts, runtime_seconds, marker="o")
-axis.set(
-    xlabel="Number of parameter combinations",
-    ylabel="Runtime [s]",
+figure = go.Figure()
+figure.add_scatter(x=configuration_counts, y=runtime_seconds, mode="lines+markers")
+figure.update_layout(
+    template="plotly_white",
+    xaxis_title="Number of parameter combinations",
+    yaxis_title="Runtime [s]",
     title="PyMieSim parameter-grid scaling",
 )
-axis.grid(True, alpha=0.3)
-figure.tight_layout()
 
 for combinations, runtime, results in zip(
     configuration_counts, runtime_seconds, result_sizes
 ):
     print(f"{combinations:4d} combinations | {runtime:.4f} s | {int(results)} results")
 
-plt.show()
+figure.show()

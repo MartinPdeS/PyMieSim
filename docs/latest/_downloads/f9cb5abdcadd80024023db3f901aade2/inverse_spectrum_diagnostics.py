@@ -13,9 +13,8 @@ weighted objective. ``ParameterFitResult.residuals`` uses
 ``(prediction - observation) / uncertainty``; a point above the model therefore
 has a negative standardized residual.
 """
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
-
 from PyMieSim import Measure, FitParameter, MeasuredData, PlaneWave, PolarizationState, Simulation, Sphere, fit_parameters, ureg
 
 wavelengths = np.linspace(450, 750, 9) * ureg.nanometer
@@ -80,14 +79,16 @@ print("Standardized residual shape:", result.residuals.shape)  # (9,)
 wavelength_values = wavelengths.to("nanometer").magnitude
 
 # %%
-figure, axes = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True, height_ratios=(2, 1))
-axes[0].errorbar(wavelength_values, observed, yerr=uncertainty, fmt="o", label="Synthetic observation")
-axes[0].plot(wavelength_values, result.prediction, linewidth=2, label="Fitted isolated-sphere model")
-axes[0].set(ylabel="Qsca", title="Multi-wavelength fitting constrains a spectral response")
-axes[0].legend()
-axes[1].axhline(0, color="black", linewidth=1)
-axes[1].plot(wavelength_values, result.residuals, "o-")
-axes[1].set(xlabel="Vacuum wavelength [nm]", ylabel="Standardized residual")
-for axis in axes:
-    axis.grid(alpha=0.2)
-plt.show()
+figure = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[2, 1])
+figure.add_scatter(
+    x=wavelength_values, y=observed, error_y=dict(array=uncertainty), mode="markers",
+    name="Synthetic observation", row=1, col=1,
+)
+figure.add_scatter(x=wavelength_values, y=result.prediction, mode="lines", name="Fitted isolated-sphere model", row=1, col=1)
+figure.add_hline(y=0, line_color="black", line_width=1, row=2, col=1)
+figure.add_scatter(x=wavelength_values, y=result.residuals, mode="lines+markers", name="Residual", showlegend=False, row=2, col=1)
+figure.update_yaxes(title_text="Qsca", row=1, col=1)
+figure.update_yaxes(title_text="Standardized residual", row=2, col=1)
+figure.update_xaxes(title_text="Vacuum wavelength [nm]", row=2, col=1)
+figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25), height=550)
+figure.show()

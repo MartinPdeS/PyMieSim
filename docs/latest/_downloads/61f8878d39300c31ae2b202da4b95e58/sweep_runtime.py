@@ -7,19 +7,16 @@ diameters increases.
 """
 
 import time
-
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
-
-from PyMieSim import Measure, Experiment, GaussianPlaneWaveSet, PolarizationSet, SphereSet, ureg
+from PyMieSim import Measure, Experiment, PlaneWaveSet, PolarizationSet, SphereSet, ureg
 
 
 def run_sweep(number_of_diameters: int) -> tuple[float, int]:
-    source = GaussianPlaneWaveSet(
+    source = PlaneWaveSet(
         wavelength=[600] * ureg.nanometer,
         polarization=PolarizationSet(angles=[0] * ureg.degree),
-        optical_power=[1e-3] * ureg.watt,
-        numerical_aperture=[0.2],
+        amplitude=1 * ureg.volt / ureg.meter,
     )
     scatterer = SphereSet(
         diameter=np.linspace(100, 1000, number_of_diameters) * ureg.nanometer,
@@ -42,13 +39,12 @@ for size, runtime, result_size in zip(sweep_sizes, runtime_seconds, result_sizes
     print(f"{size:4d} diameters | {runtime:.4f} s | {int(result_size)} results")
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(sweep_sizes, runtime_seconds, marker="o")
-axis.set(
-    xlabel="Number of diameters",
-    ylabel="Runtime [s]",
+figure = go.Figure()
+figure.add_scatter(x=sweep_sizes, y=runtime_seconds, mode="lines+markers")
+figure.update_layout(
+    template="plotly_white",
+    xaxis_title="Number of diameters",
+    yaxis_title="Runtime [s]",
     title="PyMieSim runtime scaling",
 )
-axis.grid(True, alpha=0.3)
-figure.tight_layout()
-plt.show()
+figure.show()

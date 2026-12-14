@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="PlaneWaveSet — A PlaneWaveSet stores one or more plane-wave configurations defined by wavelength, polarization, and field amplitude."><meta property="og:title" content="PlaneWaveSet"><meta property="og:description" content="PlaneWaveSet — A PlaneWaveSet stores one or more plane-wave configurations defined by wavelength, polarization, and field amplitude."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>PlaneWaveSet &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>PlaneWaveSet &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,20 +46,23 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../../_static/documentation_options.js?v=f7429816"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/plotly.min.js"></script>
+    <script src="../../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'code/generated/PyMieSim.experiment.source_set.PlaneWaveSet';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html" />
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
@@ -69,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -86,10 +89,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -164,8 +167,8 @@
       
     
     
-    <img src="../../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -325,6 +328,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -569,6 +574,7 @@
                   
   
   
+  
   <section class="reference-page" id="planewaveset">
 <h1>PlaneWaveSet<a class="headerlink" href="#planewaveset" title="Link to this heading">#</a></h1>
 <dl class="py class">
@@ -625,6 +631,7 @@ defined by wavelength, polarization, and field amplitude.</p>
 <dd class="field-odd"><p>PlaneWaveSourceSet</p>
 </dd>
 </dl>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/extras/experiment_photodiode_angular_weights.html">Experiment Photodiode Angular Weights</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -640,11 +647,13 @@ The mapping includes keys such as ‘source:wavelength’, ‘source:polarizatio
 <dd><p>Returns the wavelengths of the plane wave source set as a NumPy array with appropriate units.</p>
 </dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/applications/characterization.html">Can one scattering measurement determine nanoparticle size?</a> · <a class="reference internal" href="../../gallery/applications/coatings.html">How much of a coating signal comes from increased size?</a> · <a class="reference internal" href="../../gallery/applications/distributions.html">How does size dispersion change spectral resonances?</a> · <a class="reference internal" href="../../gallery/applications/positioning.html">Where should a detector sit to separate two particle sizes?</a> · <a class="reference internal" href="../../gallery/applications/vesicles.html">Can a bead calibration predict vesicle detectability?</a> · <a class="reference internal" href="../../gallery/benchmarks/memory_scaling.html">Memory scaling with sweep size</a> · <a class="reference internal" href="../../gallery/benchmarks/parameter_grid.html">Parameter-grid scaling</a> · <a class="reference internal" href="../../gallery/benchmarks/reproducible_parameter_sweep.html">Reproducible parameter-sweep benchmark</a> · <a class="reference internal" href="../../gallery/benchmarks/sweep_runtime.html">Runtime scaling with sweep size</a> · <a class="reference internal" href="../../gallery/experiment/coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a> · <a class="reference internal" href="../../gallery/experiment/coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a> · <a class="reference internal" href="../../gallery/experiment/coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a> · <a class="reference internal" href="../../gallery/experiment/coreshell/mueller_coating.html">Polarization from an unpolarized beam</a> · <a class="reference internal" href="../../gallery/experiment/coreshell/three_layer_spectrum.html">How a second coating changes the scattering spectrum</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/Qabs_vs_diameter.html">InfiniteCylinder: Qabs vs Diameter</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/Qsca_vs_diameter.html">InfiniteCylinder: Qsca vs Diameter</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/Qsca_vs_index.html">InfiniteCylinder: Qsca vs Index</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/Qsca_vs_wavelength.html">InfiniteCylinder: Qsca vs Wavelength</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/Qsca_vs_wavelength_std.html">InfiniteCylinder: Qsca vs wavelength std</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/coupling_vs_diameter.html">InfiniteCylinder: Coupling vs Diameter</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/coupling_vs_phioffset.html">InfiniteCylinder: Goniometer</a> · <a class="reference internal" href="../../gallery/experiment/cylinder/coupling_vs_wavelength.html">InfiniteCylinder: Coupling vs Wavelength</a> · <a class="reference internal" href="../../gallery/experiment/sphere/Qabs_vs_diameter.html">Sphere: Qabs vs diameter</a> · <a class="reference internal" href="../../gallery/experiment/sphere/Qsca_vs_diameter.html">Sphere: Qsca vs diameter</a> · <a class="reference internal" href="../../gallery/experiment/sphere/Qsca_vs_index.html">Sphere: Qsca vs index</a> · <a class="reference internal" href="../../gallery/experiment/sphere/Qsca_vs_wavelength.html">Sphere: Qsca vs wavelength</a> · <a class="reference internal" href="../../gallery/experiment/sphere/Qsca_vs_wavelength_std.html">Sphere: Qsca vs wavelength STD</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coherent_coupling_vs_phioffset.html">Sphere: Coherent Goniometer</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coherent_coupling_vs_rotation.html">Sphere: Coherent mode field rotation</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coherent_coupling_vs_sampling.html">Sphere: coherent coupling vs sampling</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coupling_vs_diameter.html">Sphere: Coupling vs diameter</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coupling_vs_filter.html">Sphere: Coupling vs polarization filter</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coupling_vs_phioffset.html">Sphere: Goniometer</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coupling_vs_sampling.html">Sphere: Coupling vs sampling</a> · <a class="reference internal" href="../../gallery/experiment/sphere/coupling_vs_wavelength.html">Sphere: Coupling vs wavelength</a> · <a class="reference internal" href="../../gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a> · <a class="reference internal" href="../../gallery/experiment/sphere/rotating_polarizers.html">Two rotating polarizers</a> · <a class="reference internal" href="../../gallery/experiment/sphere/size_distribution_families.html">Compare size distribution families</a> · <a class="reference internal" href="../../gallery/extras/Qsca_vs_permittivity_vs_size_parameter.html">Scattering efficiency of a sphere</a> · <a class="reference internal" href="../../gallery/extras/coupling_heatmap.html">Coupling heatmap of a sphere</a> · <a class="reference internal" href="../../gallery/extras/coupling_vs_NA.html">Sphere: Coupling vs numerical aperture</a> · <a class="reference internal" href="../../gallery/extras/experiment_photodiode_angular_weights.html">Experiment Photodiode Angular Weights</a> · <a class="reference internal" href="../../gallery/validation/bohren_huffman/figure_87.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.7</a> · <a class="reference internal" href="../../gallery/validation/bohren_huffman/figure_88.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.8</a> · <a class="reference internal" href="../../gallery/validation/internal/core_shell_empty_shell.html">Effect of Shell dimensions in equivalent medium</a> · <a class="reference internal" href="../../gallery/validation/internal/phase_function_detector.html">Goniometric Coupling vs S1 S2 Comparison</a> · <a class="reference internal" href="../../gallery/validation/pymiescatt/coreshell_0.html">Core-Shell Particles: 0</a> · <a class="reference internal" href="../../gallery/validation/pymiescatt/coreshell_1.html">Core-Shell Particles: 1</a> · <a class="reference internal" href="../../gallery/validation/pymiescatt/sphere_0.html">Sphere Particles: 0</a> · <a class="reference internal" href="../../gallery/validation/pymiescatt/sphere_1.html">Sphere Particles: 1</a></p>
 </dd></dl>
 
 </section>
 
 
+  
 
                 </article>
               

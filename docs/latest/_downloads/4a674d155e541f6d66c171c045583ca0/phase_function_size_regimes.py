@@ -7,13 +7,11 @@ This example compares normalized unpolarized phase functions for three sphere
 diameters at the same wavelength. As the size parameter increases, the forward
 lobe narrows and the angular pattern develops more structure.
 
-Each curve integrates to one over solid angle, so the plot compares angular
-redistribution rather than total scattered power. The legend also reports
-``Qsca`` and the asymmetry factor ``g`` to retain both pieces of information.
+Each curve integrates to one over solid angle. Hover over a curve to see
+the scattering efficiency ``Qsca`` and asymmetry factor ``g`` for that diameter.
 """
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
-
 from PyMieSim import Measure, PlaneWave, PolarizationState, Simulation, Sphere, ureg
 
 wavelength = 532 * ureg.nanometer
@@ -25,7 +23,7 @@ source = PlaneWave(
 )
 
 # %%
-figure, axis = plt.subplots(figsize=(8.5, 5.2))
+figure = go.Figure()
 for diameter in (80, 300, 1000):
     simulation = Simulation(
         scatterer=Sphere(
@@ -41,20 +39,25 @@ for diameter in (80, 300, 1000):
     phase_function = intensity / normalization
     qsca = simulation.run(Measure.QSCA).magnitude
     asymmetry = simulation.run(Measure.G).magnitude
-    axis.semilogy(
-        np.rad2deg(angles),
-        phase_function,
-        linewidth=2,
-        label=f"d = {diameter} nm   |   Qsca = {qsca:.2f}, g = {asymmetry:.2f}",
+    figure.add_scatter(
+        x=np.rad2deg(angles),
+        y=phase_function,
+        mode="lines",
+        line=dict(width=2.5, simplify=False),
+        name=f"{diameter} nm",
+        hovertemplate=(
+            f"<b>{diameter} nm</b> · Qsca = {qsca:.2f} · g = {asymmetry:.2f}<br>"
+            "Angle %{x:.1f}°<br>Phase function %{y:.3g} sr⁻¹<extra></extra>"
+        ),
     )
 
-axis.set(
-    xlabel="Scattering angle [degrees]",
-    ylabel="Normalized phase function [sr⁻¹]",
-    xlim=(0, 180),
-    title="Equal-area phase functions reveal angular redistribution",
+figure.update_layout(
+    template="plotly_white",
+    height=470,
+    colorway=["#3356B4", "#C64F16", "#008474"],
+    margin=dict(l=70, r=16, t=70, b=62),
+    legend=dict(orientation="h", font_size=11, x=0.5, xanchor="center", y=1.04, yanchor="bottom"),
+    xaxis=dict(title="Scattering angle (°)", range=[0, 180], dtick=30, automargin=True),
+    yaxis=dict(title="Phase function (sr⁻¹)", type="log", dtick=1, exponentformat="power", ticklabelstandoff=5, automargin=True),
 )
-axis.set_xticks(np.arange(0, 181, 30))
-axis.grid(alpha=0.2)
-axis.legend()
-plt.show()
+figure.show()

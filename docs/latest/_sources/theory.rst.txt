@@ -8,6 +8,11 @@ Lorenz-Mie Theory (LMT)
 
   **Lorenz-Mie Theory** (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed as an infinite summation, which is truncated in practical applications. PyMieSim solves these equations to retrieve several key scattering properties, such as scattering efficiencies and far-field intensities.
 
+.. toctree::
+   :maxdepth: 1
+
+   scattering-efficiency
+
 From theory to constructor arguments
 ------------------------------------
 

@@ -9,7 +9,7 @@ from PyMieSim import (
     ureg,
     CoherentModeSet,
     SphereSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -20,11 +20,10 @@ polarization_set = PolarizationSet(
     angles=[90.0] * ureg.degree,
 )
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[700] * ureg.nanometer,
     polarization=polarization_set,
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.1],
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 scatterer = SphereSet(

@@ -8,7 +8,7 @@ This example demonstrates the computation and visualization of the Stokes parame
 from PyMieSim import (
     ureg,
     Sphere,
-    GaussianPlaneWave,
+    PlaneWave,
     PolarizationState,
     Simulation,
 )
@@ -16,11 +16,10 @@ from PyMieSim import (
 
 polarization_state = PolarizationState(angle=0 * ureg.degree)
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=750 * ureg.nanometer,
     polarization=polarization_state,
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.3,
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 scatterer = Sphere(

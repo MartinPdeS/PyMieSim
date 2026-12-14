@@ -29,7 +29,7 @@ The fitted ``scale`` is approximately 2.0 (dimensionless). Predictions and
 residuals have shape ``(3,)``. With these exact synthetic observations, the
 residuals approach zero.
 
-.. GENERATED FROM PYTHON SOURCE LINES 13-33
+.. GENERATED FROM PYTHON SOURCE LINES 13-34
 
 
 
@@ -50,6 +50,7 @@ residuals approach zero.
 |
 
 .. code-block:: Python
+
 
     import numpy as np
 

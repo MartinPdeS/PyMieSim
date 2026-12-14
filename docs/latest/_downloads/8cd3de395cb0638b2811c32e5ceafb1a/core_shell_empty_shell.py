@@ -6,12 +6,11 @@ Effect of Shell dimensions in equivalent medium
 
 # Standard library imports
 import numpy as np
-import matplotlib.pyplot as plt
 from PyMieSim import (
     Measure,
     ureg,
     CoreShellSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -28,11 +27,10 @@ polarization_set = PolarizationSet(
 )
 
 # Experiment source and scatterer setup
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[1200] * ureg.nanometer,
     polarization=polarization_set,
-    optical_power=[1] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 scatterer = CoreShellSet(

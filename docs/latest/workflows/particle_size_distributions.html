@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Particle-size distributions: independent scattering — PyMieSim can average the response of homogeneous spheres over a number-based particle-size distribution, using…"><meta property="og:title" content="Particle-size distributions: independent scattering"><meta property="og:description" content="Particle-size distributions: independent scattering — PyMieSim can average the response of homogeneous spheres over a number-based particle-size distribution, using…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/workflows/particle_size_distributions.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Particle-size distributions: independent scattering &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>Particle-size distributions: independent scattering &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,21 +46,24 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="../_static/documentation_options.js?v=f7429816"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/plotly.min.js"></script>
+    <script src="../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'workflows/particle_size_distributions';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/workflows/particle_size_distributions.html" />
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -70,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -87,10 +90,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -165,8 +168,8 @@
       
     
     
-    <img src="../_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -330,6 +333,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -503,7 +508,10 @@
 <li class="toctree-l2"><a class="reference internal" href="visualizing_fields.html">Visualizing fields</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory.html">Theory</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../scattering-efficiency.html">Why can Mie scattering efficiency exceed one?</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="../measures.html">Measure reference</a></li>
 </ul></div>
   
@@ -582,6 +590,7 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
+  
   
   
   <section class="reference-page" id="particle-size-distributions-independent-scattering">
@@ -815,12 +824,14 @@ approximation. Refer to PackLab when particle correlations matter.</p>
 <dt class="sig sig-object py" id="PyMieSim.ParticleSizeDistribution.diameters">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">diameters</span></span><a class="headerlink" href="#PyMieSim.ParticleSizeDistribution.diameters" title="Link to this definition">#</a></dt>
 <dd><p>Diameter nodes as a Pint quantity in meters.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/applications/distributions.html">How does size dispersion change spectral resonances?</a> · <a class="reference internal" href="../gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a> · <a class="reference internal" href="../gallery/experiment/sphere/size_distribution_families.html">Compare size distribution families</a></p>
 </dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyMieSim.ParticleSizeDistribution.lognormal">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">lognormal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">median_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">geometric_std</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyMieSim.ParticleSizeDistribution" title="PyMieSim.distributions.ParticleSizeDistribution"><span class="pre">PyMieSim.distributions.ParticleSizeDistribution</span></a></span></span><a class="headerlink" href="#PyMieSim.ParticleSizeDistribution.lognormal" title="Link to this definition">#</a></dt>
-<dd></dd></dl>
+<dd><p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/applications/distributions.html">How does size dispersion change spectral resonances?</a> · <a class="reference internal" href="../gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a> · <a class="reference internal" href="../gallery/experiment/sphere/size_distribution_phase_function.html">How distribution width changes the scattering phase function</a></p>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="PyMieSim.ParticleSizeDistribution.mixture">
@@ -855,6 +866,7 @@ approximation. Refer to PackLab when particle correlations matter.</p>
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">uniform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minimum_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyMieSim.ParticleSizeDistribution" title="PyMieSim.distributions.ParticleSizeDistribution"><span class="pre">PyMieSim.distributions.ParticleSizeDistribution</span></a></span></span><a class="headerlink" href="#PyMieSim.ParticleSizeDistribution.uniform" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/applications/distributions.html">How does size dispersion change spectral resonances?</a> · <a class="reference internal" href="../gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a> · <a class="reference internal" href="../gallery/experiment/sphere/size_distribution_families.html">Compare size distribution families</a></p>
 </dd></dl>
 
 <dl class="py method">
@@ -913,12 +925,14 @@ assuming the same illumination for each particle. Efficiencies are
 mean cross section divided by mean projected area; g is weighted by
 scattering cross section. These are not predictions of a dense or
 multiply scattering sample, nor sums of coherent particle fields.</p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/applications/distributions.html">How does size dispersion change spectral resonances?</a> · <a class="reference internal" href="../gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a> · <a class="reference internal" href="../gallery/experiment/sphere/size_distribution_families.html">Compare size distribution families</a></p>
 </dd></dl>
 
 </section>
 </section>
 
 
+  
 
                 </article>
               

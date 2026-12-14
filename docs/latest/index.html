@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "PyMieSim", "codeRepository": "https://github.com/MartinPdeS/PyMieSim", "url": "https://martinpdes.github.io/PyMieSim/docs/latest/index.html", "description": "Calculate Mie scattering by spheres, core-shell particles and infinite cylinders in Python. Explore detector coupling, parameter sweeps and inverse fitting.", "programmingLanguage": ["Python", "C++"]}</script><meta name="description" content="Calculate Mie scattering by spheres, core-shell particles and infinite cylinders in Python. Explore detector coupling, parameter sweeps and inverse fitting."><meta property="og:title" content="Mie scattering simulations in Python"><meta property="og:description" content="Calculate Mie scattering by spheres, core-shell particles and infinite cylinders in Python. Explore detector coupling, parameter sweeps and inverse fitting."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Mie scattering simulations in Python &#8212; PyMieSim 6.6.1 documentation</title>
+    <title>Mie scattering simulations in Python &#8212; PyMieSim 6.7.3 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=1eea56c3" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=51269e3d" />
-    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=ea10b876" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="_static/layout.css?v=738a8321" />
   
   <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,20 +46,23 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=1a7ca6df"></script>
+    <script src="_static/documentation_options.js?v=f7429816"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/plotly.min.js"></script>
+    <script src="_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'index';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.6.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/index.html" />
     <link rel="icon" href="_static/favicon.png"/>
     <link rel="index" title="Index" href="genindex.html" />
@@ -68,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.6.1" />
+  <meta name="docsearch:version" content="6.7.3" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -85,10 +88,10 @@
 
   
   
-  
   <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
   
+    
     <div class="mpd-masthead d-print-none">
       <div class="mpd-masthead-inner bd-page-width">
         <span class="mpd-byline">
@@ -163,8 +166,8 @@
       
     
     
-    <img src="_static/logo.png" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
-    <img src="_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+    <img src="_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
   
   
 </a></div>
@@ -324,6 +327,8 @@
 
     </header>
   
+  
+
 
   <div class="bd-container">
     <div class="bd-container__inner bd-page-width">
@@ -333,7 +338,7 @@
         
       
       <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
-      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
         
 
   
@@ -468,255 +473,6 @@
     
   </div>
   
-    <div class="sidebar-primary-items__start sidebar-primary__section">
-        <div class="sidebar-primary-item">
-
-
-
-
-  
-
-<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
-  <p class="bd-links__title">
-    
-    <a href="#">Documentation</a>
-    
-  </p>
-  <div class="bd-toc-item navbar-nav"><ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Start</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="guide.html">Guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="workflows.html">Workflows</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="workflows/first_simulation.html">Your first simulation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="workflows/parameter_sweeps.html">Parameter sweeps</a></li>
-<li class="toctree-l3"><a class="reference internal" href="workflows/particle_size_distributions.html">Particle-size distributions: independent scattering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="workflows/inverse_fitting.html">Inverse parameter fitting</a></li>
-<li class="toctree-l3"><a class="reference internal" href="workflows/detector_coupling.html">Detector coupling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="workflows/visualizing_fields.html">Visualizing fields</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2"><a class="reference internal" href="theory.html">Theory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="measures.html">Measure reference</a></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="examples.html">Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/coupling.html">Coupling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/farfields.html">Far-Fields Computation and Visualization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/focused_gaussian_coupling.html">Collect side-scattered power from a focused Gaussian beam</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/footprint.html">Scatterer Footprint Calculation and Visualization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/nearfields.html">Near-Field Computation and Visualization</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/properties.html">Inspect scalar scattering properties</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/s1s2.html">S1 S2 Function Computation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/spf.html">SPF Computation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/stokes.html">Stokes Parameters Computation</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/single/three_layer_nearfield.html">Electric field inside a three-layer sphere</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/experiment/index.html">Experiment Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="gallery/experiment/coreshell/index.html">Coated spheres</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/mueller_coating.html">Polarization from an unpolarized beam</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/three_layer_spectrum.html">How a second coating changes the scattering spectrum</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="gallery/experiment/cylinder/index.html">Cylinder</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/Qabs_vs_diameter.html">InfiniteCylinder: Qabs vs Diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/Qsca_vs_diameter.html">InfiniteCylinder: Qsca vs Diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/Qsca_vs_index.html">InfiniteCylinder: Qsca vs Index</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/Qsca_vs_wavelength.html">InfiniteCylinder: Qsca vs Wavelength</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/Qsca_vs_wavelength_std.html">InfiniteCylinder: Qsca vs wavelength std</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/coupling_vs_diameter.html">InfiniteCylinder: Coupling vs Diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/coupling_vs_phioffset.html">InfiniteCylinder: Goniometer</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/cylinder/coupling_vs_wavelength.html">InfiniteCylinder: Coupling vs Wavelength</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="gallery/experiment/sphere/index.html">Sphere</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/Qabs_vs_diameter.html">Sphere: Qabs vs diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/Qsca_vs_diameter.html">Sphere: Qsca vs diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/Qsca_vs_index.html">Sphere: Qsca vs index</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/Qsca_vs_wavelength.html">Sphere: Qsca vs wavelength</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/Qsca_vs_wavelength_std.html">Sphere: Qsca vs wavelength STD</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coherent_coupling_vs_phioffset.html">Sphere: Coherent Goniometer</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coherent_coupling_vs_rotation.html">Sphere: Coherent mode field rotation</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coherent_coupling_vs_sampling.html">Sphere: coherent coupling vs sampling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coupling_vs_diameter.html">Sphere: Coupling vs diameter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coupling_vs_filter.html">Sphere: Coupling vs polarization filter</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coupling_vs_phioffset.html">Sphere: Goniometer</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coupling_vs_sampling.html">Sphere: Coupling vs sampling</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/coupling_vs_wavelength.html">Sphere: Coupling vs wavelength</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/focused_gaussian_position_scans.html">Scan a sphere across and around a Gaussian waist</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/rotating_polarizers.html">Two rotating polarizers</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/size_distribution_families.html">Compare size distribution families</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/sphere/size_distribution_phase_function.html">How distribution width changes the scattering phase function</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/inverse/index.html">Inverse Problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/fit_linear_scale.html">Fit a scalar scale factor</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/fit_sphere_scattering.html">Fit an isolated-sphere scattering measurement</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/inverse/fit_unit_aware_diameter.html">Fit a unit-aware diameter</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/interpretation/index.html">Interpreting scattering results</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/interpretation/displaced_gaussian_phase_function.html">3D scattering from a sphere displaced across a Gaussian beam</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/interpretation/focused_gaussian_phase_function.html">Compare Gaussian and plane-wave phase functions</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/interpretation/inverse_spectrum_diagnostics.html">Diagnose a sphere fit across several wavelengths</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/interpretation/phase_function_size_regimes.html">See how particle size reshapes angular scattering</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/interpretation/scattering_absorption_resonances.html">Separate scattering and absorption resonances</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/validation/index.html">Validation Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/validation/displaced_gaussian_benchmarks.html">Validate displaced Gaussian illumination against theory and experiment</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/validation/energy_conservation.html">Energy-conservation validation</a></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="gallery/validation/bohren_huffman/index.html">Bohren &amp; Huffmann</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/bohren_huffman/figure_810.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.10</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/bohren_huffman/figure_87.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.7</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/bohren_huffman/figure_88.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.8</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="gallery/validation/internal/index.html">Internal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/internal/core_shell_empty_shell.html">Effect of Shell dimensions in equivalent medium</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/internal/phase_function_detector.html">Goniometric Coupling vs S1 S2 Comparison</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="gallery/validation/pymiescatt/index.html">PyMieScatt</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/pymiescatt/coreshell_0.html">Core-Shell Particles: 0</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/pymiescatt/coreshell_1.html">Core-Shell Particles: 1</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/pymiescatt/sphere_0.html">Sphere Particles: 0</a></li>
-<li class="toctree-l4"><a class="reference internal" href="gallery/validation/pymiescatt/sphere_1.html">Sphere Particles: 1</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/memory_scaling.html">Memory scaling with sweep size</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/parameter_grid.html">Parameter-grid scaling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/reproducible_parameter_sweep.html">Reproducible parameter-sweep benchmark</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/benchmarks/sweep_runtime.html">Runtime scaling with sweep size</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="gallery/extras/index.html">Extra Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/HG01.html">Hermite-Gauss 01 Mode Detector</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/HG11.html">Hermite-Gauss 31 Mode Detector</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/LG11.html">Laguerre-Gauss 2-3 Mode Detector</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/LP01.html">LP01 Mode Detector</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/LP02.html">LP02 Mode Detector</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/LP11.html">LP11 Mode Detector</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/Qsca_vs_permittivity_vs_size_parameter.html">Scattering efficiency of a sphere</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/array_scattering.html">Array-based scattering calculations</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/coupling_heatmap.html">Coupling heatmap of a sphere</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/coupling_vs_NA.html">Sphere: Coupling vs numerical aperture</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/experiment_photodiode_angular_weights.html">Experiment Photodiode Angular Weights</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/integrating_sphere.html">Integrating sphere</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/photodiode.html">Photodiode Detector</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/photodiode_angular_weights.html">Photodiode Angular Weights</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/plot_system.html">Plot the system across a medium interface</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/properties_cylinder.html">Print cylinder properties</a></li>
-<li class="toctree-l3"><a class="reference internal" href="gallery/extras/properties_sphere.html">Print sphere properties</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="code/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="code/public_api.html">Stable Python API</a></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="code/single.html">Single simulation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/single/sources.html">Sources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.source.PlaneWave.html">PlaneWave</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.source.Gaussian.html">Gaussian</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.source.GaussianPlaneWave.html">GaussianPlaneWave</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/single/scatterers.html">Scatterers</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.scatterer.Sphere.html">Sphere</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.scatterer.CoreShell.html">CoreShell</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.scatterer.ThreeLayerSphere.html">ThreeLayerSphere</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html">InfiniteCylinder</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/single/detectors.html">Detectors</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.detector.Photodiode.html">Photodiode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.detector.CoherentMode.html">CoherentMode</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.detector.IntegratingSphere.html">IntegratingSphere</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.optics.LinearPolarizer.html">LinearPolarizer</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.optics.QuarterWavePlate.html">QuarterWavePlate</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.optics.HalfWavePlate.html">HalfWavePlate</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/single/representations.html">Representations</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.representations.FarFields.html">FarFields</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.representations.Stokes.html">Stokes</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.representations.MuellerMatrix.html">MuellerMatrix</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.representations.SPF.html">SPF</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.representations.S1S2.html">S1S2</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.representations.Footprint.html">Footprint</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.single.representations.NearFields.html">NearFields</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="code/experiment.html">Experiment</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/experiment/source-sets.html">Source sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html">PlaneWaveSet</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.source_set.GaussianPlaneWaveSet.html">GaussianPlaneWaveSet</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.source_set.GaussianSet.html">GaussianSet</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/experiment/scatterer-sets.html">Scatterer sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.scatterer_set.SphereSet.html">SphereSet</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html">CoreShellSet</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html">ThreeLayerSphereSet</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html">InfiniteCylinderSet</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/experiment/detector-sets.html">Detector sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.detector_set.PhotodiodeSet.html">PhotodiodeSet</a></li>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html">CoherentModeSet</a></li>
-</ul>
-</details></li>
-<li class="toctree-l3 has-children"><a class="reference internal" href="code/experiment/polarization-sets.html">Polarization sets</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l4"><a class="reference internal" href="code/generated/PyMieSim.experiment.polarization_set.PolarizationSet.html">PolarizationSet</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="code/material.html">Materials</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.BaseMaterial.html">BaseMaterial</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.ConstantMaterial.html">ConstantMaterial</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.TabulatedMaterial.html">TabulatedMaterial</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.SellmeierMaterial.html">SellmeierMaterial</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.BaseMedium.html">BaseMedium</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.ConstantMedium.html">ConstantMedium</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.TabulatedMedium.html">TabulatedMedium</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.material.SellmeierMedium.html">SellmeierMedium</a></li>
-</ul>
-</details></li>
-<li class="toctree-l2 has-children"><a class="reference internal" href="code/polarization.html">Polarization</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.polarization.PolarizationState.html">PolarizationState</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.polarization.RightCircular.html">RightCircular</a></li>
-<li class="toctree-l3"><a class="reference internal" href="code/generated/PyMieSim.polarization.LeftCircular.html">LeftCircular</a></li>
-</ul>
-</details></li>
-</ul>
-</details></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="resources.html">Resources</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="performance.html">Performance and scaling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="reproducibility.html">Reproducible studies</a></li>
-<li class="toctree-l2"><a class="reference internal" href="compatibility.html">Compatibility matrix</a></li>
-<li class="toctree-l2"><a class="reference internal" href="references.html">References</a></li>
-</ul>
-</details></li>
-</ul>
-</div>
-  
-</nav></div>
-    </div>
-  
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
       <div class="sidebar-primary-item">
@@ -747,62 +503,83 @@
                   
   
   
-  <a class="only-light reference internal image-reference" href="_images/logo.png"><img alt="PyMieSim — Light scattering simulations" class="align-center only-light" src="_images/logo.png" style="width: 520px;" />
-</a>
-<a class="only-dark reference internal image-reference" href="_images/logo-dark.png"><img alt="PyMieSim — Light scattering simulations" class="align-center only-dark" src="_images/logo-dark.png" style="width: 520px;" />
-</a>
-<p>Calculate light scattering by spheres, core-shell spheres, and infinite
-cylinders. Build a single-particle model, sweep experimental parameters, or
-fit physical parameters to measured data with explicit units.</p>
-<p><strong>Version:</strong> 6.6.1</p>
-<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
-<div class="sd-row sd-row-cols-1 sd-row-cols-xs-1 sd-row-cols-sm-2 sd-row-cols-md-2 sd-row-cols-lg-2 sd-g-3 sd-g-xs-3 sd-g-sm-3 sd-g-md-3 sd-g-lg-3 docutils">
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Get started</div>
-<p class="sd-card-text">Install PyMieSim and calculate scattering efficiency and collected power.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="getting_started.html"><span class="doc">Getting started in 10 minutes</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Follow a workflow</div>
-<p class="sd-card-text">Run parameter sweeps, fit measurements, average particle sizes, or plot fields.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="workflows.html"><span class="doc">Workflows</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Explore examples</div>
-<p class="sd-card-text">Run complete scripts and learn to interpret their plots and numerical outputs.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="examples.html"><span class="doc">Coding examples</span></a></div>
-</div>
-<div class="sd-col sd-d-flex-row docutils">
-<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-card-hover docutils">
-<div class="sd-card-body docutils">
-<div class="sd-card-title sd-font-weight-bold docutils">
-Look up the API</div>
-<p class="sd-card-text">Find constructors, supported measures, and result types.</p>
-</div>
-<a class="sd-stretched-link sd-hide-link-text reference internal" href="code/index.html"><span class="doc">API Reference</span></a></div>
-</div>
-</div>
-</div>
+
+
+
+<section class="mpd-hero">
+  <div class="mpd-intro">
+    <div class="mpd-kicker">Python documentation<span>6.7.3</span></div>
+    <h1>PyMieSim</h1>
+    <p>Simulate light scattering by spheres, core-shell particles and infinite cylinders. Predict detector signals or fit measurements.</p>
+    <div class="mpd-actions">
+      
+      <a href="getting_started.html">Get started <span aria-hidden="true">→</span></a>
+      
+      <a href="examples.html">Explore examples</a>
+      
+    </div>
+    
+    <div class="mpd-command"><code>pip install PyMieSim</code></div>
+    
+  </div>
+  <img class="mpd-art" src="_static/scattering-volume.svg" alt="A 1 µm sphere scatters 532 nm light mainly forward. Radius and color show unpolarized intensity relative to the peak, from −50 to 0 dB.">
+</section>
+
+
+<section class="mpd-explorer" style="--mpd-card:238px;--mpd-row:calc(952px + 3 * var(--mpd-gap))">
+  
+  <div class="mpd-section-title">
+    <h2>Featured examples</h2>
+    <a href="examples.html">All examples <span aria-hidden="true">→</span></a>
+  </div>
+  
+  
+  
+  <div class="mpd-cards">
+    
+    <a class="mpd-card" href="gallery/interpretation/phase_function_size_regimes.html" data-section="Interpreting scattering results" data-difficulty="" data-tags="gallery/interpretation/phase_function_size_regimes phase function sphere">
+      <img src="_static/examples/interpretation/phase_function_size_regimes.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Interpreting scattering results</small><strong>See how size shapes scattering</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/single/spf.html" data-section="Single Module" data-difficulty="" data-tags="gallery/single/spf ">
+      <img src="_static/examples/single/spf.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Single Module</small><strong>Explore a core-shell scattering pattern</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/applications/coatings.html" data-section="Optical scattering applications" data-difficulty="" data-tags="gallery/applications/coatings ">
+      <img src="_static/examples/applications/coatings.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Optical scattering applications</small><strong>Separate coating and size effects</strong></div>
+    </a>
+    
+    <a class="mpd-card" href="gallery/interpretation/inverse_spectrum_diagnostics.html" data-section="Interpreting scattering results" data-difficulty="" data-tags="gallery/interpretation/inverse_spectrum_diagnostics ">
+      <img src="_static/examples/interpretation/inverse_spectrum_diagnostics.png" loading="lazy" alt="">
+      <div class="mpd-caption"><small>Interpreting scattering results</small><strong>Fit a sphere to a spectrum</strong></div>
+    </a>
+    
+  </div>
+  
+  
+  
+</section>
+
+  
+  <section id="pymiesim">
+<h1>PyMieSim<a class="headerlink" href="#pymiesim" title="Link to this heading">#</a></h1>
+<p>The diagram shows the <a class="reference internal" href="gallery/interpretation/phase_function_size_regimes.html"><span class="doc">angular scattering pattern</span></a>
+of a 1 µm sphere in water at 532 nm. Radius and color show intensity relative
+to the forward peak on a decibel scale.</p>
+<p><a class="reference external" href="https://pymiesim.onrender.com/">Open the free online Mie scattering calculator</a> or follow the <a class="reference internal" href="scattering-efficiency.html"><span class="doc">Why can Mie scattering efficiency exceed one?</span></a> example for a 500 nm sphere.</p>
 <section id="choose-your-starting-point">
-<h1>Choose your starting point<a class="headerlink" href="#choose-your-starting-point" title="Link to this heading">#</a></h1>
+<h2>Choose your starting point<a class="headerlink" href="#choose-your-starting-point" title="Link to this heading">#</a></h2>
 <ul class="simple">
+<li><p>Planning a measurement? Explore <a class="reference internal" href="gallery/applications/index.html"><span class="doc">Optical scattering applications</span></a>.</p></li>
 <li><p>New to the package? Start with <a class="reference internal" href="getting_started.html"><span class="doc">Getting started in 10 minutes</span></a>.</p></li>
 <li><p>Have a calculation in mind? Use <a class="reference internal" href="code/public_api.html#choosing-an-interface"><span class="std std-ref">Choose an interface</span></a>.</p></li>
 <li><p>Need to understand the physics? Read <a class="reference internal" href="theory.html"><span class="doc">Theory</span></a> and <a class="reference internal" href="measures.html"><span class="doc">Measure reference</span></a>.</p></li>
 <li><p>Installation failing? Check <a class="reference internal" href="compatibility.html"><span class="doc">Compatibility matrix</span></a> and <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a>.</p></li>
 <li><p>Preparing a reproducible study? See <a class="reference internal" href="reproducibility.html"><span class="doc">Reproducible studies</span></a> and <a class="reference internal" href="performance.html"><span class="doc">Performance and scaling</span></a>.</p></li>
+<li><p>Comparing sphere solvers? Check <a class="reference internal" href="sphere-comparison.html"><span class="doc">PyMieSim, miepython and PyMieScatt for homogeneous spheres</span></a>.</p></li>
 </ul>
 <p>PyMieSim models isolated-particle scattering. Particle-size averaging assumes
 independent scattering; it does not add interactions between particles.
@@ -810,8 +587,10 @@ See <a class="reference internal" href="workflows/particle_size_distributions.ht
 <div class="toctree-wrapper compound">
 </div>
 </section>
+</section>
 
 
+  
 
                 </article>
               

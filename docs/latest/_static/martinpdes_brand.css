@@ -1,17 +1,17 @@
 /* Personal masthead and the shared reading layout. */
 body[data-mpd-layout] {
-    --mpd-paper: #faf8f2;
-    --mpd-panel: #f2efe5;
-    --mpd-raised: #fffdf8;
-    --mpd-ink: #232c29;
-    --mpd-muted: #545d55;
-    --mpd-rule: #d7dace;
-    --mpd-accent: #a63a23;
-    --mpd-bar: #26342e;
-    --mpd-on-bar: #f9f5eb;
-    --mpd-mark: #f0a184;
-    --mpd-serif: Georgia, "Times New Roman", serif;
+    --mpd-paper: #f8fafc;
+    --mpd-panel: #eff3f7;
+    --mpd-raised: #ffffff;
+    --mpd-ink: #12223a;
+    --mpd-muted: #4a5d72;
+    --mpd-rule: #dce4ed;
+    --mpd-bar: #f1f5f9;
+    --mpd-on-bar: #46586f;
+    --mpd-mark: #0d938a;
+    --mpd-heading: var(--pst-font-family-base);
 
+    --mpd-accent: var(--mpd-accent-light, #006e75);
     --pst-color-primary: var(--mpd-accent);
     --pst-color-secondary: var(--mpd-ink);
     --pst-color-link: var(--mpd-accent);
@@ -27,18 +27,20 @@ body[data-mpd-layout] {
 }
 
 html[data-theme="dark"] body[data-mpd-layout] {
-    --mpd-paper: #19221e;
-    --mpd-panel: #202c26;
-    --mpd-raised: #25322b;
-    --mpd-ink: #f1eee4;
-    --mpd-muted: #b4beb4;
-    --mpd-rule: #3e4c43;
-    --mpd-accent: #f4a88d;
-    --mpd-bar: #101914;
-    --mpd-on-bar: #f1eee4;
+    --mpd-paper: #101622;
+    --mpd-panel: #141d2c;
+    --mpd-raised: #192435;
+    --mpd-ink: #edf3fc;
+    --mpd-muted: #a9b9cf;
+    --mpd-rule: #2a374b;
+    --mpd-accent: var(--mpd-accent-dark, #5be0cb);
+    --mpd-bar: #101622;
+    --mpd-on-bar: #a9b9cf;
+    --mpd-mark: #5be0cb;
 }
 
 .mpd-masthead {
+    border-bottom: 1px solid var(--mpd-rule);
     background: var(--mpd-bar);
     color: var(--mpd-on-bar);
 }
@@ -87,13 +89,13 @@ html[data-theme="dark"] body[data-mpd-layout] {
     text-underline-offset: .2em;
 }
 
-body[data-mpd-layout] #pst-header {
-    background: var(--mpd-raised);
+body[data-mpd-layout] :is(#pst-header, .bd-header) {
+    background: var(--mpd-paper);
     box-shadow: none;
     border-bottom: 1px solid var(--mpd-rule);
 }
 
-body[data-mpd-layout] #pst-header .navbar-brand img.logo__image {
+body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-brand img.logo__image {
     width: clamp(6.7rem, 11vw, 11rem) !important;
     height: 2.7rem !important;
     max-width: 100% !important;
@@ -101,55 +103,55 @@ body[data-mpd-layout] #pst-header .navbar-brand img.logo__image {
     filter: none !important;
 }
 
-html[data-theme="dark"] body[data-mpd-single-logo] #pst-header .navbar-brand img.logo__image {
-    background: #fffdf8;
+html[data-theme="dark"] body[data-mpd-single-logo] :is(#pst-header, .bd-header) .navbar-brand img.logo__image {
+    background: #ffffff;
     border-radius: .3rem;
     padding: .2rem .4rem;
 }
 
-body[data-mpd-layout] #pst-header .navbar-brand .logo__title {
+body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-brand .logo__title {
     max-width: 44vw;
-    font-family: var(--mpd-serif);
+    font-family: var(--mpd-heading);
     font-size: clamp(1.15rem, 2vw, 1.65rem);
     line-height: 1.1;
     letter-spacing: -.025em;
     overflow-wrap: anywhere;
 }
 
-body[data-mpd-layout] #pst-header .search-button__kbd-shortcut {
+body[data-mpd-layout] :is(#pst-header, .bd-header) .search-button__kbd-shortcut {
     display: none;
 }
 
 @media (min-width: 992px) and (max-width: 1199px) {
-    body[data-mpd-layout] #pst-header .navbar-header-items__start {
+    body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-header-items__start {
         flex: 0 0 auto;
         width: auto;
     }
 }
 
 @media (min-width: 1200px) {
-    body[data-mpd-layout] #pst-header .navbar-header-items__start {
+    body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-header-items__start {
         flex: 0 0 var(--documentation-sidebar-width, 16rem);
         width: var(--documentation-sidebar-width, 16rem);
     }
 }
 
 @media (min-width: 992px) {
-    body[data-mpd-layout] #pst-header .navbar-header-items__center .navbar-nav {
+    body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-header-items__center .navbar-nav {
         gap: clamp(.15rem, .7vw, .65rem);
     }
 
-    body[data-mpd-layout] #pst-header .navbar-header-items__center .navbar-nav > .nav-item::after {
+    body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-header-items__center .navbar-nav > .nav-item::after {
         content: none;
     }
 
-    body[data-mpd-layout] #pst-header .navbar-header-items__center .navbar-nav .nav-link {
+    body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-header-items__center .navbar-nav .nav-link {
         padding: .38rem .62rem;
         font-size: .9rem;
         font-weight: 600;
     }
 
-    body[data-mpd-layout] #pst-header .navbar-header-items__center .navbar-nav .nav-link:hover {
+    body[data-mpd-layout] :is(#pst-header, .bd-header) .navbar-header-items__center .navbar-nav .nav-link:hover {
         background: var(--mpd-panel);
     }
 }
@@ -161,7 +163,7 @@ body[data-mpd-layout] .bd-sidebar-primary {
 
 body[data-mpd-layout] .bd-sidebar-primary .bd-links__title a {
     color: var(--mpd-ink);
-    font-family: var(--mpd-serif);
+    font-family: var(--mpd-heading);
     font-size: 1.12rem;
     text-decoration: none;
 }
@@ -200,8 +202,8 @@ body[data-mpd-layout] .bd-main .bd-content .bd-article-container {
 }
 
 body[data-mpd-layout] .bd-article :is(h1, h2) {
-    font-family: var(--mpd-serif);
-    font-weight: 400;
+    font-family: var(--mpd-heading);
+    font-weight: 680;
     color: var(--mpd-ink);
     line-height: 1.1;
     letter-spacing: -.035em;
@@ -228,7 +230,7 @@ body[data-mpd-layout] .bd-content .sd-card {
 }
 
 body[data-mpd-layout] .bd-content .sd-card-title {
-    font-family: var(--mpd-serif);
+    font-family: var(--mpd-heading);
     font-size: 1.22rem;
     font-weight: 600;
     color: var(--mpd-ink);
@@ -257,14 +259,14 @@ body[data-mpd-layout] .bd-footer {
 }
 
 /* The opening title and introduction stay ordinary Sphinx content. */
-body[data-mpd-layout="home"] .bd-article > section:first-child > h1 {
+body[data-mpd-layout="home"] .bd-article > section:first-child:not(.mpd-hero) > h1 {
     position: relative;
     margin-bottom: .95rem;
     font-size: clamp(2.7rem, 4.7vw, 4.5rem);
     letter-spacing: -.055em;
 }
 
-body[data-mpd-layout="home"] .bd-article > section:first-child > h1::before {
+body[data-mpd-layout="home"] .bd-article > section:first-child:not(.mpd-hero) > h1::before {
     display: block;
     width: 2.9rem;
     height: 2px;
@@ -273,23 +275,23 @@ body[data-mpd-layout="home"] .bd-article > section:first-child > h1::before {
     content: "";
 }
 
-body[data-mpd-layout="home"] .bd-article > section:first-child > h1 + p {
+body[data-mpd-layout="home"] .bd-article > section:first-child:not(.mpd-hero) > h1 + p {
     margin-bottom: 1.4rem;
     color: var(--mpd-muted);
     font-size: clamp(1rem, 1.3vw, 1.14rem);
 }
 
 @media (min-width: 1200px) {
-    body[data-mpd-layout="home"] .bd-article > section:first-child:has(> h1 + p) {
+    body[data-mpd-layout="home"] .bd-article > section:first-child:not(.mpd-hero):has(> h1 + p) {
         position: relative;
         isolation: isolate;
     }
 
-    body[data-mpd-layout="home"] .bd-article > section:first-child > :is(h1, h1 + p) {
+    body[data-mpd-layout="home"] .bd-article > section:first-child:not(.mpd-hero) > :is(h1, h1 + p) {
         max-width: 66%;
     }
 
-    body[data-mpd-layout="home"] .bd-article > section:first-child:has(> h1 + p)::after {
+    body[data-mpd-layout="home"] .bd-article > section:first-child:not(.mpd-hero):has(> h1 + p)::after {
         position: absolute;
         z-index: -1;
         inset: .15rem 0 auto auto;
@@ -315,7 +317,17 @@ body[data-mpd-layout="home"] .bd-article > section:first-child > h1 + p {
         --mpd-accent: #842e1b;
     }
 
-    body[data-mpd-layout="home"] .bd-article > section:first-child::after {
+    body[data-mpd-layout="home"] .bd-article > section:first-child:not(.mpd-hero)::after {
         display: none;
     }
+}
+
+body[data-mpd-layout] .bd-article .mpd-hero h1 {
+    font-size: clamp(2.6rem, 5.2vw, 4.65rem);
+    font-weight: 720;
+    letter-spacing: -.055em;
+}
+body[data-mpd-layout] .bd-article .mpd-section-title h2 {
+    font-size: clamp(1.16rem, 2.2vw, 1.6rem);
+    letter-spacing: -.03em;
 }

@@ -8,7 +8,7 @@ This example demonstrates the computation and visualization of the Scattering Ph
 from PyMieSim import (
     ureg,
     CoreShell,
-    GaussianPlaneWave,
+    PlaneWave,
     Simulation,
     PolarizationState,
 )
@@ -17,11 +17,10 @@ from PyMieSim import (
 
 polarization = PolarizationState(angle=90 * ureg.degree)
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=polarization,
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.3,
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 

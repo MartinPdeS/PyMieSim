@@ -32,7 +32,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of HG01 Mode detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates an infinite cylinder. The three grids show the incident wavefronts. Rotate the scene to see how the HG01 mode detector is positioned relative to the particle.">
 
 .. only:: html
 
@@ -49,7 +49,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of HG31 Mode detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the HG11 mode detector is positioned relative to the particle.">
 
 .. only:: html
 
@@ -66,7 +66,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of HG01 Mode detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LG11 mode detector is positioned relative to the particle.">
 
 .. only:: html
 
@@ -83,7 +83,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an LP01 Mode detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LP01 mode detector is positioned relative to the particle.">
 
 .. only:: html
 
@@ -100,7 +100,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an LP02 Mode detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LP02 mode detector is positioned relative to the particle.">
 
 .. only:: html
 
@@ -117,7 +117,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an LP11 Mode detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how the LP11 mode detector is positioned relative to the particle.">
 
 .. only:: html
 
@@ -168,7 +168,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="PyMieSim makes it easy to create a source and a scatterer. With these objects defined, it is possible to use PyMieSim to find the scattering efficiency of the scatterer. This feature can be used to plot a graph of the scattering efficiency of a sphere as a function of the permittivity and the size parameter.">
+    <div class="sphx-glr-thumbcontainer" tooltip="Sweep sphere diameter and refractive index in water. The color scale shows the power collected by the photodiode at a vacuum wavelength of 400 nm.">
 
 .. only:: html
 
@@ -219,7 +219,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of an Integrating Sphere detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how an integrating sphere is positioned relative to the particle.">
 
 .. only:: html
 
@@ -236,7 +236,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the initialization and visualization of a Photodiode detector using PyMieSim.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A 1550 nm plane wave illuminates a sphere. The three grids show the incident wavefronts. Rotate the scene to see how a photodiode is positioned relative to the particle.">
 
 .. only:: html
 
@@ -270,7 +270,7 @@ Contents
 
 .. raw:: html
 
-    <div class="sphx-glr-thumbcontainer" tooltip="A photodiode in air collects light from a sphere in water. The marginal ray bends away from the interface normal as it enters air. The dots show where the refracted sampling rays meet the unit sphere centered on the scatterer. The finite interface position is schematic.">
+    <div class="sphx-glr-thumbcontainer" tooltip="A plane wave illuminates a sphere in water. A photodiode in air collects the scattered light. The marginal ray bends away from the interface normal as it enters air. The dots show where the refracted sampling rays meet the unit sphere centered on the scatterer. The finite interface position is schematic.">
 
 .. only:: html
 

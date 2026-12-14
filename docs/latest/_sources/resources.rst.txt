@@ -42,6 +42,7 @@ common installation or runtime issues.
    :maxdepth: 1
 
    performance
+   sphere-comparison
    troubleshooting
    reproducibility
    compatibility

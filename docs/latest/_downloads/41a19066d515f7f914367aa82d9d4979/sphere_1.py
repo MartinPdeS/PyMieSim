@@ -7,16 +7,15 @@ Sphere Particles: 1
 # Standard library imports
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
+from plotly.colors import qualitative
 from PyMieSim import (
     ureg,
     SphereSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
-
-# PyMieSim imports
 from PyMieSim.directories import validation_data_path
 
 
@@ -24,18 +23,15 @@ from PyMieSim.directories import validation_data_path
 wavelength = 632.8 * ureg.nanometer  # Wavelength of the source in meters
 index = (1.4 + 0.2j)  # Refractive index of the sphere
 medium_index = 1.2  # Refractive index of the medium
-optical_power = 1 * ureg.watt  # Power of the light source in watts
-NA = 0.2  # Numerical aperture
 diameters = (
     np.geomspace(10, 6_000, 800) * ureg.nanometer
 )  # Diameters from 10 nm to 6 μm
 
-# Configure the Gaussian source
-source = GaussianPlaneWaveSet(
+# Configure the plane wave
+source = PlaneWaveSet(
     wavelength=[632.8] * ureg.nanometer,
     polarization=PolarizationSet(angles=0 * ureg.degree),
-    optical_power=[1] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 # Setup spherical scatterer
@@ -60,34 +56,17 @@ pymiescatt_dataframe = pd.read_csv(
 # Plot results
 
 # %%
-figure, ax = plt.subplots(1, 1)
-
-
-pymiescatt_dataframe.diameter *= 1e9
-
-for string in comparison_measures:
-    ax.plot(
-        pymiescatt_dataframe["diameter"],
-        pymiescatt_dataframe[string],
-        label="PyMieScatt: " + string,
-        linewidth=3,
+figure = go.Figure()
+reference_nm = pymiescatt_dataframe["diameter"] * 1e9
+simulation_nm = diameters.to("nanometer").magnitude
+for values, measure, color in zip(pymiesim, comparison_measures, qualitative.Plotly):
+    figure.add_scatter(
+        x=reference_nm, y=pymiescatt_dataframe[measure], mode="lines", name=f"PyMieScatt {measure}",
+        line=dict(color=color, width=3), legendgroup=measure,
     )
-
-
-for data, string in zip(pymiesim, comparison_measures):
-    ax.plot(
-        diameters.to(ureg.nanometer).magnitude,
-        data,
-        label="PyMieSim: " + string,
-        linestyle="--",
-        color="black",
-        linewidth=1.5,
+    figure.add_scatter(
+        x=simulation_nm, y=values, mode="lines", name=f"PyMieSim {measure}",
+        line=dict(color="black", dash="dash", width=1.5), legendgroup=measure,
     )
-
-ax.set(
-    xlabel=r"Diameter [$\mu$m]",
-    ylabel="Scattering Efficiency",
-    title="Scattering Efficiency Comparison for Sphere Particles",
-)
-plt.legend()
-plt.show()
+figure.update_layout(template="plotly_white", xaxis_title="Diameter (nm)", yaxis_title="Scattering parameters")
+figure.show()

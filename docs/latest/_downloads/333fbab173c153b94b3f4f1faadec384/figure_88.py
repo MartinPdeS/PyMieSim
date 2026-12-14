@@ -6,17 +6,16 @@ InfiniteCylinder Scatterer Bohren-Huffman figure 8.8
 
 # Standard library imports
 import numpy as np
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
+from plotly.colors import qualitative
 from PyMieSim import (
     Measure,
     ureg,
     InfiniteCylinderSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
-
-# PyMieSim imports
 from PyMieSim.directories import validation_data_path
 
 # Load theoretical data
@@ -29,20 +28,17 @@ medium_index = 1.335
 # The packaged reference curves use 632.8 nm as the wavelength in the medium.
 vacuum_wavelength = medium_index * (632.8 * ureg.nanometer)
 polarization_set = PolarizationSet(angles=[0, 90] * ureg.degree)  # Create polarization set
-optical_power = 1e-3 * ureg.watt  # Optical power in watts
-numerical_aperture = 0.2  # Numerical aperture
 diameters = np.geomspace(10, 6000, 800) * ureg.nanometer  # Diameters from 10 nm to 6 μm
 index = 1.55  # Refractive index of the cylinder
 
 # Cross-sectional area is cylinder volume per unit axial length.
 geometric_areas = np.pi * (diameters / 2) ** 2
 
-# Configure the Gaussian source
-source = GaussianPlaneWaveSet(
+# Configure the plane wave
+source = PlaneWaveSet(
     wavelength=vacuum_wavelength,
     polarization=polarization_set,
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 # Setup cylindrical scatterers
@@ -64,40 +60,12 @@ normalized_csca = (
 
 # %%
 # Plotting the results
-plt.figure(figsize=(8, 4))
-plt.plot(
-    diameters.to("micrometer").magnitude,
-    normalized_csca[0],
-    "C0-",
-    linewidth=3,
-    label="PyMieSim Polarization: 0",
-)
-plt.plot(
-    diameters.to("micrometer").magnitude,
-    normalized_csca[1],
-    "C1-",
-    linewidth=3,
-    label="PyMieSim Polarization: 90",
-)
-plt.plot(
-    diameters.to("micrometer").magnitude,
-    theoretical_data[0],
-    "k--",
-    linewidth=1,
-    label="Theoretical BH 8.8 Polarization: 0",
-)
-plt.plot(
-    diameters.to("micrometer").magnitude,
-    theoretical_data[1],
-    "k--",
-    linewidth=1,
-    label="Theoretical BH 8.8 Polarization: 90",
-)
-
-plt.xlabel("Diameter (μm)")
-plt.ylabel("Scattering width / geometric area (μm⁻¹)")
-plt.title("Comparison of Scattering Cross Sections for InfiniteCylinders")
-plt.grid(True)
-plt.legend()
-plt.tight_layout()
-plt.show()
+figure = go.Figure()
+diameter_um = diameters.to("micrometer").magnitude
+for index, angle in enumerate((0, 90)):
+    figure.add_scatter(x=diameter_um, y=normalized_csca[index], mode="lines", name=f"PyMieSim {angle}°",
+                       line_color=qualitative.Plotly[index], legendgroup=str(angle))
+    figure.add_scatter(x=diameter_um, y=theoretical_data[index], mode="lines", name=f"B&H 8.8 {angle}°",
+                       line=dict(color="black", dash="dash", width=1), legendgroup=str(angle))
+figure.update_layout(template="plotly_white", xaxis_title="Diameter (µm)", yaxis_title="Scattering width / geometric area (µm⁻¹)")
+figure.show()

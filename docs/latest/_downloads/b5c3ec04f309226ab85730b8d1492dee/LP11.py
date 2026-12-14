@@ -2,29 +2,28 @@
 LP11 Mode Detector
 ==================
 
-This example demonstrates the initialization and visualization of an LP11 Mode detector using PyMieSim.
+A 1550 nm plane wave illuminates a sphere. The three grids show the
+incident wavefronts. Rotate the scene to see how the LP11 mode detector
+is positioned relative to the particle.
 """
 
 from PyMieSim import (
     ureg,
     Sphere,
-    GaussianPlaneWave,
+    PlaneWave,
     PolarizationState,
     CoherentMode,
     Simulation,
 )
 
-
-
 polarization_state = PolarizationState(
     angle=0 * ureg.degree,
 )
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=1550 * ureg.nanometer,
     polarization=polarization_state,
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.3,
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 scatterer = Sphere(
