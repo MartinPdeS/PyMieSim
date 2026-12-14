@@ -12,9 +12,8 @@ The calculation concerns one isolated sphere. Peak locations depend on the
 particle size, complex refractive index, surrounding medium, and any material
 dispersion included in the model.
 """
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
-
 from PyMieSim import Measure, PlaneWave, PolarizationState, Simulation, Sphere, ureg
 
 wavelengths = np.linspace(350, 1000, 260)
@@ -44,19 +43,12 @@ for index, wavelength in enumerate(wavelengths):
 single_scattering_albedo = qsca / qext
 
 # %%
-figure, axes = plt.subplots(2, 1, figsize=(8, 6.5), sharex=True, height_ratios=(2, 1))
-axes[0].plot(wavelengths, qext, color="black", linewidth=2.2, label="Qext")
-axes[0].plot(wavelengths, qsca, linewidth=2, label="Qsca")
-axes[0].plot(wavelengths, qabs, linewidth=2, label="Qabs")
-axes[0].set(ylabel="Efficiency", title="Extinction combines scattered and absorbed power")
-axes[0].legend()
-axes[1].plot(wavelengths, single_scattering_albedo, color="tab:green", linewidth=2)
-axes[1].set(
-    xlabel="Vacuum wavelength [nm]",
-    ylabel="Qsca / Qext",
-    ylim=(0, 1.05),
-    title="Single-scattering albedo",
-)
-for axis in axes:
-    axis.grid(alpha=0.2)
-plt.show()
+figure = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[2, 1], subplot_titles=("Scattering and absorption", "Single-scattering albedo"))
+for name, values in (("Qext", qext), ("Qsca", qsca), ("Qabs", qabs)):
+    figure.add_scatter(x=wavelengths, y=values, mode="lines", name=name, row=1, col=1)
+figure.add_scatter(x=wavelengths, y=single_scattering_albedo, mode="lines", name="Albedo", showlegend=False, row=2, col=1)
+figure.update_yaxes(title_text="Efficiency", row=1, col=1)
+figure.update_yaxes(title_text="Qsca / Qext", range=[0, 1.05], row=2, col=1)
+figure.update_xaxes(title_text="Vacuum wavelength [nm]", row=2, col=1)
+figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25), height=580)
+figure.show()

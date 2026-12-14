@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 
 import numpy
-import matplotlib.pyplot as plt
+from plotly.graph_objects import Figure
+from ._plotting import resolve_colormap, finish_figure
 from TypedUnit import ureg
-
 from PyMieSim.utils import rotate_on_x
 
 
@@ -62,6 +62,7 @@ class Footprint:
     >>> print(footprint)
 
     """
+
     def __init__(self, setup: object, sampling: int = 200, padding_factor: int = 20):
         """Compute and store the detector-plane footprint.
 
@@ -193,32 +194,24 @@ class Footprint:
 
         return central_portion
 
-    def plot(self, colormap: str = "gray") -> None:
-        """Plot the scatterer footprint using a two-dimensional colormap.
-
-        The method generates a plot representing the footprint of the scatterer, with the X and Y axes showing
-        offset distances in micrometers, and the colormap depicting the mapping values.
+    def plot(self, colormap: str = "gray", *, show: bool = True) -> Figure:
+        """Return the detector footprint as a heatmap in micrometers.
 
         Parameters
         ----------
         colormap : str
-            Matplotlib colormap name. Defaults to ``"gray"``.
-
+            Plotly colorscale for the detector response.
+        show : bool
+            Display the returned figure.
         """
-        with plt.style.context({}):
-            figure, ax = plt.subplots()
-
-            ax.set(
-                title="Scatterer Footprint",
-                xlabel=r"Offset distance in X-axis [$\mu$m]",
-                ylabel=r"Offset distance in Y-axis [$\mu$m]",
-            )
-
-            ax.pcolormesh(
-                self.direct_y.magnitude,
-                self.direct_x.magnitude,
-                self.mapping,
-                cmap=colormap,
-            )
-
-            plt.show()
+        figure = Figure()
+        figure.add_heatmap(
+            x=self.direct_x.m_as("micrometer"),
+            y=self.direct_y.m_as("micrometer"),
+            z=self.mapping,
+            colorscale=resolve_colormap(colormap),
+        )
+        figure.update_layout(
+            title="Scatterer footprint", xaxis_title="X offset (µm)", yaxis_title="Y offset (µm)", yaxis_scaleanchor="x"
+        )
+        return finish_figure(figure=figure, show=show)

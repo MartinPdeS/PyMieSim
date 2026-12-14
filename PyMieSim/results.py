@@ -2,14 +2,11 @@
 
 from dataclasses import dataclass, field, replace
 from typing import Iterator, Mapping, cast
-
 import numpy as np
 from numpy.typing import NDArray
 from pint import Quantity, Unit
-from matplotlib.axes import Axes
-from matplotlib.artist import Artist
+from plotly.graph_objects import Figure
 from pandas import DataFrame
-
 from .labeled_array import LabeledArray
 
 
@@ -115,17 +112,34 @@ class SimulationResult:
         self,
         x: str | None = None,
         y: str | None = None,
-        ax: Axes | None = None,
+        ax: Figure | None = None,
         cmap: str = "viridis",
         std: str | None = None,
         alpha: float = 0.4,
         legend: bool = True,
         show: bool = True,
-    ) -> list[Artist]:
+    ) -> Figure:
         """Plot the selected measure against a named parameter dimension.
 
-        Parameters match ``LabeledArray.plot``; ``std`` names a dimension to
-        summarize with a shaded standard-deviation band.
+        Parameters
+        ----------
+        x, y : str or None
+            Parameter dimension and computed measure, in stored units.
+        ax : plotly.graph_objects.Figure or None
+            Plotly figure to extend. A new figure is created by default.
+        cmap : str
+            Plotly colorscale used for the series.
+        std : str or None
+            Dimension to reduce to a mean and one sample standard deviation.
+        alpha : float
+            Opacity of the standard deviation band.
+        legend, show : bool
+            Show the legend and display the figure, respectively.
+
+        Returns
+        -------
+        plotly.graph_objects.Figure
+            The figure containing all remaining parameter combinations.
         """
         return self.as_labeled_array().plot(
             x=x, y=y, ax=ax, cmap=cmap, std=std, alpha=alpha,

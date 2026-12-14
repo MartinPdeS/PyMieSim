@@ -49,63 +49,25 @@ Requires Python ``>=3.10``.
 
    conda install -c martinpdes pymiesim
 
-Sweep sphere diameter
----------------------
+Calculate the scattering efficiency of a sphere
+-----------------------------------------------
 
-Sphere: Qsca vs diameter
+A 500 nm sphere of index 1.4 in air at 650 nm has a scattering efficiency of about 1.629.
 
 .. code-block:: python
 
-   import PyOptik
-   from PyMieSim import from_pyoptik
-   import numpy as np
+   from PyMieSim import PlaneWave, PolarizationState, Simulation, Sphere, ureg
 
-   from PyMieSim import (
-       Measure,
-       ureg,
-       SphereSet,
-       GaussianPlaneWaveSet,
-       PolarizationSet,
-       MaterialSet,
-       MediumSet,
-       Experiment,
+   source = PlaneWave(
+       wavelength=650 * ureg.nanometer,
+       polarization=PolarizationState(angle=0 * ureg.degree),
+       amplitude=1 * ureg.volt / ureg.meter,
    )
+   sphere = Sphere(diameter=500 * ureg.nanometer, material=1.4, medium=1.0)
+   simulation = Simulation(scatterer=sphere, source=source)
+   print(simulation.run("Qsca").quantity)
 
-
-   polarization_set = PolarizationSet(
-       angles=[0.0] * ureg.degree,
-   )
-
-   source = GaussianPlaneWaveSet(
-       wavelength=[405] * ureg.nanometer,
-       polarization=polarization_set,
-       optical_power=[1e-3] * ureg.watt,
-       numerical_aperture=[0.2],
-   )
-
-   bk7 = from_pyoptik(PyOptik.load_material(name="specs/SCHOTT-optical/P-BK7"))
-
-   scatterer = SphereSet(
-       diameter=np.linspace(10, 1000, 150) * ureg.nanometer,
-       material=MaterialSet(materials=[bk7]),
-       medium=MediumSet(refractive_indices=[1.33, 1.34, 1.5]),
-   )
-
-   experiment = Experiment(scatterer_set=scatterer, source_set=source)
-
-   result = experiment.run(Measure.QSCA)
-
-   print("Result dimensions and shape:", result.dims, result.shape)
-   print("Measure units:", result.units)
-
-   # %%
-   result.plot(x="scatterer:diameter", show=True)
-
-.. figure:: https://raw.githubusercontent.com/MartinPdeS/PyMieSim/HEAD/docs/images/Qsca_diameter.png
-
-   Scattering efficiency as a function of sphere diameter.
-
-`View the example source <https://github.com/MartinPdeS/PyMieSim/blob/HEAD/docs/examples/experiment/sphere/Qsca_vs_diameter.py>`__.
+`View the example source <https://github.com/MartinPdeS/PyMieSim/blob/HEAD/docs/snippets/sphere.py>`__.
 
 Documentation
 -------------

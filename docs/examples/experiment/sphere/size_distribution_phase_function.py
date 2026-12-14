@@ -2,7 +2,8 @@
 How distribution width changes the scattering phase function
 ============================================================
 
-Compare lognormal number distributions at the same median diameter. The right
+Compare lognormal number distributions at a 1 µm median diameter under
+532 nm unpolarized light. The sphere and medium indices are 1.59 and 1.33. The right
 panel shows the unpolarized phase function per unit solid angle, normalized so
 its integral over the sphere is one. Intensities are averaged before
 normalization; averaging complex amplitudes or equally weighted normalized
@@ -19,9 +20,8 @@ for correlation-based dependent-scattering approximations when correlations
 matter. The comparison isolates width at fixed number median; the arithmetic
 mean diameter and particle volume therefore also change with width.
 """
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
-
 from PyMieSim import Measure, ParticleSizeDistribution, PlaneWave, PolarizationState, Simulation, Sphere, ureg
 
 
@@ -81,54 +81,36 @@ def make_figure(diameter_sampling=DIAMETER_SAMPLING, angular_sampling=ANGULAR_SA
     diameters_um = np.linspace(0.2, 2.5, 1000)
     colors = ('#253449', '#007f86', '#4676c4', '#d26435')
     phase_functions = []
-    with plt.rc_context({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False}):
-        figure, (size_axis, phase_axis) = plt.subplots(
-            1, 2, figsize=(13, 6.3), gridspec_kw={'width_ratios': [1, 1.85]},
+    figure = make_subplots(
+        rows=1, cols=2, column_widths=[0.4, 0.6], horizontal_spacing=0.17,
+        subplot_titles=("Number distributions", "Scattering phase function"),
+    )
+    for width, color in zip(WIDTHS, colors):
+        distribution = ParticleSizeDistribution.lognormal(MEDIAN_DIAMETER, width, sampling=diameter_sampling)
+        phase, asymmetry = ensemble_phase_function(distribution, angles)
+        phase_functions.append(phase)
+        label = "Single size" if width == 1 else f"Geometric SD = {width:.2f}"
+        if width == 1:
+            figure.add_vline(x=1, line_color=color, line_dash="dash", annotation_text=label, row=1, col=1)
+        else:
+            sigma = np.log(width)
+            density = np.exp(-0.5 * (np.log(diameters_um) / sigma) ** 2) / (diameters_um * sigma * np.sqrt(2 * np.pi))
+            figure.add_scatter(
+                x=diameters_um, y=density, mode="lines", line_color=color, fill="tozeroy",
+                name=label, legendgroup=label, showlegend=False, row=1, col=1,
+            )
+        figure.add_scatter(
+            x=np.rad2deg(angles), y=phase, mode="lines", line_color=color, line_dash="dash" if width == 1 else "solid",
+            name=f"{label} (g = {asymmetry:.3f})", legendgroup=label, row=1, col=2,
         )
-        figure.subplots_adjust(left=0.07, right=0.98, bottom=0.19, top=0.76, wspace=0.27)
-        figure.suptitle('How particle-size width changes angular scattering', x=0.07, y=0.97,
-                         ha='left', fontsize=20, fontweight='bold', color='#253449')
-        figure.text(0.07, 0.88,
-                    'Same number median: 1 µm   |   Wavelength: 532 nm   |   Unpolarized light\n'
-                    'Sphere refractive index: 1.59   ·   Medium refractive index: 1.33',
-                    color='#526071', linespacing=1.6)
-
-        for width, color in zip(WIDTHS, colors):
-            distribution = ParticleSizeDistribution.lognormal(MEDIAN_DIAMETER, width, sampling=diameter_sampling)
-            phase, asymmetry = ensemble_phase_function(distribution, angles)
-            phase_functions.append(phase)
-            if width == 1:
-                label = 'Single size'
-                size_axis.axvline(1, color=color, linewidth=2, linestyle='--')
-                size_axis.annotate('Single size', xy=(1, 7.5), xytext=(1.25, 8.6), color=color,
-                                   arrowprops={'arrowstyle': '->', 'color': color}, fontsize=10)
-            else:
-                label = f'Geometric SD = {width:.2f}'
-                sigma = np.log(width)
-                density = np.exp(-0.5 * (np.log(diameters_um) / sigma) ** 2) / (diameters_um * sigma * np.sqrt(2 * np.pi))
-                size_axis.plot(diameters_um, density, color=color, linewidth=2)
-                size_axis.fill_between(diameters_um, density, color=color, alpha=0.09)
-            phase_axis.semilogy(np.rad2deg(angles), phase, color=color, linewidth=1.8 if width == 1 else 2.3,
-                                linestyle='--' if width == 1 else '-', label=f'{label}    (g = {asymmetry:.3f})')
-
-        size_axis.set(title='A   Number-based size distributions', xlabel='Particle diameter [µm]',
-                      ylabel='Number probability density [µm⁻¹]', xlim=(0.2, 2.5), ylim=(0, 10))
-        phase_axis.set(title='B   Scattering phase function', xlabel='Scattering angle [degrees]',
-                       ylabel='Normalized phase function [sr⁻¹]', xlim=(0, 180))
-        phase_axis.set_xticks(np.arange(0, 181, 30))
-        phase_axis.legend(loc='upper right', frameon=False, fontsize=10)
-        phase_axis.grid(which='major', alpha=0.15)
-        size_axis.grid(axis='y', alpha=0.15)
-        phase_axis.text(0, -0.17, '0° = forward', transform=phase_axis.transAxes, fontsize=10, color='#526071')
-        phase_axis.text(1, -0.17, '180° = backward', transform=phase_axis.transAxes, ha='right', fontsize=10, color='#526071')
-        figure.text(0.07, 0.035,
-                    'Non-interacting particles only. Intensities are averaged, then normalized over solid angle.\n'
-                    f'{diameter_sampling} diameter quadrature points per continuous distribution; '
-                    f'{angular_sampling} plotted angles. The single-size case uses one diameter.',
-                    color='#526071', fontsize=9.5, linespacing=1.6)
+    figure.update_xaxes(title_text="Particle diameter [µm]", range=[0.2, 2.5], row=1, col=1)
+    figure.update_yaxes(title_text="Number probability density [µm⁻¹]", range=[0, 10], row=1, col=1)
+    figure.update_xaxes(title_text="Scattering angle [degrees]", range=[0, 180], dtick=30, row=1, col=2)
+    figure.update_yaxes(title_text="Normalized phase function [sr⁻¹]", type="log", row=1, col=2)
+    figure.update_layout(template="plotly_white", height=530, legend=dict(orientation="h", y=-0.25))
     return figure, np.asarray(phase_functions)
 
 
 # %%
 figure, phase_functions = make_figure()
-plt.show()
+figure.show()

@@ -653,7 +653,7 @@ PYBIND11_MODULE(setup, module) {
         )
         .def(
             "plot_system",
-            [](const Setup &self, const bool show_axes, const bool show_colorbar, const py::object &show_detector_cone, const bool show_unit_sphere, const double figure_size) {
+            [](const Setup &self, const bool show_axes, const bool show_colorbar, const py::object &show_detector_cone, const bool show_unit_sphere, const double figure_size, const bool show) {
                 self.scatterer->init(self.source);
                 const double scatterer_index = self.scatterer->medium->get_refractive_index();
                 double detector_index = scatterer_index;
@@ -662,17 +662,16 @@ PYBIND11_MODULE(setup, module) {
                     detector_index = self.detector->medium->get_refractive_index();
                 }
 
-                const std::vector<complex128> &field = self.source->polarization.jones_vector;
                 return py::module_::import("PyMieSim.single.system_plot")
                     .attr("plot_system")(
                         py::arg("setup") = py::cast(self),
                         py::arg("scatterer_index") = scatterer_index,
                         py::arg("detector_index") = detector_index,
-                        py::arg("electric_field") = py::make_tuple(field[0].real(), field[1].real()),
                         py::arg("show_axes") = show_axes,
                         py::arg("show_colorbar") = show_colorbar,
                         py::arg("show_detector_cone") = show_detector_cone,
                         py::arg("show_unit_sphere") = show_unit_sphere,
+                        py::arg("show") = show,
                         py::arg("figure_size") = figure_size
                     );
             },
@@ -681,20 +680,21 @@ PYBIND11_MODULE(setup, module) {
             py::arg("show_detector_cone") = py::none(),
             py::arg("show_unit_sphere") = true,
             py::arg("figure_size") = 7.0,
+            py::arg("show") = true,
             R"pbdoc(
-            Plot the full single-scatterer optical system using Matplotlib.
+            Plot the full single-scatterer optical system using Plotly.
 
             The plot includes the incident source, the scatterer, and the detector
             geometry when a detector is defined. The source is drawn using its
             propagation and polarization vectors. The scatterer is drawn using its
-            normalized Matplotlib representation. The detector is initialized for
+            normalized Plotly representation. The detector is initialized for
             the current scatterer and source before being drawn.
 
             Parameters
             ----------
             show_axes : bool, optional
                 If ``True``, display Cartesian axis labels, ticks, and panes.
-                If ``False``, hide the Matplotlib 3D axis frame after setting
+                If ``False``, hide the Plotly 3D axis frame after setting
                 the plotting limits.
             show_colorbar : bool, optional
                 If ``True``, show the detector colorbar when the detector supports
@@ -705,18 +705,15 @@ PYBIND11_MODULE(setup, module) {
                 If ``True``, draw the transparent unit sphere for scatterer
                 angular reference when supported.
             figure_size : float, optional
-                Width and height of the Matplotlib figure in inches.
+                Width and height of the Plotly figure in hundreds of pixels.
+            show : bool
+                Display the returned figure.
 
             Returns
             -------
-            matplotlib.figure.Figure
-                Matplotlib figure containing the system visualization.
+            plotly.graph_objects.Figure
+                Plotly figure containing the system visualization.
 
-            Notes
-            -----
-            This method replaces the previous PyVista-based visualization path.
-            It uses the private ``_add_to_ax`` helpers exposed by source,
-            scatterer, and detector bindings.
         )pbdoc"
         );
 }

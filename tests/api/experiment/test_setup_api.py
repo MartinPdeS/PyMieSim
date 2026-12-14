@@ -3,10 +3,7 @@
 
 import numpy as np
 import pytest
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-
+from plotly.graph_objects import Figure
 from PyMieSim import LabeledArray, Measure
 from PyMieSim import Experiment
 from PyMieSim.experiment.polarization_set import PolarizationSet
@@ -153,77 +150,89 @@ def test_labeled_array_supports_indexing_and_reduction():
     np.testing.assert_allclose(reduced_with_x.to_numpy(), reduced.to_numpy())
 
 
+@pytest.mark.parametrize("indices", [[1.3 + 0j, 1.4 + 0j], [1.3 + 0j, 1.3 + 0.1j]])
+def test_plot_material_coordinates(indices):
+    """Export lossless and absorbing indices without changing the source coordinates."""
+    result = LabeledArray(
+        [0.1, 0.2], ["scatterer:material"], {"scatterer:material": np.array(indices)}, {}, "Qsca"
+    )
+    figure = result.plot(x="scatterer:material", show=False)
+    assert "Plotly.newPlot" in figure.to_html(include_plotlyjs=False)
+    expected = np.asarray(indices)
+    np.testing.assert_array_equal(figure.data[0].x, expected.astype(str) if expected.imag.any() else expected.real)
+    np.testing.assert_array_equal(result.coords["scatterer:material"], expected)
+
+
 def test_labeled_array_plot_supports_parameter_x_and_measure_y():
     result = _setup().run("Qsca").as_labeled_array()
-    figure, axis = plt.subplots()
+    figure = Figure()
 
-    artists = result.plot(
+    plotted = result.plot(
         x="scatterer:diameter",
         y="Qsca",
-        ax=axis,
+        ax=figure,
+        show=False,
     )
 
-    assert len(artists) == 2
-    assert all(artist in axis.lines for artist in artists)
-    assert axis.get_legend() is not None
-    assert len(axis.get_legend().texts) == 2
-    assert all("Qsca |" in text.get_text() for text in axis.get_legend().texts)
-    plt.close(figure)
+    assert plotted is figure
+    assert len(figure.data) == 2 and figure.layout.showlegend
+    assert all("Qsca |" in trace.name for trace in figure.data)
+    np.testing.assert_allclose(figure.data[0].y, result.values[0])
 
 
 def test_labeled_array_plot_uses_parameter_x_and_measure_y():
     result = _setup().run("Qsca").as_labeled_array().mean(x="source:wavelength")
-    figure, axis = plt.subplots()
+    figure = Figure()
 
-    artists = result.plot(
+    plotted = result.plot(
         x="scatterer:diameter",
         y="Qsca",
-        ax=axis,
+        ax=figure,
+        show=False,
     )
 
-    assert len(artists) == 1
-    assert artists[0] in axis.lines
-    plt.close(figure)
+    assert plotted is figure
+    assert len(figure.data) == 1
+    np.testing.assert_allclose(figure.data[0].y, result.values)
 
 
 def test_labeled_array_plot_supports_standard_deviation_band():
     result = _setup().run("Qsca").as_labeled_array()
-    figure, axis = plt.subplots()
+    figure = Figure()
 
-    artists = result.plot(
+    plotted = result.plot(
         x="source:wavelength",
         y="Qsca",
         std="scatterer:diameter",
-        ax=axis,
+        ax=figure,
+        show=False,
     )
 
-    assert len(artists) == 2
-    assert artists[0] in axis.lines
-    assert artists[1] in axis.collections
-    assert axis.get_legend() is not None
-    assert axis.get_xlabel() == "source:wavelength"
-    assert axis.get_ylabel() == "Qsca"
-    plt.close(figure)
+    assert plotted is figure
+    line, band = figure.data
+    assert band.fill == "toself" and figure.layout.showlegend
+    assert figure.layout.xaxis.title.text == "source:wavelength (m)"
+    assert figure.layout.yaxis.title.text == "Qsca"
+    np.testing.assert_allclose(line.y, result.values.mean(axis=1))
+    np.testing.assert_allclose(band.y[: len(line.y)], line.y - result.values.std(axis=1, ddof=1))
 
 
 def test_labeled_array_plot_selects_requested_measure_from_multi_measure_result():
     result = _setup().run("Qext", "Qsca").as_labeled_array()
-    figure, axis = plt.subplots()
+    figure = Figure()
 
-    artists = result.plot(
+    plotted = result.plot(
         x="source:wavelength",
         y="Qext",
         std="scatterer:diameter",
-        ax=axis,
+        ax=figure,
         show=False,
     )
 
-    assert len(axis.lines) == 1
-    assert len(axis.collections) == 1
-    assert len(artists) == 2
-    assert all(line.get_label() == "Qext" for line in axis.lines)
-    assert all("Qsca" not in line.get_label() for line in axis.lines)
-    plt.close(figure)
+    assert plotted is figure
+    line, band = figure.data
+    assert line.name == "Qext" and band.fill == "toself"
+    np.testing.assert_allclose(line.y, result.values[0].mean(axis=1))
 
 
 def test_labeled_array_plot_supports_remaining_parameter_sweeps():
@@ -239,20 +248,20 @@ def test_labeled_array_plot_supports_remaining_parameter_sweeps():
         {"measures": ("coupling",)},
         "coupling",
     )
-    figure, axis = plt.subplots()
+    figure = Figure()
 
-    artists = result.plot(
+    plotted = result.plot(
         x="detector:phi_offset",
         y="coupling",
         std="detector:NA",
-        ax=axis,
+        ax=figure,
+        show=False,
     )
 
-    assert len(axis.lines) == 4
-    assert len(axis.collections) == 4
-    assert len(artists) == 8
-    assert len(axis.get_legend().texts) == 4
-    plt.close(figure)
+    assert plotted is figure
+    assert len(figure.data) == 8
+    for index, trace in enumerate(figure.data[::2]):
+        np.testing.assert_allclose(trace.y, values[:, :, index].mean(axis=0))
 
 
 def test_experiment_exposes_available_measures_and_accepts_enum():

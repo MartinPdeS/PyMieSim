@@ -13,17 +13,16 @@ evaluated as a parameter grid.
    from PyMieSim import (
        Measure,
        Experiment,
-       GaussianPlaneWaveSet,
+       PlaneWaveSet,
        PolarizationSet,
        SphereSet,
        ureg,
    )
 
-   source = GaussianPlaneWaveSet(
+   source = PlaneWaveSet(
        wavelength=np.linspace(400, 800, 5) * ureg.nanometer,
        polarization=PolarizationSet(angles=[0] * ureg.degree),
-       optical_power=[1e-3] * ureg.watt,
-       numerical_aperture=[0.2],
+       amplitude=1 * ureg.volt / ureg.meter,
    )
 
    scatterer = SphereSet(

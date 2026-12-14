@@ -1,18 +1,9 @@
 import numpy as np
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
+from PyMieSim import Photodiode, PlaneWave, Simulation, Sphere, ureg
 
-from PyMieSim.units import ureg
-from PyMieSim import single
-
-# Fixed source
-source = single.source.GaussianPlaneWave(
-    wavelength=750 * ureg.nanometer,
-    polarization=30 * ureg.degree,
-    optical_power=1 * ureg.watt,
-    NA=0.3 * ureg.AU,
-)
-
-NA_values = np.linspace(0.01, 1.3, 25) * ureg.AU
+source = PlaneWave(wavelength=750 * ureg.nanometer, polarization=30 * ureg.degree, amplitude=1e5 * ureg.volt / ureg.meter)
+NA_values = np.linspace(0.01, 1.3, 25)
 
 # Two cases
 cases = [
@@ -23,42 +14,15 @@ cases = [
 results = {}
 
 for label, ns, nd in cases:
-    scatterer = single.scatterer.Sphere(
-        diameter=5 * ureg.nanometer,
-        source=source,
-        property=1.8 * ureg.RIU,
-        medium_property=ns * ureg.RIU,
-    )
-
-    scatterer.get_stokes(distance=2 * ureg.meter, sampling=80)
-
+    scatterer = Sphere(diameter=5 * ureg.nanometer, material=1.8, medium=ns)
     couplings = []
-
-    for NA in NA_values:
-        detector = single.detector.Photodiode(
-            NA=NA,
-            gamma_offset=0 * ureg.AU,
-            phi_offset=0 * ureg.degree,
-            sampling=5000,
-            medium_refractive_index=nd * ureg.RIU,
+    for aperture in NA_values:
+        detector = Photodiode(
+            numerical_aperture=aperture, gamma_offset=0 * ureg.degree,
+            phi_offset=0 * ureg.degree, sampling=5000, medium=nd,
         )
-        # detector = single.detector.CoherentMode(
-        #     mode_number="LP11:90",
-        #     NA=NA,
-        #     gamma_offset=0 * ureg.AU,
-        #     phi_offset=0 * ureg.degree,
-        #     sampling=5000,
-        #     rotation=0 * ureg.degree,
-        #     medium_refractive_index=nd * ureg.RIU,
-        # )
-        # detector = single.detector.IntegratingSphere(
-        #     sampling=5000,
-        #     medium_refractive_index=nd * ureg.RIU,
-        # )
-        print(detector.max_angle)
-
-        coupling_w = detector.get_coupling(scatterer=scatterer).to("watt").magnitude
-        couplings.append(float(coupling_w))
+        simulation = Simulation(source=source, scatterer=scatterer, detector=detector)
+        couplings.append(simulation.run("coupling").quantity.m_as("watt"))
 
     results[label] = np.array(couplings)
 
@@ -75,26 +39,15 @@ c_mismatch_norm = c_mismatch / c_mismatch.max()
 ratio = c_mismatch / c_matched
 
 # Plot
-plt.figure(figsize=(10, 8))
-
-ax1 = plt.subplot(2, 1, 1)
-ax1.plot(NA_values, c_matched_norm, marker="o", label="matched (normalized)")
-ax1.plot(NA_values, c_mismatch_norm, marker="o", label="ns>nd mismatch (normalized)")
-ax1.set_xlabel("Photodiode NA")
-ax1.set_ylabel("Normalized coupling")
-ax1.set_title("Signature plot: ns>nd case should saturate earlier than matched")
-ax1.grid(True)
-ax1.legend()
-
-ax2 = plt.subplot(2, 1, 2)
-ax2.plot(NA_values, ratio, marker="o")
-ax2.set_xlabel("Photodiode NA")
-ax2.set_ylabel("Coupling ratio (ns>nd) / (matched)")
-ax2.set_title("If mismatch is modeled, this ratio drops below 1 and flattens")
-ax2.grid(True)
-
-plt.tight_layout()
-plt.show()
+figure = make_subplots(rows=2, cols=1, shared_xaxes=True)
+for label, values in [("Matched", c_matched_norm), ("Index mismatch", c_mismatch_norm)]:
+    figure.add_scatter(x=NA_values, y=values, mode="lines+markers", name=label, row=1, col=1)
+figure.add_scatter(x=NA_values, y=ratio, mode="lines+markers", name="Ratio", row=2, col=1)
+figure.update_yaxes(title_text="Normalized coupling", row=1, col=1)
+figure.update_yaxes(title_text="Mismatch / matched", row=2, col=1)
+figure.update_xaxes(title_text="Photodiode NA", row=2, col=1)
+figure.update_layout(template="plotly_white", height=650)
+figure.show()
 
 print("Matched coupling (W):", c_matched.tolist())
 print("Mismatch coupling (W):", c_mismatch.tolist())

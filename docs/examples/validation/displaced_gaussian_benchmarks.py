@@ -20,7 +20,7 @@ reflection symmetry; displacing the beam perpendicular to the plane in Fig. 4
 produces a weak cross-polarized signal. Across the retained angles the median
 relative differences are about 3% for VV and 1.5% for Fig. 4 VH.
 """
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 import numpy as np
 from PyMieSim.directories import validation_data_path
 from PyMieSim.validation_data.gaussian_beams._models import lock_laven_intensities, probe_field_linecut
@@ -34,16 +34,14 @@ reference = np.genfromtxt(reference_dir / "lock_laven.csv", delimiter=",", names
 # panels show the signed difference, 100 × (PyMieSim / reference − 1), on a
 # common scale. Positive values indicate a larger PyMieSim amplitude squared.
 
-figure, axes = plt.subplots(
-    2, 3, sharex="col", figsize=(10, 4.8),
-    height_ratios=(2, 1), layout="constrained",
-)
-axes[1, 1].sharey(axes[1, 0])
-axes[1, 2].sharey(axes[1, 0])
 model_color = "#254767"
 reference_color = "#b45c24"
 panels = [(2, "VV", "In-plane"), (4, "VV", "Perpendicular"), (4, "VH", "Perpendicular")]
-for (amplitude_axis, difference_axis), (number, channel, offset) in zip(axes.T, panels):
+figure = make_subplots(
+    rows=2, cols=3, shared_xaxes=True, row_heights=[2, 1], vertical_spacing=0.18,
+    subplot_titles=[f"{offset} · {channel}" for _, channel, offset in panels],
+)
+for column, (number, channel, offset) in enumerate(panels, start=1):
     points = reference[(reference["figure"] == number) & (reference["channel"] == channel)]
     angles = points["angle_deg"]
     vv, vh = lock_laven_intensities(angles_deg=angles, in_plane=number == 2)
@@ -54,28 +52,29 @@ for (amplitude_axis, difference_axis), (number, channel, offset) in zip(axes.T, 
     grid = np.arange(angles.min(), angles.max() + 1, 3)
     sampled = np.full(grid.shape, np.nan)
     sampled[np.searchsorted(grid, angles)] = predicted
-    amplitude_axis.semilogy(grid, sampled, ".-", color=model_color, lw=1.5, ms=3, label="PyMieSim")
-    amplitude_axis.semilogy(angles, observed, "o", ms=4.5, mfc="none", mec=reference_color,
-                            label="Lock & Laven (digitized)")
-    amplitude_axis.set_title(f"{offset} · {channel}", loc="left", fontsize=11, weight="semibold")
-    difference = 100 * (predicted / observed - 1)
-    difference_axis.axhline(0, color="0.55", lw=0.9)
-    difference_axis.plot(angles, difference, ".", color=model_color, ms=4)
-    difference_axis.set_title(
-        f"Median absolute difference {np.median(np.abs(difference)):.1f}%", loc="left", fontsize=9
+    figure.add_scatter(
+        x=grid, y=sampled, mode="lines+markers", line_color=model_color, marker_size=4,
+        name="PyMieSim", legendgroup="model", showlegend=column == 1, row=1, col=column,
     )
-    for axis in (amplitude_axis, difference_axis):
-        axis.spines[["top", "right"]].set_visible(False)
-        axis.grid(axis="y", which="major", color="0.89", lw=0.7)
-        axis.set_axisbelow(True)
-
-axes[0, 0].set_ylabel("Squared scattering amplitude")
-axes[1, 0].set_ylabel("Difference (%)")
-for axis in axes[1, 1:]:
-    axis.tick_params(labelleft=False)
-figure.supxlabel("Scattering angle (degrees)", fontsize=10)
-figure.legend(*axes[0, 0].get_legend_handles_labels(), loc="outside upper center", ncols=2, frameon=False)
-plt.show()
+    figure.add_scatter(
+        x=angles, y=observed, mode="markers", marker_symbol="circle-open", marker_color=reference_color,
+        name="Lock & Laven (digitized)", legendgroup="reference", showlegend=column == 1, row=1, col=column,
+    )
+    difference = 100 * (predicted / observed - 1)
+    figure.add_scatter(x=angles, y=difference, mode="markers", marker_color=model_color,
+                       name="Difference (%)", showlegend=False, row=2, col=column)
+    figure.add_annotation(
+        text=f"Median |difference| {np.median(np.abs(difference)):.1f}%", showarrow=False,
+        x=0.5, y=1.15, xref="x domain", yref="y domain", row=2, col=column,
+    )
+figure.update_yaxes(type="log", row=1)
+figure.update_yaxes(title_text="Squared scattering amplitude", row=1, col=1)
+figure.update_yaxes(title_text="Difference (%)", row=2, col=1)
+figure.update_yaxes(matches="y4", showticklabels=False, row=2, col=2)
+figure.update_yaxes(matches="y4", showticklabels=False, row=2, col=3)
+figure.update_xaxes(title_text="Scattering angle (degrees)", row=2, col=2)
+figure.update_layout(template="plotly_white", height=580, legend=dict(orientation="h", y=-0.25))
+figure.show()
 
 # %%
 # Eismann & Banzer: an experimental focal-field benchmark
@@ -102,11 +101,13 @@ offsets = offsets[window]
 predicted_x, predicted_z = probe_field_linecut(offsets_nm=offsets, waist_nm=247.07)
 
 # %%
-figure, axes = plt.subplots(1, 2, figsize=(8, 3.5), layout="constrained")
-for axis, measured, predicted, title in zip(axes, [measured_x, measured_z], [predicted_x, predicted_z],
-                                           ["Transverse field", "Longitudinal field"]):
-    axis.plot(offsets, predicted, color="teal", label="PyMieSim")
-    axis.plot(offsets, measured[window], "o", mfc="none", ms=4, color="sienna", label="Experiment")
-    axis.set(title=title, xlabel="Lateral offset (nm)", ylabel="Squared field / |Ex(0)|²")
-    axis.legend()
-plt.show()
+figure = make_subplots(rows=1, cols=2, subplot_titles=("Transverse field", "Longitudinal field"))
+for column, (measured, predicted) in enumerate([(measured_x, predicted_x), (measured_z, predicted_z)], start=1):
+    figure.add_scatter(x=offsets, y=predicted, mode="lines", line_color="teal", name="PyMieSim",
+                       legendgroup="model", showlegend=column == 1, row=1, col=column)
+    figure.add_scatter(x=offsets, y=measured[window], mode="markers", marker_symbol="circle-open",
+                       marker_color="sienna", name="Experiment", legendgroup="data", showlegend=column == 1, row=1, col=column)
+figure.update_xaxes(title_text="Lateral offset (nm)")
+figure.update_yaxes(title_text="Squared field / |Ex(0)|²", row=1, col=1)
+figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25))
+figure.show()

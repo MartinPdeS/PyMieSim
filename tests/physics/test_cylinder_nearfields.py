@@ -1,11 +1,7 @@
 import numpy as np
-import matplotlib
+from plotly.subplots import make_subplots
 import pytest
 
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
-from matplotlib.patches import Ellipse
 
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.setup import Setup
@@ -88,17 +84,15 @@ def test_cylinder_outline_matches_plane_projection():
         sampling=4,
         plane_normal=(1.0, 1.0, 0.0),
     )
-    figure, axis = plt.subplots()
+    axis = make_subplots()
     nearfields._add_scatterer_outline_on_plane(axis)
-    assert len(axis.patches) == 1
-    assert isinstance(axis.patches[0], Ellipse)
-    plt.close(figure)
+    assert len(axis.data) == 1
+    assert len(axis.data[0].x) == 257
 
     nearfields._setup_coordinates_plane(
         sampling=4,
         plane_normal=(1.0, 0.0, 0.0),
     )
-    figure, axis = plt.subplots()
+    axis = make_subplots()
     nearfields._add_scatterer_outline_on_plane(axis)
-    assert len(axis.lines) == 2
-    plt.close(figure)
+    assert len(axis.data) == 2

@@ -12,7 +12,7 @@ from PyMieSim import (
     Measure,
     ureg,
     SphereSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     MaterialSet,
     MediumSet,
@@ -24,11 +24,10 @@ polarization_set = PolarizationSet(
     angles=[0.0] * ureg.degree,
 )
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[405] * ureg.nanometer,
     polarization=polarization_set,
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 bk7 = from_pyoptik(PyOptik.load_material(name="specs/SCHOTT-optical/P-BK7"))

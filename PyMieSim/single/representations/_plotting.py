@@ -1,26 +1,120 @@
 """Common array conversion and rendering helpers for angular representations."""
 
 import numpy
-import matplotlib
-from matplotlib import colors
-from matplotlib.colors import Colormap
-from ..source_plot import scatterer_center
+from dataclasses import dataclass
+from ..source import Gaussian
+from ..source_plot import add_source_geometry, add_source_vectors, equal_scale_scene, scatterer_center
 
 
-def resolve_colormap(colormap: str | Colormap | None) -> Colormap:
-    """Resolve a registered name or return the supplied colormap."""
-    return matplotlib.colormaps.get_cmap(colormap)
+def resolve_colormap(colormap):
+    """Translate common legacy names to Plotly colorscales."""
+    if isinstance(colormap, str):
+        return {"gray": "Greys_r", "seismic": "RdBu_r", "coolwarm": "RdBu_r", "bwr": "RdBu_r"}.get(colormap, colormap)
+    return colormap
 
 
-def signed_normalization(field: numpy.ndarray, percentile_clip: float | None) -> colors.Normalize:
+@dataclass(frozen=True)
+class ColorRange:
+    """Color limits in physical units, before any logarithmic transformation."""
+
+    vmin: float
+    vmax: float
+    logarithmic: bool = False
+
+    def encode(self, *, field):
+        """Return color values, limits and labeled colorbar ticks in display coordinates."""
+        if not self.logarithmic:
+            return field, self.vmin, self.vmax, {}
+        lower, upper = numpy.log10([self.vmin, self.vmax])
+        ticks = numpy.linspace(lower, upper, 5)
+        return (
+            numpy.log10(numpy.maximum(field, self.vmin)),
+            lower,
+            upper,
+            dict(tickvals=ticks, ticktext=[f"{10**value:.3g}" for value in ticks]),
+        )
+
+
+def add_field_surface(
+    *,
+    figure,
+    coordinates,
+    field,
+    label,
+    normalization,
+    colormap,
+    opacity,
+    show_colorbar,
+    show_edges,
+    linewidth,
+    edge_color,
+):
+    """Color a structured mesh while retaining unscaled samples for hover readout."""
+    values, lower, upper, ticks = normalization.encode(field=field)
+    x, y, z = coordinates
+    figure.add_surface(
+        x=x,
+        y=y,
+        z=z,
+        surfacecolor=values,
+        customdata=field,
+        colorscale=colormap,
+        cmin=lower,
+        cmax=upper,
+        opacity=opacity,
+        showscale=show_colorbar,
+        colorbar=ticks,
+        lighting=dict(ambient=1, diffuse=0, specular=0, fresnel=0),
+        name=label,
+        hovertemplate="%{customdata:.5g}<extra>%{fullData.name}</extra>",
+    )
+    figure.update_layout(title=label)
+    if show_edges or linewidth > 0:
+        paths = []
+        for grid in coordinates:
+            paths.append(
+                numpy.concatenate(
+                    [numpy.pad(view, ((0, 0), (0, 1)), constant_values=numpy.nan).ravel() for view in (grid, grid.T)]
+                )
+            )
+        figure.add_scatter3d(
+            x=paths[0],
+            y=paths[1],
+            z=paths[2],
+            mode="lines",
+            line=dict(color=edge_color, width=linewidth or 1),
+            hoverinfo="skip",
+            name="Mesh",
+        )
+
+
+def finish_figure(*, figure, show, save_as=None, style=None, tight_layout=False):
+    """Apply a Plotly template and optionally export HTML or a Kaleido image."""
+    if style is not None:
+        figure.update_layout(template=style)
+    if tight_layout:
+        figure.update_layout(margin=dict(t=65, l=45, r=45, b=45))
+    if save_as:
+        if str(save_as).lower().endswith((".html", ".htm")):
+            figure.write_html(save_as)
+        else:
+            figure.write_image(save_as)
+    if show:
+        figure.show()
+    return figure
+
+
+def signed_normalization(field: numpy.ndarray, percentile_clip: float | None) -> ColorRange:
     """Use symmetric limits, including for zero or non-finite fields."""
     finite = numpy.abs(field[numpy.isfinite(field)])
-    maximum = 1.0 if finite.size == 0 else (
-        numpy.max(finite) if percentile_clip is None else numpy.percentile(finite, percentile_clip)
+    maximum = (
+        1.0
+        if finite.size == 0
+        else (numpy.max(finite) if percentile_clip is None else numpy.percentile(finite, percentile_clip))
     )
     if not numpy.isfinite(maximum) or maximum <= 0:
         maximum = 1.0
-    return colors.Normalize(vmin=-maximum, vmax=maximum)
+    return ColorRange(vmin=-maximum, vmax=maximum)
 
 
 def intensity_normalization(
@@ -29,25 +123,25 @@ def intensity_normalization(
     percentile_clip: float | None,
     *,
     include_zeros: bool = False,
-) -> colors.Normalize:
+) -> ColorRange:
     """Normalize intensity, retaining the SPF convention of including zeros in clipping."""
     finite = field[numpy.isfinite(field)]
     values = finite[finite >= 0] if include_zeros else finite[finite > 0]
     if values.size == 0:
-        return colors.Normalize(vmin=0, vmax=1)
+        return ColorRange(vmin=0, vmax=1)
     upper = numpy.max(values) if percentile_clip is None else numpy.percentile(values, percentile_clip)
     if not numpy.isfinite(upper) or upper <= 0:
         upper = 1.0
     if scale == "linear":
-        return colors.Normalize(vmin=0, vmax=upper)
+        return ColorRange(vmin=0, vmax=upper)
     if scale == "log":
         positive = values[values > 0]
         if positive.size == 0:
-            return colors.Normalize(vmin=0, vmax=upper)
+            return ColorRange(vmin=0, vmax=upper)
         lower = max(numpy.max(positive) * 1e-6, numpy.min(positive))
         if lower >= upper:
             lower = upper * 1e-6
-        return colors.LogNorm(vmin=lower, vmax=upper)
+        return ColorRange(vmin=lower, vmax=upper, logarithmic=True)
     raise ValueError("Invalid intensity scale. Expected 'linear' or 'log'.")
 
 
@@ -71,51 +165,49 @@ class AngularPlotMixin:
         """
         Apply common formatting to one 3D axis.
         """
+        lower, upper = numpy.full(3, -1.15), numpy.full(3, 1.15)
+        origin_z, length = (-2.25, 1.1) if show_source_geometry else (-1.05, 0.55)
         if show_source_vectors or show_source_geometry:
-            origin_z = -2.25 if show_source_geometry else -1.05
-            length = 1.1 if show_source_geometry else 0.55
-            self.setup.source._add_to_ax(
-                ax, origin_z=origin_z, propagation_length=length, electric_field_length=0.45,
-                linewidth=2, show_axes=show_axis_label, show_geometry=show_source_geometry,
+            add_source_vectors(
+                figure=ax, source=self.setup.source, origin_z=origin_z, length=length, electric_length=0.45
             )
-
-        ax.set_facecolor(background_color)
-        ax.view_init(elev=elevation, azim=azimuth)
-
         if show_source_geometry:
-            center = scatterer_center(scatterer=self.setup.scatterer, source=self.setup.source, origin_z=origin_z, length=length)
-            ax.plot(*center, marker="o", markersize=8, markerfacecolor="darkorange",
-                    markeredgecolor="black", linestyle="none", label="Scatterer center", zorder=20)
+            add_source_geometry(
+                ax=ax, focused=isinstance(self.setup.source, Gaussian), origin_z=origin_z, length=length
+            )
+            center = scatterer_center(
+                scatterer=self.setup.scatterer, source=self.setup.source, origin_z=origin_z, length=length
+            )
+            ax.add_scatter3d(
+                x=[center[0]],
+                y=[center[1]],
+                z=[center[2]],
+                mode="markers",
+                marker=dict(color="darkorange", size=5),
+                name="Scatterer center",
+            )
             lower = numpy.minimum([-1.15, -1.15, -2.4], center - 0.12)
-            upper = numpy.maximum([1.15, 1.15, 1.15], center + 0.12)
-            ax.set(xlim=(lower[0], upper[0]), ylim=(lower[1], upper[1]), zlim=(lower[2], upper[2]))
-            ax.set_box_aspect(upper - lower)
-        else:
-            self._set_equal_axis_limits(ax)
-
-        ax.grid(show_grid)
-        if show_axis_label or show_grid:
-            ax.set_axis_on()
-        else:
-            ax.set_axis_off()
-
-        if show_axis_label:
-            ax.set_xlabel("x")
-            ax.set_ylabel("y")
-            ax.set_zlabel("z")
-
-    def _set_equal_axis_limits(self, ax) -> None:
-        """
-        Set symmetric equal limits on a Matplotlib 3D axis.
-        """
-        axis_limit = 1.15
-
-        ax.set_xlim(-axis_limit, axis_limit)
-        ax.set_ylim(-axis_limit, axis_limit)
-        ax.set_zlim(-axis_limit, axis_limit)
-
-        if hasattr(ax, "set_box_aspect"):
-            ax.set_box_aspect((1.0, 1.0, 1.0))
+            upper = numpy.maximum(upper, center + 0.12)
+        altitude, bearing = numpy.deg2rad([elevation, azimuth])
+        eye = 1.65 * numpy.array(
+            [numpy.cos(altitude) * numpy.cos(bearing), numpy.cos(altitude) * numpy.sin(bearing), numpy.sin(altitude)]
+        )
+        axes = {
+            key + "axis": dict(
+                visible=show_axis_label or show_grid,
+                title=key if show_axis_label else "",
+                showticklabels=show_axis_label,
+                showgrid=show_grid,
+                range=[low, high],
+            )
+            for key, low, high in zip("xyz", lower, upper)
+        }
+        ax.update_layout(
+            showlegend=False,
+            paper_bgcolor=background_color,
+            margin=dict(l=0, r=0, b=0, t=50),
+            scene=dict(**equal_scale_scene(axes=axes, eye=eye), bgcolor=background_color),
+        )
 
     def _quantity_to_magnitude_array(
         self,

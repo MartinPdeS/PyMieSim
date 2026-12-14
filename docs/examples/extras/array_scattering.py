@@ -14,7 +14,7 @@ from PyMieSim import (
     Simulation,
     PolarizationState,
 )
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
 
 
 # %%
@@ -42,72 +42,42 @@ theta = np.linspace(0, np.pi / 2, 150) * ureg.radian
 E_para, E_perp = setup.get_farfields(phi=phi, theta=theta, distance=1 * ureg.meter)
 
 # %%
-plt.figure(figsize=(10, 5))
-plt.subplot(1, 2, 1)
-plt.plot(phi, np.abs(E_para), label="E_para")
-plt.title("E_para Far Field")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Magnitude")
-plt.legend()
-plt.subplot(1, 2, 2)
-plt.plot(phi, np.abs(E_perp), label="E_perp", color="orange")
-plt.title("E_perp Far Field")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Magnitude")
-plt.legend()
-plt.tight_layout()
-plt.show()
+figure = make_subplots(rows=1, cols=2, subplot_titles=['Far field E_para', 'Far field E_perp'])
+for index, (name, values) in enumerate((("E_para", np.abs(E_para)), ("E_perp", np.abs(E_perp)))):
+    figure.add_scatter(
+        x=phi.magnitude, y=values.magnitude, mode="lines", name=name, row=index // 2 + 1, col=index % 2 + 1,
+    )
+figure.update_xaxes(title_text="Phi (radians)")
+figure.update_yaxes(title_text="Magnitude (V/m)", col=1)
+figure.update_layout(template="plotly_white", showlegend=False, height=400)
+figure.show()
 
 # %%
 # S1 and S2 scattering amplitudes
 S1, S2 = setup.get_s1s2(angles=phi)
 
 # %%
-plt.figure(figsize=(10, 5))
-plt.subplot(1, 2, 1)
-plt.plot(phi, np.abs(S1), label="S1")
-plt.title("S1 Scattering Amplitude")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Magnitude")
-plt.legend()
-plt.subplot(1, 2, 2)
-plt.plot(phi, np.abs(S2), label="S2", color="orange")
-plt.title("S2 Scattering Amplitude")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Magnitude")
-plt.legend()
-plt.tight_layout()
-plt.show()
+figure = make_subplots(rows=1, cols=2, subplot_titles=['Scattering amplitude S1', 'Scattering amplitude S2'])
+for index, (name, values) in enumerate((("S1", np.abs(S1)), ("S2", np.abs(S2)))):
+    figure.add_scatter(
+        x=phi.magnitude, y=values.magnitude, mode="lines", name=name, row=index // 2 + 1, col=index % 2 + 1,
+    )
+figure.update_xaxes(title_text="Phi (radians)")
+figure.update_yaxes(title_text="Magnitude", col=1)
+figure.update_layout(template="plotly_white", showlegend=False, height=400)
+figure.show()
 
 # %%
 # Stokes parameters
-I, Q, U, V = setup.get_stokes(phi=phi, theta=theta, distance=1 * ureg.meter )
+I, Q, U, V = setup.get_stokes(phi=phi, theta=theta, distance=1 * ureg.meter)
 
 # %%
-plt.figure(figsize=(10, 5))
-plt.subplot(2, 2, 1)
-plt.plot(phi, I, label="I")
-plt.title("Stokes I")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Intensity")
-plt.legend()
-plt.subplot(2, 2, 2)
-plt.plot(phi, Q, label="Q", color="orange")
-plt.title("Stokes Q")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Intensity")
-plt.legend()
-plt.subplot(2, 2, 3)
-plt.plot(phi, U, label="U", color="green")
-plt.title("Stokes U")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Intensity")
-plt.legend()
-plt.subplot(2, 2, 4)
-plt.plot(phi, V, label="V", color="red")
-plt.title("Stokes V")
-plt.xlabel("Phi (radians)")
-plt.ylabel("Intensity")
-plt.legend()
-plt.tight_layout()
-plt.show()
+figure = make_subplots(rows=2, cols=2, subplot_titles=['Stokes I', 'Stokes Q', 'Stokes U', 'Stokes V'])
+for index, (name, values) in enumerate((("I", I), ("Q", Q), ("U", U), ("V", V))):
+    figure.add_scatter(
+        x=phi.magnitude, y=values.magnitude, mode="lines", name=name, row=index // 2 + 1, col=index % 2 + 1,
+    )
+figure.update_xaxes(title_text="Phi (radians)")
+figure.update_yaxes(title_text="Intensity", col=1)
+figure.update_layout(template="plotly_white", showlegend=False, height=620)
+figure.show()

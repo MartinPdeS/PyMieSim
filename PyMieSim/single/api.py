@@ -1,14 +1,11 @@
 """Python-facing API for single-scatterer simulations."""
 
 from typing import Callable, cast, overload
-
 from pint import Quantity
-from matplotlib.figure import Figure
-
+from plotly.graph_objects import Figure
 from .scatterer import BaseScatterer
 from .source import BaseSource, Gaussian
 from .detector import BaseDetector
-
 from ..mesh import FullMesh
 from ..measures import MeasureLike, validate_measures
 from ..results import SimulationResult, SimulationResults
@@ -135,8 +132,10 @@ class Simulation:
         show_detector_cone: bool | None = None,
         show_unit_sphere: bool = True,
         figure_size: float = 7.0,
+        *,
+        show: bool = True,
     ) -> Figure:
-        """Plot the configured system as a rotatable Matplotlib figure.
+        """Plot the configured system as a rotatable Plotly figure.
 
         Directional detectors show a finite interface perpendicular to their axis.
         Rays cross it in a straight line for matched indices and refract for
@@ -153,7 +152,9 @@ class Simulation:
         show_unit_sphere : bool
             Draw the semi-transparent angular reference surface.
         figure_size : float
-            Width and height of the figure in inches.
+            Width and height of the figure in hundreds of pixels.
+        show : bool
+            Display the returned figure.
 
         Returns
         -------
@@ -167,6 +168,7 @@ class Simulation:
             show_detector_cone=show_detector_cone,
             show_unit_sphere=show_unit_sphere,
             figure_size=figure_size,
+            show=show,
         )
 
     def __repr__(self) -> str:

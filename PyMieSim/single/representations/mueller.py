@@ -1,9 +1,10 @@
 """Scattering-plane Mueller matrices for concentric spheres."""
 
 from typing import Literal, Mapping, Protocol
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
+from ._plotting import finish_figure
 import numpy as np
-from matplotlib.figure import Figure
+from plotly.graph_objects import Figure
 from numpy.typing import ArrayLike, NDArray
 from pint import Quantity
 from PyMieSim.units import ureg, validate_quantity
@@ -154,26 +155,32 @@ class MuellerMatrix:
 
         Returns
         -------
-        matplotlib.figure.Figure
+        plotly.graph_objects.Figure
             Four angular traces in degrees.
         """
         if self._values.ndim != 2:
             raise ValueError("Select a single configuration before plotting.")
-        figure, axes = plt.subplots(2, 2, sharex=True, figsize=(9, 6), layout="constrained")
-        for index, (axis, name) in enumerate(zip(axes.flat, ("M11", "M12", "M33", "M34"))):
+        figure = make_subplots(rows=2, cols=2, shared_xaxes=True, x_title="Scattering angle (degrees)")
+        for index, name in enumerate(("M11", "M12", "M33", "M34")):
             values = self._values[:, index]
             label = name if self.units == ureg.dimensionless else f"{name} ({self.units:~P})"
             if normalized and index:
                 intensity = self._values[:, 0]
                 values = np.divide(values, intensity, out=np.full_like(values, np.nan), where=intensity != 0)
                 label = f"{name} / M11"
-            axis.plot(self.angles.m_as("degree"), values, color="#006f81", marker="o" if self.angles.size == 1 else None)
-            axis.set_ylabel(label)
-            axis.grid(alpha=0.25)
-        figure.supxlabel("Scattering angle (degrees)")
-        if show:
-            plt.show()
-        return figure
+            row, column = divmod(index, 2)
+            figure.add_scatter(
+                x=self.angles.m_as("degree"),
+                y=values,
+                mode="markers" if values.size == 1 else "lines",
+                name=label,
+                line_color="#006f81",
+                row=row + 1,
+                col=column + 1,
+            )
+            figure.update_yaxes(title=label, row=row + 1, col=column + 1)
+        figure.update_layout(showlegend=False, height=600)
+        return finish_figure(figure=figure, show=show)
 
     def plot_matrix(self, *, show: bool = True) -> Figure:
         """Plot all sixteen angular responses for one configuration.
@@ -185,19 +192,31 @@ class MuellerMatrix:
 
         Returns
         -------
-        matplotlib.figure.Figure
+        plotly.graph_objects.Figure
             Matrix with output Stokes components in rows and inputs in columns.
         """
         if self._values.ndim != 2:
             raise ValueError("Select a single configuration before plotting the full matrix.")
-        figure, axes = plt.subplots(4, 4, sharex=True, sharey=True, figsize=(10, 8), layout="constrained")
+        labels = [f"M{row + 1}{column + 1}" for row, column in np.ndindex(4, 4)]
+        figure = make_subplots(
+            rows=4,
+            cols=4,
+            shared_xaxes=True,
+            shared_yaxes="all",
+            x_title="Scattering angle (degrees)",
+            y_title=f"Mueller elements ({self.units:~P})",
+            subplot_titles=labels,
+        )
         data = self.matrix.magnitude
-        for (row, column), axis in np.ndenumerate(axes):
-            axis.plot(self.angles.m_as("degree"), data[:, row, column], color="#006f81", marker="o" if self.angles.size == 1 else None)
-            axis.set_title(f"M{row + 1}{column + 1}", fontsize=10)
-            axis.grid(alpha=0.25)
-        figure.supxlabel("Scattering angle (degrees)")
-        figure.supylabel(f"Mueller elements ({self.units:~P})" if self.units != ureg.dimensionless else "Mueller elements")
-        if show:
-            plt.show()
-        return figure
+        for row, column in np.ndindex(4, 4):
+            figure.add_scatter(
+                x=self.angles.m_as("degree"),
+                y=data[:, row, column],
+                mode="markers" if self.angles.size == 1 else "lines",
+                name=labels[4 * row + column],
+                line_color="#006f81",
+                row=row + 1,
+                col=column + 1,
+            )
+        figure.update_layout(showlegend=False, height=800)
+        return finish_figure(figure=figure, show=show)

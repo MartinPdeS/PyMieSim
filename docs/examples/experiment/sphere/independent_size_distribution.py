@@ -8,8 +8,7 @@ coupling, multiple scattering, positional correlations, or interference between
 particles is modeled. The result is a mean per particle, not a sample total.
 """
 import numpy as np
-import matplotlib.pyplot as plt
-
+import plotly.graph_objects as go
 from PyMieSim import (
     Measure,
     Experiment, ParticleSizeDistribution, PlaneWaveSet, PolarizationSet, SphereSet, ureg,
@@ -22,7 +21,7 @@ source = PlaneWaveSet(
 )
 
 # %%
-figure, axis = plt.subplots()
+figure = go.Figure()
 for sampling in (16, 32, 64):
     distribution = ParticleSizeDistribution.lognormal(
         median_diameter=150 * ureg.nanometer,
@@ -36,14 +35,12 @@ for sampling in (16, 32, 64):
     result = experiment.average_size_distribution(
         distribution, Measure.CSCA, as_result=True,
     ).to("nanometer ** 2")
-    axis.plot(result.coords["source:wavelength"] * 1e9, result.magnitude, label=f"{sampling} quadrature nodes"
-            )
+    figure.add_scatter(x=result.coords["source:wavelength"] * 1e9, y=result.magnitude, mode="lines", name=f"{sampling} quadrature nodes")
 
-axis.set(
-    xlabel="Wavelength [nm]",
-    ylabel="Mean scattering cross section per particle [nm²]",
+figure.update_layout(
+    template="plotly_white", legend=dict(orientation="h", y=-0.25),
+    xaxis_title="Wavelength [nm]",
+    yaxis_title="Mean scattering cross section per particle [nm²]",
     title="Lognormal sizes — non-interacting particles only"
 )
-axis.legend()
-figure.tight_layout()
-plt.show()
+figure.show()

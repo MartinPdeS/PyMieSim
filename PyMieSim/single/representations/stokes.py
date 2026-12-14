@@ -1,11 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from ._plotting import AngularPlotMixin, resolve_colormap, signed_normalization
+from plotly import graph_objects as go
+from ._plotting import add_field_surface, finish_figure, AngularPlotMixin, resolve_colormap, signed_normalization
 from typing import Sequence
-import matplotlib.pyplot as pyplot
 import numpy
-import matplotlib
 from PyMieSim.colormaps import blue_black_red
 from PyMieSim.units import ureg
 from PyMieSim.mesh import FullMesh  # noqa: F401 - Necessary for loading the class, even if not directly used in this file
@@ -99,9 +98,10 @@ class Stokes(AngularPlotMixin):
         show_grid: bool = False,
         show_source_vectors: bool = False,
         show_source_geometry: bool = True,
+        show: bool = True,
     ):
         r"""
-        Plot one Stokes parameter on a Matplotlib 3D spherical surface.
+        Plot one Stokes parameter on a Plotly 3D spherical surface.
 
         Examples
         --------
@@ -118,7 +118,7 @@ class Stokes(AngularPlotMixin):
             Stokes parameter to plot. Supported values are ``"I"``, ``"Q"``,
             ``"U"``, and ``"V"``.
         unit_size : Sequence[float], optional
-            Figure size in inches, given as ``(width, height)``.
+            Figure size in hundreds of pixels, given as ``(width, height)``.
         background_color : str, optional
             Figure and axis background color.
         show_edges : bool, optional
@@ -126,7 +126,7 @@ class Stokes(AngularPlotMixin):
             automatically when ``surface_linewidth`` is greater than zero.
         edge_color : str, optional
             Color used for surface mesh edges.
-        colormap : str or matplotlib.colors.Colormap, optional
+        colormap : str or list, optional
             Colormap used for the Stokes parameter values.
         opacity : float, optional
             Surface opacity.
@@ -141,11 +141,11 @@ class Stokes(AngularPlotMixin):
             Line width used for surface edges. Values greater than zero enable
             mesh edges even if ``show_edges`` is ``False``.
         surface_antialiased : bool, optional
-            Matplotlib antialiasing flag for surfaces.
+            Retained for compatibility. WebGL controls antialiasing.
         elevation : float, optional
-            Matplotlib 3D view elevation angle in degrees.
+            Plotly 3D view elevation angle in degrees.
         azimuth : float, optional
-            Matplotlib 3D view azimuth angle in degrees.
+            Plotly 3D view azimuth angle in degrees.
         show_grid : bool, optional
             Show Cartesian grid lines with ticks and panes. Defaults to False.
         show_source_vectors : bool, optional
@@ -158,31 +158,25 @@ class Stokes(AngularPlotMixin):
             use parallel wavefronts. An orange point marks the scatterer center.
             Gaussian offsets are scaled to the drawn beam waist.
 
+        show : bool
+            Display the returned figure.
+
         Returns
         -------
-        matplotlib.figure.Figure
-            Matplotlib figure containing the selected Stokes parameter.
+        go.Figure
+            Plotly figure containing the selected Stokes parameter.
         """
         field_values, field_label = self._get_field_data(field)
 
         cartesian = self.mesh.spherical_mesh.to_cartesian()
 
-        x_coordinates = self._as_square_array(
-            self._quantity_to_magnitude_array(cartesian.x, "meter")
-        )
-        y_coordinates = self._as_square_array(
-            self._quantity_to_magnitude_array(cartesian.y, "meter")
-        )
-        z_coordinates = self._as_square_array(
-            self._quantity_to_magnitude_array(cartesian.z, "meter")
-        )
+        x_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.x, "meter"))
+        y_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.y, "meter"))
+        z_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.z, "meter"))
 
-        figure = pyplot.figure(
-            figsize=(unit_size[0], unit_size[1]),
-            facecolor=background_color,
-        )
-
-        ax = figure.add_subplot(1, 1, 1, projection="3d")
+        figure = go.Figure()
+        figure.update_layout(width=100 * unit_size[0], height=100 * unit_size[1])
+        ax = figure
 
         self._add_to_3d_ax(
             ax=ax,
@@ -212,10 +206,7 @@ class Stokes(AngularPlotMixin):
             azimuth=azimuth,
         )
 
-        figure.tight_layout()
-        pyplot.show()
-
-        return figure
+        return finish_figure(figure=figure, show=show)
 
     def _add_to_3d_ax(
         self,
@@ -235,7 +226,7 @@ class Stokes(AngularPlotMixin):
         surface_antialiased: bool = False,
     ) -> None:
         r"""
-        Add one Stokes field to a Matplotlib 3D axis.
+        Add one Stokes field to a Plotly 3D axis.
 
         The scalar ordering follows the previous PyVista implementation, where
         each field was attached to the ``StructuredGrid`` as
@@ -248,42 +239,19 @@ class Stokes(AngularPlotMixin):
             percentile_clip=percentile_clip,
         )
 
-        facecolors = colormap_object(normalization(field))
-        facecolors[..., -1] = opacity
-
-        draw_edges = show_edges or surface_linewidth > 0.0
-        effective_edge_color = edge_color if draw_edges else "none"
-        effective_linewidth = surface_linewidth if draw_edges else 0.0
-
-        ax.plot_surface(
-            x_coordinates,
-            y_coordinates,
-            z_coordinates,
-            facecolors=facecolors,
-            rstride=1,
-            cstride=1,
-            linewidth=effective_linewidth,
-            edgecolor=effective_edge_color,
-            antialiased=surface_antialiased,
-            shade=False,
+        add_field_surface(
+            figure=ax,
+            coordinates=(x_coordinates, y_coordinates, z_coordinates),
+            normalization=normalization,
+            colormap=colormap_object,
+            opacity=opacity,
+            show_edges=show_edges,
+            linewidth=surface_linewidth,
+            field=field,
+            label=field_label,
+            edge_color=edge_color,
+            show_colorbar=show_colorbar,
         )
-
-        ax.set_title(f"{field_label} field")
-
-        if show_colorbar:
-            scalar_mappable = matplotlib.cm.ScalarMappable(
-                norm=normalization,
-                cmap=colormap_object,
-            )
-            scalar_mappable.set_array([])
-
-            ax.figure.colorbar(
-                scalar_mappable,
-                ax=ax,
-                fraction=0.046,
-                pad=0.04,
-                label=f"{field_label} field",
-            )
 
     def _get_field_data(
         self,
@@ -313,7 +281,6 @@ class Stokes(AngularPlotMixin):
 
     def _resolve_colormap(self, colormap):
         return resolve_colormap(colormap)
-
 
     def _stokes_array(
         self,

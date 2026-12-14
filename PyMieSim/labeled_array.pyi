@@ -2,8 +2,7 @@
 from typing import Any, Sequence, overload
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
-from matplotlib.axes import Axes
-from matplotlib.artist import Artist
+from plotly.graph_objects import Figure
 from pandas import DataFrame
 
 class LabeledArray:
@@ -32,5 +31,5 @@ class LabeledArray:
     def mean(self, dim: str, x: None = ...) -> LabeledArray: ...
     @overload
     def mean(self, dim: None = ..., *, x: str) -> LabeledArray: ...
-    def plot(self, x: str | None = ..., y: str | None = ..., ax: Axes | None = ..., cmap: str = ..., std: str | None = ..., alpha: float = ..., legend: bool = ..., show: bool = ...) -> list[Artist]: ...
+    def plot(self, x: str | None = ..., y: str | None = ..., ax: Figure | None = ..., cmap: str = ..., std: str | None = ..., alpha: float = ..., legend: bool = ..., show: bool = ...) -> Figure: ...
     def __repr__(self) -> str: ...

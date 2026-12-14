@@ -44,7 +44,7 @@ public:
          *
          * The three vectors are flattened row-major arrays with shape
          * ``radial_sampling`` by ``angular_sampling``. They are intended for
-         * plotting utilities such as Matplotlib ``plot_surface``.
+         * surface plots.
          */
         std::vector<double> x;
         std::vector<double> y;

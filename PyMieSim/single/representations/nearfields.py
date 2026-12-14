@@ -3,11 +3,10 @@
 from typing import Tuple, Optional, Sequence, Dict, List
 import logging
 import numpy
-import matplotlib.pyplot as plt
-from matplotlib.patches import Ellipse
-from mpl_toolkits.axes_grid1 import make_axes_locatable
+from plotly.subplots import make_subplots
+from plotly.graph_objects import Figure
+from ._plotting import finish_figure, resolve_colormap, signed_normalization
 from PyMieSim.colormaps import blue_black_red
-
 from PyMieSim.units import Length
 
 
@@ -18,7 +17,7 @@ def _plot_coordinates(values: object) -> numpy.ndarray:
     """Return coordinate values as a plain floating-point array.
 
     Near-field coordinates are stored as Pint quantities so they can be passed
-    to the field solver.  Matplotlib does not need (or consistently support)
+    to the field solver.  Plotly does not need (or consistently support)
     those units for a two-dimensional mesh, and converting them explicitly
     avoids Pint's ``UnitStrippedWarning`` during rendering.
     """
@@ -76,69 +75,6 @@ def _make_plane_basis(plane_normal: Sequence[float]) -> Tuple[numpy.ndarray, num
     v_hat = _normalize_vector(v_hat)
 
     return n_hat, u_hat, v_hat
-
-
-def _finalize_figure(
-    figure: plt.Figure,
-    *,
-    tight_layout: bool = True,
-    save_as: Optional[str] = None,
-    show: bool = True,
-    xscale: Optional[str] = None,
-    yscale: Optional[str] = None,
-    xlim: Optional[Tuple[float, float]] = None,
-    ylim: Optional[Tuple[float, float]] = None,
-) -> plt.Figure:
-    """
-    Apply common Matplotlib figure finalization options.
-
-    Parameters
-    ----------
-    figure
-        Figure returned by the plotting routine.
-    tight_layout
-        If True, call ``figure.tight_layout()`` before returning.
-    save_as
-        Optional output path used to save the figure.
-    show
-        If True, display the figure with ``plt.show()``.
-    xscale
-        Optional x-axis scale applied to every axes in the figure.
-    yscale
-        Optional y-axis scale applied to every axes in the figure.
-    xlim
-        Optional x-axis limits applied to every axes in the figure.
-    ylim
-        Optional y-axis limits applied to every axes in the figure.
-
-    Returns
-    -------
-    plt.Figure
-        Finalized figure.
-    """
-    for ax in figure.axes:
-        if xscale is not None:
-            ax.set_xscale(xscale)
-
-        if yscale is not None:
-            ax.set_yscale(yscale)
-
-        if xlim is not None:
-            ax.set_xlim(*xlim)
-
-        if ylim is not None:
-            ax.set_ylim(*ylim)
-
-    if tight_layout:
-        figure.tight_layout()
-
-    if save_as is not None:
-        figure.savefig(save_as, dpi=300)
-
-    if show:
-        plt.show()
-
-    return figure
 
 
 class NearFields:
@@ -411,7 +347,7 @@ class NearFields:
             parts.append(part)
         return components, parts
 
-    def _add_scatterer_outline_on_plane(self, ax) -> None:
+    def _add_scatterer_outline_on_plane(self, ax, *, column=1) -> None:
         """
         Draw the scatterer intersection with the current plane.
 
@@ -470,13 +406,28 @@ class NearFields:
         u_hat = numpy.array(self.plane_u_hat, dtype=float)
         v_hat = numpy.array(self.plane_v_hat, dtype=float)
 
+        def outline(*, x, y, color, linestyle, linewidth):
+            """Add the sampled intersection in the same units as the heatmap."""
+            dash = {"--": "dash", ":": "dot", "-": "solid"}[linestyle]
+            ax.add_scatter(
+                x=x,
+                y=y,
+                mode="lines",
+                line=dict(color=color, dash=dash, width=linewidth),
+                showlegend=False,
+                hoverinfo="skip",
+                name="Boundary",
+                row=1,
+                col=column,
+            )
+
+        angle = numpy.linspace(0, 2 * numpy.pi, 257)
         is_cylinder = scatterer.__class__.__name__ == "InfiniteCylinder"
 
         if is_cylinder:
             cylinder_axis = numpy.array([0.0, 1.0, 0.0])
             axis_normal_component = float(numpy.dot(cylinder_axis, n_hat))
-            axis_in_plane = cylinder_axis - axis_normal_component * n_hat
-            axis_in_plane_norm = float(numpy.linalg.norm(axis_in_plane))
+
             transverse_direction = numpy.cross(cylinder_axis, n_hat)
             transverse_norm = float(numpy.linalg.norm(transverse_direction))
 
@@ -491,25 +442,21 @@ class NearFields:
                     u0 = float(numpy.dot(relative, u_hat))
                     v0 = float(numpy.dot(relative, v_hat))
 
-                    transverse_direction /= transverse_norm
-                    axis_in_plane /= axis_in_plane_norm
-                    transverse_angle = numpy.degrees(
-                        numpy.arctan2(
-                            numpy.dot(transverse_direction, v_hat),
-                            numpy.dot(transverse_direction, u_hat),
-                        )
+                    # A perpendicular cut is circular and has no preferred transverse axis.
+                    rotation = (
+                        numpy.arctan2(transverse_direction @ v_hat, transverse_direction @ u_hat)
+                        if transverse_norm
+                        else 0
                     )
-                    ellipse = Ellipse(
-                        (u0, v0),
-                        2.0 * radius,
-                        2.0 * radius / abs(axis_normal_component),
-                        angle=transverse_angle,
-                        fill=False,
+                    a = radius * numpy.cos(angle)
+                    b = radius * numpy.sin(angle) / abs(axis_normal_component)
+                    outline(
+                        x=u0 + a * numpy.cos(rotation) - b * numpy.sin(rotation),
+                        y=v0 + a * numpy.sin(rotation) + b * numpy.cos(rotation),
                         color=color,
                         linestyle=linestyle,
                         linewidth=linewidth,
                     )
-                    ax.add_patch(ellipse)
                 elif transverse_norm > 1e-12:
                     # A parallel plane intersects the cylinder in a strip.
                     distance = abs(plane_offset)
@@ -525,23 +472,26 @@ class NearFields:
                     transverse_v = float(numpy.dot(transverse_direction, v_hat))
                     axis_u = float(numpy.dot(cylinder_axis, u_hat))
                     axis_v = float(numpy.dot(cylinder_axis, v_hat))
-                    span = max(
-                        abs(coordinate_value(self.u[0])),
-                        abs(coordinate_value(self.u[-1])),
-                        abs(coordinate_value(self.v[0])),
-                        abs(coordinate_value(self.v[-1])),
-                    ) * 2.0
+                    span = (
+                        max(
+                            abs(coordinate_value(self.u[0])),
+                            abs(coordinate_value(self.u[-1])),
+                            abs(coordinate_value(self.v[0])),
+                            abs(coordinate_value(self.v[-1])),
+                        )
+                        * 2.0
+                    )
                     for sign in (-1.0, 1.0):
                         offset_u = center_u + sign * half_width * transverse_u
                         offset_v = center_v + sign * half_width * transverse_v
-                        line = ax.plot(
-                            [offset_u - span * axis_u, offset_u + span * axis_u],
-                            [offset_v - span * axis_v, offset_v + span * axis_v],
+                        outline(
+                            x=[offset_u - span * axis_u, offset_u + span * axis_u],
+                            y=[offset_v - span * axis_v, offset_v + span * axis_v],
                             color=color,
                             linestyle=linestyle,
                             linewidth=linewidth,
                         )
-                        line[0].set_clip_on(True)
+
             return
 
         sphere_center = numpy.array([0.0, 0.0, 0.0], dtype=float)
@@ -560,15 +510,13 @@ class NearFields:
                 continue
 
             intersection_radius = numpy.sqrt(max(radius * radius - abs_distance * abs_distance, 0.0))
-            circle = plt.Circle(
-                (u0, v0),
-                intersection_radius,
-                fill=False,
+            outline(
+                x=u0 + intersection_radius * numpy.cos(angle),
+                y=v0 + intersection_radius * numpy.sin(angle),
                 color=color,
                 linestyle=linestyle,
                 linewidth=linewidth,
             )
-            ax.add_patch(circle)
 
     def plot(
         self,
@@ -615,13 +563,13 @@ class NearFields:
         colormap
             Colormap to use for plotting.
         figure_size
-            Size of the matplotlib figure.
+            Width and height per panel in hundreds of pixels.
         tight_layout
-            If True, call ``figure.tight_layout()`` before returning.
+            If True, reduce outer margins.
         save_as
-            Optional output path used to save the figure.
+            HTML path or static image path (requires Kaleido for images).
         show
-            If True, display the figure with ``plt.show()``.
+            If True, display the figure with ``figure.show()``.
         xscale
             Optional x-axis scale applied to every subplot.
         yscale
@@ -631,11 +579,11 @@ class NearFields:
         ylim
             Optional y-axis limits applied to every subplot.
         style
-            Matplotlib style applied while constructing the figure.
+            Plotly template applied while constructing the figure.
 
         Returns
         -------
-        plt.Figure
+        Figure
             Figure containing the requested near-field plots.
         """
         if len(field_components) == 0:
@@ -656,65 +604,55 @@ class NearFields:
         unique_components = list(dict.fromkeys(requested_components))
         fields = self._compute_fields(unique_components, type=type)
 
-        # The shared scientific style lists a number of editorial fonts that
-        # are not installed on Linux CI runners.  Use Matplotlib's bundled
-        # font explicitly so gallery generation is deterministic and quiet.
-        with plt.style.context({} if style is None else style), plt.rc_context(
-            {
-                "font.family": "DejaVu Sans",
-                "font.sans-serif": ["DejaVu Sans"],
-                "font.cursive": ["DejaVu Sans"],
-                "mathtext.rm": "DejaVu Sans",
-                "mathtext.it": "DejaVu Sans:italic",
-                "mathtext.bf": "DejaVu Sans:bold",
-            }
-        ):
-            figure, axes = plt.subplots(
-                figsize=(figure_size[0] * len(field_components), figure_size[1]),
-                nrows=1,
-                ncols=len(field_components),
-                squeeze=False,
+        count = len(field_components)
+        figure = make_subplots(
+            rows=1,
+            cols=count,
+            subplot_titles=[f"{type} {item}" for item in field_components],
+            horizontal_spacing=0.35 / count,
+        )
+        figure.update_layout(width=figure_size[0] * count * 100, height=figure_size[1] * 100)
+        horizontal = _plot_coordinates(self.u)
+        vertical = _plot_coordinates(self.v)
+        for column, (component, part) in enumerate(zip(requested_components, requested_parts), 1):
+            values = fields[component]
+            if part == "abs":
+                data = numpy.abs(values)
+            elif part in ("real", "imag"):
+                data = getattr(values, part)
+            else:
+                raise ValueError(f"Unknown field component part: {part}")
+            limit = signed_normalization(data, None).vmax if part != "abs" else None
+            domain = figure.get_subplot(1, column).xaxis.domain
+            figure.add_heatmap(
+                x=horizontal,
+                y=vertical,
+                z=data.T,
+                colorscale=resolve_colormap(colormap),
+                zmin=-limit if limit else None,
+                zmax=limit,
+                colorbar=dict(x=domain[1], thickness=12),
+                row=1,
+                col=column,
             )
-
-            for requested_component, requested_part, ax in zip(requested_components, requested_parts, axes.flatten()):
-                values = fields[requested_component]
-
-                if requested_part == "real":
-                    field_data = values.real.astype(float)
-                elif requested_part == "imag":
-                    field_data = values.imag.astype(float)
-                elif requested_part == "abs":
-                    field_data = numpy.abs(values).astype(float)
-                else:
-                    raise ValueError(f"Unknown field component part: {requested_part}")
-
-                im = ax.pcolormesh(
-                    _plot_coordinates(self.u),
-                    _plot_coordinates(self.v),
-                    field_data.T,
-                    cmap=colormap,
-                    shading="auto",
+            self._add_scatterer_outline_on_plane(figure, column=column)
+            for axis, coordinates, limits, scale, unit in [
+                ("x", horizontal, xlim, xscale, self.u.units),
+                ("y", vertical, ylim, yscale, self.v.units),
+            ]:
+                bounds = list(limits) if limits is not None else [coordinates[0], coordinates[-1]]
+                if scale == "log":
+                    if min(bounds) <= 0:
+                        raise ValueError("Log axis limits must be positive")
+                    bounds = numpy.log10(bounds)
+                layout = figure.get_subplot(1, column)
+                target = layout.xaxis if axis == "x" else layout.yaxis
+                target.update(
+                    title=f"plane {'u' if axis == 'x' else 'v'} ({unit:~P})",
+                    range=bounds,
+                    type=scale or "linear",
+                    constrain="domain",
                 )
-
-                self._add_scatterer_outline_on_plane(ax)
-
-                divider = make_axes_locatable(ax)
-                cax = divider.append_axes("right", size="3%", pad=0.05)
-                plt.colorbar(im, cax=cax)
-
-                ax.set_aspect("equal")
-                ax.set_xlabel("plane u")
-                ax.set_ylabel("plane v")
-                ax.set_title(f"{type} {requested_component} {requested_part}")
-                ax.grid(visible=False, which="both", axis="both")
-
-            return _finalize_figure(
-                figure,
-                tight_layout=tight_layout,
-                save_as=save_as,
-                show=show,
-                xscale=xscale,
-                yscale=yscale,
-                xlim=xlim,
-                ylim=ylim,
-            )
+            if (xscale or "linear") == (yscale or "linear"):
+                figure.update_yaxes(scaleanchor="x" + (str(column) if column > 1 else ""), row=1, col=column)
+        return finish_figure(figure=figure, show=show, save_as=save_as, style=style, tight_layout=tight_layout)

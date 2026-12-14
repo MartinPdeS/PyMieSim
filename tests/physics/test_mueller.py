@@ -1,12 +1,23 @@
 """Angular Mueller response, Stokes handedness and absolute normalization."""
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pytest
 from PyMieSim import (
-    CoreShell, Experiment, Gaussian, GaussianPlaneWave, InfiniteCylinder, MuellerMatrix,
-    PhotodiodeSet, PlaneWave, PlaneWaveSet, PolarizationState, Simulation, Sphere, SphereSet,
-    ThreeLayerSphere, ureg,
+    CoreShell,
+    Experiment,
+    Gaussian,
+    GaussianPlaneWave,
+    InfiniteCylinder,
+    MuellerMatrix,
+    PhotodiodeSet,
+    PlaneWave,
+    PlaneWaveSet,
+    PolarizationState,
+    Simulation,
+    Sphere,
+    SphereSet,
+    ThreeLayerSphere,
+    ureg,
 )
 from PyMieSim.single.setup import Setup
 
@@ -129,14 +140,14 @@ def test_representation_and_illumination():
     """Plane-wave approximations share the scattering matrix regardless of incident power."""
     setup = Setup(scatterer=sphere(), source=source())
     response = setup.get_representation("mueller", angles=90 * ureg.degree)
-    beam = GaussianPlaneWave(wavelength=600 * ureg.nm, polarization=32 * ureg.degree,
-                             optical_power=5 * ureg.mW, numerical_aperture=0.3)
+    beam = GaussianPlaneWave(
+        wavelength=600 * ureg.nm, polarization=32 * ureg.degree, optical_power=5 * ureg.mW, numerical_aperture=0.3
+    )
     result = Simulation(scatterer=sphere(), source=beam).mueller_matrix(angles=[90] * ureg.degree)
     assert response.shape == (1, 4, 4)
     np.testing.assert_allclose(response.matrix.magnitude, result.matrix.magnitude)
     for figure, count in [(result.plot(show=False), 4), (result.plot_matrix(show=False), 16)]:
-        assert len(figure.axes) == count
-        plt.close(figure)
+        assert len(figure.data) == count
 
 
 def test_unsupported_models():

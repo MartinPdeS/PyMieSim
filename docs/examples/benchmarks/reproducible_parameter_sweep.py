@@ -7,21 +7,22 @@ The script is deterministic; runtime values are machine-dependent and should
 be compared only under the same environment.
 """
 
+# sphinx_gallery_thumbnail_path = "_static/code-output.png"
+
 import platform
 import statistics
 import time
 
 import numpy as np
 
-from PyMieSim import Measure, Experiment, GaussianPlaneWaveSet, PolarizationSet, SphereSet, ureg
+from PyMieSim import Measure, Experiment, PlaneWaveSet, PolarizationSet, SphereSet, ureg
 
 
 def build_experiment(size: int = 100) -> Experiment:
-    source = GaussianPlaneWaveSet(
+    source = PlaneWaveSet(
         wavelength=[600] * ureg.nanometer,
         polarization=PolarizationSet(angles=[0] * ureg.degree),
-        optical_power=[1e-3] * ureg.watt,
-        numerical_aperture=[0.2],
+        amplitude=1 * ureg.volt / ureg.meter,
     )
     scatterer = SphereSet(
         diameter=np.linspace(100, 1000, size) * ureg.nanometer,

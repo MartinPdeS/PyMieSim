@@ -7,35 +7,31 @@ Core-Shell Particles: 1
 # Standard library imports
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
+from plotly.colors import qualitative
 from PyMieSim import (
     ureg,
     CoreShellSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
-
-# PyMieSim imports
 from PyMieSim.directories import validation_data_path
 
 # Define parameters
 wavelength = 600 * ureg.nanometer
 polarization = PolarizationSet(angles=0 * ureg.degree)
-optical_power = 1 * ureg.watt
-NA = 0.2
 medium_index = 1.0
 core_index = 1.5
 shell_index = 1.4
 shell_thickness = 600 * ureg.nanometer
 core_diameters = np.geomspace(10, 500, 400) * ureg.nanometer
 
-# Configure the Gaussian source
-source = GaussianPlaneWaveSet(
+# Configure the plane wave
+source = PlaneWaveSet(
     wavelength=[600] * ureg.nanometer,
     polarization=polarization,
-    optical_power=[1] * ureg.watt,
-    numerical_aperture=[0.2]
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 # Setup core-shell scatterer
@@ -60,33 +56,17 @@ pymiescatt_dataframe = pd.read_csv(
 )
 
 # %%
-figure, ax = plt.subplots(1, 1)
-
-
-for string in comparison_measures:
-    ax.plot(
-        pymiescatt_dataframe["core_diameter"],
-        pymiescatt_dataframe[string],
-        label="PyMieScatt: " + string,
-        linewidth=3,
+figure = go.Figure()
+reference_nm = pymiescatt_dataframe["core_diameter"]
+simulation_nm = core_diameters.to("nanometer").magnitude
+for values, measure, color in zip(pymiesim, comparison_measures, qualitative.Plotly):
+    figure.add_scatter(
+        x=reference_nm, y=pymiescatt_dataframe[measure], mode="lines", name=f"PyMieScatt {measure}",
+        line=dict(color=color, width=3), legendgroup=measure,
     )
-
-
-for data, string in zip(pymiesim, comparison_measures):
-    ax.plot(
-        core_diameters.to(ureg.nanometer).magnitude,
-        data,
-        label="PyMieSim: " + string,
-        linestyle="--",
-        color="black",
-        linewidth=1.5,
+    figure.add_scatter(
+        x=simulation_nm, y=values, mode="lines", name=f"PyMieSim {measure}",
+        line=dict(color="black", dash="dash", width=1.5), legendgroup=measure,
     )
-
-
-ax.set(
-    xlabel="Core Diameter (μm)",
-    ylabel="Scattering Efficiency",
-    title="Comparison of Scattering Efficiency for Core-Shell Particles",
-)
-plt.legend()
-plt.show()
+figure.update_layout(template="plotly_white", xaxis_title="Core diameter (nm)", yaxis_title="Scattering parameters")
+figure.show()

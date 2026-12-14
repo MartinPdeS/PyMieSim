@@ -4,12 +4,12 @@ Goniometric Coupling vs S1 S2 Comparison
 
 """
 import numpy as np
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 from PyMieSim import (
     Measure,
     Experiment,
-    GaussianPlaneWave,
-    GaussianPlaneWaveSet,
+    PlaneWave,
+    PlaneWaveSet,
     PhotodiodeSet,
     PolarizationSet,
     PolarizationState,
@@ -24,11 +24,10 @@ scatterer_diameter = 0.3 * ureg.micrometer  # Diameter of the scatterer in meter
 scatterer_index = 1.4  # Refractive index of the scatterer
 source_wavelength = 1.2 * ureg.micrometer  # Wavelength of the source in meters
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[1.2] * ureg.micrometer,
     polarization=PolarizationSet(angles=[0, 90] * ureg.degree),
-    optical_power=[1] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 scatterer = SphereSet(
@@ -53,11 +52,10 @@ data_experiment = experiment.run(Measure.COUPLING).as_numpy()
 data_experiment /= data_experiment.max()  # Normalize data
 
 # Single scatterer simulation for S1 and S2
-single_source = GaussianPlaneWave(
+single_source = PlaneWave(
     wavelength=source_wavelength,
     polarization=PolarizationState(angle=90 * ureg.degree),
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.2,
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 single_scatterer = Sphere(
@@ -78,31 +76,14 @@ s2 /= s2.max()  # Normalize S2 data
 
 
 # %%
-figure, ax0 = plt.subplots(1, 1, subplot_kw=dict(projection="polar"))
-
-ax0.plot(
-    detector.phi_offset.to('radian').magnitude,
-    data_experiment[0, :],
-    linewidth=3
-)
-
-ax0.plot(
-    detector.phi_offset.to('radian').magnitude,
-    data_experiment[1, :],
-    linewidth=3
-)
-
-ax0.plot(
-    phi.to('radian').magnitude, s1, color="black", linestyle="--", linewidth=1, label="Computed S1"
-)
-
-
-ax0.plot(
-    phi.to('radian').magnitude, s2, color="black", linestyle="--", linewidth=1, label="Computed S2"
-)
-
-plt.legend()
-
-ax0.grid()
-
-plt.show()
+figure = go.Figure()
+for angle, values in zip((0, 90), data_experiment):
+    figure.add_scatterpolar(
+        theta=detector.phi_offset.to("degree").magnitude, r=values, mode="lines", name=f"Detector {angle}°",
+    )
+for name, values in (("S1", s1), ("S2", s2)):
+    figure.add_scatterpolar(
+        theta=phi.to("degree").magnitude, r=values.magnitude, mode="lines", line_dash="dash", name=f"Computed |{name}|²",
+    )
+figure.update_layout(template="plotly_white", polar_radialaxis_range=[0, 1], legend=dict(orientation="h", y=-0.25))
+figure.show()

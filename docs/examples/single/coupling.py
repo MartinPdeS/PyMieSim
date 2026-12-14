@@ -5,10 +5,12 @@ Coupling
 This example demonstrates the process of computing the coupling efficiency of a scatterer to a detector using PyMieSim.
 """
 
+# sphinx_gallery_thumbnail_path = "_static/code-output.png"
+
 from PyMieSim import (
     Measure,
     ureg,
-    GaussianPlaneWave,
+    PlaneWave,
     PolarizationState,
     Sphere,
     Photodiode,
@@ -19,11 +21,10 @@ from PyMieSim import (
 
 polarization = PolarizationState(angle=30 * ureg.degree)
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=polarization,
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.3,
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 scatterer = Sphere(

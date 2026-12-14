@@ -1,29 +1,13 @@
+"""Plot scattering resonances for two sphere diameters."""
+
 import numpy as np
-from TypedUnit import ureg
-import os
+from PyMieSim import Experiment, PlaneWaveSet, PolarizationSet, SphereSet, ureg
 
-dir_path = os.path.dirname(os.path.realpath(__file__))
-
-from PyMieSim.experiment.scatterer import Sphere
-from PyMieSim.experiment.source import GaussianPlaneWave
-from PyMieSim.experiment import Setup
-
-source = GaussianPlaneWave(
+source = PlaneWaveSet(
     wavelength=np.linspace(400, 1000, 500) * ureg.nanometer,
-    polarization=0 * ureg.degree,
-    optical_power=1e-3 * ureg.watt,
-    NA=0.2 * ureg.AU,
+    polarization=PolarizationSet(angles=0 * ureg.degree),
+    amplitude=1 * ureg.volt / ureg.meter,
 )
-
-scatterer = Sphere(
-    diameter=[200, 300] * ureg.nanometer,
-    property=[4] * ureg.RIU,
-    medium_property=1 * ureg.RIU,
-    source=source,
-)
-
-experiment = Setup(scatterer=scatterer, source=source)
-df = experiment.get("Qsca")
-df.plot(
-    x="source:wavelength", show=True, save_as=f"{dir_path}/../images/resonances.png"
-)
+scatterer = SphereSet(diameter=[200, 300] * ureg.nanometer, material=[4], medium=[1])
+experiment = Experiment(scatterer_set=scatterer, source_set=source)
+experiment.run("Qsca").plot(x="source:wavelength")

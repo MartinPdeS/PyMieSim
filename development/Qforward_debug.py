@@ -7,7 +7,7 @@ Sphere: Qsca vs diameter
 # %%
 # Importing the package dependencies: numpy, PyMieSim
 import numpy as np
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 from PyMieSim.experiment.scatterer import Sphere
 from PyMieSim.experiment.source import Gaussian
 from PyMieSim.material import TabulatedMaterial
@@ -51,14 +51,8 @@ data = experiment.get(
 
 q_forward, q_back = data
 
-plt.figure(figsize=(10, 6))
-plt.plot(frequencies, q_forward, label="Qforward", color="blue")
-plt.plot(frequencies, q_back, label="Qback", color="orange")
-plt.xlabel("Frequency (GHz)")
-plt.ylabel("Scattering Efficiency")
-plt.title("Scattering Efficiency vs Wavelength")
-plt.legend()
-plt.grid()
-plt.yscale("log")
-plt.tight_layout()
-plt.show()
+figure = go.Figure()
+figure.add_scatter(x=frequencies.magnitude, y=q_forward, mode="lines", name="Qforward")
+figure.add_scatter(x=frequencies.magnitude, y=q_back, mode="lines", name="Qback")
+figure.update_layout(template="plotly_white", xaxis_title="Frequency (GHz)", yaxis_title="Scattering efficiency", yaxis_type="log")
+figure.show()

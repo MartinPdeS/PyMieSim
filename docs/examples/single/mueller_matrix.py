@@ -8,7 +8,6 @@ Use a 200 nm core, 25 and 45 nm coatings and illustrative real indices.
 The matrix is independent of the plane wave's initial Jones vector.
 """
 
-import matplotlib.pyplot as plt
 import numpy as np
 from PyMieSim import PlaneWave, Simulation, ThreeLayerSphere, ureg
 
@@ -37,7 +36,7 @@ print(response.matrix.magnitude[90].round(4))
 # the scattered signal is weak.
 
 figure = response.plot(normalized=True, show=False)
-plt.show()
+figure.show()
 
 # %%
 # For unpolarized light Q/I equals M12/M11. Changing the sign of incident V
@@ -52,4 +51,4 @@ for incident in ([1, 0, 0, 0], [1, 0, 0, 1], [1, 0, 0, -1]):
 # components and columns give the inputs, both in I, Q, U, V order.
 
 figure = response.plot_matrix(show=False)
-plt.show()
+figure.show()

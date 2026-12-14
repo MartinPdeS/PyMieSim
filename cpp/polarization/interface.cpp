@@ -74,6 +74,7 @@ PYBIND11_MODULE(polarization, module) {
                 :type angle: pint.Quantity
             )pbdoc"
         )
+        .def_readonly("jones_vector", &PolarizationState::jones_vector, "Complex transverse electric field components (x, y).")
         .def(
             "__repr__",
             [format_polarization_state_repr](const PolarizationState &self) { return format_polarization_state_repr("PolarizationState", self); },

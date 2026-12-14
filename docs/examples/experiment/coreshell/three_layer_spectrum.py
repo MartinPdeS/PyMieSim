@@ -8,7 +8,8 @@ indices are illustrative constants, so the spectral changes here come
 from the size parameters. A zero outer thickness removes that layer.
 """
 
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
+from plotly.colors import qualitative
 import numpy as np
 from PyMieSim import Experiment, Measure, PlaneWaveSet, ThreeLayerSphereSet, ureg
 
@@ -44,13 +45,14 @@ for column, thickness in enumerate(thicknesses.magnitude):
     print(f"{thickness:2d} nm coating at 600 nm   Csca = {area[row, column]:.5f} µm²   Qsca = {efficiency[row, column]:.4f}")
 
 # %%
-figure, axes = plt.subplots(ncols=2, figsize=(10, 4), layout="constrained")
-colors = ("#485569", "#008578", "#c84c21")
-for axis, values, label in zip(axes, (area, efficiency), ("Scattering cross section (µm²)", "Scattering efficiency")):
+figure = make_subplots(rows=1, cols=2, horizontal_spacing=0.16)
+for panel, (values, label) in enumerate([(area, "Scattering cross section (µm²)"), (efficiency, "Scattering efficiency")], start=1):
     for column, thickness in enumerate(thicknesses.magnitude):
-        axis.plot(wavelengths.magnitude, values[:, column], color=colors[column], linewidth=2, label=f"{thickness} nm")
-    axis.set(xlabel="Vacuum wavelength (nm)", ylabel=label, xlim=(400, 800), ylim=(0, None))
-    axis.grid(alpha=0.2)
-    axis.spines[["top", "right"]].set_visible(False)
-axes[0].legend(title="Outer shell", frameon=False)
-plt.show()
+        figure.add_scatter(
+            x=wavelengths.magnitude, y=values[:, column], mode="lines", name=f"{thickness} nm",
+            line_color=qualitative.Plotly[column], legendgroup=str(column), showlegend=panel == 1, row=1, col=panel,
+        )
+    figure.update_yaxes(title_text=label, rangemode="tozero", row=1, col=panel)
+figure.update_xaxes(title_text="Vacuum wavelength (nm)", range=[400, 800])
+figure.update_layout(template="plotly_white", legend_title_text="Outer shell", legend=dict(orientation="h", y=-0.25))
+figure.show()

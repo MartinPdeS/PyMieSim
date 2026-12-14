@@ -8,7 +8,6 @@ medium of refractive index 1.33. The radial boundaries are 100, 125 and
 The incident plane wave travels along z and its electric field points along x.
 """
 
-import matplotlib.pyplot as plt
 from PyMieSim import Measure, PlaneWave, PolarizationState, Simulation, ThreeLayerSphere, ureg
 
 source = PlaneWave(
@@ -44,7 +43,8 @@ figure = simulation.nearfields().plot(
     colormap="inferno",
     show=False,
 )
-field_axis, color_axis = figure.axes
-field_axis.set(xlabel="x (nm)", ylabel="−z (nm)", title="Total electric field at 600 nm")
-color_axis.set_ylabel("|E| (V/m)")
-plt.show()
+figure.update_xaxes(title="x (nm)")
+figure.update_yaxes(title="−z (nm)")
+figure.update_layout(title="Total electric field at 600 nm")
+figure.update_traces(colorbar_title="|E| (V/m)", selector=dict(type="heatmap"))
+figure.show()

@@ -1,6 +1,10 @@
 """Sphinx configuration for PyMieSim documentation."""
 
 from html import escape
+from textwrap import indent
+import plotly.io as pio
+from plotly.io.base_renderers import ExternalRenderer
+from plotly.offline import get_plotlyjs
 import json
 import subprocess
 import sys
@@ -17,6 +21,34 @@ from martinpdes_docs import configure
 if not (user_data_path / "rii" / "catalog-nk.yml").is_file():
     subprocess.run([sys.executable, "-m", "PyOptik", "setup", "--no-progress"], check=True)
 
+
+class GalleryRenderer(ExternalRenderer):
+    """Keep interactive figures until Sphinx Gallery finishes the current block."""
+
+    def render(self, fig_dict):
+        """Collect one standalone plot without starting a browser."""
+        fragments.append(pio.to_html(fig_dict, full_html=False, include_plotlyjs=False,
+                                     config={"responsive": True, "displaylogo": False}))
+
+
+def scrape_plotly(block, block_vars, gallery_conf, **kwargs):
+    """Embed the current block's figures in the HTML documentation."""
+    content = "\n".join(fragments)
+    fragments.clear()
+    if not content:
+        return ""
+    return "\n.. raw:: html\n\n" + indent(content, "    ") + "\n\n"
+
+
+def install_plotly(app, exception):
+    """Share one offline copy of Plotly.js across all gallery pages."""
+    if exception is None and app.builder.format == "html":
+        (Path(app.outdir) / "_static" / "plotly.min.js").write_text(get_plotlyjs(), encoding="utf-8")
+
+
+fragments = []
+pio.renderers["pymiesim_gallery"] = GalleryRenderer()
+pio.renderers.default = "pymiesim_gallery"
 
 package_name = "PyMieSim"
 docs_source = Path(__file__).resolve().parent
@@ -37,12 +69,17 @@ featured = {
     "gallery/applications/coatings": {"title": "Separate coating and size effects"},
     "gallery/interpretation/inverse_spectrum_diagnostics": {"title": "Fit a sphere to a spectrum"},
 }
-# Plotly figures are embedded as HTML and have no Matplotlib thumbnail.
+# Share the catalog previews with the native section galleries. Plotly HTML
+# and printed results otherwise leave Sphinx Gallery with stale or default PNGs.
+gallery_previews = {}
 examples = featured.copy()
 preview_root = docs_source / "_static" / "examples"
 for preview in sorted(preview_root.rglob("*.png")):
     document = "gallery/" + preview.relative_to(preview_root).with_suffix("").as_posix()
-    examples.setdefault(document, {})["image"] = preview.relative_to(docs_source).as_posix()
+    image_path = preview.relative_to(docs_source).as_posix()
+    examples.setdefault(document, {})["image"] = image_path
+    section, name = document.rsplit("/", 1)
+    gallery_previews[f"/{section}/images/thumb/sphx_glr_{name}_thumb.png"] = "/" + image_path
 
 globals().update(
     configure(
@@ -67,8 +104,8 @@ globals().update(
         },
         gallery={"index": "examples", "card_width": 238, "examples": examples},
         gallery_sections=gallery_sections,
-        gallery_default_thumb=str(docs_source / "_static" / "gallery-default.png"),
-        gallery_options={"capture_repr": ()},
+        gallery_default_thumb=str(docs_source / "_static" / "code-output.png"),
+        gallery_options={"capture_repr": (), "image_scrapers": (scrape_plotly,), "reset_modules": ()},
         logo_text="",
         logo_alt_text=f"{package_name} light-scattering logo",
         html_theme_options={"logo": {"image_dark": "_static/logo-dark.png"}},
@@ -148,9 +185,20 @@ def write_sitemap(app, exception):
     sitemap.write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>', encoding="utf-8")
 
 
+def use_gallery_previews(app, doctree):
+    """Select the matching example preview before Sphinx collects image dependencies."""
+    for image in doctree.findall(nodes.image):
+        if image["uri"] in gallery_previews:
+            image["uri"] = gallery_previews[image["uri"]]
+
+
 def setup(app):
     """Register HTML documentation hooks."""
+    app.connect("doctree-read", use_gallery_previews, priority=400)
     app.connect("html-page-context", use_example_sections)
     app.connect("html-page-context", add_search_metadata)
+    app.add_js_file("plotly.min.js")
+    app.add_js_file("gallery-plots.js")
+    app.connect("build-finished", install_plotly)
     app.connect("build-finished", write_sitemap)
     app.connect("html-page-context", add_api_anchor_redirect)

@@ -1,12 +1,20 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from ._plotting import AngularPlotMixin, resolve_colormap, signed_normalization, intensity_normalization
+from plotly import graph_objects as go
+from ._plotting import (
+    add_field_surface,
+    finish_figure,
+    AngularPlotMixin,
+    ColorRange,
+    resolve_colormap,
+    signed_normalization,
+    intensity_normalization,
+)
 from typing import Sequence
-import matplotlib.pyplot as pyplot
+from plotly.subplots import make_subplots
+from ..source_plot import add_vectors
 import numpy
-from matplotlib import cm
-from matplotlib import colors
 from PyMieSim.colormaps import blue_black_red
 from PyMieSim.units import ureg, Length
 
@@ -84,6 +92,7 @@ class FarFields(AngularPlotMixin):
         show_grid: bool = False,
         show_source_vectors: bool = False,
         show_source_geometry: bool = True,
+        show: bool = True,
     ):
         r"""
         Plot one far-field quantity on a three-dimensional spherical surface.
@@ -123,10 +132,10 @@ class FarFields(AngularPlotMixin):
             ``"phase_difference"``
                 Wrapped phase difference ``arg(E_theta) - arg(E_phi)``.
         unit_size : Sequence[float], optional
-            Figure size in inches, given as ``(width, height)``.
+            Figure size in hundreds of pixels, given as ``(width, height)``.
         background_color : str, optional
             Figure and axis background color.
-        colormap : str or matplotlib.colors.Colormap, optional
+        colormap : str or list, optional
             Colormap used for the selected field. If ``None``,
             ``PyMieSim.colormaps.blue_black_red`` is used.
         opacity : float, optional
@@ -157,11 +166,11 @@ class FarFields(AngularPlotMixin):
         surface_linewidth : float, optional
             Line width used for surface edges.
         surface_antialiased : bool, optional
-            Matplotlib antialiasing flag for surfaces.
+            Retained for compatibility. WebGL controls antialiasing.
         elevation : float, optional
-            Matplotlib 3D view elevation angle in degrees.
+            Plotly 3D view elevation angle in degrees.
         azimuth : float, optional
-            Matplotlib 3D view azimuth angle in degrees.
+            Plotly 3D view azimuth angle in degrees.
         show_grid : bool, optional
             Show Cartesian grid lines with ticks and panes. Defaults to False.
         show_source_vectors : bool, optional
@@ -174,33 +183,27 @@ class FarFields(AngularPlotMixin):
             use parallel wavefronts. An orange point marks the scatterer center.
             Gaussian offsets are scaled to the drawn beam waist.
 
+        show : bool
+            Display the returned figure.
+
         Returns
         -------
-        matplotlib.figure.Figure
-            Matplotlib figure containing the spherical far-field plot.
+        go.Figure
+            Plotly figure containing the spherical far-field plot.
         """
         field = field.lower().strip()
 
         cartesian = self.mesh.spherical_mesh.to_cartesian()
 
-        x_coordinates = self._as_square_array(
-            self._quantity_to_magnitude_array(cartesian.x, "meter")
-        )
-        y_coordinates = self._as_square_array(
-            self._quantity_to_magnitude_array(cartesian.y, "meter")
-        )
-        z_coordinates = self._as_square_array(
-            self._quantity_to_magnitude_array(cartesian.z, "meter")
-        )
+        x_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.x, "meter"))
+        y_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.y, "meter"))
+        z_coordinates = self._as_square_array(self._quantity_to_magnitude_array(cartesian.z, "meter"))
 
         field_values, field_label, field_type, field_basis = self._get_field_data(field)
 
-        figure = pyplot.figure(
-            figsize=(unit_size[0], unit_size[1]),
-            facecolor=background_color,
-        )
-
-        ax = figure.add_subplot(1, 1, 1, projection="3d")
+        figure = go.Figure()
+        figure.update_layout(width=100 * unit_size[0], height=100 * unit_size[1])
+        ax = figure
 
         self._plot_field_surface(
             ax=ax,
@@ -252,10 +255,7 @@ class FarFields(AngularPlotMixin):
             azimuth=azimuth,
         )
 
-        figure.tight_layout()
-        pyplot.show()
-
-        return figure
+        return finish_figure(figure=figure, show=show)
 
     def plot_heatmap(
         self,
@@ -267,6 +267,8 @@ class FarFields(AngularPlotMixin):
         scale: str = "log",
         percentile_clip: float | None = None,
         interpolation: str = "nearest",
+        *,
+        show: bool = True,
     ):
         r"""
         Plot far-field quantities as two-dimensional angular heatmaps.
@@ -277,8 +279,8 @@ class FarFields(AngularPlotMixin):
             Plot type. Supported values are ``"intensity"``, ``"complex"``,
             and ``"phase"``.
         unit_size : Sequence[float], optional
-            Size of each panel in inches, given as ``(width, height)``.
-        colormap : str or matplotlib.colors.Colormap, optional
+            Size of each panel in hundreds of pixels, given as ``(width, height)``.
+        colormap : str or list, optional
             Colormap used for the plotted values. If ``None``,
             ``PyMieSim.colormaps.blue_black_red`` is used.
         background_color : str, optional
@@ -292,12 +294,15 @@ class FarFields(AngularPlotMixin):
             If provided, upper color limits are clipped to this percentile of
             the finite plotted values.
         interpolation : str, optional
-            Interpolation mode passed to ``imshow``.
+            Use "nearest" or "none" for sampled values. Other modes enable Plotly smoothing.
+
+        show : bool
+            Display the returned figure.
 
         Returns
         -------
-        matplotlib.figure.Figure
-            Matplotlib figure containing the far-field heatmaps.
+        go.Figure
+            Plotly figure containing the far-field heatmaps.
         """
         kind = kind.lower().strip()
 
@@ -310,6 +315,7 @@ class FarFields(AngularPlotMixin):
                 scale=scale,
                 percentile_clip=percentile_clip,
                 interpolation=interpolation,
+                show=show,
             )
 
         if kind == "complex":
@@ -320,6 +326,7 @@ class FarFields(AngularPlotMixin):
                 show_colorbar=show_colorbar,
                 percentile_clip=percentile_clip,
                 interpolation=interpolation,
+                show=show,
             )
 
         if kind == "phase":
@@ -329,12 +336,10 @@ class FarFields(AngularPlotMixin):
                 background_color=background_color,
                 show_colorbar=show_colorbar,
                 interpolation=interpolation,
+                show=show,
             )
 
-        raise ValueError(
-            "Unknown far-field heatmap kind. Expected one of: "
-            "'intensity', 'complex', or 'phase'."
-        )
+        raise ValueError("Unknown far-field heatmap kind. Expected one of: 'intensity', 'complex', or 'phase'.")
 
     def add_theta_vector_to_3d_plot(
         self,
@@ -367,19 +372,13 @@ class FarFields(AngularPlotMixin):
         theta_y = numpy.cos(phi_mesh) * numpy.sin(theta_mesh)
         theta_z = -numpy.sin(phi_mesh)
 
-        ax.quiver(
-            x_coordinates,
-            y_coordinates,
-            z_coordinates,
-            theta_x,
-            theta_y,
-            theta_z,
-            length=length,
-            normalize=True,
+        add_vectors(
+            figure=ax,
+            origins=(x_coordinates, y_coordinates, z_coordinates),
+            vectors=length * numpy.array([theta_x, theta_y, theta_z]),
             color=color,
-            alpha=opacity,
-            linewidth=0.8,
-            arrow_length_ratio=0.4,
+            opacity=opacity,
+            name="theta basis",
         )
 
     def add_phi_vector_to_3d_plot(
@@ -413,19 +412,13 @@ class FarFields(AngularPlotMixin):
         phi_y = numpy.cos(theta_mesh)
         phi_z = numpy.zeros_like(theta_mesh)
 
-        ax.quiver(
-            x_coordinates,
-            y_coordinates,
-            z_coordinates,
-            phi_x,
-            phi_y,
-            phi_z,
-            length=length,
-            normalize=True,
+        add_vectors(
+            figure=ax,
+            origins=(x_coordinates, y_coordinates, z_coordinates),
+            vectors=length * numpy.array([phi_x, phi_y, phi_z]),
             color=color,
-            alpha=opacity,
-            linewidth=0.8,
-            arrow_length_ratio=0.4,
+            opacity=opacity,
+            name="phi basis",
         )
 
     def _plot_field_surface(
@@ -463,41 +456,19 @@ class FarFields(AngularPlotMixin):
             percentile_clip=percentile_clip,
         )
 
-        facecolors = colormap_object(normalization(field))
-        facecolors[..., -1] = opacity
-
-        edgecolor = "black" if show_edges else "none"
-        linewidth = surface_linewidth if show_edges else 0.0
-
-        ax.plot_surface(
-            x_coordinates,
-            y_coordinates,
-            z_coordinates,
-            facecolors=facecolors,
-            rstride=1,
-            cstride=1,
-            linewidth=linewidth,
-            edgecolor=edgecolor,
-            antialiased=surface_antialiased,
-            shade=False,
+        add_field_surface(
+            figure=ax,
+            coordinates=(x_coordinates, y_coordinates, z_coordinates),
+            normalization=normalization,
+            colormap=colormap_object,
+            opacity=opacity,
+            show_edges=show_edges,
+            linewidth=surface_linewidth,
+            field=field,
+            label=label,
+            edge_color="black",
+            show_colorbar=show_colorbar,
         )
-
-        ax.set_title(label)
-
-        if show_colorbar:
-            scalar_mappable = cm.ScalarMappable(
-                norm=normalization,
-                cmap=colormap_object,
-            )
-            scalar_mappable.set_array([])
-
-            ax.figure.colorbar(
-                scalar_mappable,
-                ax=ax,
-                fraction=0.046,
-                pad=0.04,
-                label=label,
-            )
 
     def _plot_intensity_heatmaps(
         self,
@@ -508,6 +479,7 @@ class FarFields(AngularPlotMixin):
         scale: str,
         percentile_clip: float | None,
         interpolation: str,
+        show: bool,
     ):
         """
         Plot intensity-like quantities on angular heatmaps.
@@ -526,9 +498,9 @@ class FarFields(AngularPlotMixin):
         ]
 
         labels = [
-            r"$|E_\phi|^2$",
-            r"$|E_\theta|^2$",
-            r"$|E_\phi|^2 + |E_\theta|^2$",
+            "|E<sub>φ</sub>|²",
+            "|E<sub>θ</sub>|²",
+            "|E<sub>φ</sub>|² + |E<sub>θ</sub>|²",
         ]
 
         return self._plot_heatmap_grid(
@@ -542,6 +514,7 @@ class FarFields(AngularPlotMixin):
             scale=scale,
             percentile_clip=percentile_clip,
             interpolation=interpolation,
+            show=show,
         )
 
     def _plot_complex_heatmaps(
@@ -552,6 +525,7 @@ class FarFields(AngularPlotMixin):
         show_colorbar: bool,
         percentile_clip: float | None,
         interpolation: str,
+        show: bool,
     ):
         """
         Plot real and imaginary far-field components on angular heatmaps.
@@ -567,10 +541,10 @@ class FarFields(AngularPlotMixin):
         ]
 
         labels = [
-            r"$\operatorname{Re}(E_\phi)$",
-            r"$\operatorname{Im}(E_\phi)$",
-            r"$\operatorname{Re}(E_\theta)$",
-            r"$\operatorname{Im}(E_\theta)$",
+            "Re(E<sub>φ</sub>)",
+            "Im(E<sub>φ</sub>)",
+            "Re(E<sub>θ</sub>)",
+            "Im(E<sub>θ</sub>)",
         ]
 
         return self._plot_heatmap_grid(
@@ -584,6 +558,7 @@ class FarFields(AngularPlotMixin):
             scale="linear",
             percentile_clip=percentile_clip,
             interpolation=interpolation,
+            show=show,
         )
 
     def _plot_phase_heatmaps(
@@ -593,6 +568,7 @@ class FarFields(AngularPlotMixin):
         background_color: str,
         show_colorbar: bool,
         interpolation: str,
+        show: bool,
     ):
         """
         Plot far-field phases on angular heatmaps.
@@ -611,9 +587,9 @@ class FarFields(AngularPlotMixin):
         ]
 
         labels = [
-            r"$\arg(E_\phi)$",
-            r"$\arg(E_\theta)$",
-            r"$\arg(E_\theta) - \arg(E_\phi)$",
+            "arg(E<sub>φ</sub>)",
+            "arg(E<sub>θ</sub>)",
+            "arg(E<sub>θ</sub>) - arg(E<sub>φ</sub>)",
         ]
 
         return self._plot_heatmap_grid(
@@ -627,6 +603,7 @@ class FarFields(AngularPlotMixin):
             scale="linear",
             percentile_clip=None,
             interpolation=interpolation,
+            show=show,
         )
 
     def _plot_heatmap_grid(
@@ -641,93 +618,46 @@ class FarFields(AngularPlotMixin):
         scale: str,
         percentile_clip: float | None,
         interpolation: str,
+        show: bool,
     ):
         """
         Plot a list of fields as angular heatmaps.
         """
-        figure = pyplot.figure(
-            figsize=(unit_size[0] * len(fields), unit_size[1]),
-            facecolor=background_color,
+        count = len(fields)
+        figure = make_subplots(rows=1, cols=count, subplot_titles=labels, horizontal_spacing=0.35 / count)
+        figure.update_layout(
+            width=100 * unit_size[0] * count,
+            height=100 * unit_size[1],
+            paper_bgcolor=background_color,
+            plot_bgcolor=background_color,
         )
-
-        axes = [
-            figure.add_subplot(1, len(fields), index + 1)
-            for index in range(len(fields))
-        ]
-
-        for ax, field, label in zip(axes, fields, labels):
-            image = self._plot_single_heatmap(
-                ax=ax,
-                field=field,
-                label=label,
-                field_type=field_type,
-                colormap=colormap,
-                scale=scale,
-                percentile_clip=percentile_clip,
-                interpolation=interpolation,
-                extent=(0.0, 360.0, 180.0, 0.0),
+        mesh = self.mesh.spherical_mesh
+        azimuth = mesh.theta.m_as("degree")[0, :]
+        elevation = mesh.phi.m_as("degree")[:, 0]
+        for column, field in enumerate(fields, 1):
+            # The 3D surfaces use transposed Cartesian grids. Heatmap rows follow native elevation.
+            field = field.T
+            normalization = self._get_normalization(field, field_type, scale, percentile_clip)
+            values, lower, upper, ticks = normalization.encode(field=field)
+            domain = figure.get_subplot(1, column).xaxis.domain
+            figure.add_heatmap(
+                x=azimuth,
+                y=elevation,
+                z=values,
+                customdata=field,
+                zmin=lower,
+                zmax=upper,
+                colorscale=resolve_colormap(colormap),
+                showscale=show_colorbar,
+                colorbar=dict(**ticks, x=domain[1], thickness=12),
+                zsmooth=False if interpolation in ("nearest", "none") else "best",
+                hovertemplate="θ %{x}°, φ %{y}°<br>%{customdata:.5g}<extra></extra>",
+                row=1,
+                col=column,
             )
-
-            ax.set_xlabel(r"$\theta$ [deg]")
-            ax.set_ylabel(r"$\phi$ [deg]")
-            ax.set_facecolor(background_color)
-
-            if show_colorbar:
-                figure.colorbar(
-                    image,
-                    ax=ax,
-                    fraction=0.046,
-                    pad=0.04,
-                    label=label,
-                )
-
-        figure.tight_layout()
-        pyplot.show()
-
-        return figure
-
-    def _plot_single_heatmap(
-        self,
-        ax,
-        field: numpy.ndarray,
-        label: str,
-        field_type: str,
-        colormap,
-        scale: str,
-        percentile_clip: float | None,
-        interpolation: str,
-        extent: tuple[float, float, float, float],
-    ):
-        """
-        Plot a single angular heatmap.
-        """
-        field = numpy.asarray(field, dtype=float)
-
-        colormap_object = self._resolve_colormap(
-            colormap=colormap,
-            field_type=field_type,
-        )
-
-        normalization = self._get_normalization(
-            field=field,
-            field_type=field_type,
-            scale=scale,
-            percentile_clip=percentile_clip,
-        )
-
-        image = ax.imshow(
-            field,
-            origin="upper",
-            extent=extent,
-            aspect="auto",
-            interpolation=interpolation,
-            cmap=colormap_object,
-            norm=normalization,
-        )
-
-        ax.set_title(label)
-
-        return image
+        figure.update_xaxes(title="Azimuth θ (degrees)")
+        figure.update_yaxes(title="Elevation φ (degrees)", row=1, col=1)
+        return finish_figure(figure=figure, show=show)
 
     def _get_field_data(
         self,
@@ -746,89 +676,85 @@ class FarFields(AngularPlotMixin):
         field_map = {
             "total_intensity": (
                 total_intensity,
-                r"$|E_\phi|^2 + |E_\theta|^2$",
+                "|E<sub>φ</sub>|² + |E<sub>θ</sub>|²",
                 "intensity",
                 None,
             ),
             "phi_intensity": (
                 phi_intensity,
-                r"$|E_\phi|^2$",
+                "|E<sub>φ</sub>|²",
                 "intensity",
                 "phi",
             ),
             "theta_intensity": (
                 theta_intensity,
-                r"$|E_\theta|^2$",
+                "|E<sub>θ</sub>|²",
                 "intensity",
                 "theta",
             ),
             "phi_real": (
                 e_phi.real,
-                r"$\operatorname{Re}(E_\phi)$",
+                "Re(E<sub>φ</sub>)",
                 "signed",
                 "phi",
             ),
             "phi_imag": (
                 e_phi.imag,
-                r"$\operatorname{Im}(E_\phi)$",
+                "Im(E<sub>φ</sub>)",
                 "signed",
                 "phi",
             ),
             "theta_real": (
                 e_theta.real,
-                r"$\operatorname{Re}(E_\theta)$",
+                "Re(E<sub>θ</sub>)",
                 "signed",
                 "theta",
             ),
             "theta_imag": (
                 e_theta.imag,
-                r"$\operatorname{Im}(E_\theta)$",
+                "Im(E<sub>θ</sub>)",
                 "signed",
                 "theta",
             ),
             "phi_phase": (
                 numpy.angle(e_phi),
-                r"$\arg(E_\phi)$",
+                "arg(E<sub>φ</sub>)",
                 "phase",
                 "phi",
             ),
             "theta_phase": (
                 numpy.angle(e_theta),
-                r"$\arg(E_\theta)$",
+                "arg(E<sub>θ</sub>)",
                 "phase",
                 "theta",
             ),
             "phase_difference": (
                 self._wrap_phase(numpy.angle(e_theta) - numpy.angle(e_phi)),
-                r"$\arg(E_\theta) - \arg(E_\phi)$",
+                "arg(E<sub>θ</sub>) - arg(E<sub>φ</sub>)",
                 "phase",
                 None,
             ),
         }
 
         if field not in field_map:
-            raise ValueError(
-                "Unknown far-field field. Expected one of: "
-                f"{', '.join(field_map)}."
-            )
+            raise ValueError(f"Unknown far-field field. Expected one of: {', '.join(field_map)}.")
 
         return field_map[field]
 
     def _get_normalization(self, field: numpy.ndarray, field_type: str, scale: str, percentile_clip: float | None):
         if not numpy.isfinite(field).any():
-            return colors.Normalize(vmin=0.0, vmax=1.0)
+            return ColorRange(vmin=0.0, vmax=1.0)
         if field_type == "phase":
-            return colors.Normalize(vmin=-numpy.pi, vmax=numpy.pi)
+            return ColorRange(vmin=-numpy.pi, vmax=numpy.pi)
         if field_type == "signed":
             return signed_normalization(field, percentile_clip)
         if field_type == "intensity":
             return intensity_normalization(field, scale, percentile_clip)
         finite = field[numpy.isfinite(field)]
-        return colors.Normalize(vmin=numpy.min(finite), vmax=numpy.max(finite))
+        return ColorRange(vmin=numpy.min(finite), vmax=numpy.max(finite))
 
     def _resolve_colormap(self, colormap, field_type: str):
         return resolve_colormap(blue_black_red if colormap is None else colormap)
-
 
     def _make_pyvista_style_angle_mesh(
         self,
@@ -888,7 +814,6 @@ class FarFields(AngularPlotMixin):
         return self._as_square_array(
             self._quantity_to_magnitude_array(value)
         ).T
-
 
     def _wrap_phase(
         self,

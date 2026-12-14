@@ -6,8 +6,8 @@ Move a 100 nm sphere through an x-polarized beam. A fixed photodiode
 collects scattered power while the beam waist stays at the origin.
 Each point represents a separate sphere configuration.
 """
-import matplotlib.pyplot as plt
 import numpy as np
+import plotly.graph_objects as go
 from PyMieSim import Experiment, GaussianSet, PhotodiodeSet, PositionSet, SphereSet, ureg
 
 
@@ -26,12 +26,10 @@ spheres = SphereSet(position=line, **geometry)
 power = Experiment(source_set=source, scatterer_set=spheres, detector_set=detector).run("coupling")
 
 # %%
-figure, axis = plt.subplots()
-power.to("nW").plot(x="scatterer:x", ax=axis, show=False, legend=False)
-axis.xaxis.set_major_formatter(lambda meters, _: f"{meters * 1e9:g}")
-axis.set(xlabel="Sphere x position (nm)", ylabel="Collected power (nW)")
-figure.tight_layout()
-plt.show()
+figure = power.to("nW").plot(x="scatterer:x", show=False, legend=False)
+figure.update_traces(x=power.coords["scatterer:x"] * 1e9)
+figure.update_layout(xaxis_title="Sphere x position (nm)", yaxis_title="Collected power (nW)")
+figure.show()
 
 # %%
 # A circular scan changes both x and y. The result uses one ordered position
@@ -44,8 +42,7 @@ xyz = power.metadata["positions"].m_as("nm")
 angle = np.rad2deg(np.unwrap(np.arctan2(xyz[:, 1], xyz[:, 0])))
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(angle, power.quantity.m_as("nW"), ".-")
-axis.set(xlabel="Sphere azimuth (degrees)", ylabel="Collected power (nW)")
-figure.tight_layout()
-plt.show()
+figure = go.Figure()
+figure.add_scatter(x=angle, y=power.quantity.m_as("nW"), mode="lines+markers")
+figure.update_layout(xaxis_title="Sphere azimuth (degrees)", yaxis_title="Collected power (nW)")
+figure.show()

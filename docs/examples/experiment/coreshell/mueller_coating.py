@@ -7,8 +7,7 @@ gives the one-shell reference. The signed Q/I contrast is positive for
 preferential parallel scattering and negative for perpendicular scattering.
 """
 
-import matplotlib.pyplot as plt
-import numpy as np
+import plotly.graph_objects as go
 from PyMieSim import Experiment, PlaneWaveSet, ThreeLayerSphereSet, ureg
 
 particles = ThreeLayerSphereSet(
@@ -37,11 +36,10 @@ print("Q/I at 90 degrees", contrast[:, 180].round(4))
 # Each curve is one outer thickness. The response is defined in the local
 # scattering plane at each angle.
 
-figure, axis = plt.subplots(figsize=(8, 4), layout="constrained")
-axis.axhline(0, color="0.6", linewidth=0.8)
-for thickness, trace, style in zip(thicknesses, contrast, ("-", "--", "-.")):
-    axis.plot(angles, trace, linestyle=style, linewidth=2, label=f"{thickness:.0f} nm")
-axis.set(xlabel="Scattering angle (degrees)", ylabel="Scattered Q/I", xlim=(0, 180), xticks=np.arange(0, 181, 30))
-axis.legend(title="Outer shell", frameon=False)
-axis.grid(alpha=0.2)
-plt.show()
+figure = go.Figure()
+figure.add_hline(y=0, line_color="gray", line_width=1)
+for thickness, trace, style in zip(thicknesses, contrast, ("solid", "dash", "dashdot")):
+    figure.add_scatter(x=angles, y=trace, mode="lines", line_dash=style, name=f"{thickness:.0f} nm")
+figure.update_xaxes(title_text="Scattering angle (degrees)", range=[0, 180], dtick=30)
+figure.update_layout(template="plotly_white", yaxis_title="Scattered Q/I", legend_title_text="Outer shell")
+figure.show()

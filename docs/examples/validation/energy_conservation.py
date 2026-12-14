@@ -7,21 +7,19 @@ lossy sphere. This is an internal consistency validation that is independent
 of plotting and can be reused as a compact regression example.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
-
-from PyMieSim import GaussianPlaneWave, Measure, PolarizationState, Simulation, Sphere, ureg
+from PyMieSim import PlaneWave, Measure, PolarizationState, Simulation, Sphere, ureg
 
 
 wavelengths = np.linspace(450, 750, 25) * ureg.nanometer
 residuals = []
 
 for wavelength in wavelengths:
-    source = GaussianPlaneWave(
+    source = PlaneWave(
         wavelength=wavelength,
         polarization=PolarizationState(angle=0 * ureg.degree),
-        optical_power=1e-3 * ureg.watt,
-        numerical_aperture=0.2,
+        amplitude=1 * ureg.volt / ureg.meter,
     )
     simulation = Simulation(
         scatterer=Sphere(
@@ -41,9 +39,8 @@ print(f"Maximum absolute residual: {np.max(np.abs(residuals)):.3e}")
 assert np.max(np.abs(residuals)) < 1e-10
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(wavelengths.to("nanometer").magnitude, residuals, marker="o")
-axis.set(xlabel="Wavelength [nm]", ylabel="Qext - Qsca - Qabs")
-axis.axhline(0, color="black", linewidth=0.8)
-figure.tight_layout()
-plt.show()
+figure = go.Figure()
+figure.add_scatter(x=wavelengths.to("nanometer").magnitude, y=residuals, mode="lines+markers")
+figure.update_layout(template="plotly_white", xaxis_title="Wavelength [nm]", yaxis_title="Qext - Qsca - Qabs")
+figure.add_hline(y=0, line_color="black", line_width=1)
+figure.show()

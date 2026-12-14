@@ -1,10 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from ._plotting import AngularPlotMixin, resolve_colormap, intensity_normalization
+from plotly import graph_objects as go
+from ._plotting import add_field_surface, finish_figure, AngularPlotMixin, resolve_colormap, intensity_normalization
 from typing import Sequence
 import numpy
-import matplotlib
 from PyMieSim.units import ureg
 from PyMieSim.utils import spherical_to_cartesian
 from PyMieSim.mesh import FullMesh  # noqa: F401 - Necessary for loading the class, even if not directly used in this file
@@ -81,14 +81,15 @@ class SPF(AngularPlotMixin):
         show_grid: bool = False,
         show_source_vectors: bool = False,
         show_source_geometry: bool = True,
+        show: bool = True,
     ):
         r"""
-        Plot the scattering phase function on a Matplotlib 3D surface.
+        Plot the scattering phase function on a Plotly 3D surface.
 
         Parameters
         ----------
         unit_size : Sequence[float], optional
-            Figure size in inches, given as ``(width, height)``.
+            Figure size in hundreds of pixels, given as ``(width, height)``.
         background_color : str, optional
             Figure and axis background color.
         show_edges : bool, optional
@@ -96,7 +97,7 @@ class SPF(AngularPlotMixin):
             automatically when ``surface_linewidth`` is greater than zero.
         edge_color : str, optional
             Color used for surface mesh edges.
-        colormap : str or matplotlib.colors.Colormap, optional
+        colormap : str or list, optional
             Colormap used for the SPF intensity values.
         opacity : float, optional
             Surface opacity.
@@ -114,11 +115,11 @@ class SPF(AngularPlotMixin):
             Line width used for surface edges. Values greater than zero enable
             mesh edges even if ``show_edges`` is ``False``.
         surface_antialiased : bool, optional
-            Matplotlib antialiasing flag for surfaces.
+            Retained for compatibility. WebGL controls antialiasing.
         elevation : float, optional
-            Matplotlib 3D view elevation angle in degrees.
+            Plotly 3D view elevation angle in degrees.
         azimuth : float, optional
-            Matplotlib 3D view azimuth angle in degrees.
+            Plotly 3D view azimuth angle in degrees.
         show_grid : bool, optional
             Show Cartesian grid lines with ticks and panes. Defaults to False.
         show_source_vectors : bool, optional
@@ -131,17 +132,17 @@ class SPF(AngularPlotMixin):
             use parallel wavefronts. An orange point marks the scatterer center.
             Gaussian offsets are scaled to the drawn beam waist.
 
+        show : bool
+            Display the returned figure.
+
         Returns
         -------
-        matplotlib.figure.Figure
-            Matplotlib figure containing the SPF visualization.
+        go.Figure
+            Plotly figure containing the SPF visualization.
         """
-        figure = matplotlib.pyplot.figure(
-            figsize=(unit_size[0], unit_size[1]),
-            facecolor=background_color,
-        )
-
-        ax = figure.add_subplot(1, 1, 1, projection="3d")
+        figure = go.Figure()
+        figure.update_layout(width=100 * unit_size[0], height=100 * unit_size[1])
+        ax = figure
 
         self._add_to_3d_ax(
             ax=ax,
@@ -167,10 +168,7 @@ class SPF(AngularPlotMixin):
             azimuth=azimuth,
         )
 
-        figure.tight_layout()
-        matplotlib.pyplot.show()
-
-        return figure
+        return finish_figure(figure=figure, show=show)
 
     def _add_to_3d_ax(
         self,
@@ -186,7 +184,7 @@ class SPF(AngularPlotMixin):
         surface_antialiased: bool = False,
     ) -> None:
         r"""
-        Add the SPF surface to a Matplotlib 3D axis.
+        Add the SPF surface to a Plotly 3D axis.
 
         The surface geometry follows the scattering phase function if
         ``set_surface`` is ``True``. In all cases, the surface colors are linked
@@ -224,24 +222,18 @@ class SPF(AngularPlotMixin):
             percentile_clip=percentile_clip,
         )
 
-        facecolors = colormap_object(normalization(intensity))
-        facecolors[..., -1] = opacity
-
-        draw_edges = show_edges or surface_linewidth > 0.0
-        effective_edge_color = edge_color if draw_edges else "none"
-        effective_linewidth = surface_linewidth if draw_edges else 0.0
-
-        ax.plot_surface(
-            x_coordinates,
-            y_coordinates,
-            z_coordinates,
-            facecolors=facecolors,
-            rstride=1,
-            cstride=1,
-            linewidth=effective_linewidth,
-            edgecolor=effective_edge_color,
-            antialiased=surface_antialiased,
-            shade=False,
+        add_field_surface(
+            figure=ax,
+            coordinates=(x_coordinates, y_coordinates, z_coordinates),
+            normalization=normalization,
+            colormap=colormap_object,
+            opacity=opacity,
+            show_edges=show_edges,
+            linewidth=surface_linewidth,
+            field=intensity,
+            label="Scattering phase function",
+            edge_color=edge_color,
+            show_colorbar=True,
         )
 
     def _get_normalization(self, intensity: numpy.ndarray, scale: str, percentile_clip: float | None):
@@ -249,7 +241,6 @@ class SPF(AngularPlotMixin):
 
     def _resolve_colormap(self, colormap):
         return resolve_colormap(colormap)
-
 
     def _spf_array(
         self,

@@ -8,12 +8,14 @@ carry area units. The real refractive index gives negligible absorption, so
 ``Qext`` and ``Qsca`` agree.
 """
 
+# sphinx_gallery_thumbnail_path = "_static/code-output.png"
+
 # %%
 # Importing the package: PyMieSim
 from PyMieSim import (
     Measure,
     ureg,
-    GaussianPlaneWave,
+    PlaneWave,
     PolarizationState,
     Sphere,
     Simulation,
@@ -21,11 +23,10 @@ from PyMieSim import (
 
 polarization = PolarizationState(angle=30 * ureg.degree)
 
-source = GaussianPlaneWave(
+source = PlaneWave(
     wavelength=1000 * ureg.nanometer,
     polarization=polarization,
-    optical_power=1 * ureg.watt,
-    numerical_aperture=0.3,
+    amplitude=1 * ureg.volt / ureg.meter,
 )
 
 scatterer = Sphere(

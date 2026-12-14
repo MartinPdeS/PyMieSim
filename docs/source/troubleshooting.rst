@@ -121,15 +121,14 @@ start with a coarse sampling value.
 Plots and headless environments
 -------------------------------
 
-For servers and CI, select a non-interactive Matplotlib backend before
-importing plotting code::
+On servers and in CI, pass ``show=False`` to the plotting method. Save a
+self-contained interactive figure that you can open offline in a browser::
 
-   import matplotlib
-   matplotlib.use("Agg")
+   figure = simulation.plot_system(show=False)
+   figure.write_html("system.html")
 
-Save figures explicitly instead of relying on ``show()``. Matplotlib font or
-cache warnings are environment warnings and do not generally indicate a
-scattering failure.
+For static export, install Kaleido and make Chrome available to it.
+Then call ``figure.write_image("system.png")``.
 
 Reporting a bug
 ---------------

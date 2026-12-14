@@ -9,22 +9,19 @@ extension; use an operating-system profiler for complete process memory.
 
 import gc
 import tracemalloc
-
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
-
-from PyMieSim import Measure, Experiment, GaussianPlaneWaveSet, PolarizationSet, SphereSet, ureg
+from PyMieSim import Measure, Experiment, PlaneWaveSet, PolarizationSet, SphereSet, ureg
 
 
 def peak_memory(number_of_diameters: int) -> float:
     gc.collect()
     tracemalloc.start()
 
-    source = GaussianPlaneWaveSet(
+    source = PlaneWaveSet(
         wavelength=[600] * ureg.nanometer,
         polarization=PolarizationSet(angles=[0] * ureg.degree),
-        optical_power=[1e-3] * ureg.watt,
-        numerical_aperture=[0.2],
+        amplitude=1 * ureg.volt / ureg.meter,
     )
     scatterer = SphereSet(
         diameter=np.linspace(100, 1000, number_of_diameters) * ureg.nanometer,
@@ -45,13 +42,12 @@ for size, memory in zip(sweep_sizes, peak_memory_mib):
     print(f"{size:4d} diameters | {memory:.3f} MiB peak Python memory")
 
 # %%
-figure, axis = plt.subplots()
-axis.plot(sweep_sizes, peak_memory_mib, marker="o", color="tab:orange")
-axis.set(
-    xlabel="Number of diameters",
-    ylabel="Peak Python memory [MiB]",
+figure = go.Figure()
+figure.add_scatter(x=sweep_sizes, y=peak_memory_mib, mode="lines+markers")
+figure.update_layout(
+    template="plotly_white",
+    xaxis_title="Number of diameters",
+    yaxis_title="Peak Python memory [MiB]",
     title="PyMieSim memory scaling",
 )
-axis.grid(True, alpha=0.3)
-figure.tight_layout()
-plt.show()
+figure.show()

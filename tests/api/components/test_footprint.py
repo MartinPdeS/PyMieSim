@@ -2,24 +2,23 @@
 # -*- coding: utf-8 -*-
 
 import pytest
-import matplotlib.pyplot as plt
 from unittest.mock import patch
 from PyMieSim.units import ureg
-
 from PyMieSim.single.scatterer import Sphere
 from PyMieSim.single.source import GaussianPlaneWave
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.detector import Photodiode
 from PyMieSim.single.setup import Setup
 
-@patch("matplotlib.pyplot.show")
+
+@patch("plotly.graph_objects.Figure.show")
 def test_sphere_plottings(mock_show_plt):
     """
     Test the plotting functionality for the footprint data of a spherical scatterer.
-    The 'matplotlib.pyplot.show' function is patched to avoid displaying the plot during testing.
+    The 'plotly.graph_objects.Figure.show' function is patched to avoid displaying the plot during testing.
 
     Parameters:
-        mock_show_plt (Mock): Mock object for 'matplotlib.pyplot.show' to suppress plot display.
+        mock_show_plt (Mock): Mock object for 'plotly.graph_objects.Figure.show' to suppress plot display.
     """
     # Create a Gaussian light source
     source = GaussianPlaneWave(
@@ -42,7 +41,7 @@ def test_sphere_plottings(mock_show_plt):
         phi_offset=0 * ureg.degree,
         gamma_offset=0 * ureg.degree,
         polarization_filter=0 * ureg.degree,
-        medium=1.0
+        medium=1.0,
     )
 
     setup = Setup(
@@ -56,8 +55,6 @@ def test_sphere_plottings(mock_show_plt):
 
     # Plot the data (mocked to avoid showing the plot during tests)
     data.plot()
-
-    plt.close()
 
     # Ensure the data object is not None
     assert data is not None, "Footprint data should not be None."

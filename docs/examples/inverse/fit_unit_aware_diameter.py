@@ -10,6 +10,8 @@ The fitted diameter is approximately 120 nanometers: doubling it reproduces
 the 240 nm observation. This scalar example demonstrates unit handling, not
 a scattering forward model.
 """
+
+# sphinx_gallery_thumbnail_path = "_static/code-output.png"
 from PyMieSim import FitParameter, MeasuredData, fit_parameters, ureg
 
 observation = MeasuredData(values=240 * ureg.nanometer)

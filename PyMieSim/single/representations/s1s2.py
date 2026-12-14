@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 
 import numpy
-import matplotlib.pyplot as plt
+from plotly.subplots import make_subplots
+from plotly.graph_objects import Figure
+from ._plotting import finish_figure
 from typing import Optional, Sequence, Tuple
-
 from PyMieSim.units import ureg
 
 
@@ -56,6 +57,7 @@ class S1S2:
     >>> print(s1s2.S1, s1s2.S2)
 
     """
+
     def __init__(self, setup, sampling: int = 200):
         """
         Initialize the S1/S2 far-field representation.
@@ -75,121 +77,55 @@ class S1S2:
             angles=self.phi
         )
 
-    @staticmethod
-    def _finalize_figure(
-        figure: plt.Figure,
-        *,
-        tight_layout: bool = True,
-        save_as: Optional[str] = None,
-        show: bool = True,
-        ylim: Optional[Tuple[float, float]] = None,
-    ) -> plt.Figure:
-        """
-        Apply common figure finalization steps for S1/S2 plots.
-
-        Parameters
-        ----------
-        figure
-            Figure produced by the plotting routine.
-        tight_layout
-            If True, call ``figure.tight_layout()`` before returning.
-        save_as
-            Optional output path used to save the figure.
-        show
-            If True, display the figure with ``plt.show()``.
-        ylim
-            Optional radial limits applied to every polar subplot.
-
-        Returns
-        -------
-        plt.Figure
-            Finalized matplotlib figure.
-        """
-        if ylim is not None:
-            for ax in figure.axes:
-                ax.set_ylim(*ylim)
-
-        if tight_layout:
-            figure.tight_layout()
-
-        if save_as is not None:
-            figure.savefig(save_as, dpi=300)
-
-        if show:
-            plt.show()
-
-        return figure
-
     def plot(
         self,
         figure_size: Tuple[float, float] = (12, 5),
-        titles: Sequence[str] = (r"S$_1$ parameter", r"S$_2$ parameter"),
+        titles: Sequence[str] = ("S₁ parameter", "S₂ parameter"),
         tight_layout: bool = True,
         save_as: Optional[str] = None,
         show: bool = True,
         ylim: Optional[Tuple[float, float]] = None,
         style=None,
-    ) -> plt.Figure:
+    ) -> Figure:
         """
         Plot the S1 and S2 scattering amplitudes on polar subplots.
 
         Parameters
         ----------
         figure_size
-            Figure size passed to ``plt.subplots``.
+            Width and height in hundreds of pixels.
         titles
             Two subplot titles applied to the S1 and S2 panels.
         tight_layout
-            If True, call ``figure.tight_layout()`` before returning.
+            If True, reduce outer margins.
         save_as
-            Optional output path used to save the figure.
+            HTML path or static image path (requires Kaleido for images).
         show
-            If True, display the figure with ``plt.show()``.
+            If True, display the figure with ``figure.show()``.
         ylim
             Optional radial limits applied to both polar subplots.
         style
-            Matplotlib style applied while creating the figure. If omitted, the
-            active Matplotlib style is used.
+            Plotly template applied while creating the figure. If omitted, the
+            active Plotly template is used.
 
         Returns
         -------
-        plt.Figure
+        Figure
             Figure containing the two polar amplitude plots.
         """
         if len(titles) != 2:
             raise ValueError("titles must contain exactly two entries for the S1 and S2 subplots")
 
-        with plt.style.context({} if style is None else style):
-            figure, axes = plt.subplots(1, 2, figsize=figure_size, subplot_kw={"polar": True})
-
-            axes[0].set(title=titles[0])
-            axes[0].fill_between(
-                self.phi,
-                y1=0,
-                y2=numpy.abs(self.S1),
-                color="C0",
-                alpha=0.7,
-                edgecolor="black",
+        figure = make_subplots(rows=1, cols=2, specs=[[{"type": "polar"}] * 2], subplot_titles=titles)
+        for column, amplitude in enumerate((self.S1, self.S2), 1):
+            figure.add_scatterpolar(
+                theta=self.phi.m_as("degree"),
+                r=numpy.abs(getattr(amplitude, "magnitude", amplitude)),
+                mode="lines",
+                fill="toself",
+                row=1,
+                col=column,
             )
-
-            axes[1].set(title=titles[1])
-            axes[1].fill_between(
-                self.phi,
-                y1=0,
-                y2=numpy.abs(self.S2),
-                color="C1",
-                alpha=0.7,
-            )
-
-            for ax in axes:
-                ax.set_yticklabels([])
-                ax.set_xlabel("")
-                ax.set_ylabel("")
-
-            return self._finalize_figure(
-                figure,
-                tight_layout=tight_layout,
-                save_as=save_as,
-                show=show,
-                ylim=ylim,
-            )
+        figure.update_polars(radialaxis=dict(range=ylim, showticklabels=False))
+        figure.update_layout(width=100 * figure_size[0], height=100 * figure_size[1], showlegend=False)
+        return finish_figure(figure=figure, show=show, save_as=save_as, style=style, tight_layout=tight_layout)

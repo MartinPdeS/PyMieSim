@@ -11,18 +11,17 @@ dimensionless real or complex values.
 .. code-block:: python
 
     from PyMieSim import (
-        GaussianPlaneWave,
+        PlaneWave,
         PolarizationState,
         Simulation,
         Sphere,
         ureg,
     )
 
-    source = GaussianPlaneWave(
+    source = PlaneWave(
         wavelength=633 * ureg.nanometer,
         polarization=PolarizationState(angle=0 * ureg.degree),
-        optical_power=1e-3 * ureg.watt,
-        numerical_aperture=0.2,
+        amplitude=1e5 * ureg.volt / ureg.meter,
     )
 
     scatterer = Sphere(
@@ -127,17 +126,16 @@ coordinates, and can be converted to NumPy or pandas explicitly.
    import numpy as np
    from PyMieSim import (
        Experiment,
-       GaussianPlaneWaveSet,
+       PlaneWaveSet,
        PolarizationSet,
        SphereSet,
        ureg,
    )
 
-   source = GaussianPlaneWaveSet(
+   source = PlaneWaveSet(
        wavelength=np.linspace(500, 700, 5) * ureg.nanometer,
        polarization=PolarizationSet(angles=0 * ureg.degree),
-       optical_power=1e-3 * ureg.watt,
-       numerical_aperture=0.2,
+       amplitude=1e5 * ureg.volt / ureg.meter,
    )
    scatterer = SphereSet(
        diameter=np.linspace(100, 500, 9) * ureg.nanometer,
@@ -164,7 +162,7 @@ scatterer property:
 .. code-block:: python
 
    from PyMieSim import (
-       GaussianPlaneWave,
+       PlaneWave,
        Photodiode,
        PolarizationState,
        Simulation,
@@ -172,11 +170,10 @@ scatterer property:
        ureg,
    )
 
-   single_source = GaussianPlaneWave(
+   single_source = PlaneWave(
        wavelength=633 * ureg.nanometer,
        polarization=PolarizationState(angle=0 * ureg.degree),
-       optical_power=1e-3 * ureg.watt,
-       numerical_aperture=0.2,
+       amplitude=1e5 * ureg.volt / ureg.meter,
    )
    single_scatterer = Sphere(
        diameter=200 * ureg.nanometer,
@@ -214,8 +211,15 @@ Common issues
   ``simulation.available_measures``.
 * For slow or memory-heavy sweeps, print ``experiment.array_shape`` and
   ``experiment.total_iterations`` before requesting a result.
-* On servers or in CI, select a non-interactive Matplotlib backend such as
-  ``Agg`` before importing plotting code.
+* Use ``figure = simulation.plot_system(show=False)`` on servers or in CI.
+  Save the interactive plot with ``figure.write_html("system.html")``.
+  Static image export with ``figure.write_image("system.png")`` requires Kaleido.
+
+Plotting methods now return Plotly figures. For parameter sweeps, pass an
+existing Plotly figure as ``ax`` to overlay results. Replace calls to
+``axis.set_xlabel(...)`` with ``figure.update_xaxes(title=...)`` and use
+``figure.data`` to inspect traces. Size arguments use hundreds of pixels.
+The validation examples use the same Plotly figures as the rest of the gallery.
 
 See the `online documentation <https://martinpdes.github.io/PyMieSim/>`_ for
 theory, performance guidance, runnable examples, and advanced near-field and

@@ -12,6 +12,8 @@ The prediction is a scalar dimensionless efficiency. One noiseless channel
 with a fixed refractive index demonstrates parameter recovery; it does not
 establish uniqueness over a wider diameter range.
 """
+
+# sphinx_gallery_thumbnail_path = "_static/code-output.png"
 from PyMieSim import (
     Measure,
     FitParameter, MeasuredData, PlaneWave, PolarizationState, Simulation, Sphere,

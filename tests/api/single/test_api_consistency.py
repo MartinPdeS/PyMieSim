@@ -1,10 +1,22 @@
 """Single and sweep APIs share validation, physical results, and typed metadata."""
+
 import numpy as np
 import pytest
-
 from PyMieSim import (
-    Experiment, GaussianPlaneWave, GaussianPlaneWaveSet, InfiniteCylinder, InfiniteCylinderSet, Measure, PolarizationState, PolarizationSet,
-    Simulation, SimulationResult, SimulationResults, Sphere, SphereSet, ureg,
+    Experiment,
+    GaussianPlaneWave,
+    GaussianPlaneWaveSet,
+    InfiniteCylinder,
+    InfiniteCylinderSet,
+    Measure,
+    PolarizationState,
+    PolarizationSet,
+    Simulation,
+    SimulationResult,
+    SimulationResults,
+    Sphere,
+    SphereSet,
+    ureg,
 )
 
 
@@ -121,13 +133,10 @@ def test_named_field_representations():
 
 
 def test_result_plot_uses_selected_measure():
-    import matplotlib.pyplot as plt
-
     _, experiment = configurations()
-    result = experiment.run('Qsca', 'Csca')['Qsca']
-    artists = result.plot(x='scatterer:diameter', show=False)
-    assert artists
-    plt.close('all')
+    result = experiment.run("Qsca", "Csca")["Qsca"]
+    figure = result.plot(x="scatterer:diameter", show=False)
+    assert figure.data
 
 
 def test_public_api_drops_legacy_aliases():

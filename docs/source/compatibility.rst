@@ -62,7 +62,7 @@ Dependency policy
 PyMieSim currently pins several numerical dependencies. When diagnosing an
 installation problem, inspect the resolved environment with::
 
-   python -m pip show PyMieSim numpy matplotlib pandas
+   python -m pip show PyMieSim numpy plotly pandas
    python -m pip check
 
 The compiled extensions must be built for the same Python implementation and

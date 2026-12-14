@@ -17,82 +17,13 @@
 
 #include <single/scatterer/utils.h>
 
-#include "./coreshell.h"
 #include "../three_layer_sphere/three_layer_sphere.h"
+#include "./coreshell.h"
 
 namespace py = pybind11;
 
 void register_coreshell(py::module_ &module) {
     py::object ureg = get_shared_ureg();
-
-    auto ensure_matplotlib_3d_axis = [](const py::object &ax) -> void {
-        if (!py::hasattr(ax, "get_zlim")) {
-            throw std::runtime_error(
-                "Coated sphere plotting requires a Matplotlib 3D axis. "
-                "Create it with: figure.add_subplot(111, projection=\"3d\")."
-            );
-        }
-    };
-
-    auto make_sphere_surface = [](const double radius, const std::size_t theta_sampling, const std::size_t phi_sampling) -> py::tuple {
-        if (theta_sampling < 2)
-            throw std::invalid_argument("theta_sampling must be at least 2.");
-
-        if (phi_sampling < 2)
-            throw std::invalid_argument("phi_sampling must be at least 2.");
-
-        constexpr double pi = 3.14159265358979323846;
-
-        // clang-format off
-        py::array_t<double>
-            x_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling), static_cast<py::ssize_t>(theta_sampling)}),
-            y_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling), static_cast<py::ssize_t>(theta_sampling)}),
-            z_surface(py::array::ShapeContainer{static_cast<py::ssize_t>(phi_sampling), static_cast<py::ssize_t>(theta_sampling)});
-        // clang-format on
-
-        py::detail::unchecked_mutable_reference<double, 2> x = x_surface.mutable_unchecked<2>();
-        py::detail::unchecked_mutable_reference<double, 2> y = y_surface.mutable_unchecked<2>();
-        py::detail::unchecked_mutable_reference<double, 2> z = z_surface.mutable_unchecked<2>();
-
-        for (std::size_t phi_index = 0; phi_index < phi_sampling; ++phi_index) {
-            const double phi = pi * static_cast<double>(phi_index) / static_cast<double>(phi_sampling - 1);
-
-            for (std::size_t theta_index = 0; theta_index < theta_sampling; ++theta_index) {
-                const double theta = 2.0 * pi * static_cast<double>(theta_index) / static_cast<double>(theta_sampling - 1);
-
-                x(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) = radius * std::sin(phi) * std::cos(theta);
-
-                y(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) = radius * std::sin(phi) * std::sin(theta);
-
-                z(static_cast<py::ssize_t>(phi_index), static_cast<py::ssize_t>(theta_index)) = radius * std::cos(phi);
-            }
-        }
-
-        return py::make_tuple(x_surface, y_surface, z_surface);
-    };
-
-    auto set_coreshell_axis_limits = [](const py::object &ax, const double axis_limit, const bool show_axes) -> void {
-        ax.attr("set_xlim")(-axis_limit, axis_limit);
-        ax.attr("set_ylim")(-axis_limit, axis_limit);
-        ax.attr("set_zlim")(-axis_limit, axis_limit);
-
-        if (py::hasattr(ax, "set_box_aspect"))
-            ax.attr("set_box_aspect")(py::make_tuple(1.0, 1.0, 1.0));
-
-        if (show_axes) {
-            ax.attr("set_xlabel")("x");
-            ax.attr("set_ylabel")("y");
-            ax.attr("set_zlabel")("z");
-        } else {
-            ax.attr("set_axis_off")();
-        }
-    };
-
-    auto add_sphere_surface_to_ax = [make_sphere_surface](const py::object &ax, const double radius, const py::object &color, const double alpha, const std::size_t theta_sampling, const std::size_t phi_sampling, const double linewidth, const bool shade) -> void {
-        py::tuple sphere_surface = make_sphere_surface(radius, theta_sampling, phi_sampling);
-
-        ax.attr("plot_surface")(sphere_surface[0], sphere_surface[1], sphere_surface[2], py::arg("color") = color, py::arg("alpha") = alpha, py::arg("linewidth") = linewidth, py::arg("shade") = shade);
-    };
 
     py::class_<CoreShell, BaseScatterer, std::shared_ptr<CoreShell>>(
         module,
@@ -321,121 +252,6 @@ void register_coreshell(py::module_ &module) {
                     Zero copy complex array containing the internal coefficients
                     \(d_n\).
             )pbdoc"
-        )
-        .def(
-            "_add_to_ax",
-            [ensure_matplotlib_3d_axis, add_sphere_surface_to_ax, set_coreshell_axis_limits](
-                const CoreShell &self,
-                const py::object &ax,
-                const py::object &core_color,
-                const py::object &shell_color,
-                const double core_alpha,
-                const double shell_alpha,
-                const double display_radius,
-                const bool show_core,
-                const bool show_shell,
-                const bool show_unit_sphere,
-                const py::object &unit_sphere_color,
-                const double unit_sphere_alpha,
-                const std::size_t theta_sampling,
-                const std::size_t phi_sampling,
-                const double linewidth,
-                const bool shade,
-                const bool show_axes
-            ) -> void {
-                ensure_matplotlib_3d_axis(ax);
-
-                const double physical_core_radius = self.core_diameter / 2.0;
-                const double physical_outer_radius = physical_core_radius + self.shell_thickness;
-
-                double display_core_radius = 0.0;
-
-                if (physical_outer_radius > 0.0)
-                    display_core_radius = display_radius * physical_core_radius / physical_outer_radius;
-
-                if (show_shell)
-                    add_sphere_surface_to_ax(ax, display_radius, shell_color, shell_alpha, theta_sampling, phi_sampling, linewidth, shade);
-
-                if (show_core)
-                    add_sphere_surface_to_ax(ax, display_core_radius, core_color, core_alpha, theta_sampling, phi_sampling, linewidth, shade);
-
-                if (show_unit_sphere)
-                    add_sphere_surface_to_ax(ax, 1.0, unit_sphere_color, unit_sphere_alpha, theta_sampling, phi_sampling, linewidth, shade);
-
-                const double axis_limit = std::max(1.0, display_radius);
-
-                set_coreshell_axis_limits(ax, axis_limit, show_axes);
-            },
-            py::arg("ax"),
-            py::arg("core_color") = py::str("black"),
-            py::arg("shell_color") = py::str("grey"),
-            py::arg("core_alpha") = 1.0,
-            py::arg("shell_alpha") = 0.35,
-            py::arg("display_radius") = 0.1,
-            py::arg("show_core") = true,
-            py::arg("show_shell") = true,
-            py::arg("show_unit_sphere") = true,
-            py::arg("unit_sphere_color") = py::str("grey"),
-            py::arg("unit_sphere_alpha") = 0.15,
-            py::arg("theta_sampling") = 24,
-            py::arg("phi_sampling") = 24,
-            py::arg("linewidth") = 0.0,
-            py::arg("shade") = false,
-            py::arg("show_axes") = false,
-            R"pbdoc(
-                Add the core shell geometry to a Matplotlib 3D axis.
-
-                This private plotting helper replaces the previous PyVista based
-                ``add_to_scene`` method. It draws the outer shell surface and,
-                optionally, the core surface and a transparent unit sphere for
-                angular reference.
-
-                Parameters
-                ----------
-                ax : matplotlib.axes.Axes
-                    Matplotlib axis created with ``projection="3d"``.
-                core_color : str or tuple, optional
-                    Matplotlib color used for the core surface.
-                shell_color : str or tuple, optional
-                    Matplotlib color used for the shell surface.
-                core_alpha : float, optional
-                    Transparency of the core surface.
-                shell_alpha : float, optional
-                    Transparency of the shell surface.
-                display_radius : float, optional
-                    Outer radius used for visualization. This is a display
-                    scale, not the physical radius of the particle.
-                show_core : bool, optional
-                    If ``True``, draw the core surface.
-                show_shell : bool, optional
-                    If ``True``, draw the shell outer surface.
-                show_unit_sphere : bool, optional
-                    If ``True``, draw a transparent unit sphere as an angular
-                    reference surface.
-                unit_sphere_color : str or tuple, optional
-                    Matplotlib color used for the unit sphere.
-                unit_sphere_alpha : float, optional
-                    Transparency of the unit sphere.
-                theta_sampling : int, optional
-                    Number of azimuthal samples used to draw the surfaces.
-                phi_sampling : int, optional
-                    Number of polar samples used to draw the surfaces.
-                linewidth : float, optional
-                    Surface mesh line width passed to Matplotlib.
-                shade : bool, optional
-                    If ``True``, enable Matplotlib surface shading.
-                show_axes : bool, optional
-                    If ``True``, display Cartesian axis labels, ticks, and panes.
-                    If ``False``, hide the Matplotlib 3D axis frame after setting
-                    the plotting limits.
-
-                Notes
-                -----
-                The core radius is scaled relative to ``display_radius`` using
-                the physical ratio between the core radius and the outer particle
-                radius. The absolute plotted size is therefore normalized for
-                visualization, while the core shell proportions are preserved.
-            )pbdoc"
         );
 
     auto meter = ureg.attr("meter");
@@ -501,27 +317,5 @@ void register_coreshell(py::module_ &module) {
             [](const ThreeLayerSphere &s, int precision) { py::print(s.properties_table(precision)); },
             py::arg("precision") = 4
         )
-        .def("__repr__", [](const ThreeLayerSphere &s) { return s.properties_table(5); })
-        .def(
-            "_add_to_ax",
-            [ensure_matplotlib_3d_axis, add_sphere_surface_to_ax, set_coreshell_axis_limits](const ThreeLayerSphere &self, const py::object &ax, bool show_axes, bool show_unit_sphere) {
-                ensure_matplotlib_3d_axis(ax);
-                const std::array<const char *, 3> colors{"black", "teal", "grey"};
-
-                for (size_t layer = 0; layer < self.radii.size(); ++layer) {
-                    if (layer && self.radii[layer] == self.radii[layer - 1])
-                        continue;
-
-                    add_sphere_surface_to_ax(ax, 0.1 * self.radii[layer] / self.radii.back(), py::str(colors[layer]), layer ? 0.3 : 1., 24, 24, 0., false);
-                }
-
-                if (show_unit_sphere)
-                    add_sphere_surface_to_ax(ax, 1., py::str("grey"), 0.15, 24, 24, 0., false);
-
-                set_coreshell_axis_limits(ax, 1., show_axes);
-            },
-            py::arg("ax"),
-            py::arg("show_axes") = false,
-            py::arg("show_unit_sphere") = true
-        );
+        .def("__repr__", [](const ThreeLayerSphere &s) { return s.properties_table(5); });
 }

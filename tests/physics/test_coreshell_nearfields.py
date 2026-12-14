@@ -1,7 +1,6 @@
 import pytest
 import numpy as np
-import matplotlib.pyplot as plt
-
+from plotly.subplots import make_subplots
 from PyMieSim.polarization import PolarizationState
 from PyMieSim.single.setup import Setup
 from PyMieSim.single.representations import NearFields
@@ -66,13 +65,12 @@ def test_coreshell_nearfield_representation_infers_extent_from_total_diameter():
 def test_coreshell_nearfield_plot_draws_core_and_outer_shell_circles():
     nearfields = NearFields(_setup())
     nearfields._setup_coordinates_plane(sampling=4)
-    figure, axis = plt.subplots()
+    axis = make_subplots()
 
     nearfields._add_scatterer_outline_on_plane(axis)
 
-    assert len(axis.patches) == 2
-    assert {patch.get_linestyle() for patch in axis.patches} == {"--", "-"}
-    plt.close(figure)
+    assert len(axis.data) == 2
+    assert {patch.line.dash for patch in axis.data} == {"dash", "solid"}
 
 
 @pytest.mark.parametrize("radius,inside,outside", [(100., 1.5, 2.), (200., 2., 1.)], ids=["core", "shell"])

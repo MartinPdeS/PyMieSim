@@ -11,7 +11,7 @@ from PyMieSim import (
     ureg,
     PhotodiodeSet,
     InfiniteCylinderSet,
-    GaussianPlaneWaveSet,
+    PlaneWaveSet,
     PolarizationSet,
     Experiment,
 )
@@ -21,11 +21,10 @@ polarization_set = PolarizationSet(
     angles=[90.0] * ureg.degree,
 )
 
-source = GaussianPlaneWaveSet(
+source = PlaneWaveSet(
     wavelength=[100, 1200] * ureg.nanometer,
     polarization=polarization_set,
-    optical_power=[1e-3] * ureg.watt,
-    numerical_aperture=[0.2],
+    amplitude=1e5 * ureg.volt / ureg.meter,
 )
 
 scatterer = InfiniteCylinderSet(

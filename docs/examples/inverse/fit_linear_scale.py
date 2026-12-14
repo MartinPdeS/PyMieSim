@@ -10,6 +10,8 @@ The fitted ``scale`` is approximately 2.0 (dimensionless). Predictions and
 residuals have shape ``(3,)``. With these exact synthetic observations, the
 residuals approach zero.
 """
+
+# sphinx_gallery_thumbnail_path = "_static/code-output.png"
 import numpy as np
 
 from PyMieSim import FitParameter, MeasuredData, fit_parameters

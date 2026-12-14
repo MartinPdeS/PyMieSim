@@ -1,66 +1,26 @@
+"""Explore scattering efficiency interactively in Streamlit."""
+
 import streamlit as st
 import numpy as np
-import matplotlib.pyplot as plt
-from PyMieSim.experiment.source import Gaussian, PlaneWave
-from PyMieSim.experiment.scatterer import Sphere
-from PyMieSim.experiment.setup import Setup
-from PyMieSim.units import nanometer, degree, watt, RIU
+from PyMieSim import Experiment, PlaneWaveSet, SphereSet, ureg
 
+st.title("Sphere scattering efficiency")
+st.sidebar.header("Plot settings")
+num_points = st.sidebar.slider("Number of points", min_value=10, max_value=1000, value=100)
+x_label = st.sidebar.text_input("X-axis label", "Wavelength (nm)")
+y_label = st.sidebar.text_input("Y-axis label", "Scattering efficiency")
+plot_color = st.sidebar.color_picker("Plot color", "#1f77b4")
+plot_title = st.sidebar.text_input("Plot title", "Sphere scattering")
+diameter = st.sidebar.number_input("Sphere diameter (nm)", min_value=1, value=500)
 
-def get_dataframe(diameter: float = 1):
-    source = PlaneWave(
-        wavelength=np.linspace(1000, 3000, 200) * nanometer,
-        polarization=0 * degree,
-        amplitude=0 * watt,
-    )
-
-    scatterer = Sphere(
-        diameter=diameter * nanometer,
-        property=1.5 * RIU,
-        medium_property=1.0 * RIU,
-        source=source,
-    )
-
-    experiment = Setup(scatterer=scatterer, source=source)
-
-    dataframe = experiment.get("Qsca")
-
-    return dataframe
-
-
-# # Streamlit app title
-st.title("Basic Matplotlib UI with Streamlit")
-
-# # Sidebar inputs for customizing the plot
-st.sidebar.header("Plot Customization")
-num_points = st.sidebar.slider(
-    "Number of Points", min_value=10, max_value=1000, value=100
+wavelengths = np.linspace(1000, 3000, num_points)
+source = PlaneWaveSet(
+    wavelength=wavelengths * ureg.nanometer, polarization=0 * ureg.degree,
+    amplitude=1 * ureg.volt / ureg.meter,
 )
-x_label = st.sidebar.text_input("X-axis Label", "X")
-y_label = st.sidebar.text_input("Y-axis Label", "Y")
-plot_color = st.sidebar.color_picker("Plot Color", "#1f77b4")
-plot_title = st.sidebar.text_input("Plot Title", "Sample Plot")
-
-
-diameter = st.sidebar.number_input("Scatterer diameter [nanometer]", 0)
-
-
-dataframe = get_dataframe(diameter=diameter)
-
-ax = dataframe.plot_data(x="source:wavelength", show=False)
-
-figure = ax.get_figure()
-
-
-# Display the plot in the Streamlit app
-st.pyplot(figure)
-
-# # Option to display raw data
-# if st.checkbox("Show Raw Data"):
-#     st.write("### Raw Data")
-#     st.write({"X": x_data, "Y": y_data})
-
-# if __name__ == "__main__":
-# from streamlit.web import cli
-
-# cli.main_run([f"{__file__}"])
+scatterer = SphereSet(diameter=diameter * ureg.nanometer, material=1.5, medium=1.0)
+result = Experiment(scatterer_set=scatterer, source_set=source).run("Qsca")
+figure = result.plot(x="source:wavelength", show=False)
+figure.update_traces(x=wavelengths, line_color=plot_color)
+figure.update_layout(title=plot_title, xaxis_title=x_label, yaxis_title=y_label)
+st.plotly_chart(figure)

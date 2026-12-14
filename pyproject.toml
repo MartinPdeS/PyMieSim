@@ -66,7 +66,7 @@ dependencies = [
     "PyOptik ==3.5.1",
     "numpy ==2.2.6; python_version < '3.14'",
     "numpy ==2.3.3; python_version >= '3.14'",
-    "matplotlib ==3.10.9",
+    "plotly >=6,<7",
     "pandas ~=2.3.0",
 ]
 

@@ -3,13 +3,9 @@
 
 import PyOptik
 from PyMieSim import from_pyoptik
-
 import pytest
 import numpy as np
-from unittest.mock import patch
-
 from PyMieSim.units import ureg
-
 from PyMieSim.experiment.detector_set import CoherentModeSet
 from PyMieSim.experiment.scatterer_set import SphereSet
 from PyMieSim.experiment.source_set import GaussianPlaneWaveSet
@@ -20,8 +16,7 @@ from PyMieSim import Experiment
 TOTAL_SIZE = 5
 
 
-@patch("matplotlib.pyplot.show")
-def test_valid_experiment(mock_show):
+def test_valid_experiment():
     """
     Test a valid experiment configuration with proper broadcasting.
 
@@ -55,11 +50,7 @@ def test_valid_experiment(mock_show):
         target_size=TOTAL_SIZE,
     )
 
-    experiment = Experiment(
-        scatterer_set=scatterer,
-        source_set=source,
-        detector_set=detector
-    )
+    experiment = Experiment(scatterer_set=scatterer, source_set=source, detector_set=detector)
 
     # This call should complete without raising an error.
     experiment.get_sequential(SphereSet.available_measure_list[0])

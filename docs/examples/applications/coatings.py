@@ -8,7 +8,7 @@ the host should be invisible. A shell matching the core should scatter
 like a homogeneous sphere of the enlarged diameter.
 """
 
-import matplotlib.pyplot as plt
+import plotly.graph_objects as go
 import numpy as np
 from PyMieSim import CoreShellSet, Experiment, PlaneWaveSet, PolarizationSet, SphereSet, ureg
 
@@ -34,13 +34,11 @@ np.testing.assert_allclose(curves[1.59], reference, rtol=1e-6)
 np.testing.assert_allclose(curves[1.33], curves[1.33][0], rtol=1e-6)
 
 # %%
-figure, axis = plt.subplots()
+figure = go.Figure()
 for index, cross_section in curves.items():
-    axis.plot(thickness, cross_section, label=f"Shell index {index}")
-axis.set(xlabel="Radial coating thickness (nm)", ylabel="Scattering cross section (nm²)")
-axis.legend()
-figure.tight_layout()
-plt.show()
+    figure.add_scatter(x=thickness, y=cross_section, mode="lines", name=f"Shell index {index}")
+figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25), xaxis_title="Radial coating thickness (nm)", yaxis_title="Scattering cross section (nm²)")
+figure.show()
 
 # %%
 # At each thickness all three particles have the same outer diameter.

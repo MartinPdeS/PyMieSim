@@ -5,6 +5,8 @@ The diagram shows the :doc:`angular scattering pattern <gallery/interpretation/p
 of a 1 µm sphere in water at 532 nm. Radius and color show intensity relative
 to the forward peak on a decibel scale.
 
+`Open the free online Mie scattering calculator <https://pymiesim.onrender.com/>`__ or follow the :doc:`scattering-efficiency` example for a 500 nm sphere.
+
 Choose your starting point
 --------------------------
 
@@ -14,6 +16,7 @@ Choose your starting point
 * Need to understand the physics? Read :doc:`theory` and :doc:`measures`.
 * Installation failing? Check :doc:`compatibility` and :doc:`troubleshooting`.
 * Preparing a reproducible study? See :doc:`reproducibility` and :doc:`performance`.
+* Comparing sphere solvers? Check :doc:`sphere-comparison`.
 
 PyMieSim models isolated-particle scattering. Particle-size averaging assumes
 independent scattering; it does not add interactions between particles.
