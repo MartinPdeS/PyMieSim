@@ -21,6 +21,7 @@ if not (user_data_path / "rii" / "catalog-nk.yml").is_file():
 package_name = "PyMieSim"
 docs_source = Path(__file__).resolve().parent
 gallery_sections = [
+    "applications",
     "single",
     "experiment",
     "inverse",
@@ -29,6 +30,19 @@ gallery_sections = [
     "validation",
     "extras",
 ]
+
+featured = {
+    "gallery/interpretation/phase_function_size_regimes": {"title": "See how size shapes scattering", "tags": ["phase function", "sphere"]},
+    "gallery/single/spf": {"title": "Explore a core-shell scattering pattern"},
+    "gallery/applications/coatings": {"title": "Separate coating and size effects"},
+    "gallery/interpretation/inverse_spectrum_diagnostics": {"title": "Fit a sphere to a spectrum"},
+}
+# Plotly figures are embedded as HTML and have no Matplotlib thumbnail.
+examples = featured.copy()
+preview_root = docs_source / "_static" / "examples"
+for preview in sorted(preview_root.rglob("*.png")):
+    document = "gallery/" + preview.relative_to(preview_root).with_suffix("").as_posix()
+    examples.setdefault(document, {})["image"] = preview.relative_to(docs_source).as_posix()
 
 globals().update(
     configure(
@@ -40,6 +54,18 @@ globals().update(
         logo="_static/logo.png",
         favicon="_static/favicon.png",
         prefer_installed_package=True,
+        docs_root=docs_source,
+        profile="scientific-gallery",
+        homepage={
+            "eyebrow": "Python documentation",
+            "description": "Simulate light scattering by spheres, core-shell particles and infinite cylinders. Predict detector signals or fit measurements.",
+            "links": {"Get started": "getting_started", "Explore examples": "examples"},
+            "install": "pip install PyMieSim",
+            "image": "_static/scattering-volume.svg",
+            "image_alt": "A 1 µm sphere scatters 532 nm light mainly forward. Radius and color show unpolarized intensity relative to the peak, from −50 to 0 dB.",
+            "featured": list(featured),
+        },
+        gallery={"index": "examples", "card_width": 238, "examples": examples},
         gallery_sections=gallery_sections,
         gallery_default_thumb=str(docs_source / "_static" / "gallery-default.png"),
         gallery_options={"capture_repr": ()},

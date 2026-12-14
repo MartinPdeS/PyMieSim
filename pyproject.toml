@@ -87,7 +87,7 @@ keywords = [
 release = ["martinpdes-maintenance"]
 testing = ["scipy", "martinpdes-maintenance[testing]"]
 documentation = [
-    "MartinPdeS-docs>=0.8.0",
+    "MartinPdeS-docs>=0.11.0",
 ]
 dev = ["martinpdes-maintenance[dev]"]
 [tool.cibuildwheel]

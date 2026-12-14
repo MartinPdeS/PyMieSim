@@ -92,3 +92,13 @@ html {
         letter-spacing: -0.035em;
     }
 }
+
+/* Let the embedded scattering diagram follow the documentation theme switcher. */
+html[data-theme="light"] .mpd-art {
+    color-scheme: light;
+    background: transparent;
+}
+
+html[data-theme="dark"] .mpd-art {
+    color-scheme: dark;
+}
