@@ -140,7 +140,7 @@ def test_farfield_heatmap_coordinates_and_values(tmp_path):
     assert figure.layout.yaxis.title.text == "Elevation φ (degrees)"
     output = tmp_path / "heatmap.html"
     figure.write_html(output)
-    assert "Plotly.newPlot" in output.read_text()
+    assert "Plotly.newPlot" in output.read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":
