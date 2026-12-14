@@ -1,0 +1,45 @@
+name: Publish release candidate
+
+on:
+  push:
+    tags: [ "v[0-9]+.[0-9]+.[0-9]+rc[0-9]+" ]
+
+permissions:
+  contents: read
+
+# Keep candidates off the stable Conda channel and documentation site.
+jobs:
+  wheels:
+    uses: MartinPdeS/MPSActions/.github/workflows/build_wheels.yml@v2
+    with:
+      build_linux: true
+      build_macos: true
+      build_windows: true
+      macos_install_gcc: true
+      macos_install_fortran: true
+      apt_package: xvfb jq
+      mingw_package: |
+        mingw-w64-x86_64-toolchain
+        mingw-w64-x86_64-ninja
+        mingw-w64-x86_64-gcc-fortran
+        mingw-w64-x86_64-pkg-config
+
+  pypi:
+    needs: wheels
+    uses: MartinPdeS/MPSActions/.github/workflows/publish_distributions.yml@v2
+    with:
+      registry: pypi
+      artifact_identities: '["wheels-linux", "wheels-macos", "wheels-windows"]'
+    secrets:
+      PYPI_API_TOKEN: ${{ secrets.PYPI_API_TOKEN }}
+
+  prerelease:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Mark the candidate as a GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false --generate-notes

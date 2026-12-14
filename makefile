@@ -19,7 +19,7 @@ help:
 	@echo "  make stubcheck             Check stubs against installed native bindings"
 	@echo "  make check                 Run quality and tests"
 	@echo "  make release-check         Check version metadata consistency"
-	@echo "  make tag VERSION=vX.Y.Z    Create a release commit and annotated tag"
+	@echo "  make tag VERSION=vX.Y.Z    Create a release commit and annotated tag (also accepts vX.Y.ZrcN)"
 	@echo "  make release patch         Create and push the next patch release"
 	@echo "  make release minor         Create and push the next minor release"
 	@echo "  make release major         Create and push the next major release"
@@ -50,12 +50,12 @@ endif
 endif
 
 tag:
-	$(PYTHON) -m martinpdes_maintenance.cli tag "$(TAG_VERSION)"
+	$(PYTHON) tools/tag_release.py "$(TAG_VERSION)"
 
 release:
 	@test "$(words $(RELEASE_KIND))" -eq 1 || { echo "usage: make release [patch|minor|major]" >&2; exit 2; }
 	@set -eu; release_tag="$$($(PYTHON) -m martinpdes_maintenance.cli next $(RELEASE_KIND))"; \
-	$(PYTHON) -m martinpdes_maintenance.cli tag "$$release_tag"; \
+	$(PYTHON) tools/tag_release.py "$$release_tag"; \
 	git push origin HEAD "refs/tags/$$release_tag"
 
 major minor patch:

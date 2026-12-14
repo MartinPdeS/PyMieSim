@@ -147,3 +147,13 @@ python -m pip install --group readme
 make readme PYTHON=python
 mps-maintenance readme --check
 ```
+
+### Release candidates
+
+Use `make tag VERSION=v6.8.0rc1` with the desired version in a clean checkout.
+This creates a local release commit and annotated tag. Run
+`make release-check VERSION=v6.8.0rc1` before pushing the commit and tag.
+Candidate tags publish wheels to PyPI and create a GitHub prerelease. Conda
+and the stable documentation site update only for final tags such as
+`v6.8.0`. The full version string includes the suffix, while
+`version_tuple` contains the three numeric release components.
