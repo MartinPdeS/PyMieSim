@@ -1,0 +1,71 @@
+
+
+.. _sphx_glr_gallery_validation_glmt:
+
+GLMT validation
+~~~~~~~~~~~~~~~
+
+Generalized Lorenz–Mie theory (GLMT) describes scattering from particles
+illuminated by shaped beams. Compare polarized scattering from a sphere in
+a displaced Gaussian beam with Lock & Laven's calculations, then check the
+incident focal field against Eismann & Banzer's measurements.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Figures 2 and 4 of the Lock &amp; Laven paper give generalized Lorenz–Mie calculations for a 514.5 nm beam with a 20 µm waist, displaced 40 µm from a sphere of radius 43.3 µm and relative index 1.33. In their yz observation plane, V is the x analyzer and H lies in the plane. VV preserves the incident polarization and VH selects its orthogonal component. Both axes use the paper&#x27;s angular and intensity conventions. No scale is fitted.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/glmt/images/thumb/sphx_glr_displaced_gaussian_benchmarks_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/glmt/displaced_gaussian_benchmarks`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Displaced Gaussian scattering compared with Lock & Laven</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Open circles below are the center row of the experimental x-polarized focal-field maps in Supplemental Fig. S2(a). Each map was digitized against its own color bar, on a 30 nm grid, then both were divided by the on-axis x-component intensity. The experiment used 633 nm illumination focused in air with a 0.90 NA objective. The 2 nm simulation probe samples the local field through dipole scattering into +y, where the two far-field polarizations resolve the x and z components.">
+
+.. only:: html
+
+  .. image:: /gallery/validation/glmt/images/thumb/sphx_glr_gaussian_focal_field_thumb.png
+    :alt:
+
+  :doc:`/gallery/validation/glmt/gaussian_focal_field`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Gaussian focal fields compared with Eismann & Banzer’s measurements</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /gallery/validation/glmt/displaced_gaussian_benchmarks
+   /gallery/validation/glmt/gaussian_focal_field
+

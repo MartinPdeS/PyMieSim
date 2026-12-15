@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Validation Examples — This section compares PyMieSim’s results against reference implementations. It contains scripts reproducing calculations from Bohren &amp; Huffman…"><meta property="og:title" content="Validation Examples"><meta property="og:description" content="Validation Examples — This section compares PyMieSim’s results against reference implementations. It contains scripts reproducing calculations from Bohren &amp; Huffman…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/validation/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Validation Examples &#8212; PyMieSim 6.7.3 documentation</title>
+<meta name="description" content="Validation Examples — Compare PyMieSim predictions with published calculations, experimental measurements and results from PyMieScatt. The internal checks test…"><meta property="og:title" content="Validation Examples"><meta property="og:description" content="Validation Examples — Compare PyMieSim predictions with published calculations, experimental measurements and results from PyMieScatt. The internal checks test…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/validation/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>Validation Examples &#8212; PyMieSim 6.7.4 documentation</title>
   
   
   
@@ -36,9 +36,9 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/default.css?v=02978338" />
-    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=8ab1ff7f" />
+    <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_layout.css?v=47ef99a5" />
     <link rel="stylesheet" type="text/css" href="../../_static/martinpdes_brand.css?v=0a4cfd6e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=738a8321" />
+    <link rel="stylesheet" type="text/css" href="../../_static/layout.css?v=6ea4bbbf" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=f7429816"></script>
+    <script src="../../_static/documentation_options.js?v=1f61d9a6"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.3';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.4';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,12 +67,12 @@
     <link rel="icon" href="../../_static/favicon.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Validate displaced Gaussian illumination against theory and experiment" href="displaced_gaussian_benchmarks.html" />
+    <link rel="next" title="Energy-conservation validation" href="energy_conservation.html" />
     <link rel="prev" title="Separate scattering and absorption resonances" href="../interpretation/scattering_absorption_resonances.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.7.3" />
+  <meta name="docsearch:version" content="6.7.4" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -579,7 +579,6 @@
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Validation Examples</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="displaced_gaussian_benchmarks.html">Validate displaced Gaussian illumination against theory and experiment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="energy_conservation.html">Energy-conservation validation</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="bohren_huffman/index.html">Bohren &amp; Huffmann</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="bohren_huffman/figure_810.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.10</a></li>
@@ -597,6 +596,11 @@
 <li class="toctree-l3"><a class="reference internal" href="pymiescatt/coreshell_1.html">Core-Shell Particles: 1</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pymiescatt/sphere_0.html">Sphere Particles: 0</a></li>
 <li class="toctree-l3"><a class="reference internal" href="pymiescatt/sphere_1.html">Sphere Particles: 1</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="glmt/index.html">GLMT validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="glmt/displaced_gaussian_benchmarks.html">Displaced Gaussian scattering compared with Lock &amp; Laven</a></li>
+<li class="toctree-l3"><a class="reference internal" href="glmt/gaussian_focal_field.html">Gaussian focal fields compared with Eismann &amp; Banzer’s measurements</a></li>
 </ul>
 </details></li>
 </ul>
@@ -693,21 +697,19 @@
   
   <section id="validation-examples">
 <span id="validation-index"></span><h1>Validation Examples<a class="headerlink" href="#validation-examples" title="Link to this heading">#</a></h1>
-<p>This section compares PyMieSim’s results against reference implementations.  It
-contains scripts reproducing calculations from Bohren &amp; Huffman as well as
-cross-checks with the <code class="docutils literal notranslate"><span class="pre">PyMieScatt</span></code> package.  Internal tests that exercise
-specific parts of the library are also provided.</p>
+<p>Compare PyMieSim predictions with published calculations, experimental
+measurements and results from PyMieScatt. The internal checks test whether
+the simulated scattering, absorption and extinction satisfy energy conservation.</p>
 <section id="contents">
 <h2>Contents<a class="headerlink" href="#contents" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">bohren_huffman</span></code> - examples based on figures from <em>Absorption and Scattering of Light by Small Particles</em>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">pymiescatt</span></code> - comparisons with the <code class="docutils literal notranslate"><span class="pre">PyMieScatt</span></code> package.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">internal</span></code> - small utilities checking phase functions and energy flow.</p></li>
+<li><p><a class="reference internal" href="energy_conservation.html#sphx-glr-gallery-validation-energy-conservation-py"><span class="std std-ref">Energy conservation</span></a> checks the extinction balance across a range of wavelengths.</p></li>
+<li><p><a class="reference internal" href="bohren_huffman/index.html#sphx-glr-gallery-validation-bohren-huffman"><span class="std std-ref">Bohren &amp; Huffman</span></a> reproduces figures from <em>Absorption and Scattering of Light by Small Particles</em>.</p></li>
+<li><p><a class="reference internal" href="internal/index.html#sphx-glr-gallery-validation-internal"><span class="std std-ref">Internal checks</span></a> test phase functions and energy flow.</p></li>
+<li><p><a class="reference internal" href="pymiescatt/index.html#sphx-glr-gallery-validation-pymiescatt"><span class="std std-ref">PyMieScatt comparisons</span></a> check results against an independent implementation.</p></li>
+<li><p><a class="reference internal" href="glmt/index.html#sphx-glr-gallery-validation-glmt"><span class="std std-ref">GLMT validation</span></a> covers displaced Gaussian scattering and experimental focal-field measurements.</p></li>
 </ul>
-<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Lock &amp; Laven, Part 1: a numerical scattering benchmark ------------------------------------------------------"><img alt="" src="../../_images/displaced_gaussian_benchmarks.png" />
-<p><a class="reference internal" href="displaced_gaussian_benchmarks.html"><span class="doc">Validate displaced Gaussian illumination against theory and experiment</span></a></p>
-  <div class="sphx-glr-thumbnail-title">Validate displaced Gaussian illumination against theory and experiment</div>
-</div><div class="sphx-glr-thumbcontainer" tooltip="Check the identity Qext = Qsca + Qabs over a wavelength sweep for a lossy sphere. This is an internal consistency validation that is independent of plotting and can be reused as a compact regression example."><img alt="" src="../../_images/energy_conservation.png" />
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Check the identity Qext = Qsca + Qabs over a wavelength sweep for a lossy sphere. This is an internal consistency validation that is independent of plotting and can be reused as a compact regression example."><img alt="" src="../../_images/energy_conservation.png" />
 <p><a class="reference internal" href="energy_conservation.html"><span class="doc">Energy-conservation validation</span></a></p>
   <div class="sphx-glr-thumbnail-title">Energy-conservation validation</div>
 </div></div><div class="toctree-wrapper compound">
@@ -750,6 +752,19 @@ specific parts of the library are also provided.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Sphere Particles: 1"><img alt="" src="../../_images/sphere_1.png" />
 <p><a class="reference internal" href="pymiescatt/sphere_1.html"><span class="doc">Sphere Particles: 1</span></a></p>
   <div class="sphx-glr-thumbnail-title">Sphere Particles: 1</div>
+</div></div></section>
+<section id="glmt-validation">
+<h3>GLMT validation<a class="headerlink" href="#glmt-validation" title="Link to this heading">#</a></h3>
+<p>Generalized Lorenz–Mie theory (GLMT) describes scattering from particles
+illuminated by shaped beams. Compare polarized scattering from a sphere in
+a displaced Gaussian beam with Lock &amp; Laven’s calculations, then check the
+incident focal field against Eismann &amp; Banzer’s measurements.</p>
+<div id='sg-tag-list' class='sphx-glr-tag-list'></div><div class="sphx-glr-thumbnails"><div class="sphx-glr-thumbcontainer" tooltip="Figures 2 and 4 of the Lock &amp; Laven paper give generalized Lorenz–Mie calculations for a 514.5 nm beam with a 20 µm waist, displaced 40 µm from a sphere of radius 43.3 µm and relative index 1.33. In their yz observation plane, V is the x analyzer and H lies in the plane. VV preserves the incident polarization and VH selects its orthogonal component. Both axes use the paper&#x27;s angular and intensity conventions. No scale is fitted."><img alt="" src="../../_images/displaced_gaussian_benchmarks.png" />
+<p><a class="reference internal" href="glmt/displaced_gaussian_benchmarks.html"><span class="doc">Displaced Gaussian scattering compared with Lock &amp; Laven</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Displaced Gaussian scattering compared with Lock & Laven</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Open circles below are the center row of the experimental x-polarized focal-field maps in Supplemental Fig. S2(a). Each map was digitized against its own color bar, on a 30 nm grid, then both were divided by the on-axis x-component intensity. The experiment used 633 nm illumination focused in air with a 0.90 NA objective. The 2 nm simulation probe samples the local field through dipole scattering into +y, where the two far-field polarizations resolve the x and z components."><img alt="" src="../../_images/gaussian_focal_field.png" />
+<p><a class="reference internal" href="glmt/gaussian_focal_field.html"><span class="doc">Gaussian focal fields compared with Eismann &amp; Banzer’s measurements</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Gaussian focal fields compared with Eismann & Banzer’s measurements</div>
 </div></div><div class="toctree-wrapper compound">
 </div>
 </section>
@@ -785,6 +800,7 @@ specific parts of the library are also provided.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bohren-huffmann">Bohren &amp; Huffmann</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internal">Internal</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#pymiescatt">PyMieScatt</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#glmt-validation">GLMT validation</a></li>
 </ul>
 </li>
 </ul>

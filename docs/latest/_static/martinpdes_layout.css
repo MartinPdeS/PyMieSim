@@ -11,7 +11,7 @@
 .bd-page-width { max-width: none; }
 .bd-container .bd-container__inner { width: 100%; }
 .bd-main .bd-content .bd-article-container { flex: 1 1 0; min-width: 0; max-width: none; padding: clamp(1rem, 2.5vw, 3rem); }
-.bd-main .bd-content .bd-article-container .bd-article { max-width: 78rem; margin-inline: auto; padding: 0; line-height: 1.65; overflow-wrap: break-word; }
+.bd-main .bd-content .bd-article-container .bd-article { width: 100%; min-width: 0; max-width: none; margin-inline: auto; padding: 0; line-height: 1.65; overflow-wrap: break-word; }
 .admonition.sphx-glr-download-link-note,
 .sphx-glr-footer-example .sphx-glr-download-python,
 .sphx-glr-footer-example .sphx-glr-download-zip,
@@ -37,11 +37,11 @@
     min-width: 0;
 }
 
-/* Fit up to four fixed-width examples in the space between the sidebars. */
+/* Fill the available article width, including when a sidebar collapses. */
 .bd-article .sphx-glr-thumbnails {
     --mpd-thumbnail-width: 12.5rem;
     grid-template-columns: repeat(auto-fill, min(100%, var(--mpd-thumbnail-width)));
-    max-width: calc(4 * var(--mpd-thumbnail-width) + 3rem);
+    max-width: none;
     gap: 1rem;
     justify-content: center;
     margin-inline: auto;
@@ -175,9 +175,6 @@
     width: 100%;
     min-width: 0;
 }
-.bd-main .bd-content .bd-article-container .bd-article:has(> .mpd-hero, > .mpd-explorer) {
-    max-width: 67rem;
-}
 .bd-main .bd-article-container:has(.mpd-hero) .bd-header-article,
 .bd-article > .mpd-hero ~ section:not(.mpd-explorer) > h1:first-child,
 .mpd-explorer [hidden], .mpd-command [hidden] { display: none; }
@@ -275,11 +272,11 @@ html .bd-article .mpd-section-title h2 {
     font-weight: 650;
 }
 .mpd-section-title a { font-size: .92rem; font-weight: 600; white-space: nowrap; }
-.mpd-explorer { margin-inline: auto; max-width: var(--mpd-row); }
+.mpd-explorer { margin-inline: auto; max-width: var(--mpd-row, none); }
 .mpd-topic + .mpd-topic { margin-top: 2rem; }
 .mpd-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, min(100%, var(--mpd-card)));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mpd-card)), 1fr));
     justify-content: center;
     gap: var(--mpd-gap);
 }
@@ -296,7 +293,7 @@ html .bd-article .mpd-section-title h2 {
     border-color: var(--mpd-highlight);
     box-shadow: 0 4px 18px color-mix(in srgb, var(--mpd-highlight) 12%, transparent);
 }
-.mpd-card img { width: 100%; aspect-ratio: 1.85; object-fit: contain; }
+.mpd-card img { box-sizing: border-box; width: 100%; aspect-ratio: 1.85; object-fit: contain; padding: 2% 4%; }
 .mpd-card:has(img) { background: white; }
 .mpd-caption {
     flex-grow: 1;
