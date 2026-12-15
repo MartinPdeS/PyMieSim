@@ -8,7 +8,6 @@ envelope radius (the paraxial 1/e field radius). The optical power is the
 total incident beam power in the host medium.
 """
 
-# sphinx_gallery_thumbnail_path = "_static/code-output.png"
 from PyMieSim import Gaussian, Measure, Photodiode, Simulation, Sphere, ureg
 
 source = Gaussian(
@@ -28,3 +27,8 @@ detector = Photodiode(
 simulation = Simulation(source=source, scatterer=sphere, detector=detector)
 collected_power = simulation.run(Measure.COUPLING).quantity
 print(f"Power collected by the side detector: {collected_power.to('nanowatt'):.2f~P}")
+
+# %%
+# Rotate the schematic to see the detector's collection cone at 90° to
+# the beam. The sphere and beam envelope are drawn for visibility.
+figure = simulation.plot_system()

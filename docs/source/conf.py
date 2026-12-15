@@ -52,6 +52,12 @@ fragments = []
 pio.renderers["pymiesim_gallery"] = GalleryRenderer()
 pio.renderers.default = "pymiesim_gallery"
 
+
+def gallery_subsection_order(path):
+    """Sort gallery subsections alphabetically, with GLMT last in validation."""
+    return Path(path).parts[-2:] == ("validation", "glmt"), path
+
+
 package_name = "PyMieSim"
 docs_source = Path(__file__).resolve().parent
 gallery_sections = [
@@ -107,7 +113,12 @@ globals().update(
         gallery={"index": "examples", "card_width": 238, "examples": examples},
         gallery_sections=gallery_sections,
         gallery_default_thumb=str(docs_source / "_static" / "code-output.png"),
-        gallery_options={"capture_repr": (), "image_scrapers": (scrape_plotly,), "reset_modules": ()},
+        gallery_options={
+            "capture_repr": (),
+            "image_scrapers": (scrape_plotly,),
+            "reset_modules": (),
+            "subsection_order": gallery_subsection_order,
+        },
         logo_text="",
         logo_alt_text=f"{package_name} light-scattering logo",
         html_theme_options={"logo": {"image_dark": "../images/logo-dark.svg"}},
@@ -116,12 +127,6 @@ globals().update(
 )
 
 html_sidebars = {"code/generated/*": ["api-sidebar.html"]}
-
-
-def use_example_sections(app, pagename, templatename, context, doctree):
-    """Keep the homepage gallery link but render the topic grid from examples.rst."""
-    if pagename == "examples":
-        context["mpd_gallery"] = {}
 
 
 def add_api_anchor_redirect(app, pagename, templatename, context, doctree):
@@ -187,6 +192,26 @@ def write_sitemap(app, exception):
     sitemap.write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{entries}</urlset>', encoding="utf-8")
 
 
+def order_gaussian_examples(app, pagename, templatename, context, doctree):
+    """Group the four cross-topic Gaussian examples at the end of the catalog."""
+    if pagename != "examples":
+        return
+
+    documents = (
+        "gallery/single/focused_gaussian_coupling",
+        "gallery/interpretation/focused_gaussian_phase_function",
+        "gallery/interpretation/displaced_gaussian_phase_function",
+        "gallery/experiment/sphere/focused_gaussian_position_scans",
+    )
+    cards = {card["doc"]: card for card in context["mpd_cards"]}
+    for group in context["mpd_groups"]:
+        group["cards"] = [card for card in group["cards"] if card["doc"] not in documents]
+    context["mpd_groups"].append({
+        "title": "Focused Gaussian illumination",
+        "cards": [cards[document] for document in documents],
+    })
+
+
 def use_gallery_previews(app, doctree):
     """Select the matching example preview before Sphinx collects image dependencies."""
     for image in doctree.findall(nodes.image):
@@ -197,7 +222,8 @@ def use_gallery_previews(app, doctree):
 def setup(app):
     """Register HTML documentation hooks."""
     app.connect("doctree-read", use_gallery_previews, priority=400)
-    app.connect("html-page-context", use_example_sections)
+    # MartinPdeS-docs builds the catalog at priority 850.
+    app.connect("html-page-context", order_gaussian_examples, priority=900)
     app.connect("html-page-context", add_search_metadata)
     app.add_js_file("plotly.min.js")
     app.add_js_file("gallery-plots.js")

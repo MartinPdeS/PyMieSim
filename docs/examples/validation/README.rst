@@ -3,13 +3,15 @@
 Validation Examples
 ===================
 
-This section compares PyMieSim's results against reference implementations.  It
-contains scripts reproducing calculations from Bohren & Huffman as well as
-cross-checks with the ``PyMieScatt`` package.  Internal tests that exercise
-specific parts of the library are also provided.
+Compare PyMieSim predictions with published calculations, experimental
+measurements and results from PyMieScatt. The internal checks test whether
+the simulated scattering, absorption and extinction satisfy energy conservation.
 
 Contents
 --------
-- ``bohren_huffman`` - examples based on figures from *Absorption and Scattering of Light by Small Particles*.
-- ``pymiescatt`` - comparisons with the ``PyMieScatt`` package.
-- ``internal`` - small utilities checking phase functions and energy flow.
+
+- :ref:`Energy conservation <sphx_glr_gallery_validation_energy_conservation.py>` checks the extinction balance across a range of wavelengths.
+- :ref:`Bohren & Huffman <sphx_glr_gallery_validation_bohren_huffman>` reproduces figures from *Absorption and Scattering of Light by Small Particles*.
+- :ref:`Internal checks <sphx_glr_gallery_validation_internal>` test phase functions and energy flow.
+- :ref:`PyMieScatt comparisons <sphx_glr_gallery_validation_pymiescatt>` check results against an independent implementation.
+- :ref:`GLMT validation <sphx_glr_gallery_validation_glmt>` covers displaced Gaussian scattering and experimental focal-field measurements.

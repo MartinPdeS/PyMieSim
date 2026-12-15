@@ -226,12 +226,14 @@ supported API. See the :ref:`side-detector example
 :ref:`normalized phase-function comparison
 <sphx_glr_gallery_interpretation_focused_gaussian_phase_function.py>`.
 
-The :ref:`displaced Gaussian validation example
-<sphx_glr_gallery_validation_displaced_gaussian_benchmarks.py>`
+The :ref:`displaced Gaussian scattering example
+<sphx_glr_gallery_validation_glmt_displaced_gaussian_benchmarks.py>`
 compares off-axis co- and cross-polarized scattering with Lock & Laven's
-numerical GLMT curves, and the tightly focused incident field with
-Eismann & Banzer's experimental reconstruction. The latter uses a waist
-calibrated on the transverse component and predicts the longitudinal component.
+numerical GLMT curves. The :ref:`Gaussian focal-field example
+<sphx_glr_gallery_validation_glmt_gaussian_focal_field.py>`
+compares the incident field with Eismann & Banzer's experimental reconstruction.
+It uses the transverse component to calibrate the waist, then predicts the
+longitudinal component.
 
 Key Relations Governing PyMieSim
 --------------------------------
