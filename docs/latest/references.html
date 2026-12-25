@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="References — Explore the PyMieSim Python documentation."><meta property="og:title" content="References"><meta property="og:description" content="References — Explore the PyMieSim Python documentation."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/references.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>References &#8212; PyMieSim 6.8.1 documentation</title>
+<meta name="description" content="References — Report the PyMieSim version, particle geometry, material indices and source model. The Zenodo project DOI covers all archived versions. If the release…"><meta property="og:title" content="References"><meta property="og:description" content="References — Report the PyMieSim version, particle geometry, material indices and source model. The Zenodo project DOI covers all archived versions. If the release…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/references.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>References &#8212; PyMieSim 6.9.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=0b31cfa4"></script>
+    <script src="_static/documentation_options.js?v=c6be6b86"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.8.1" />
+  <meta name="docsearch:version" content="6.9.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -330,6 +330,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -578,7 +582,31 @@
   
   <section id="references">
 <span id="id1"></span><h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
-<p>Here is a list of useful references:</p>
+<section id="citing-pymiesim">
+<h2>Citing PyMieSim<a class="headerlink" href="#citing-pymiesim" title="Link to this heading">#</a></h2>
+<p>Report the PyMieSim version, particle geometry, material indices and source model.
+The <a class="reference external" href="https://doi.org/10.5281/zenodo.4556073">Zenodo project DOI</a> covers
+all archived versions. If the release you ran has its own Zenodo record,
+cite that specific record alongside the paper.
+Use <a class="reference download internal" download="" href="_downloads/0dcbf0db80e48c87f932b8744e5940c1/CITATION.cff"><code class="xref download docutils literal notranslate"><span class="pre">the</span> <span class="pre">software</span> <span class="pre">citation</span> <span class="pre">file</span></code></a> for release
+metadata. Cite the <a class="reference external" href="https://doi.org/10.1364/OPTCON.473102">PyMieSim article</a>
+for the underlying scattering library. The article DOI identifies the paper
+and should be kept separate from software version identifiers.</p>
+<div class="highlight-bibtex notranslate"><div class="highlight"><pre><span></span><span class="nc">@article</span><span class="p">{</span><span class="nl">Poinsinet2023PyMieSim</span><span class="p">,</span>
+<span class="w">  </span><span class="na">author</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Poinsinet de Sivry-Houle, Martin and Godbout, Nicolas and Boudoux, Caroline}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">title</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{{PyMieSim}: an open-source library for fast and flexible far-field Mie scattering simulations}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">journal</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{Optics Continuum}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">volume</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">number</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{3}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">pages</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{520--534}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">year</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{2023}</span><span class="p">,</span>
+<span class="w">  </span><span class="na">doi</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s">{10.1364/OPTCON.473102}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="further-reading">
+<h2>Further reading<a class="headerlink" href="#further-reading" title="Link to this heading">#</a></h2>
 <ol class="arabic simple">
 <li><p>ref[1]: <a class="reference external" href="https://www.springer.com/gp/book/9783642171932">Gerard Gouesbet</a></p></li>
 <li><p>ref[2]: <a class="reference external" href="https://doi.org/10.1364/AO.57.000302">Juncheng Qiu</a></p></li>
@@ -589,6 +617,7 @@
 <li><p>ref[7]: <a class="reference external" href="https://www.wiley.com/en-ca/Absorption+and+Scattering+of+Light+by+Small+Particles-p-9780471293408">Bohren &amp; Huffman</a></p></li>
 <li><p>ref[8]: <a class="reference external" href="https://aip.scitation.org/doi/full/10.1063/1.4930957">Chen &amp; Wang</a></p></li>
 </ol>
+</section>
 </section>
 
 
@@ -603,6 +632,25 @@
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#citing-pymiesim">Citing PyMieSim</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#further-reading">Further reading</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

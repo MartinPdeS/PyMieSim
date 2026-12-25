@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:29.573** total execution time for 2 files **from gallery/validation/glmt**:
+**00:34.981** total execution time for 2 files **from gallery/validation/glmt**:
 
 .. container::
 
@@ -33,8 +33,8 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_validation_glmt_displaced_gaussian_benchmarks.py` (``displaced_gaussian_benchmarks.py``)
-     - 00:29.524
+     - 00:34.913
      - 0.0
    * - :ref:`sphx_glr_gallery_validation_glmt_gaussian_focal_field.py` (``gaussian_focal_field.py``)
-     - 00:00.049
+     - 00:00.068
      - 0.0

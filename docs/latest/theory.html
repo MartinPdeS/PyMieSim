@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:title" content="Theory"><meta property="og:description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/theory.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Theory &#8212; PyMieSim 6.8.1 documentation</title>
+    <title>Theory &#8212; PyMieSim 6.9.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=0b31cfa4"></script>
+    <script src="_static/documentation_options.js?v=c6be6b86"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.8.1" />
+  <meta name="docsearch:version" content="6.9.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -1011,6 +1011,40 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 <div class="math notranslate nohighlight">
 \[\widetilde{\eta}_{l,m} = \langle \eta_{l,m} (\delta_x, \delta_y) \rangle\]</div>
 </section>
+<section id="multipole-decomposition">
+<h2>Multipole decomposition<a class="headerlink" href="#multipole-decomposition" title="Link to this heading">#</a></h2>
+<p>For plane-wave illumination of homogeneous, core-shell and three-layer
+spheres, <code class="docutils literal notranslate"><span class="pre">Simulation.multipoles()</span></code> exposes the complex electric <code class="docutils literal notranslate"><span class="pre">a_n</span></code> and
+magnetic <code class="docutils literal notranslate"><span class="pre">b_n</span></code> coefficients and their per-order contributions to scattering,
+extinction and absorption efficiencies. Efficiencies are normalized by the
+projected area of the outer sphere; multiplying by
+<code class="docutils literal notranslate"><span class="pre">modes.geometric_cross_section</span></code> gives cross sections. Absorption contributions
+are the difference between extinction and scattering for each mode.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlaneWave</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">source</span> <span class="o">=</span> <span class="n">PlaneWave</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="mi">600</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span> <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+                   <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
+<span class="n">sphere</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">400</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.6</span> <span class="o">+</span> <span class="mf">0.04</span><span class="n">j</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">)</span>
+<span class="n">modes</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">sphere</span><span class="p">)</span><span class="o">.</span><span class="n">multipoles</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">orders</span><span class="p">,</span> <span class="n">modes</span><span class="o">.</span><span class="n">electric</span><span class="p">,</span> <span class="n">modes</span><span class="o">.</span><span class="n">magnetic</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">electric_scattering</span> <span class="o">+</span> <span class="n">modes</span><span class="o">.</span><span class="n">magnetic_scattering</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">electric</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">modes</span><span class="o">.</span><span class="n">electric_scattering</span> <span class="o">*</span> <span class="n">modes</span><span class="o">.</span><span class="n">geometric_cross_section</span><span class="p">)</span>
+
+<span class="n">angles</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">181</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span>
+<span class="n">s1_orders</span><span class="p">,</span> <span class="n">s2_orders</span> <span class="o">=</span> <span class="n">modes</span><span class="o">.</span><span class="n">angular_amplitudes</span><span class="p">(</span><span class="n">angles</span><span class="o">=</span><span class="n">angles</span><span class="p">)</span>
+<span class="n">intensity_s1</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">s1_orders</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span><span class="o">**</span><span class="mi">2</span>
+</pre></div>
+</div>
+<p>Angles are measured from the incident propagation direction. <code class="docutils literal notranslate"><span class="pre">s1_orders</span></code> and
+<code class="docutils literal notranslate"><span class="pre">s2_orders</span></code> have shape <code class="docutils literal notranslate"><span class="pre">(multipole_order,</span> <span class="pre">angle)</span></code> and are dimensionless.
+Always sum their complex amplitudes before taking an absolute square: angular
+intensities include interference between orders. The additive efficiency
+formula does not apply to focused Gaussian beams. Repeat the simulation at
+different wavelengths or sizes to follow the coefficients and resonances.</p>
+</section>
 </section>
 
 
@@ -1062,6 +1096,7 @@ C_{\text{non-coh}} &amp;= \iint_{\Omega} \left| \Phi_{\text{det}} \right|^2 \cdo
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-lorenz-mie-theory-glmt">Generalized Lorenz-Mie Theory (GLMT)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupling-mechanisms">Coupling Mechanisms</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multipole-decomposition">Multipole decomposition</a></li>
 </ul>
   </nav></div>
 

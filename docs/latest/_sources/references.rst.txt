@@ -3,7 +3,33 @@
 References
 ==========
 
-Here is a list of useful references:
+Citing PyMieSim
+-------------------
+
+Report the PyMieSim version, particle geometry, material indices and source model.
+The `Zenodo project DOI <https://doi.org/10.5281/zenodo.4556073>`__ covers
+all archived versions. If the release you ran has its own Zenodo record,
+cite that specific record alongside the paper.
+Use :download:`the software citation file <../../CITATION.cff>` for release
+metadata. Cite the `PyMieSim article <https://doi.org/10.1364/OPTCON.473102>`__
+for the underlying scattering library. The article DOI identifies the paper
+and should be kept separate from software version identifiers.
+
+.. code-block:: bibtex
+
+   @article{Poinsinet2023PyMieSim,
+     author = {Poinsinet de Sivry-Houle, Martin and Godbout, Nicolas and Boudoux, Caroline},
+     title = {{PyMieSim}: an open-source library for fast and flexible far-field Mie scattering simulations},
+     journal = {Optics Continuum},
+     volume = {2},
+     number = {3},
+     pages = {520--534},
+     year = {2023},
+     doi = {10.1364/OPTCON.473102}
+   }
+
+Further reading
+---------------
 
 1. ref[1]: `Gerard Gouesbet <https://www.springer.com/gp/book/9783642171932>`_
 2. ref[2]: `Juncheng Qiu <https://doi.org/10.1364/AO.57.000302>`_

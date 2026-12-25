@@ -38,8 +38,8 @@ be compared only under the same environment.
     Platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
     PyMieSim grid: [1, 1, 1, 100, 1, 1]
     Results: 100
-    Median runtime: 0.000746 s
-    All timings: [0.000755, 0.000737, 0.000745, 0.000746, 0.000748]
+    Median runtime: 0.001060 s
+    All timings: [0.001087, 0.001063, 0.001058, 0.00106, 0.00105]
 
 
 
@@ -95,7 +95,7 @@ be compared only under the same environment.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.031 seconds)
+   **Total running time of the script:** (0 minutes 0.036 seconds)
 
 
 .. _sphx_glr_download_gallery_benchmarks_reproducible_parameter_sweep.py:

@@ -125,6 +125,23 @@ interaction can be studied in detail.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Resolve the first three multipole orders of a 400 nm absorbing sphere as the vacuum wavelength changes. Integrated scattering efficiencies add across orders; their complex angular amplitudes interfere.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_multipole_resonances_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/multipole_resonances`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Identify electric and magnetic scattering resonances</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Near-Field Computation and Visualization">
 
 .. only:: html
@@ -241,6 +258,7 @@ interaction can be studied in detail.
    /gallery/single/focused_gaussian_coupling
    /gallery/single/footprint
    /gallery/single/mueller_matrix
+   /gallery/single/multipole_resonances
    /gallery/single/nearfields
    /gallery/single/properties
    /gallery/single/s1s2

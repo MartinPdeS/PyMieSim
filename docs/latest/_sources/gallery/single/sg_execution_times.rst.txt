@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:04.363** total execution time for 12 files **from gallery/single**:
+**00:05.855** total execution time for 13 files **from gallery/single**:
 
 .. container::
 
@@ -33,38 +33,41 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_single_nearfields.py` (``nearfields.py``)
-     - 00:02.430
+     - 00:03.146
      - 0.0
    * - :ref:`sphx_glr_gallery_single_three_layer_nearfield.py` (``three_layer_nearfield.py``)
-     - 00:00.918
+     - 00:01.278
      - 0.0
    * - :ref:`sphx_glr_gallery_single_s1s2.py` (``s1s2.py``)
-     - 00:00.574
+     - 00:00.784
      - 0.0
    * - :ref:`sphx_glr_gallery_single_footprint.py` (``footprint.py``)
-     - 00:00.150
+     - 00:00.187
      - 0.0
    * - :ref:`sphx_glr_gallery_single_farfields.py` (``farfields.py``)
-     - 00:00.100
+     - 00:00.129
      - 0.0
    * - :ref:`sphx_glr_gallery_single_mueller_matrix.py` (``mueller_matrix.py``)
-     - 00:00.069
+     - 00:00.107
+     - 0.0
+   * - :ref:`sphx_glr_gallery_single_multipole_resonances.py` (``multipole_resonances.py``)
+     - 00:00.052
      - 0.0
    * - :ref:`sphx_glr_gallery_single_focused_gaussian_coupling.py` (``focused_gaussian_coupling.py``)
-     - 00:00.031
+     - 00:00.044
      - 0.0
    * - :ref:`sphx_glr_gallery_single_stokes.py` (``stokes.py``)
-     - 00:00.030
+     - 00:00.042
      - 0.0
    * - :ref:`sphx_glr_gallery_single_spf.py` (``spf.py``)
-     - 00:00.029
+     - 00:00.041
      - 0.0
    * - :ref:`sphx_glr_gallery_single_focused_gaussian_coreshell.py` (``focused_gaussian_coreshell.py``)
-     - 00:00.029
+     - 00:00.040
      - 0.0
    * - :ref:`sphx_glr_gallery_single_coupling.py` (``coupling.py``)
-     - 00:00.002
+     - 00:00.003
      - 0.0
    * - :ref:`sphx_glr_gallery_single_properties.py` (``properties.py``)
-     - 00:00.002
+     - 00:00.003
      - 0.0
