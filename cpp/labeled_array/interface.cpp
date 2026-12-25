@@ -18,6 +18,19 @@ PYBIND11_MODULE(labeled_array, module) {
         .def("to_numpy", &LabeledArray::to_numpy)
         .def("as_numpy", &LabeledArray::as_numpy)
         .def("as_dataframe", &LabeledArray::as_dataframe)
+        .def(
+            "as_simulation_result",
+            [](py::object self) {
+                const auto results = py::module_::import("PyMieSim.results");
+                const auto attributes = self.attr("attrs").cast<py::dict>();
+                if (!attributes.contains("measures"))
+                    throw std::invalid_argument("Result conversion requires named measure metadata.");
+
+                const auto measures = attributes["measures"].cast<py::sequence>();
+                const auto target = measures.size() == 1 ? results.attr("SimulationResult") : results.attr("SimulationResults");
+                return target.attr("from_labeled_array")(self);
+            },
+            "Convert to a unit-aware SimulationResult or SimulationResults.")
         .def("isel", &LabeledArray::isel, py::arg("indexers"))
         .def(
             "mean",
@@ -27,8 +40,7 @@ PYBIND11_MODULE(labeled_array, module) {
                 return self.mean(x.is_none() ? dim : x);
             },
             py::arg("dim") = py::none(),
-            py::arg("x") = py::none()
-        )
+            py::arg("x") = py::none())
         .def("plot", &LabeledArray::plot, py::arg("x") = py::none(), py::arg("y") = py::none(), py::arg("ax") = py::none(), py::arg("cmap") = py::str("viridis"), py::arg("std") = py::none(), py::arg("alpha") = 0.4, py::arg("legend") = true, py::arg("show") = true)
         .def("__repr__", &LabeledArray::repr);
 }

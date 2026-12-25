@@ -38,7 +38,7 @@ for label, distribution in populations.items():
         source_set=source,
         scatterer_set=SphereSet(diameter=distribution.diameters, material=[1.5], medium=[1.0]),
     )
-    result = experiment.average_size_distribution(distribution, Measure.CSCA, as_result=True).to("nanometer ** 2")
+    result = experiment.average_size_distribution(distribution, Measure.CSCA).as_simulation_result().to("nanometer ** 2")
     figure.add_scatter(x=result.coords["source:wavelength"] * 1e9, y=result.magnitude, mode="lines", name=label)
 figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25), xaxis_title="Wavelength [nm]", yaxis_title="Mean scattering cross section per particle [nm²]",
          title="Size distributions — non-interacting particles")

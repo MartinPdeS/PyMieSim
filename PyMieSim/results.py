@@ -173,6 +173,35 @@ class SimulationResults(Mapping[str, SimulationResult]):
     def __len__(self) -> int:
         return len(self._results)
 
+    @classmethod
+    def from_labeled_array(cls, data: LabeledArray) -> "SimulationResults":
+        """Convert a multi-measure labeled array to named unit-aware results.
+
+        Parameters
+        ----------
+        data : LabeledArray
+            Array with a measure axis, named measures and per-measure units.
+
+        Returns
+        -------
+        SimulationResults
+            One result per measure, preserving coordinates and metadata.
+        """
+        names = tuple(data.attrs["measures"])
+        if len(names) < 2 or "measure" not in data.dims:
+            raise ValueError("Expected a labeled array containing multiple named measures.")
+        if len(set(names)) != len(names) or len(data.coords["measure"]) != len(names) or tuple(data.coords["measure"]) != names:
+            raise ValueError("Measure coordinates must match unique measure names.")
+        results = {}
+        for index, name in enumerate(names):
+            selected = data.isel({"measure": index})
+            attrs = {**selected.attrs, "measures": (name,), "units": {name: selected.attrs["units"][name]}}
+            if "weighting" in attrs:
+                attrs["weighting"] = {name: attrs["weighting"][name]}
+            single = LabeledArray(selected.as_numpy(), list(selected.dims), dict(selected.coords), attrs, name)
+            results[name] = SimulationResult.from_labeled_array(single)
+        return cls(results)
+
     def as_labeled_array(self) -> LabeledArray:
         """Combine measures along a named axis for tabular export and plotting.
 
@@ -193,11 +222,14 @@ class SimulationResults(Mapping[str, SimulationResult]):
                     or result.coordinate_units.get(dim) != first.coordinate_units.get(dim)
                 ):
                     raise ValueError("All measures must share the same coordinates and coordinate units.")
+        metadata = dict(first.metadata)
+        if all("weighting" in result.metadata for result in self._results.values()):
+            metadata["weighting"] = {name: cast(Mapping[str, object], result.metadata["weighting"])[name] for name, result in self._results.items()}
         return LabeledArray(
             np.stack([result.as_numpy() for result in self._results.values()]),
             ["measure", *first.dims],
             {**dict(first.coords), "measure": np.asarray(names, dtype=object)},
-            {**first.metadata, "units": {name: result.units for name, result in self._results.items()},
+            {**metadata, "units": {name: result.units for name, result in self._results.items()},
              "coordinate_units": dict(first.coordinate_units), "measures": names},
             None,
         )

@@ -3,6 +3,9 @@
 #include <exception>
 #include <single/scatterer/mueller.h>
 #include <sstream>
+#ifdef _OPENMP
+extern "C" int omp_get_max_threads();
+#endif
 
 void Setup::for_each_configuration(size_t count, const std::function<void(size_t)> &evaluate) {
     std::exception_ptr error;
@@ -136,33 +139,40 @@ std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures(const s
     const size_t detector_count = detector_set ? detector_set->total_combinations : 1;
     const size_t pair_count = detector_count ? total_iterations / detector_count : 0;
 
-    // BaseSet::calculate_indices uses row-major order with detector axes last.
-    // Each worker owns the initialized scatterer and disjoint output slices.
-    for_each_configuration(pair_count, [&](size_t pair) {
+    // Split detector-heavy sweeps into independent ranges, each with its own
+    // scatterer. Keep trailing optical combinations together for reuse.
+    size_t workers = 1;
+#ifdef _OPENMP
+    workers = static_cast<size_t>(omp_get_max_threads());
+#endif
+    const bool coupling = std::find(getters.begin(), getters.end(), nullptr) != getters.end();
+    const auto *diodes = dynamic_cast<const PhotodiodeSet *>(detector_set.get());
+    const size_t optical_group = diodes ? std::max<size_t>(1, diodes->optical_combinations) : 1;
+    const size_t groups = detector_count / optical_group;
+    const size_t splits = coupling && pair_count && pair_count < workers ? std::min(groups, (workers + pair_count - 1) / pair_count) : 1;
+    for_each_configuration(pair_count * splits, [&](size_t task) {
+        const size_t pair = task / splits;
+        const size_t split = task % splits;
+        const size_t first_detector = (groups * split / splits) * optical_group;
+        const size_t end_detector = (groups * (split + 1) / splits) * optical_group;
         auto source = source_set->get_source_by_index(pair / scatterer_set->total_combinations);
         auto scatterer = scatterer_set->get_scatterer_by_index(pair % scatterer_set->total_combinations);
         scatterer->init(source);
-
         if (debug_mode)
             scatterer->print_properties(3);
-
         for (size_t measure = 0; measure < getters.size(); ++measure) {
             const size_t offset = measure * total_iterations + pair * detector_count;
-
             if (const auto getter = getters[measure]) {
-                std::fill_n(output.begin() + offset, detector_count, std::invoke(getter, *scatterer));
-            } else if (const auto *diodes = dynamic_cast<const PhotodiodeSet *>(detector_set.get()); diodes && diodes->optical_combinations > 1) {
-                // Uniform optics act after collection. Reuse the same aperture
-                // integral across all trailing optical axes for this geometry.
-                for (size_t start = 0; start < detector_count; start += diodes->optical_combinations) {
+                std::fill(output.begin() + offset + first_detector, output.begin() + offset + end_detector, std::invoke(getter, *scatterer));
+            } else if (diodes && optical_group > 1) {
+                for (size_t start = first_detector; start < end_detector; start += optical_group) {
                     auto detector = std::static_pointer_cast<Photodiode>(diodes->get_detector_by_index(start));
                     const auto power = detector->collect_power(scatterer, source);
-
-                    for (size_t index = 0; index < diodes->optical_combinations; ++index)
+                    for (size_t index = 0; index < optical_group; ++index)
                         output[offset + start + index] = power.transmitted(compose_optics(diodes->optics, index, false));
                 }
             } else {
-                for (size_t index = 0; index < detector_count; ++index) {
+                for (size_t index = first_detector; index < end_detector; ++index) {
                     auto detector = detector_set->get_detector_by_index(index);
                     output[offset + index] = detector->get_coupling(scatterer, source);
                 }
@@ -171,6 +181,68 @@ std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures(const s
     });
 
     return {std::move(output), std::move(shape)};
+}
+
+std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures_chunk(const std::vector<Getter> &getters, size_t begin, size_t end) {
+    prepare_sweep(false);
+    if (getters.empty() || begin >= end || end > total_iterations)
+        throw std::invalid_argument("Invalid measure list or chunk bounds.");
+    const bool focused = dynamic_cast<FocusedGaussianSourceSet *>(source_set.get()) != nullptr;
+    for (const auto getter : getters) {
+        if (!getter && !detector_set)
+            throw std::runtime_error("A detector_set is required for coupling computations.");
+        if (getter && focused)
+            throw std::invalid_argument("Use far fields or coupling with GaussianSet.");
+    }
+    const size_t length = end - begin;
+    if (length > std::vector<double>().max_size() / getters.size())
+        throw std::length_error("Requested chunk is too large.");
+    std::vector<double> output(length * getters.size());
+    const size_t detector_count = detector_set ? detector_set->total_combinations : 1;
+    const size_t first_pair = begin / detector_count;
+    const size_t last_pair = (end - 1) / detector_count;
+    const size_t pair_count = last_pair - first_pair + 1;
+    size_t workers = 1;
+#ifdef _OPENMP
+    workers = static_cast<size_t>(omp_get_max_threads());
+#endif
+    const bool coupling = std::find(getters.begin(), getters.end(), nullptr) != getters.end();
+    const size_t splits = coupling && pair_count < workers ? std::min(detector_count, (workers + pair_count - 1) / pair_count) : 1;
+    for_each_configuration(pair_count * splits, [&](size_t task) {
+        const size_t pair = first_pair + task / splits;
+        const size_t split = task % splits;
+        const size_t range_start = pair == first_pair ? begin % detector_count : 0;
+        const size_t range_end = pair == last_pair ? (end - 1) % detector_count + 1 : detector_count;
+        const size_t first_detector = range_start + (range_end - range_start) * split / splits;
+        const size_t end_detector = range_start + (range_end - range_start) * (split + 1) / splits;
+        if (first_detector == end_detector)
+            return;
+        auto source = source_set->get_source_by_index(pair / scatterer_set->total_combinations);
+        auto scatterer = scatterer_set->get_scatterer_by_index(pair % scatterer_set->total_combinations);
+        scatterer->init(source);
+        for (size_t measure = 0; measure < getters.size(); ++measure) {
+            const size_t offset = measure * length + pair * detector_count + first_detector - begin;
+            if (const auto getter = getters[measure]) {
+                std::fill_n(output.begin() + offset, end_detector - first_detector, std::invoke(getter, *scatterer));
+            } else if (const auto *diodes = dynamic_cast<const PhotodiodeSet *>(detector_set.get()); diodes && diodes->optical_combinations > 1) {
+                size_t index = first_detector;
+                while (index < end_detector) {
+                    const size_t group = index - index % diodes->optical_combinations;
+                    auto detector = std::static_pointer_cast<Photodiode>(diodes->get_detector_by_index(group));
+                    const auto power = detector->collect_power(scatterer, source);
+                    const size_t group_end = std::min(end_detector, group + diodes->optical_combinations);
+                    for (; index < group_end; ++index)
+                        output[offset + index - first_detector] = power.transmitted(compose_optics(diodes->optics, index - group, false));
+                }
+            } else {
+                for (size_t index = first_detector; index < end_detector; ++index) {
+                    auto detector = detector_set->get_detector_by_index(index);
+                    output[offset + index - first_detector] = detector->get_coupling(scatterer, source);
+                }
+            }
+        }
+    });
+    return {std::move(output), {getters.size(), length}};
 }
 
 std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_coupling() {

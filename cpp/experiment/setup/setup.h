@@ -151,6 +151,7 @@ class Setup
 
         // A null getter selects detector coupling. Multiple measures use a leading measure axis.
         std::tuple<std::vector<double>, std::vector<size_t>> get_measures(const std::vector<Getter> &getters);
+        std::tuple<std::vector<double>, std::vector<size_t>> get_measures_chunk(const std::vector<Getter> &getters, size_t begin, size_t end);
 
         template <Getter function> std::tuple<std::vector<double>, std::vector<size_t>> get_data() {
             return get_measures({function});

@@ -21,5 +21,5 @@ def check_result_types(simulation: Simulation, experiment: Experiment) -> None:
 
 def check_distribution_types(experiment: Experiment, distribution: ParticleSizeDistribution) -> None:
     assert_type(experiment.average_size_distribution(distribution, "Csca"), LabeledArray)
-    assert_type(experiment.average_size_distribution(distribution, "Csca", as_result=True), SimulationResult)
-    assert_type(experiment.average_size_distribution(distribution, "Csca", "g", as_result=True), SimulationResults)
+    assert_type(experiment.average_size_distribution(distribution, "Csca").as_simulation_result(), SimulationResult | SimulationResults)
+    assert_type(experiment.average_size_distribution(distribution, "Csca", "g").as_simulation_result(), SimulationResult | SimulationResults)

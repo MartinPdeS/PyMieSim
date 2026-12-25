@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 
 from PyMieSim import (
-    Experiment, ParticleSizeDistribution, PlaneWaveSet, PolarizationSet,
+    Experiment, JointParticleDistribution, ParticleSizeDistribution, PlaneWaveSet, PolarizationSet,
     SphereSet, InfiniteCylinderSet, SimulationResult, SimulationResults, ureg,
 )
 
@@ -89,7 +89,7 @@ def test_cross_sections_and_asymmetry_use_distinct_physical_weights():
     csca = experiment.run('Csca').as_numpy()
     asymmetry = experiment.run('g').as_numpy()
     weights = distribution.number_fractions
-    results = average(experiment, distribution, 'Csca', 'g', 'Qsca', as_result=True)
+    results = average(experiment, distribution, 'Csca', 'g', 'Qsca').as_simulation_result()
     assert isinstance(results, SimulationResults)
     expected_csca = csca @ weights
     expected_g = (csca * asymmetry) @ weights / expected_csca
@@ -109,7 +109,7 @@ def test_energy_balance_and_metadata_survive_conversion_and_export():
     assert result.dims == ('measure', 'source:wavelength')
     assert result.attrs['approximation'] == 'independent_scattering'
     assert result.as_dataframe().attrs['approximation'] == 'independent_scattering'
-    typed = average(experiment, distribution, 'Csca', as_result=True).to('nanometer ** 2')
+    typed = average(experiment, distribution, 'Csca').as_simulation_result().to('nanometer ** 2')
     assert isinstance(typed, SimulationResult)
     assert typed.metadata['approximation'] == 'independent_scattering'
     assert typed.as_labeled_array().attrs['assumptions'] == result.attrs['assumptions']
@@ -182,8 +182,13 @@ def test_zero_scattering_has_no_defined_ensemble_asymmetry(monkeypatch):
 
     def zero_scattering(measures, drop_unique_level):
         result = original(measures, drop_unique_level)
-        if measures == ['Csca']:
-            return LabeledArray(np.zeros(result.shape), list(result.dims), dict(result.coords), dict(result.attrs), result.name)
+        if 'Csca' in measures:
+            data = result.as_numpy().copy()
+            if len(measures) == 1:
+                data[...] = 0
+            else:
+                data[measures.index('Csca')] = 0
+            return LabeledArray(data, list(result.dims), dict(result.coords), dict(result.attrs), result.name)
         return result
 
     monkeypatch.setattr(experiment, '_build_labeled_array', zero_scattering)
@@ -202,7 +207,7 @@ def test_detector_power_averaging_preserves_detector_axes():
     )
     experiment = Experiment(source_set=experiment.source_set, scatterer_set=experiment.scatterer_set, detector_set=detector)
     raw = experiment.run('coupling')
-    result = average(experiment, distribution, 'coupling', as_result=True)
+    result = average(experiment, distribution, 'coupling').as_simulation_result()
     expected = np.tensordot(raw.as_numpy(), distribution.number_fractions,
                             axes=(raw.dims.index('scatterer:diameter'), 0))
     np.testing.assert_allclose(result.magnitude, expected)
@@ -309,3 +314,82 @@ def test_normal_requires_positive_width_and_explicit_bounds():
 def test_invalid_mixture_components_and_weights(components, weights):
     with pytest.raises(ValueError):
         ParticleSizeDistribution.mixture(components, weights)
+
+
+def test_joint_size_material_population_uses_number_fractions():
+    """Reduce a correlated two-by-three particle distribution by its actual weights."""
+    distribution = ParticleSizeDistribution([100, 300] * ureg.nanometer, [1, 3])
+    experiment = experiment_for(distribution)
+    experiment.scatterer_set = SphereSet(diameter=distribution.diameters, material=[1.2, 1.5, 1.9], medium=[1.0])
+    weights = np.array([[1, 0, 0], [0, 1, 2]], dtype=float) / 4
+    raw = experiment.run('Csca', 'Qsca', 'g', drop_unique_level=False)
+    population = JointParticleDistribution(diameters=distribution.diameters, properties={'material': [1.2, 1.5, 1.9]}, number_weights=weights)
+    output = experiment.average_size_distribution(
+        population, 'Csca', 'Qsca', 'g', efficiency_weighting='number', g_weighting='number',
+    ).as_simulation_result()
+    for measure in ('Csca', 'Qsca', 'g'):
+        data = raw[measure].as_labeled_array()
+        expected = np.tensordot(data.as_numpy(), weights, axes=((data.dims.index('scatterer:diameter'), data.dims.index('scatterer:material')), (0, 1))).squeeze()
+        np.testing.assert_allclose(output[measure].as_numpy(), expected, rtol=1e-12)
+        assert output[measure].metadata['weighting'][measure] == 'number'
+
+
+def test_joint_population_rejects_reordered_materials():
+    """Reject matching axis lengths when material values are in a different order."""
+    population = JointParticleDistribution(diameters=[100, 300] * ureg.nanometer,
+                                           properties={'material': [1.8, 1.4]}, number_weights=[[1, 0], [1, 2]])
+    experiment = experiment_for(population.size_distribution)
+    experiment.scatterer_set = SphereSet(diameter=population.diameters, material=[1.4, 1.8], medium=[1.0])
+    with pytest.raises(ValueError, match='values and order'):
+        experiment.average_size_distribution(population, 'Csca')
+
+
+def test_coated_population_uses_outer_projected_area():
+    """Average coated spheres using core diameter plus twice shell thickness."""
+    from PyMieSim import CoreShellSet
+    distribution = ParticleSizeDistribution([100, 300] * ureg.nanometer, [1, 3])
+    experiment = experiment_for(distribution)
+    experiment.scatterer_set = CoreShellSet(core_diameter=distribution.diameters, shell_thickness=[25, 50] * ureg.nanometer, core_material=[1.6], shell_material=[1.3], medium=[1.0])
+    raw = experiment.run('Csca', drop_unique_level=False).as_labeled_array()
+    output = experiment.average_size_distribution(distribution, 'Csca', 'Qsca').as_simulation_result()
+    weights = distribution.number_fractions
+    expected_cross = np.tensordot(raw.as_numpy(), weights, axes=((raw.dims.index('scatterer:core_diameter'),), (0,))).squeeze()
+    outer = np.array([100, 300])[:, None] + 2 * np.array([25, 50])[None, :]
+    area = np.sum(weights[:, None] * np.pi / 4 * (outer * 1e-9)**2, axis=0)
+    np.testing.assert_allclose(output['Csca'].as_numpy(), expected_cross, rtol=1e-12)
+    np.testing.assert_allclose(output['Qsca'].as_numpy(), expected_cross / area, rtol=1e-12)
+
+
+def test_detector_weighted_asymmetry_is_not_bulk_anisotropy():
+    """Use each particle's collected power for the detector-weighted mean."""
+    from PyMieSim import PhotodiodeSet
+    distribution = ParticleSizeDistribution([100, 300] * ureg.nanometer, [1, 3])
+    base = experiment_for(distribution)
+    detector = PhotodiodeSet(numerical_aperture=[0.1, 0.3], sampling=[80], phi_offset=[0] * ureg.degree,
+                            gamma_offset=[0] * ureg.degree, medium=[1.0])
+    experiment = Experiment(source_set=base.source_set, scatterer_set=base.scatterer_set, detector_set=detector)
+    raw = experiment.run('g', 'coupling', drop_unique_level=False)
+    anisotropy = raw['g'].as_labeled_array()
+    power = raw['coupling'].as_labeled_array()
+    axis = anisotropy.dims.index('scatterer:diameter')
+    weights = distribution.number_fractions
+    expected = np.tensordot(anisotropy.as_numpy() * power.as_numpy(), weights, axes=((axis,), (0,)))
+    expected /= np.tensordot(power.as_numpy(), weights, axes=((axis,), (0,)))
+    result = experiment.average_size_distribution(distribution, 'g', g_weighting='detector').as_simulation_result()
+    np.testing.assert_allclose(result.as_numpy(), expected.squeeze(), rtol=1e-12)
+    assert result.metadata['weighting']['g'] == 'detected_power'
+
+
+def test_population_convergence_reports_level_values_and_status():
+    """Compare at least three matched quadratures without claiming an error bound."""
+    from PyMieSim import population_convergence
+    distributions = [ParticleSizeDistribution.lognormal(100 * ureg.nanometer, 1.2, count) for count in (8, 16, 32)]
+    experiments = [experiment_for(distribution) for distribution in distributions]
+    report = population_convergence(experiments=experiments, distributions=distributions, measure='Csca', rtol=1e-4)
+    assert report.sample_counts == (8, 16, 32)
+    assert len(report.estimates) == 3 and len(report.max_absolute_changes) == 2
+    assert report.converged
+    strict = population_convergence(experiments=experiments, distributions=distributions, measure='Csca', rtol=0)
+    assert not strict.converged
+    with pytest.raises(ValueError, match='at least three'):
+        population_convergence(experiments=experiments[:2], distributions=distributions[:2], measure='Csca', rtol=1e-4)

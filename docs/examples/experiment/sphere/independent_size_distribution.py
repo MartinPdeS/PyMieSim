@@ -33,8 +33,8 @@ for sampling in (16, 32, 64):
         scatterer_set=SphereSet(diameter=distribution.diameters, material=[1.5], medium=[1.0]),
     )
     result = experiment.average_size_distribution(
-        distribution, Measure.CSCA, as_result=True,
-    ).to("nanometer ** 2")
+        distribution, Measure.CSCA,
+    ).as_simulation_result().to("nanometer ** 2")
     figure.add_scatter(x=result.coords["source:wavelength"] * 1e9, y=result.magnitude, mode="lines", name=f"{sampling} quadrature nodes")
 
 figure.update_layout(

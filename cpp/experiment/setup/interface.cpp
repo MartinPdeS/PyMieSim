@@ -180,6 +180,22 @@ PYBIND11_MODULE(_setup, module) {
     bind_getter<&BaseScatterer::get_Cratio>(setup, getters, "Cratio");
     bind_getter<&BaseScatterer::get_g>(setup, getters, "g");
 
+    setup.def("_get_measures_chunk", [getters](Setup &self, const std::vector<std::string> &names, size_t begin, size_t end) {
+        std::vector<Setup::Getter> requested;
+        requested.reserve(names.size());
+
+        for (const auto &name : names) {
+            const auto entry = getters.find(name);
+
+            if (entry == getters.end())
+                throw std::invalid_argument("Unknown measure: " + name);
+
+            requested.push_back(entry->second);
+        }
+
+        auto [output, shape] = self.get_measures_chunk(requested, begin, end);
+        return vector_to_numpy_copy(output, shape);
+    });
     setup.def("_get_measures", [getters](Setup &self, const std::vector<std::string> &names) {
         std::vector<Setup::Getter> requested;
         requested.reserve(names.size());

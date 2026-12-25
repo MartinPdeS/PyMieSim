@@ -21,6 +21,7 @@ from .measures import (
     coupling, cross_section, g, g_with_farfields, size_parameter,
 )
 from .distributions import ParticleSizeDistribution
+from .population import JointParticleDistribution
 from .inverse import FitParameter, MeasuredData, ParameterFitResult, fit_parameters
 from .inverse import FitResult, Observation, Parameter
 from .results import SimulationResult, SimulationResults
@@ -32,6 +33,7 @@ from .experiment.scatterer_set import CoreShellSet, InfiniteCylinderSet, SphereS
 from .experiment.positions import PositionSet
 from .experiment.source_set import GaussianPlaneWaveSet, GaussianSet, PlaneWaveSet
 from .experiment.setup import Experiment
+from .experiment.convergence import PopulationConvergence, population_convergence
 from .material import (
     ConstantMaterial,
     ConstantMedium,
@@ -50,6 +52,9 @@ from .single.source import FocusedGaussian, Gaussian, GaussianPlaneWave, PlaneWa
 from .units import ureg
 
 __all__ = [
+    "JointParticleDistribution",
+    "PopulationConvergence",
+    "population_convergence",
     "LinearPolarizer", "HalfWavePlate", "QuarterWavePlate",
     "from_pyoptik",
     "ParticleSizeDistribution",

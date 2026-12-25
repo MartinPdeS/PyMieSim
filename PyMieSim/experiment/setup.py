@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from typing import List, Dict, Iterable, Literal, overload, cast
+from typing import List, Dict, Iterable, Iterator, Callable, overload, cast
+from dataclasses import dataclass
+from concurrent.futures import CancelledError
 from pint import Quantity, Unit
 import numpy as np
 
@@ -12,9 +14,34 @@ from PyMieSim.experiment.source_set import GaussianSet
 from PyMieSim.experiment._setup import Setup as SETUP
 from PyMieSim.labeled_array import LabeledArray
 from PyMieSim.distributions import ParticleSizeDistribution
+from PyMieSim.population import JointParticleDistribution
 from PyMieSim.results import SimulationResult, SimulationResults, _axis_summary
 from PyMieSim.measures import MeasureLike, Measure, validate_measures
 
+
+
+@dataclass(frozen=True)
+class SweepChunk:
+    """A contiguous row-major segment of a Cartesian sweep.
+
+    Attributes
+    ----------
+    start, stop : int
+        Half-open offsets in the flattened parameter grid.
+    grid_shape : tuple of int
+        Full parameter grid shape, before flattening.
+    measures : tuple of str
+        Names in the same order as the first axis of ``values``.
+    values : numpy.ndarray
+        Values with shape ``(number of measures, stop - start)``, in each
+        measure's standard PyMieSim units. Individual chunks own their data.
+    """
+
+    start: int
+    stop: int
+    grid_shape: tuple[int, ...]
+    measures: tuple[str, ...]
+    values: np.ndarray
 
 
 class Experiment(SETUP):
@@ -119,19 +146,23 @@ class Experiment(SETUP):
     # ------------------------------------------------------------------
 
     @overload
-    def run(self, measure: MeasureLike, /, *, drop_unique_level: bool = True) -> SimulationResult: ...
+    def run(self, measure: MeasureLike, /, *, drop_unique_level: bool = True, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> SimulationResult: ...
 
     @overload
-    def run(self, first: MeasureLike, second: MeasureLike, /, *measures: MeasureLike, drop_unique_level: bool = True) -> SimulationResults: ...
+    def run(self, first: MeasureLike, second: MeasureLike, /, *measures: MeasureLike, drop_unique_level: bool = True, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> SimulationResults: ...
 
-    def run(self, *measures: MeasureLike, drop_unique_level: bool = True) -> SimulationResult | SimulationResults:
+    def run(self, *measures: MeasureLike, drop_unique_level: bool = True, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> SimulationResult | SimulationResults:
         """Compute named measures over the parameter grid.
 
         Singleton axes are removed by default; pass ``drop_unique_level=False``
-        to retain every configured parameter axis.
+        to retain every configured parameter axis. Large sweeps are evaluated
+        in chunks of at most ``max_chunk_bytes`` of numeric output. The final
+        result remains in memory; use :meth:`iter_chunks` to stream it instead.
+        ``progress(completed, total)`` and ``cancel()`` run between chunks;
+        cancellation raises :class:`concurrent.futures.CancelledError`.
         """
         names = validate_measures(measures, self.available_measures, experiment=True)
-        labeled = self._build_labeled_array(names, drop_unique_level)
+        labeled = self._build_labeled_array(names, drop_unique_level, max_chunk_bytes=max_chunk_bytes, progress=progress, cancel=cancel)
         if len(names) == 1:
             return SimulationResult.from_labeled_array(labeled)
         results = {}
@@ -146,37 +177,70 @@ class Experiment(SETUP):
             results[name] = SimulationResult.from_labeled_array(data)
         return SimulationResults(results)
 
-    @overload
-    def average_size_distribution(self, distribution: ParticleSizeDistribution, measure: MeasureLike, /, *, drop_unique_level: bool = True, as_result: Literal[True]) -> SimulationResult: ...
+    def iter_chunks(
+        self, *measures: MeasureLike, chunk_size: int = 65536,
+        progress: Callable[[int, int], None] | None = None,
+        cancel: Callable[[], bool] | None = None,
+    ) -> Iterator[SweepChunk]:
+        """Stream a Cartesian sweep in row-major order.
 
-    @overload
-    def average_size_distribution(self, distribution: ParticleSizeDistribution, first: MeasureLike, second: MeasureLike, /, *measures: MeasureLike, drop_unique_level: bool = True, as_result: Literal[True]) -> SimulationResults: ...
+        Parameters
+        ----------
+        *measures : MeasureLike
+            Measures to compute. Units are the same as in :meth:`run`.
+        chunk_size : int
+            Maximum number of grid configurations in a chunk.
+        progress : callable, optional
+            Called as ``progress(completed, total)`` after each chunk.
+        cancel : callable, optional
+            Called before each chunk; a true value raises ``CancelledError``.
+            A calculation already in progress is allowed to finish.
 
-    @overload
-    def average_size_distribution(self, distribution: ParticleSizeDistribution, *measures: MeasureLike, drop_unique_level: bool = True, as_result: Literal[False] = False) -> LabeledArray: ...
-
-    @overload
-    def average_size_distribution(self, distribution: ParticleSizeDistribution, *measures: MeasureLike, drop_unique_level: bool = True, as_result: bool = False) -> LabeledArray | SimulationResult | SimulationResults: ...
+        Yields
+        ------
+        SweepChunk
+            Flat offsets, full grid shape, measure names and numeric values.
+            Consumers can save or reduce each chunk without retaining the grid.
+        """
+        names = validate_measures(measures, self.available_measures, experiment=True)
+        if isinstance(chunk_size, bool) or not isinstance(chunk_size, int) or chunk_size < 1:
+            raise ValueError("chunk_size must be a positive integer.")
+        self._prepare_sweep(sequential=False)
+        total = self.total_iterations
+        shape = tuple(self.array_shape)
+        for start in range(0, total, chunk_size):
+            if cancel is not None and cancel():
+                raise CancelledError("Experiment cancelled between chunks.")
+            stop = min(start + chunk_size, total)
+            values = self._get_measures_chunk(names, start, stop)
+            if progress is not None:
+                progress(stop, total)
+            yield SweepChunk(start, stop, shape, tuple(names), values)
 
     def average_size_distribution(
-        self, distribution: ParticleSizeDistribution, *measures: MeasureLike,
-        drop_unique_level: bool = True, as_result: bool = False,
-    ) -> LabeledArray | SimulationResult | SimulationResults:
-        """Average sphere sizes in the non-interacting approximation only.
+        self, distribution: ParticleSizeDistribution | JointParticleDistribution, *measures: MeasureLike,
+        drop_unique_level: bool = True,
+        efficiency_weighting: str = "area", g_weighting: str = "scattering",
+    ) -> LabeledArray:
+        """Average spherical particle sizes in the non-interacting approximation only.
 
         Parameters
         ----------
         distribution
-            Number-based distribution with nodes matching the SphereSet diameter
-            axis, in the same order. Other parameter axes remain independent.
+            Number-based distribution with nodes matching the sphere diameter or
+            coated-sphere core diameter axis, in the same order. A
+            JointParticleDistribution also reduces its specified property axes.
         measures
             Cross sections (Csca, Cext, Cabs, Cback, Cforward, Cpr), corresponding
             efficiencies, g, or coupling. Amplitudes and ratios are unsupported.
         drop_unique_level
             Remove remaining parameter axes containing only one value.
-        as_result
-            Return named typed results instead of a LabeledArray. Both retain
-            the approximation and weighting rules in their metadata.
+        efficiency_weighting
+            "area" (default) divides mean cross section by mean projected area;
+            "number" returns the number-weighted mean single-particle efficiency.
+        g_weighting
+            "scattering" (default), "number", or "detector". The detector-weighted
+            value uses individual coupled powers and is not bulk anisotropy.
 
         Notes
         -----
@@ -197,22 +261,12 @@ class Experiment(SETUP):
         """
         from .distributions import average_size_distribution
 
-        labeled = average_size_distribution(self, distribution, measures, drop_unique_level)
-        if not as_result:
-            return labeled
-        names = labeled.attrs["measures"]
-        if len(names) == 1:
-            return SimulationResult.from_labeled_array(labeled)
-        results = {}
-        for index, name in enumerate(names):
-            selected = labeled.isel({"measure": index})
-            attrs = {**selected.attrs, "measures": (name,), "units": {name: selected.attrs["units"][name]},
-                     "weighting": {name: selected.attrs["weighting"][name]}}
-            single = LabeledArray(selected.as_numpy(), list(selected.dims), dict(selected.coords), attrs, name)
-            results[name] = SimulationResult.from_labeled_array(single)
-        return SimulationResults(results)
+        return average_size_distribution(
+            self, distribution, measures, drop_unique_level,
+            efficiency_weighting=efficiency_weighting, g_weighting=g_weighting,
+        )
 
-    def _build_labeled_array(self, measures: List[str], drop_unique_level: bool) -> LabeledArray:
+    def _build_labeled_array(self, measures: List[str], drop_unique_level: bool, *, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> LabeledArray:
         """Build a native labeled array while preserving the experiment grid."""
         self._prepare_sweep(sequential=False)
         mappings = self._collect_parameter_mappings()
@@ -233,7 +287,17 @@ class Experiment(SETUP):
                     f"but corresponding setup axis has size {size}."
                 )
 
-        data = self._get_measures(measures)
+        if isinstance(max_chunk_bytes, bool) or not isinstance(max_chunk_bytes, int) or max_chunk_bytes < 8 * len(measures):
+            raise ValueError("max_chunk_bytes must hold at least one value per measure.")
+        chunk_size = max_chunk_bytes // (8 * len(measures))
+        if self.total_iterations <= chunk_size and progress is None and cancel is None:
+            data = self._get_measures(measures)
+        else:
+            data = np.empty((len(measures), self.total_iterations), dtype=float)
+            for chunk in self.iter_chunks(*measures, chunk_size=chunk_size, progress=progress, cancel=cancel):
+                data[:, chunk.start:chunk.stop] = chunk.values
+            shape = tuple(self.array_shape)
+            data = data.reshape((len(measures), *shape) if len(measures) > 1 else shape)
 
         dims = list(parameter_names)
         coords = {
