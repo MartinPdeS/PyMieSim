@@ -275,6 +275,23 @@ Examples focused on spherical scatterers.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Two populations can have identical size and material marginals yet produce unequal scattering when those properties are correlated. This example computes the independent-particle number average for correlated and independent cases. The weights represent particle numbers, not volume or detected intensity.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/sphere/images/thumb/sphx_glr_joint_population_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/sphere/joint_population`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Joint particle size and material populations</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="How much power reaches a photodiode behind two ideal linear polarizers? Sweep both angles independently, then compare a slice with Malus&#x27;s law.">
 
 .. only:: html
@@ -349,6 +366,7 @@ Examples focused on spherical scatterers.
    /gallery/experiment/sphere/coupling_vs_wavelength
    /gallery/experiment/sphere/focused_gaussian_position_scans
    /gallery/experiment/sphere/independent_size_distribution
+   /gallery/experiment/sphere/joint_population
    /gallery/experiment/sphere/rotating_polarizers
    /gallery/experiment/sphere/size_distribution_families
    /gallery/experiment/sphere/size_distribution_phase_function

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyMieSim.experiment.setup &#8212; PyMieSim 6.7.4 documentation</title>
+    <title>PyMieSim.experiment.setup &#8212; PyMieSim 6.8.0 documentation</title>
   
   
   
@@ -36,7 +36,7 @@
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
     <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=47ef99a5" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=050412cf" />
     <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=6ea4bbbf" />
   
   <!-- So that users can add custom icons -->
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../_static/documentation_options.js?v=1f61d9a6"></script>
+    <script src="../../../_static/documentation_options.js?v=a271bbc2"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.7.4" />
+  <meta name="docsearch:version" content="6.8.0" />
   
     
     <script src="../../../_static/searchtools.js"></script>
@@ -197,6 +197,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../examples.html">
     Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../validation.html">
+    Validation
   </a>
 </li>
 
@@ -373,6 +380,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../validation.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../code/index.html">
     API
   </a>
@@ -533,7 +547,9 @@
 <span></span><span class="ch">#!/usr/bin/env python</span>
 <span class="c1"># -*- coding: utf-8 -*-</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">overload</span><span class="p">,</span> <span class="n">cast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span><span class="p">,</span> <span class="n">Dict</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">overload</span><span class="p">,</span> <span class="n">cast</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">CancelledError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pint</span><span class="w"> </span><span class="kn">import</span> <span class="n">Quantity</span><span class="p">,</span> <span class="n">Unit</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -544,9 +560,34 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.experiment._setup</span><span class="w"> </span><span class="kn">import</span> <span class="n">Setup</span> <span class="k">as</span> <span class="n">SETUP</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.labeled_array</span><span class="w"> </span><span class="kn">import</span> <span class="n">LabeledArray</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.distributions</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticleSizeDistribution</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.population</span><span class="w"> </span><span class="kn">import</span> <span class="n">JointParticleDistribution</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.results</span><span class="w"> </span><span class="kn">import</span> <span class="n">SimulationResult</span><span class="p">,</span> <span class="n">SimulationResults</span><span class="p">,</span> <span class="n">_axis_summary</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim.measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">Measure</span><span class="p">,</span> <span class="n">validate_measures</span>
 
+
+
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SweepChunk</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A contiguous row-major segment of a Cartesian sweep.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    start, stop : int</span>
+<span class="sd">        Half-open offsets in the flattened parameter grid.</span>
+<span class="sd">    grid_shape : tuple of int</span>
+<span class="sd">        Full parameter grid shape, before flattening.</span>
+<span class="sd">    measures : tuple of str</span>
+<span class="sd">        Names in the same order as the first axis of ``values``.</span>
+<span class="sd">    values : numpy.ndarray</span>
+<span class="sd">        Values with shape ``(number of measures, stop - start)``, in each</span>
+<span class="sd">        measure's standard PyMieSim units. Individual chunks own their data.</span>
+<span class="sd">    """</span>
+
+    <span class="n">start</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">stop</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">grid_shape</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">measures</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+    <span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Experiment</span><span class="p">(</span><span class="n">SETUP</span><span class="p">):</span>
@@ -651,19 +692,23 @@
     <span class="c1"># ------------------------------------------------------------------</span>
 
     <span class="nd">@overload</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">measure</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">measure</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">max_chunk_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span> <span class="n">progress</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">cancel</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span><span class="p">:</span> <span class="o">...</span>
 
     <span class="nd">@overload</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResults</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">max_chunk_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span> <span class="n">progress</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">cancel</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResults</span><span class="p">:</span> <span class="o">...</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span> <span class="o">|</span> <span class="n">SimulationResults</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">max_chunk_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span> <span class="n">progress</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">cancel</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span> <span class="o">|</span> <span class="n">SimulationResults</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Compute named measures over the parameter grid.</span>
 
 <span class="sd">        Singleton axes are removed by default; pass ``drop_unique_level=False``</span>
-<span class="sd">        to retain every configured parameter axis.</span>
+<span class="sd">        to retain every configured parameter axis. Large sweeps are evaluated</span>
+<span class="sd">        in chunks of at most ``max_chunk_bytes`` of numeric output. The final</span>
+<span class="sd">        result remains in memory; use :meth:`iter_chunks` to stream it instead.</span>
+<span class="sd">        ``progress(completed, total)`` and ``cancel()`` run between chunks;</span>
+<span class="sd">        cancellation raises :class:`concurrent.futures.CancelledError`.</span>
 <span class="sd">        """</span>
         <span class="n">names</span> <span class="o">=</span> <span class="n">validate_measures</span><span class="p">(</span><span class="n">measures</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_measures</span><span class="p">,</span> <span class="n">experiment</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">labeled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_labeled_array</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">)</span>
+        <span class="n">labeled</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_build_labeled_array</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">,</span> <span class="n">max_chunk_bytes</span><span class="o">=</span><span class="n">max_chunk_bytes</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="n">progress</span><span class="p">,</span> <span class="n">cancel</span><span class="o">=</span><span class="n">cancel</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">SimulationResult</span><span class="o">.</span><span class="n">from_labeled_array</span><span class="p">(</span><span class="n">labeled</span><span class="p">)</span>
         <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
@@ -678,39 +723,72 @@
             <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">SimulationResult</span><span class="o">.</span><span class="n">from_labeled_array</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">SimulationResults</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
 
-    <span class="nd">@overload</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">average_size_distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="n">ParticleSizeDistribution</span><span class="p">,</span> <span class="n">measure</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">as_result</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="kc">True</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">SimulationResult</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">iter_chunks</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">65536</span><span class="p">,</span>
+        <span class="n">progress</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">cancel</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="n">SweepChunk</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Stream a Cartesian sweep in row-major order.</span>
 
-    <span class="nd">@overload</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">average_size_distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="n">ParticleSizeDistribution</span><span class="p">,</span> <span class="n">first</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">second</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">as_result</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="kc">True</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">SimulationResults</span><span class="p">:</span> <span class="o">...</span>
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *measures : MeasureLike</span>
+<span class="sd">            Measures to compute. Units are the same as in :meth:`run`.</span>
+<span class="sd">        chunk_size : int</span>
+<span class="sd">            Maximum number of grid configurations in a chunk.</span>
+<span class="sd">        progress : callable, optional</span>
+<span class="sd">            Called as ``progress(completed, total)`` after each chunk.</span>
+<span class="sd">        cancel : callable, optional</span>
+<span class="sd">            Called before each chunk; a true value raises ``CancelledError``.</span>
+<span class="sd">            A calculation already in progress is allowed to finish.</span>
 
-    <span class="nd">@overload</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">average_size_distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="n">ParticleSizeDistribution</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">as_result</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabeledArray</span><span class="p">:</span> <span class="o">...</span>
-
-    <span class="nd">@overload</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">average_size_distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="n">ParticleSizeDistribution</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">as_result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabeledArray</span> <span class="o">|</span> <span class="n">SimulationResult</span> <span class="o">|</span> <span class="n">SimulationResults</span><span class="p">:</span> <span class="o">...</span>
+<span class="sd">        Yields</span>
+<span class="sd">        ------</span>
+<span class="sd">        SweepChunk</span>
+<span class="sd">            Flat offsets, full grid shape, measure names and numeric values.</span>
+<span class="sd">            Consumers can save or reduce each chunk without retaining the grid.</span>
+<span class="sd">        """</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="n">validate_measures</span><span class="p">(</span><span class="n">measures</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_measures</span><span class="p">,</span> <span class="n">experiment</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">chunk_size</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"chunk_size must be a positive integer."</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_sweep</span><span class="p">(</span><span class="n">sequential</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_iterations</span>
+        <span class="n">shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">array_shape</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">start</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">total</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">cancel</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cancel</span><span class="p">():</span>
+                <span class="k">raise</span> <span class="n">CancelledError</span><span class="p">(</span><span class="s2">"Experiment cancelled between chunks."</span><span class="p">)</span>
+            <span class="n">stop</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">chunk_size</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+            <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_measures_chunk</span><span class="p">(</span><span class="n">names</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">progress</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">progress</span><span class="p">(</span><span class="n">stop</span><span class="p">,</span> <span class="n">total</span><span class="p">)</span>
+            <span class="k">yield</span> <span class="n">SweepChunk</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">stop</span><span class="p">,</span> <span class="n">shape</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">names</span><span class="p">),</span> <span class="n">values</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Experiment.average_size_distribution">
 <a class="viewcode-back" href="../../../workflows/particle_size_distributions.html#PyMieSim.Experiment.average_size_distribution">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">average_size_distribution</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="n">ParticleSizeDistribution</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span>
-        <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">as_result</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabeledArray</span> <span class="o">|</span> <span class="n">SimulationResult</span> <span class="o">|</span> <span class="n">SimulationResults</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Average sphere sizes in the non-interacting approximation only.</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">:</span> <span class="n">ParticleSizeDistribution</span> <span class="o">|</span> <span class="n">JointParticleDistribution</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">:</span> <span class="n">MeasureLike</span><span class="p">,</span>
+        <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">efficiency_weighting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"area"</span><span class="p">,</span> <span class="n">g_weighting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"scattering"</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabeledArray</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Average spherical particle sizes in the non-interacting approximation only.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        distribution</span>
-<span class="sd">            Number-based distribution with nodes matching the SphereSet diameter</span>
-<span class="sd">            axis, in the same order. Other parameter axes remain independent.</span>
+<span class="sd">            Number-based distribution with nodes matching the sphere diameter or</span>
+<span class="sd">            coated-sphere core diameter axis, in the same order. A</span>
+<span class="sd">            JointParticleDistribution also reduces its specified property axes.</span>
 <span class="sd">        measures</span>
 <span class="sd">            Cross sections (Csca, Cext, Cabs, Cback, Cforward, Cpr), corresponding</span>
 <span class="sd">            efficiencies, g, or coupling. Amplitudes and ratios are unsupported.</span>
 <span class="sd">        drop_unique_level</span>
 <span class="sd">            Remove remaining parameter axes containing only one value.</span>
-<span class="sd">        as_result</span>
-<span class="sd">            Return named typed results instead of a LabeledArray. Both retain</span>
-<span class="sd">            the approximation and weighting rules in their metadata.</span>
+<span class="sd">        efficiency_weighting</span>
+<span class="sd">            "area" (default) divides mean cross section by mean projected area;</span>
+<span class="sd">            "number" returns the number-weighted mean single-particle efficiency.</span>
+<span class="sd">        g_weighting</span>
+<span class="sd">            "scattering" (default), "number", or "detector". The detector-weighted</span>
+<span class="sd">            value uses individual coupled powers and is not bulk anisotropy.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
@@ -731,23 +809,13 @@
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.distributions</span><span class="w"> </span><span class="kn">import</span> <span class="n">average_size_distribution</span>
 
-        <span class="n">labeled</span> <span class="o">=</span> <span class="n">average_size_distribution</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span> <span class="n">measures</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">as_result</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">labeled</span>
-        <span class="n">names</span> <span class="o">=</span> <span class="n">labeled</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"measures"</span><span class="p">]</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">SimulationResult</span><span class="o">.</span><span class="n">from_labeled_array</span><span class="p">(</span><span class="n">labeled</span><span class="p">)</span>
-        <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
-            <span class="n">selected</span> <span class="o">=</span> <span class="n">labeled</span><span class="o">.</span><span class="n">isel</span><span class="p">({</span><span class="s2">"measure"</span><span class="p">:</span> <span class="n">index</span><span class="p">})</span>
-            <span class="n">attrs</span> <span class="o">=</span> <span class="p">{</span><span class="o">**</span><span class="n">selected</span><span class="o">.</span><span class="n">attrs</span><span class="p">,</span> <span class="s2">"measures"</span><span class="p">:</span> <span class="p">(</span><span class="n">name</span><span class="p">,),</span> <span class="s2">"units"</span><span class="p">:</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">selected</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"units"</span><span class="p">][</span><span class="n">name</span><span class="p">]},</span>
-                     <span class="s2">"weighting"</span><span class="p">:</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">selected</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"weighting"</span><span class="p">][</span><span class="n">name</span><span class="p">]}}</span>
-            <span class="n">single</span> <span class="o">=</span> <span class="n">LabeledArray</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">(),</span> <span class="nb">list</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">dims</span><span class="p">),</span> <span class="nb">dict</span><span class="p">(</span><span class="n">selected</span><span class="o">.</span><span class="n">coords</span><span class="p">),</span> <span class="n">attrs</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
-            <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">SimulationResult</span><span class="o">.</span><span class="n">from_labeled_array</span><span class="p">(</span><span class="n">single</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">SimulationResults</span><span class="p">(</span><span class="n">results</span><span class="p">)</span></div>
+        <span class="k">return</span> <span class="n">average_size_distribution</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span> <span class="n">distribution</span><span class="p">,</span> <span class="n">measures</span><span class="p">,</span> <span class="n">drop_unique_level</span><span class="p">,</span>
+            <span class="n">efficiency_weighting</span><span class="o">=</span><span class="n">efficiency_weighting</span><span class="p">,</span> <span class="n">g_weighting</span><span class="o">=</span><span class="n">g_weighting</span><span class="p">,</span>
+        <span class="p">)</span></div>
 
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_build_labeled_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">measures</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabeledArray</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_build_labeled_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">measures</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">drop_unique_level</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_chunk_bytes</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">*</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">,</span> <span class="n">progress</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">cancel</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">LabeledArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Build a native labeled array while preserving the experiment grid."""</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_prepare_sweep</span><span class="p">(</span><span class="n">sequential</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">mappings</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_collect_parameter_mappings</span><span class="p">()</span>
@@ -768,7 +836,17 @@
                     <span class="sa">f</span><span class="s2">"but corresponding setup axis has size </span><span class="si">{</span><span class="n">size</span><span class="si">}</span><span class="s2">."</span>
                 <span class="p">)</span>
 
-        <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_measures</span><span class="p">(</span><span class="n">measures</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_chunk_bytes</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">max_chunk_bytes</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">max_chunk_bytes</span> <span class="o">&lt;</span> <span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">measures</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"max_chunk_bytes must hold at least one value per measure."</span><span class="p">)</span>
+        <span class="n">chunk_size</span> <span class="o">=</span> <span class="n">max_chunk_bytes</span> <span class="o">//</span> <span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">measures</span><span class="p">))</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_iterations</span> <span class="o">&lt;=</span> <span class="n">chunk_size</span> <span class="ow">and</span> <span class="n">progress</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">cancel</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_measures</span><span class="p">(</span><span class="n">measures</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">measures</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">total_iterations</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">iter_chunks</span><span class="p">(</span><span class="o">*</span><span class="n">measures</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="n">chunk_size</span><span class="p">,</span> <span class="n">progress</span><span class="o">=</span><span class="n">progress</span><span class="p">,</span> <span class="n">cancel</span><span class="o">=</span><span class="n">cancel</span><span class="p">):</span>
+                <span class="n">data</span><span class="p">[:,</span> <span class="n">chunk</span><span class="o">.</span><span class="n">start</span><span class="p">:</span><span class="n">chunk</span><span class="o">.</span><span class="n">stop</span><span class="p">]</span> <span class="o">=</span> <span class="n">chunk</span><span class="o">.</span><span class="n">values</span>
+            <span class="n">shape</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">array_shape</span><span class="p">)</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">reshape</span><span class="p">((</span><span class="nb">len</span><span class="p">(</span><span class="n">measures</span><span class="p">),</span> <span class="o">*</span><span class="n">shape</span><span class="p">)</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">measures</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">shape</span><span class="p">)</span>
 
         <span class="n">dims</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">parameter_names</span><span class="p">)</span>
         <span class="n">coords</span> <span class="o">=</span> <span class="p">{</span>

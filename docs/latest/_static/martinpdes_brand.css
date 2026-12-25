@@ -218,10 +218,6 @@ body[data-mpd-layout] .bd-article h2 {
     border-color: var(--mpd-rule);
 }
 
-body[data-mpd-layout] .bd-article section > p {
-    max-width: 75ch;
-}
-
 body[data-mpd-layout] .bd-content .sd-card {
     background: var(--mpd-raised);
     border-color: var(--mpd-rule);

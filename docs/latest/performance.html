@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Performance and scaling — See PyMieSim, miepython and PyMieScatt for homogeneous spheres for measurements against miepython and PyMieScatt."><meta property="og:title" content="Performance and scaling"><meta property="og:description" content="Performance and scaling — See PyMieSim, miepython and PyMieScatt for homogeneous spheres for measurements against miepython and PyMieScatt."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/performance.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Performance and scaling &#8212; PyMieSim 6.7.4 documentation</title>
+    <title>Performance and scaling &#8212; PyMieSim 6.8.0 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/default.css?v=02978338" />
     <link rel="stylesheet" type="text/css" href="_static/martinpdes_layout.css?v=47ef99a5" />
-    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=0a4cfd6e" />
+    <link rel="stylesheet" type="text/css" href="_static/martinpdes_brand.css?v=050412cf" />
     <link rel="stylesheet" type="text/css" href="_static/layout.css?v=6ea4bbbf" />
   
   <!-- So that users can add custom icons -->
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=1f61d9a6"></script>
+    <script src="_static/documentation_options.js?v=a271bbc2"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.7.4';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.7.4" />
+  <meta name="docsearch:version" content="6.8.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -200,6 +200,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
     Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="validation.html">
+    Validation
   </a>
 </li>
 
@@ -373,6 +380,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="examples.html">
     Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="validation.html">
+    Validation
   </a>
 </li>
 
@@ -643,6 +657,36 @@ resolved. Do not include plotting in solver benchmarks.</p>
 <li><p><a class="reference download internal" download="" href="_downloads/7e9d4db0ad96f594d1fcd0dc4e17f3cc/reproducible_parameter_sweep.py"><code class="xref download docutils literal notranslate"><span class="pre">reproducible</span> <span class="pre">sweep</span> <span class="pre">benchmark</span></code></a></p></li>
 </ul>
 </section>
+<section id="streaming-progress-and-memory">
+<h2>Streaming, progress and memory<a class="headerlink" href="#streaming-progress-and-memory" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Experiment.run</span></code> automatically evaluates large output grids in bounded
+chunks (default 64 MiB per chunk). The final labeled result still occupies
+memory proportional to the complete grid. For results too large to retain,
+consume <code class="docutils literal notranslate"><span class="pre">Experiment.iter_chunks</span></code> and write or reduce each chunk immediately:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">experiment</span><span class="o">.</span><span class="n">iter_chunks</span><span class="p">(</span><span class="s2">"Csca"</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">10000</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">chunk</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">chunk</span><span class="o">.</span><span class="n">stop</span><span class="p">,</span> <span class="n">chunk</span><span class="o">.</span><span class="n">grid_shape</span><span class="p">,</span> <span class="n">chunk</span><span class="o">.</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Values are in standard PyMieSim measure units. Their first axis follows the
+requested measure order; the second contains a contiguous row-major segment
+of the flattened grid. <code class="docutils literal notranslate"><span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">iter_chunks</span></code> accept a
+<code class="docutils literal notranslate"><span class="pre">progress(completed,</span> <span class="pre">total)</span></code> callback and a <code class="docutils literal notranslate"><span class="pre">cancel()</span></code> callback. If the
+latter returns true, <code class="docutils literal notranslate"><span class="pre">concurrent.futures.CancelledError</span></code> is raised before
+the next chunk. Cancellation does not interrupt a native calculation already
+underway. Smaller chunks improve responsiveness but can repeat setup work.
+The output chunk size is not an upper bound on all native working memory.</p>
+<p>Reproduce the detector-heavy runtime and process peak-memory benchmark from a
+development checkout (run each case in a fresh process):</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">OMP_NUM_THREADS</span><span class="o">=</span><span class="mi">1</span> <span class="n">python</span> <span class="n">tools</span><span class="o">/</span><span class="n">sweep_scaling</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">mode</span> <span class="n">dense</span>
+<span class="n">OMP_NUM_THREADS</span><span class="o">=</span><span class="mi">4</span> <span class="n">python</span> <span class="n">tools</span><span class="o">/</span><span class="n">sweep_scaling</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">mode</span> <span class="n">dense</span>
+<span class="n">OMP_NUM_THREADS</span><span class="o">=</span><span class="mi">4</span> <span class="n">python</span> <span class="n">tools</span><span class="o">/</span><span class="n">sweep_scaling</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">mode</span> <span class="n">stream</span> <span class="o">--</span><span class="n">chunk</span><span class="o">-</span><span class="n">size</span> <span class="mi">16</span>
+</pre></div>
+</div>
+<p>The JSON report includes individual timings, median, peak process RSS, workload,
+thread count, platform and checksum. RSS includes interpreter, libraries,
+warm-up and native allocations; compare fresh processes, and run representative
+parameter sets on the target machine before drawing performance conclusions.</p>
+</section>
 </section>
 
 
@@ -676,6 +720,7 @@ resolved. Do not include plotting in solver benchmarks.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#output-choices">Output choices</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#far-fields-and-near-fields">Far fields and near fields</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducible-examples">Reproducible examples</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-progress-and-memory">Streaming, progress and memory</a></li>
 </ul>
   </nav></div>
 

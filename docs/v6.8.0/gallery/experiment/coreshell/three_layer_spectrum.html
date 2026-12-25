@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="How a second coating changes the scattering spectrum — Start with a 200 nm core and a 25 nm inner shell in a transparent medium. Compare the original particle with…"><meta property="og:title" content="How a second coating changes the scattering spectrum"><meta property="og:description" content="How a second coating changes the scattering spectrum — Start with a 200 nm core and a 25 nm inner shell in a transparent medium. Compare the original particle with…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/coreshell/three_layer_spectrum.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>How a second coating changes the scattering spectrum &#8212; PyMieSim 6.8.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/default.css?v=02978338" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_layout.css?v=47ef99a5" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/martinpdes_brand.css?v=050412cf" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/layout.css?v=6ea4bbbf" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
+
+    <script src="../../../_static/documentation_options.js?v=a271bbc2"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../../_static/plotly.min.js"></script>
+    <script src="../../../_static/gallery-plots.js?v=d1da927f"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'gallery/experiment/coreshell/three_layer_spectrum';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.0';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            true;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../../_static/martinpdes_ui.js?v=30bbec54"></script>
+    <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/coreshell/three_layer_spectrum.html" />
+    <link rel="icon" href="../../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Cylinder" href="../cylinder/index.html" />
+    <link rel="prev" title="Polarization from an unpolarized beam" href="mueller_coating.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="6.8.0" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  
+    
+    <body data-default-mode="auto"
+          data-mpd-layout="docs"
+          >
+  
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+    
+    <div class="mpd-masthead d-print-none">
+      <div class="mpd-masthead-inner bd-page-width">
+        <span class="mpd-byline">
+          <span class="mpd-mark" aria-hidden="true"></span>
+          <span>Martin Poinsinet de Sivry-Houle</span>
+        </span>
+        
+          <a class="mpd-projects-link" href="https://github.com/MartinPdeS?tab=repositories">
+            Projects <span aria-hidden="true">↗</span>
+          </a>
+        
+      </div>
+    </div>
+  
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo-light.svg" class="logo__image only-light" alt="PyMieSim light-scattering logo"/>
+    <img src="../../../_static/logo-dark.svg" class="logo__image only-dark pst-js-only" alt="PyMieSim light-scattering logo"/>
+  
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../validation.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PyMieSim" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyMieSim/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PyMieSim" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+  
+
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../getting_started.html">
+    Start
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../guide.html">
+    Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../examples.html">
+    Examples
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../validation.html">
+    Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../code/index.html">
+    API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../resources.html">
+    Resources
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/MartinPdeS/PyMieSim" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/PyMieSim/" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://anaconda.org/MartinPdeS/PyMieSim" title="Anaconda" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-python fa-lg" aria-hidden="true"></i><span class="visually-hidden">Anaconda</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+
+  
+
+
+
+<nav class="bd-docs-nav bd-links" aria-label="Section Navigation">
+  <p class="bd-links__title">
+    
+    <a href="../../../examples.html">Coding examples</a>
+    
+  </p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../applications/index.html">Optical scattering applications</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/characterization.html">Can one scattering measurement determine nanoparticle size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/coatings.html">How much of a coating signal comes from increased size?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/distributions.html">How does size dispersion change spectral resonances?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/illumination.html">How sensitive is a Gaussian beam measurement to misalignment?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/positioning.html">Where should a detector sit to separate two particle sizes?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../applications/vesicles.html">Can a bead calibration predict vesicle detectability?</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../single/coupling.html">Coupling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/farfields.html">Far-Fields Computation and Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/focused_gaussian_coupling.html">Collect side-scattered power from a focused Gaussian beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/footprint.html">Scatterer Footprint Calculation and Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/nearfields.html">Near-Field Computation and Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/properties.html">Inspect scalar scattering properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/s1s2.html">S1 S2 Function Computation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/spf.html">SPF Computation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/stokes.html">Stokes Parameters Computation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../single/three_layer_nearfield.html">Electric field inside a three-layer sphere</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">Experiment Module</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="index.html">Coated spheres</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mueller_coating.html">Polarization from an unpolarized beam</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">How a second coating changes the scattering spectrum</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../cylinder/index.html">Cylinder</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/Qabs_vs_diameter.html">InfiniteCylinder: Qabs vs Diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/Qsca_vs_diameter.html">InfiniteCylinder: Qsca vs Diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/Qsca_vs_index.html">InfiniteCylinder: Qsca vs Index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/Qsca_vs_wavelength.html">InfiniteCylinder: Qsca vs Wavelength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/Qsca_vs_wavelength_std.html">InfiniteCylinder: Qsca vs wavelength std</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/coupling_vs_diameter.html">InfiniteCylinder: Coupling vs Diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/coupling_vs_phioffset.html">InfiniteCylinder: Goniometer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../cylinder/coupling_vs_wavelength.html">InfiniteCylinder: Coupling vs Wavelength</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../sphere/index.html">Sphere</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/Qabs_vs_diameter.html">Sphere: Qabs vs diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/Qsca_vs_diameter.html">Sphere: Qsca vs diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/Qsca_vs_index.html">Sphere: Qsca vs index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/Qsca_vs_wavelength.html">Sphere: Qsca vs wavelength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/Qsca_vs_wavelength_std.html">Sphere: Qsca vs wavelength STD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coherent_coupling_vs_phioffset.html">Sphere: Coherent Goniometer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coherent_coupling_vs_rotation.html">Sphere: Coherent mode field rotation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coherent_coupling_vs_sampling.html">Sphere: coherent coupling vs sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coupling_vs_diameter.html">Sphere: Coupling vs diameter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coupling_vs_filter.html">Sphere: Coupling vs polarization filter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coupling_vs_phioffset.html">Sphere: Goniometer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coupling_vs_sampling.html">Sphere: Coupling vs sampling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/coupling_vs_wavelength.html">Sphere: Coupling vs wavelength</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/focused_gaussian_position_scans.html">Scan a sphere across and around a Gaussian waist</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/independent_size_distribution.html">Size distribution: independent scattering only</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/joint_population.html">Joint particle size and material populations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/rotating_polarizers.html">Two rotating polarizers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/size_distribution_families.html">Compare size distribution families</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../sphere/size_distribution_phase_function.html">How distribution width changes the scattering phase function</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../inverse/index.html">Inverse Problems</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../inverse/fit_linear_scale.html">Fit a scalar scale factor</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../inverse/fit_sphere_scattering.html">Fit an isolated-sphere scattering measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../inverse/fit_unit_aware_diameter.html">Fit a unit-aware diameter</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../interpretation/index.html">Interpreting scattering results</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../interpretation/displaced_gaussian_phase_function.html">3D scattering from a sphere displaced across a Gaussian beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../interpretation/focused_gaussian_phase_function.html">Compare Gaussian and plane-wave phase functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../interpretation/inverse_spectrum_diagnostics.html">Diagnose a sphere fit across several wavelengths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../interpretation/phase_function_size_regimes.html">See how particle size reshapes angular scattering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../interpretation/scattering_absorption_resonances.html">Separate scattering and absorption resonances</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../validation/index.html">Validation Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../validation/energy_conservation.html">Energy-conservation validation</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../validation/bohren_huffman/index.html">Bohren &amp; Huffmann</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/bohren_huffman/figure_810.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.10</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/bohren_huffman/figure_87.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.7</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/bohren_huffman/figure_88.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.8</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../validation/internal/index.html">Internal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/internal/core_shell_empty_shell.html">Effect of Shell dimensions in equivalent medium</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/internal/phase_function_detector.html">Goniometric Coupling vs S1 S2 Comparison</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../validation/pymiescatt/index.html">PyMieScatt</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/pymiescatt/coreshell_0.html">Core-Shell Particles: 0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/pymiescatt/coreshell_1.html">Core-Shell Particles: 1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/pymiescatt/sphere_0.html">Sphere Particles: 0</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/pymiescatt/sphere_1.html">Sphere Particles: 1</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../validation/glmt/index.html">GLMT validation</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/glmt/displaced_gaussian_benchmarks.html">Displaced Gaussian scattering compared with Lock &amp; Laven</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../validation/glmt/gaussian_focal_field.html">Gaussian focal fields compared with Eismann &amp; Banzer’s measurements</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../benchmarks/index.html">Benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../benchmarks/memory_scaling.html">Memory scaling with sweep size</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../benchmarks/parameter_grid.html">Parameter-grid scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../benchmarks/reproducible_parameter_sweep.html">Reproducible parameter-sweep benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../benchmarks/sweep_runtime.html">Runtime scaling with sweep size</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../extras/index.html">Extra Examples</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/HG01.html">Hermite-Gauss 01 Mode Detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/HG11.html">Hermite-Gauss 31 Mode Detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/LG11.html">Laguerre-Gauss 2-3 Mode Detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/LP01.html">LP01 Mode Detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/LP02.html">LP02 Mode Detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/LP11.html">LP11 Mode Detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/Qsca_vs_permittivity_vs_size_parameter.html">Scattering efficiency of a sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/array_scattering.html">Array-based scattering calculations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/coupling_heatmap.html">Coupling heatmap of a sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/coupling_vs_NA.html">Sphere: Coupling vs numerical aperture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/experiment_photodiode_angular_weights.html">Experiment Photodiode Angular Weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/integrating_sphere.html">Integrating sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/photodiode.html">Photodiode Detector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/photodiode_angular_weights.html">Photodiode Angular Weights</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/plot_system.html">Plot the system across a medium interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/properties_cylinder.html">Print cylinder properties</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../extras/properties_sphere.html">Print sphere properties</a></li>
+</ul>
+</details></li>
+</ul></div>
+  
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../examples.html" class="nav-link">Coding examples</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Experiment Module</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Coated spheres</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">How a second coating changes the scattering spectrum</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  
+  
+  
+  <div class="sphx-glr-download-link-note admonition note">
+<p class="admonition-title">Note</p>
+<p><a class="reference internal" href="#sphx-glr-download-gallery-experiment-coreshell-three-layer-spectrum-py"><span class="std std-ref">Go to the end</span></a>
+to download the full example code.</p>
+</div>
+<section class="sphx-glr-example-title" id="how-a-second-coating-changes-the-scattering-spectrum">
+<span id="sphx-glr-gallery-experiment-coreshell-three-layer-spectrum-py"></span><h1>How a second coating changes the scattering spectrum<a class="headerlink" href="#how-a-second-coating-changes-the-scattering-spectrum" title="Link to this heading">#</a></h1>
+<p>Start with a 200 nm core and a 25 nm inner shell in a transparent medium.
+Compare the original particle with two outer coatings. All refractive
+indices are illustrative constants, so the spectral changes here come
+from the size parameters. A zero outer thickness removes that layer.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="kn">from</span><span class="w"> </span><span class="nn">plotly</span><span class="nn">.</span><span class="nn">subplots</span><span class="w"> </span><span class="kn">import</span> <span class="n">make_subplots</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">plotly</span><span class="nn">.</span><span class="nn">colors</span><span class="w"> </span><span class="kn">import</span> <span class="n">qualitative</span><span class="w">
+</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span><span class="w">
+</span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Experiment</span><span class="p">,</span> <span class="n">Measure</span><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-source_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet" title="PyMieSim.experiment.source_set.PlaneWaveSet"><span class="n">PlaneWaveSet</span></a><span class="p">,</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-scatterer_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html#PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet" title="PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet"><span class="n">ThreeLayerSphereSet</span></a><span class="p">,</span> <span class="n">ureg</span><span class="w">
+</span><span class="w">
+</span><span class="n">wavelengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">801</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="w">
+</span><span class="n">thicknesses</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">45</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyMieSim-experiment-source_set sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet" title="PyMieSim.experiment.source_set.PlaneWaveSet"><span class="n">source</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-source_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet" title="PyMieSim.experiment.source_set.PlaneWaveSet"><span class="n">PlaneWaveSet</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelengths</span><span class="p">,</span><span class="w">
+</span>    <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span><span class="w">
+</span>    <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><a class="sphx-glr-backref-module-PyMieSim-experiment-scatterer_set sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html#PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet" title="PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet"><span class="n">particles</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-experiment-scatterer_set sphx-glr-backref-type-py-class reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html#PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet" title="PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet"><span class="n">ThreeLayerSphereSet</span></a><span class="p">(</span><span class="w">
+</span>    <span class="n">core_diameter</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
+</span>    <span class="n">inner_shell_thickness</span><span class="o">=</span><span class="mi">25</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
+</span>    <span class="n">outer_shell_thickness</span><span class="o">=</span><span class="n">thicknesses</span><span class="p">,</span><span class="w">
+</span>    <span class="n">core_material</span><span class="o">=</span><span class="mf">2.4</span><span class="p">,</span><span class="w">
+</span>    <span class="n">inner_shell_material</span><span class="o">=</span><span class="mf">1.45</span><span class="p">,</span><span class="w">
+</span>    <span class="n">outer_shell_material</span><span class="o">=</span><span class="mf">2.05</span><span class="p">,</span><span class="w">
+</span>    <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">,</span><span class="w">
+</span><span class="p">)</span><span class="w">
+</span><span class="n">experiment</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span><span class="n">source_set</span><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-experiment-source_set sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet" title="PyMieSim.experiment.source_set.PlaneWaveSet"><span class="n">source</span></a><span class="p">,</span> <span class="n">scatterer_set</span><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-experiment-scatterer_set sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../../code/generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html#PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet" title="PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet"><span class="n">particles</span></a><span class="p">)</span><span class="w">
+</span><span class="n">result</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Measure</span><span class="o">.</span><span class="n">CSCA</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">QSCA</span><span class="p">)</span><span class="w">
+</span><span class="n">area</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Csca</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">&quot;</span><span class="s2">micrometer**2</span><span class="s2">&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="n">efficiency</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Qsca</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">&quot;</span><span class="s2">Csca</span><span class="s2">&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">area</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span>('source:wavelength', 'scatterer:outer_shell_thickness') (401, 3)
+</pre></div>
+</div>
+<p>Rows correspond to vacuum wavelengths and columns to outer thicknesses.
+Compare the scattering cross section with the efficiency, which divides
+that cross section by the projected area of each particle.</p>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">row</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">magnitude</span> <span class="o">==</span> <span class="mi">600</span><span class="p">)</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w">
+</span><span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">thickness</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">thicknesses</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">thickness</span><span class="si">:</span><span class="s2">2d</span><span class="si">}</span><span class="s2"> nm coating at 600 nm   Csca = </span><span class="si">{</span><span class="n">area</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">column</span><span class="p">]</span><span class="si">:</span><span class="s2">.5f</span><span class="si">}</span><span class="s2"> µm²   Qsca = </span><span class="si">{</span><span class="n">efficiency</span><span class="p">[</span><span class="n">row</span><span class="p">,</span><span class="w"> </span><span class="n">column</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div class="sphx-glr-script-out highlight-none notranslate"><div class="highlight"><pre><span></span> 0 nm coating at 600 nm   Csca = 0.06602 µm²   Qsca = 1.3450
+20 nm coating at 600 nm   Csca = 0.13036 µm²   Qsca = 1.9735
+45 nm coating at 600 nm   Csca = 0.21565 µm²   Qsca = 2.3753
+</pre></div>
+</div>
+<div class="highlight-Python notranslate"><div class="highlight"><pre><span class="n">figure</span> <span class="o">=</span> <span class="n">make_subplots</span><span class="p">(</span><span class="n">rows</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">cols</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">horizontal_spacing</span><span class="o">=</span><span class="mf">0.16</span><span class="p">)</span><span class="w">
+</span><span class="k">for</span> <span class="n">panel</span><span class="p">,</span> <span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="p">[</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Scattering cross section (µm²)</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">,</span> <span class="p">(</span><span class="n">efficiency</span><span class="p">,</span> <span class="s2">&quot;</span><span class="s2">Scattering efficiency</span><span class="s2">&quot;</span><span class="p">)</span><span class="p">]</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>    <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">thickness</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">thicknesses</span><span class="o">.</span><span class="n">magnitude</span><span class="p">)</span><span class="p">:</span><span class="w">
+</span>        <span class="n">figure</span><span class="o">.</span><span class="n">add_scatter</span><span class="p">(</span><span class="w">
+</span>            <span class="n">x</span><span class="o">=</span><span class="n">wavelengths</span><span class="o">.</span><span class="n">magnitude</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">values</span><span class="p">[</span><span class="p">:</span><span class="p">,</span> <span class="n">column</span><span class="p">]</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">lines</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">thickness</span><span class="si">}</span><span class="s2"> nm</span><span class="s2">&quot;</span><span class="p">,</span><span class="w">
+</span>            <span class="n">line_color</span><span class="o">=</span><span class="n">qualitative</span><span class="o">.</span><span class="n">Plotly</span><span class="p">[</span><span class="n">column</span><span class="p">]</span><span class="p">,</span> <span class="n">legendgroup</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">column</span><span class="p">)</span><span class="p">,</span> <span class="n">showlegend</span><span class="o">=</span><span class="n">panel</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="n">panel</span><span class="p">,</span><span class="w">
+</span>        <span class="p">)</span><span class="w">
+</span>    <span class="n">figure</span><span class="o">.</span><span class="n">update_yaxes</span><span class="p">(</span><span class="n">title_text</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">rangemode</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">tozero</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">col</span><span class="o">=</span><span class="n">panel</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_xaxes</span><span class="p">(</span><span class="n">title_text</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Vacuum wavelength (nm)</span><span class="s2">&quot;</span><span class="p">,</span> <span class="nb">range</span><span class="o">=</span><span class="p">[</span><span class="mi">400</span><span class="p">,</span> <span class="mi">800</span><span class="p">]</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">update_layout</span><span class="p">(</span><span class="n">template</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">plotly_white</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">legend_title_text</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">Outer shell</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">legend</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">orientation</span><span class="o">=</span><span class="s2">&quot;</span><span class="s2">h</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="o">-</span><span class="mf">0.25</span><span class="p">)</span><span class="p">)</span><span class="w">
+</span><span class="n">figure</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="p">)</span><span class="w">
+</span></pre></div></div>
+<div style="height:100%; width:100%;">                            <div id="fb45019f-7ca3-475c-bd80-34234d24756f" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("fb45019f-7ca3-475c-bd80-34234d24756f")) {                    Plotly.newPlot(                        "fb45019f-7ca3-475c-bd80-34234d24756f",                        [{"legendgroup":"0","line":{"color":"#636EFA"},"mode":"lines","name":"0 nm","showlegend":true,"x":{"dtype":"i2","bdata":"kAGRAZIBkwGUAZUBlgGXAZgBmQGaAZsBnAGdAZ4BnwGgAaEBogGjAaQBpQGmAacBqAGpAaoBqwGsAa0BrgGvAbABsQGyAbMBtAG1AbYBtwG4AbkBugG7AbwBvQG+Ab8BwAHBAcIBwwHEAcUBxgHHAcgByQHKAcsBzAHNAc4BzwHQAdEB0gHTAdQB1QHWAdcB2AHZAdoB2wHcAd0B3gHfAeAB4QHiAeMB5AHlAeYB5wHoAekB6gHrAewB7QHuAe8B8AHxAfIB8wH0AfUB9gH3AfgB+QH6AfsB\u002fAH9Af4B\u002fwEAAgECAgIDAgQCBQIGAgcCCAIJAgoCCwIMAg0CDgIPAhACEQISAhMCFAIVAhYCFwIYAhkCGgIbAhwCHQIeAh8CIAIhAiICIwIkAiUCJgInAigCKQIqAisCLAItAi4CLwIwAjECMgIzAjQCNQI2AjcCOAI5AjoCOwI8Aj0CPgI\u002fAkACQQJCAkMCRAJFAkYCRwJIAkkCSgJLAkwCTQJOAk8CUAJRAlICUwJUAlUCVgJXAlgCWQJaAlsCXAJdAl4CXwJgAmECYgJjAmQCZQJmAmcCaAJpAmoCawJsAm0CbgJvAnACcQJyAnMCdAJ1AnYCdwJ4AnkCegJ7AnwCfQJ+An8CgAKBAoICgwKEAoUChgKHAogCiQKKAosCjAKNAo4CjwKQApECkgKTApQClQKWApcCmAKZApoCmwKcAp0CngKfAqACoQKiAqMCpAKlAqYCpwKoAqkCqgKrAqwCrQKuAq8CsAKxArICswK0ArUCtgK3ArgCuQK6ArsCvAK9Ar4CvwLAAsECwgLDAsQCxQLGAscCyALJAsoCywLMAs0CzgLPAtAC0QLSAtMC1ALVAtYC1wLYAtkC2gLbAtwC3QLeAt8C4ALhAuIC4wLkAuUC5gLnAugC6QLqAusC7ALtAu4C7wLwAvEC8gLzAvQC9QL2AvcC+AL5AvoC+wL8Av0C\u002fgL\u002fAgADAQMCAwMDBAMFAwYDBwMIAwkDCgMLAwwDDQMOAw8DEAMRAxIDEwMUAxUDFgMXAxgDGQMaAxsDHAMdAx4DHwMgAw=="},"xaxis":"x","y":{"dtype":"f8","bdata":"nohMaLMKwT+5dUMp5OrAP+GazqEpzMA\u002fueyGh4OuwD8tcK1n8JHAP3pXpc9tdsA\u002fYxNFcvhbwD\u002f0avBJjELAPwpTgbckKsA\u002f9Y8UnrwSwD\u002fiUrX3nPi\u002fP9\u002frKwCpzb8\u002fXQDoPJGkvz9Xiuc\u002fSX2\u002fP09qF2PEV78\u002fyL6E4fUzvz82MNfs0BG\u002fP5D+c79I8b4\u002forCkq1DSvj9njhYo3LS+Pxr0AdremL4\u002fmDZCnUx+vj93g6CKGWW+P3v3jfw5Tb4\u002fsjiDkqI2vj8OQzYzSCG+P\u002fvT0Q0gDb4\u002fHwJVmh\u002f6vT+pEz2ZPOi9Pw6QlxJt170\u002fhNaWVKfHvT9LLMDx4bi9P6A3x74Tq70\u002fCzMo0DOevT\u002fixI93OZK9P29QHUEch70\u002fsLuK8NN8vT+eCUN+WHO9P0G9bxSiar0\u002f6r4DDKlivT8lbsnpZVu9P9aceFvRVL0\u002fmGfYNOROvT8KMvBsl0m9P515ShvkRL0\u002fCbZLdcNAvT9tFZ\u002fLLj29P7qKuocfOr0\u002f1Vx7KY83vT9HKtxEdzW9P\u002fckxX\u002fRM70\u002f5iL3j5cyvT\u002fFBBI5wzG9P53atkpOMb0\u002flB\u002fGnjIxvT+xWLoXajG9P7tcH5\u002fuMb0\u002f5IQmJLoyvT8TBliaxjO9P7exYfgNNb0\u002f918DN4o2vT\u002flRhlQNTi9P1eGxD0JOr0\u002f0jKy+f87vT8jLoF8Ez69Pz0dR709QL0\u002f1c00sXhCvT9zXlpLvkS9P6p5i3wIR70\u002fmvJjM1FJvT\u002fZDm1ckku9Pxm9Y+LFTb0\u002fyPWfruVPvT9PcZ2p61G9P+bVpbvRU70\u002fhWqczZFVvT+3S+vJJVe9P0sGkp2HWL0\u002fvmRVObFZvT\u002fXHBCTnFq9P2\u002fwI6dDW70\u002fcK0KeqBbvT\u002fqWAYarVu9Pzyn76BjW70\u002forshNr5avT9R\u002fYEQt1m9P5OionhIWL0\u002fqGT+ymxWvT8Snkt6HlS9P6zj5BFYUb0\u002fYPlEOBROvT8W0JOxTUq9PwUKQmL\u002fRb0\u002f41SwUSRBvT8+uN+stzu9Pw7NJ8m0Nb0\u002fF6nvJhcvvT\u002fHI2Z02ie9P\u002f73NZD6H70\u002fTSkyjHMXvT\u002f1+vavQQ69P5O1e3thBL0\u002fimqRqc\u002f5vD984Eoyie68Pz\u002fUSU2L4rw\u002f48Ptc9PVvD9iiWBjX8i8P9wifR4turw\u002fvCeN7zqrvD91kdlph5u8P\u002fCvC2sRi7w\u002ft1lbHNh5vD8np4fz2me8P7TPl7MZVbw\u002fDQxibZRBvD+VtdZ\u002fSy28PxEyDpg\u002fGLw\u002fypkYsXECvD+dZY4T4+u7P3\u002fY4VSV1Ls\u002f8DtxVoq8uz\u002f3blpExKO7PxSuEJRFirs\u002f3d61AhFwuz9NDzmTKVW7Pys4PIySObs\u002f563DdU8duz\u002fCA7IWZAC7P1J1E3LU4ro\u002f8TQ8xKTEuj\u002fCQr1\u002f2aW6P+mnM0p3hro\u002f4yf2+IJmuj8ZoaWNAUa6P7J3pDL4JLo\u002fUnx5N2wDuj8FzyINY+G5P2tBXULivrk\u002flrnkf++buT9TBbKEkHi5P6t7OiLLVLk\u002f\u002f6i1OKUwuT8EHm2zJAy5P3hNGoVP57g\u002f3y9WpCvCuD+wLh4Iv5y4P92YcaQPd7g\u002fNKMKZyNRuD9OsTU0ACu4P15eyeOrBLg\u002fxHNBPizetz+gsf75hre3P8IFrbjBkLc\u002fQIHRBOJptz\u002fcGIFP7UK3P7DxQO7oG7c\u002fs7wQGdr0tj\u002fSW5\u002foxc22PyPUqVSxprY\u002fElGEMqF\u002ftj9Vxswzmli2P6aNRuWgMbY\u002f2yverbkKtj\u002fVP9TN6OO1PzB3Dl4yvbU\u002fNEONT5qWtT8m6gRrJHC1PzB6mFDUSbU\u002f8Am1d60jtT86pwsvs\u002f20PyhCqJzo17Q\u002fy90jvlCytD84RfBo7oy0P2eFu0rEZ7Q\u002fKmnp6dRCtD\u002f2OCGmIh60P4AF7riv+bM\u002f3ctvNn7Vsz9SyxsOkLGzP7hwigvnjbM\u002fp0dR14Rqsz\u002fUcef3akezPzUxk9KaJLM\u002f+yRfrBUCsz926BWr3N+yP\u002fvUQtbwvbI\u002fE7k2GFOcsj8Baw8\u002fBHuyPx0swf0EWrI\u002fEeYg7VU5sj8sXe6M9xiyP\u002faC3UTq+LE\u002fzSWeZS7ZsT9oTOEpxLmxP7mZW7ermrE\u002fKSfEH+V7sT9IUc9hcF2xP5YBJWpNP7E\u002fnw1SFHwhsT8VULQr\u002fAOxP94tYWzN5rA\u002fhkMGhO\u002fJsD8sA8QSYq2wP3sUAqwkkbA\u002fo1E91zZ1sD+oRs8QmFmwP2Mdr8pHPrA\u002fbesrbUUjsD99W6BXkAiwPxxnP8JP3K8\u002ffXs4shaorz+SQA4QdHSvP81n019mQa8\u002frNvwGewOrz\u002fg6j6sA92uP7AAEnurq64\u002fNCg74uF6rj\u002fRmfw1pUquP2Cc8sPzGq4\u002fdf7w08vrrT\u002fgd9WoK72tPxRAT4ERj60\u002fmSqcmHthrT87mzsnaDStP9qkl2PVB60\u002f2qakgsHbrD\u002fzu3e4KrCsP\u002flO1DgPhaw\u002fKCixN21arD\u002fKRbXpQjCsP7fRrISOBqw\u002f2YT2P07dqz8rx+lUgLSrP4raNf8ijKs\u002fL106fTRkqz9VbVkQszyrPzO4Q\u002f2cFas\u002fjbo+jPDuqj9yeGUJrMiqP6fu48TNoqo\u002fZYAtE1R9qj+lni5NPViqP+TnedCHM6o\u002fL\u002fpw\u002fzEPqj95MWlBOuupP1eIzAKfx6k\u002ftdA2tV6kqT9md4\u002fPd4GpP8sDIM7oXqk\u002fqIGnMrA8qT\u002f8A2uEzBqpP51qQ1A8+ag\u002f0JSoKP7XqD\u002fwKLqlELeoPxoWRmVylqg\u002fTfXMCiJ2qD9ea4Q\u002fHlaoP6euV7JlNqg\u002fmE3mF\u002fcWqD95VoEq0fenP3\u002f7Jqry2Kc\u002fCM98XFq6pz+kscgMB5ynP6SK6Iv3fac\u002fjuJIsCpgpz8uddpVn0KnPyHRBl5UJac\u002fqBekr0gIpz9+8Oc2e+umPzvDWeXqzqY\u002fskbEsZaypj\u002fEdiaYfZamP9D\u002fo5meeqY\u002fPi11vPhepj+haNYLi0OmP11X95dUKKY\u002fRqDpdVQNpj\u002fhZo+\u002fifKlP9aEiZPz16U\u002fi4wlFZG9pT+9nUtsYaOlP80UbMVjiaU\u002foxxtUZdvpT9WK5hF+1WlPx9wh9uOPKU\u002fJDkTUVEjpT\u002fjVz\u002foQQqlP5iJKOdf8aQ\u002fpujxl6rYpD+ebLJIIcCkPwR9YkvDp6Q\u002fPJvJ9Y+PpD+FJ2yhhnekPxJFeaumX6Q\u002fQN+4dO9HpD8P1XlhYDCkP4RLgNn4GKQ\u002fWiv0R7gBpD\u002feyk8bnuqjPxHHTsWp06M\u002f1Q3dutq8oz8VGgZ0MKajP7Fk5Guqj6M\u002fmAqRIEh5oz+HqRMTCWOjP\u002f90UsfsTKM\u002fS4MCxPI2oz+0VJiSGiGjP4mUOL9jC6M\u002fwRSp2M31oj9MBUJwWOCiP3pm3xkDy6I\u002fdbfSa821oj924NT+tqCiP09Z+G2\u002fi6I\u002fv4ubVuZ2oj8DcltYK2KiPzVxBhWOTaI\u002fL2+PMA45oj8nJAFRqySiPz2ncR5lEKI\u002f8zX2Qjv8oT8rNpdqLeihP6hxREM71KE\u002fvIvJfGTAoT\u002fHr8LIqKyhP7V3kdoHmaE\u002fSgtSZ4GFoT\u002f0ddAlFXKhPyg0fs7CXqE\u002f8fVnG4pLoT\u002f3lyvIajihP3BQ7pFkJaE\u002f\u002fRBTN3cSoT8hG3F4ov+gPzvIyhbm7KA\u002fH4NE1UHaoD\u002ft8ht4tcegP8RW38RAtaA\u002fKRFlguOioD9FYsN4nZCgPx1RSHFufqA\u002f3cFxNlZsoD85ueWTVFqgPw\u002fMalZpSKA\u002fWLrgS5Q2oD+oNDlD1SSgP5rLcAwsE6A\u002f6AiIeJgBoD9xYPmyNOCfP5FQhgRjvZ8\u002fTxWAjbuanz8ntIP3PXifP3q89e3pVZ8\u002f7kj2Hb8znz8ZSVU2vRGfP4cSh+fj754\u002ftzaZ4zLOnj+inSfeqayeP+rjUYxIi54\u002fFPmwpA5qnj9b\u002f0zf+0iePyZqk\u002fUPKJ4\u002f+1lNokoHnj\u002f4NJahq+adP6p60rAyxp0\u002fENKmjt+lnT\u002fUT+\u002f6sYWdP2L0trapZZ0\u002f9mAvhMZFnT8LwagmCCadP4\u002foiWJuBp0\u002fvaRI\u002ffjmnD9xP2K9p8ecP7oyVGp6qJw\u002fLAyVzHCJnD+sf42timqcP0inkdfHS5w\u002fGHDaFSgtnD8GMn80qw6cPyV0bwBR8Js\u002frdhsRxnSmz\u002fnMgXYA7SbP2rFjIEQlps\u002fOqYYFD94mz\u002fLSXlgj1qbPxczNTgBPZs\u002fOciDbZQfmz\u002faSUjTSAKbP5HuDD0e5Zo\u002fHB\u002f+fhTImj8N1OVtK6uaPy8UJ99ijpo\u002f8pG5qLpxmj\u002fdZyWhMlWaP2Hzfp\u002fKOJo\u002fdMxie4Icmj+c2vEMWgCaP16FzSxR5Jk\u002fHAAUtGfImT\u002fjsFx8nayZPw=="},"yaxis":"y","type":"scatter"},{"legendgroup":"1","line":{"color":"#EF553B"},"mode":"lines","name":"20 nm","showlegend":true,"x":{"dtype":"i2","bdata":"kAGRAZIBkwGUAZUBlgGXAZgBmQGaAZsBnAGdAZ4BnwGgAaEBogGjAaQBpQGmAacBqAGpAaoBqwGsAa0BrgGvAbABsQGyAbMBtAG1AbYBtwG4AbkBugG7AbwBvQG+Ab8BwAHBAcIBwwHEAcUBxgHHAcgByQHKAcsBzAHNAc4BzwHQAdEB0gHTAdQB1QHWAdcB2AHZAdoB2wHcAd0B3gHfAeAB4QHiAeMB5AHlAeYB5wHoAekB6gHrAewB7QHuAe8B8AHxAfIB8wH0AfUB9gH3AfgB+QH6AfsB\u002fAH9Af4B\u002fwEAAgECAgIDAgQCBQIGAgcCCAIJAgoCCwIMAg0CDgIPAhACEQISAhMCFAIVAhYCFwIYAhkCGgIbAhwCHQIeAh8CIAIhAiICIwIkAiUCJgInAigCKQIqAisCLAItAi4CLwIwAjECMgIzAjQCNQI2AjcCOAI5AjoCOwI8Aj0CPgI\u002fAkACQQJCAkMCRAJFAkYCRwJIAkkCSgJLAkwCTQJOAk8CUAJRAlICUwJUAlUCVgJXAlgCWQJaAlsCXAJdAl4CXwJgAmECYgJjAmQCZQJmAmcCaAJpAmoCawJsAm0CbgJvAnACcQJyAnMCdAJ1AnYCdwJ4AnkCegJ7AnwCfQJ+An8CgAKBAoICgwKEAoUChgKHAogCiQKKAosCjAKNAo4CjwKQApECkgKTApQClQKWApcCmAKZApoCmwKcAp0CngKfAqACoQKiAqMCpAKlAqYCpwKoAqkCqgKrAqwCrQKuAq8CsAKxArICswK0ArUCtgK3ArgCuQK6ArsCvAK9Ar4CvwLAAsECwgLDAsQCxQLGAscCyALJAsoCywLMAs0CzgLPAtAC0QLSAtMC1ALVAtYC1wLYAtkC2gLbAtwC3QLeAt8C4ALhAuIC4wLkAuUC5gLnAugC6QLqAusC7ALtAu4C7wLwAvEC8gLzAvQC9QL2AvcC+AL5AvoC+wL8Av0C\u002fgL\u002fAgADAQMCAwMDBAMFAwYDBwMIAwkDCgMLAwwDDQMOAw8DEAMRAxIDEwMUAxUDFgMXAxgDGQMaAxsDHAMdAx4DHwMgAw=="},"xaxis":"x","y":{"dtype":"f8","bdata":"\u002f6fuPJkuyz91dOF0UjHLPxcvi1JrM8s\u002f3R8xBNw0yz+rbBsTnTXLP\u002fvbnWunNcs\u002fnAEhZfQ0yz\u002f1LxjKfTPLP5h3z989Mcs\u002fry78bS8uyz\u002fX6fnFTSrLP02VncmUJcs\u002f1GyI8QAgyz97AeVSjxnLP1FAeaQ9Ess\u002f4pb5QgoKyz8sz4o09ADLP+ccYiv79so\u002fUgZ1hx\u002fsyj+zUi1XYuDKP57uF1fF08o\u002f77WI8ErGyj\u002f7QDA39rfKPwUcpOXKqMo\u002fUCzdWM2Yyj8kXbOKAojKPy32YAtwdso\u002fkh0b+htkyj\u002ft+c\u002f8DFHKPySTHTdKPco\u002fTvGWQNsoyj9z+m4ayBPKP40voiQZ\u002fsk\u002fKZ65EtfnyT\u002f4IELgCtHJP3VgE8W9uck\u002fX+uBKfmhyT9HPJeaxonJP7SXab4vcck\u002fSWysSD5YyT8\u002fR5Dv+z7JP3KRB2FyJck\u002fRDSDOKsLyT+0\u002fzf1r\u002fHIP\u002fJG+\u002fCJ18g\u002fkrLCV0K9yD8aydAf4qLIP8Q4lQJyiMg\u002fv4NFdvptyD\u002fWZjCog1PIP4UkzHcVOcg\u002fed59crceyD9vVBbQcATIP2S+\u002fm9I6sc\u002fiwsP10TQxz+7mQUubLbHP3d4l0DEnMc\u002f834PfVKDxz815HH0G2rHP2OdGVslUcc\u002fA43ECXM4xz\u002f3dQP\u002fCCDHP5e6AuHqB8c\u002fERyh\u002fxvwxj\u002fN\u002f8lWn9jGP+8gCZF3wcY\u002f3A5OCqeqxj\u002frXtbSL5TGPz4KNrITfsY\u002f8wt2KlRoxj+T80F78lLGP9TAHaXvPcY\u002fHACebEwpxj\u002fFvpxdCRXGP\u002feIZs4mAcY\u002frDfb4qTtxT\u002fD5n6Pg9rFP2vvd5zCx8U\u002fgkR3qGG1xT9mAokrYKPFP4Jzy3m9kcU\u002fPSwLxniAxT8mPkMkkW\u002fFP\u002fDSAIwFX8U\u002f+sqp2tROxT9aOqbV\u002fT7FP7jbbCx\u002fL8U\u002fGMByelcgxT\u002fKr\u002f5IhRHFPzfU4BAHA8U\u002fG2MPPNv0xD9oGyknAOfEP7h63iJ02cQ\u002fkKFCdTXMxD\u002fy6ARbQr\u002fEP1o1lAiZssQ\u002flRgtqzemxD8G19NpHJrEP15lO2ZFjsQ\u002fvnGavbCCxD98im+JXHfEPyJsNeBGbMQ\u002fvH0I1m1hxD\u002f0eT59z1bEP4878eZpTMQ\u002fVZx9IztCxD9zS\u002fdCQTjEP+h3klV6LsQ\u002fQCEEbOQkxD802NmXfRvEP8ytyetDEsQ\u002f+Qb7ezUJxD9RAEleUADEP+IEf6qS98M\u002fSzCQevruwz9rDcrqhebDPxU4Axoz3sM\u002f22DGKQDWwz9bKXo+683DP4pHhn\u002fyxcM\u002ftlZ2FxS+wz\u002fDtRo0TrbDPx7LpwafrsM\u002fP\u002f\u002fTwwSnwz\u002f9ufSjfZ\u002fDP7+lGuMHmMM\u002fVXktwaGQwz\u002fBfweCSYnDPxkTkW39gcM\u002f1jfcz7t6wz8Ig0D5gnPDPylvdz5RbMM\u002fvkC5+CRlwz\u002fLldqF\u002fF3DP0y4akjWVsM\u002fOMfSp7BPwz\u002fyxXUQikjDP\u002fmd0fNgQcM\u002fkxyhyDM6wz\u002fH8P4KATPDP1KsiTzHK8M\u002fd8aI5IQkwz9knRKQOB3DP5RuM9LgFcM\u002fNz0VRHwOwz98myiFCQfDP7VGTjuH\u002f8I\u002fE4cBE\u002fT3wj85P4O\u002fTvDCP9mWBfuV6MI\u002ffCnYhsjgwj\u002f9n5Qr5djCP8+aS7nq0MI\u002f5c+xB9jIwj91P032q8DCP31fomxluMI\u002fOx5hWgOwwj\u002fnmZG3hKfCP8lqwITonsI\u002fPF0qyy2Wwj+JduecU43CP7ggFRVZhMI\u002fFlj\u002fVz17wj+1tEiT\u002f3HCP8ErEf6eaMI\u002fh2Eb2Rpfwj+YaPBuclXCP4zIARSlS8I\u002fp6fJJrJBwj\u002fC9OgPmTfCP4RtQ0JZLcI\u002fT2AZO\u002fIiwj9GBx+CYxjCPyVfkamsDcI\u002fFVpITs0Cwj+wUsYXxffBP1ekRLiT7ME\u002f1U+97DjhwT+ulPF8tNXBPxVrbTsGysE\u002fqMqHBS6+wT\u002fjrV\u002fDK7LBP\u002f7D1Wf\u002fpcE\u002fRsWC8KiZwT+aYKplKI3BP7i7Ktp9gME\u002fnoFoa6lzwT\u002f\u002ffTdBq2bBPy\u002fHv42DWcE\u002fqHlfjTJMwT8CDYmGuD7BP6BKnskVMcE\u002fVfLHsEojwT9nHMqfVxXBP+do1QM9B8E\u002f\u002fxBVU\u002fv4wD8q8LkNk+rAP7GdQrsE3MA\u002fnLHA7FDNwD+4UVs7eL7APxYmT0h7r8A\u002fqtWrvFqgwD82Lg9JF5HAP6cbXqWxgcA\u002fLJV7kCpywD\u002f3pv3PgmLAP4bB4C+7UsA\u002fHng5gtRCwD\u002fS2OSezzLAP0uJN2OtIsA\u002f7dOrsW4SwD9Q0o5xFALAPxLAWR0\u002f478\u002fnAf78SHCvz\u002fa851I06C\u002fPxUa4w9Vf78\u002fTNDFPKldvz8iG\u002fPJ0Tu\u002fP385IbfQGb8\u002f4iBoCKj3vj80PJvFWdW+Pya6pPnnsr4\u002frrnisVSQvj\u002fym4b9oW2+P4bD9uzRSr4\u002fyQQzkeYnvj+DBjz74QS+Py7RfTvG4b0\u002fI8U9YZW+vT+QLgx6UZu9PxOoOZH8d70\u002fmntQr5hUvT9sK5LZJzG9P3FJeRGsDb0\u002ft8A\u002fVCfqvD+Crmmam8a8P3rnVNcKo7w\u002fFz\u002fN+HZ\u002fvD9YpKXm4Vu8P4UkVoJNOLw\u002fX9+eprsUvD9U9C8nLvG7P6VvVtCmzbs\u002fpDauZiequz9Z89imsYa7P5n5OUVHY7s\u002fTh637ek\u002fuz\u002fqdX5Dmxy7P8vt0OBc+bo\u002fc67RVjDWuj8vN1otF7O6PwIc0+ISkLo\u002folER7CRtuj9d7De0Tkq6P8Q6npyRJ7o\u002f8xy6\u002fO4Euj+YfQ4iaOK5PyzNHVD+v7k\u002fxF5gwLKduT9\u002fhz6ihnu5P7NcDht7Wbk\u002f6PAURpE3uT+86Yo0yhW5Pz9OpO0m9Lg\u002f6WebbqjSuD8Ik76qT7G4P2fagIsdkLg\u002fQzqN8BJvuD82ZtyvME64P0DvzJV3Lbg\u002fPKU9ZegMuD+SEarXg+y3P6DoSJ1KzLc\u002fVE8sXT2stz9D02O1XIy3P8\u002f1HzupbLc\u002fhSjXeiNNtz+kHGz4yy23P5BGVS+jDrc\u002fJ3jFkqnvtj9hdNWN39C2P0FhroNFsrY\u002fHvy0z9uTtj9id7XFonW2P4znD7KaV7Y\u002fVCjl2cM5tj\u002fJIUR7Hhy2PxNZV82q\u002frU\u002fGrWSAGnhtT94ZeE+WcS1P\u002fLW06t7p7U\u002fvaPNZNCKtT8ebjOBV261P9SVmBIRUrU\u002fZ7fsJP01tT996Ki+Gxq1Pwqi\u002fOBs\u002frQ\u002fiE36h\u002fDitD8pZ8Oqpse0P8crtDuPrLQ\u002fSseOKKqRtD89+qVa93a0PyYuB7d2XLQ\u002fPvCjHihCtD\u002fjy3puCyi0P\u002fN8v38gDrQ\u002f43UCKGf0sz8kslc539qzPzvSfIKIwbM\u002fqXv+zmKosz8v+lznbY+zP44eMJGpdrM\u002f9VhKjxVesz8UDNuhsUWzPwEYkIZ9LbM\u002fWpu2+HgVsz+H6Vqxo\u002f2yPzi2Z2f95bI\u002finXEz4XOsj8w8XKdPLeyPzkTrIEhoLI\u002ffuf7KzSJsj8Q1FxKdHKyPwILUonhW7I\u002fVTYBlHtFsj+EYEsUQi+yP\u002fEa5bI0GbI\u002f\u002feRtF1MDsj\u002fX1YbonO2xP\u002f6L6MsR2LE\u002fZ2R4ZrHCsT88\u002fFxce62xP\u002fUAElFvmLE\u002fhlB754yDsT9obffB026xP4ZJcYJDWrE\u002ftmtxyttFsT+1cS47nDGxP+fznHWEHbE\u002fLMx+GpQJsT85xXHKyvWwP+qz\u002fSUo4rA\u002fhv+hzavOsD9+m+JhVbuwP7B2VIMkqLA\u002fFGOp0hiVsD+SebvwMYKwP1T9l35vb7A\u002fWMKJHdFcsD91GSNvVkqwPyBHRxX\u002fN7A\u002fPoYzssolsD9km4fouBOwP8T7TVvJAbA\u002f+RQHXPffrz+L3z0Jn7yvP2UaLweJma8\u002f8SLYn7R2rz85X1EeIVSvP+X32c7NMa8\u002fTuPi\u002frkPrz+lSBn95O2uP7k\u002fcBlOzK4\u002fI\u002fMppfSqrj8eKuDy14muP+Y\u002fjFb3aK4\u002fkYyOJVJIrj\u002fXRbW25yeuPy7bQmK3B64\u002fadPzgcDnrT+8LwRxAsitP9FYNIx8qK0\u002fMZrNMS6JrT9rMabBFmqtP1fzJJ01S60\u002fRI1EJ4osrT8wZZbEEw6tPxcdRdvR76w\u002fN70W08PRrD8DiW4V6bOsPwSCTg1Blqw\u002fl5xYJ8t4rD9Cqc\u002fRhlusPxP3l3xzPqw\u002fR7A3mZAhrD+K9taa3QSsP7W\u002fP\u002fZZ6Ks\u002ftXfdIQXMqz+3aLyV3q+rPxTuiMvlk6s\u002fznKOPhp4qz\u002fCP7Zre1yrPykahtEIQas\u002fXLce8MElqz9xBTpJpgqrPw9MKWC176o\u002f0CjTue7Uqj+xZrHcUbqqP7C0zlDen6o\u002fQjzEn5OFqj+QGrdUcWuqPw=="},"yaxis":"y","type":"scatter"},{"legendgroup":"2","line":{"color":"#00CC96"},"mode":"lines","name":"45 nm","showlegend":true,"x":{"dtype":"i2","bdata":"kAGRAZIBkwGUAZUBlgGXAZgBmQGaAZsBnAGdAZ4BnwGgAaEBogGjAaQBpQGmAacBqAGpAaoBqwGsAa0BrgGvAbABsQGyAbMBtAG1AbYBtwG4AbkBugG7AbwBvQG+Ab8BwAHBAcIBwwHEAcUBxgHHAcgByQHKAcsBzAHNAc4BzwHQAdEB0gHTAdQB1QHWAdcB2AHZAdoB2wHcAd0B3gHfAeAB4QHiAeMB5AHlAeYB5wHoAekB6gHrAewB7QHuAe8B8AHxAfIB8wH0AfUB9gH3AfgB+QH6AfsB\u002fAH9Af4B\u002fwEAAgECAgIDAgQCBQIGAgcCCAIJAgoCCwIMAg0CDgIPAhACEQISAhMCFAIVAhYCFwIYAhkCGgIbAhwCHQIeAh8CIAIhAiICIwIkAiUCJgInAigCKQIqAisCLAItAi4CLwIwAjECMgIzAjQCNQI2AjcCOAI5AjoCOwI8Aj0CPgI\u002fAkACQQJCAkMCRAJFAkYCRwJIAkkCSgJLAkwCTQJOAk8CUAJRAlICUwJUAlUCVgJXAlgCWQJaAlsCXAJdAl4CXwJgAmECYgJjAmQCZQJmAmcCaAJpAmoCawJsAm0CbgJvAnACcQJyAnMCdAJ1AnYCdwJ4AnkCegJ7AnwCfQJ+An8CgAKBAoICgwKEAoUChgKHAogCiQKKAosCjAKNAo4CjwKQApECkgKTApQClQKWApcCmAKZApoCmwKcAp0CngKfAqACoQKiAqMCpAKlAqYCpwKoAqkCqgKrAqwCrQKuAq8CsAKxArICswK0ArUCtgK3ArgCuQK6ArsCvAK9Ar4CvwLAAsECwgLDAsQCxQLGAscCyALJAsoCywLMAs0CzgLPAtAC0QLSAtMC1ALVAtYC1wLYAtkC2gLbAtwC3QLeAt8C4ALhAuIC4wLkAuUC5gLnAugC6QLqAusC7ALtAu4C7wLwAvEC8gLzAvQC9QL2AvcC+AL5AvoC+wL8Av0C\u002fgL\u002fAgADAQMCAwMDBAMFAwYDBwMIAwkDCgMLAwwDDQMOAw8DEAMRAxIDEwMUAxUDFgMXAxgDGQMaAxsDHAMdAx4DHwMgAw=="},"xaxis":"x","y":{"dtype":"f8","bdata":"NNAr6M8a1T\u002fZ9vzsxhfVP9C2iqehE9U\u002fQ\u002f+8VWUO1T\u002fXYaEAGQjVP0A4km7FANU\u002fY5DKDnX41D\u002fEVLneM+\u002fUP\u002fsul0kP5dQ\u002fXh3uAhba1D8NxOXcV87UPzOwQpvlwdQ\u002fbDcYxNC01D+W\u002fTNvK6fUP9+9RxUImdQ\u002ff3DKX3mK1D\u002fGeXb6kXvUP7evMGdkbNQ\u002fX1cF1QJd1D\u002fzfMb6fk3UPzzqs\u002fXpPdQ\u002f\u002fwlyLFQu1D\u002fdmnM2zR7UPzZH28djD9Q\u002f3+O+oSUA1D+yxZ6GH\u002fHTP\u002fOe0DJd4tM\u002fcrOOWOnT0z\u002fUy1GfzcXTP5LfFaYSuNM\u002f2H4mCMCq0z\u002fqLRBk3J3TPxCUVmRtkdM\u002fNxqUyXeF0z+Q2K11\u002f3nTPzwIzncHb9M\u002fCC3fGJJk0z8tfErooFrTPwBXxMg0UdM\u002fdM35\u002fE1I0z8o0vkz7D\u002fTPzv3O5UOONM\u002feB4tzLMw0z98bTAT2inTPzMQCD5\u002fI9M\u002fAuCdw6Ad0z\u002ft6yfHOxjTP+8kqCBNE9M\u002fbCrJZNEO0z+qZBzsxArTP59Yv9kjB9M\u002foXZvIeoD0z+znhSNEwHTP8BEy8Gb\u002ftI\u002f64d3RH780j9ByOp9tvrSP3FKpb4\u002f+dI\u002f8149QhX40j8sR3UyMvfSPz3CCKqR9tI\u002fvso6ty720j94nyteBPbSP3y7\u002fpoN9tI\u002ffuTXY0X20j8F+LWqpvbSPxOeMV8s99I\u002fH4klcNH30j\u002fNakXNkPjSP+tJqGhl+dI\u002faWtKOEr60j9yioo3OvvSP8yopWgw\u002fNI\u002fz1A01if90j\u002fFt6uUG\u002f7SPwnG5MMG\u002f9I\u002f36WqkOT\u002f0j97GVI2sADTP6J4WgBlAdM\u002fGt0YTP4B0z90rG2KdwLTP0tYhEHMAtM\u002fP96cDvgC0z+eQN6n9gLTP1TnMN7DAtM\u002fl5Afn1sC0z9XNb32uQHTP3YGjhHbANM\u002fiGxxPrv\u002f0j\u002f\u002fvYrwVv7SP8guJsGq\u002fNI\u002f41CXcbP60j\u002fXWA7tbfjSPwo6YUrX9dI\u002f8pbFzezy0j+AcXjqq+\u002fSP+1+UEQS7NI\u002fhAE4sR3o0j9VEos6zOPSP+FVVx4c39I\u002f2C160Ava0j+mnJr7mdTSP104\u002fIHFztI\u002f3Lwofo3I0j\u002f2Bm5D8cHSP\u002f2DLl7wutI\u002ffWkClIqz0j8XWKjjv6vSP09gxISQo9I\u002firps5\u002fya0j8q34OzBZLSP28M4MeriNI\u002foKhAOfB+0j+PURJR1HTSP47KAoxZatI\u002frFpmmIFf0j9XiHBUTlTSPxB4QszBSNI\u002fmobRN9480j9mA6n4pTDSP3k1ipcbJNI\u002fYxLuwUEX0j\u002fRQmxHGwrSPys8Cxer\u002fNE\u002fT1d9PPTu0T9m5E7d+eDRPyJJCTa\u002f0tE\u002f\u002fjhPl0fE0T9ZEfZilrXRP\u002f1RIAmvptE\u002fChFdBZWX0T9+J9DbS4jRP3eoZhbXeNE\u002fggQbQjpp0T88AkzseFnRP3N3KaCWSdE\u002fFm455JY50T+UGPg3fSnRP0qylBFNGdE\u002f7B\u002fN2wkJ0T+I1unztvjQP7NI26dX6NA\u002f2c15NO\u002fX0D8FsOjDgMfQP\u002fbIHGwPt9A\u002fE9KGLZ6m0D8mT+HxL5bQP7e+IYvHhdA\u002faYWMsmd10D\u002ft1+oHE2XQP+y54RDMVNA\u002fcQBpOJVE0D86I2HOcDTQP2aKRgdhJNA\u002fyuwA\u002fGcU0D8IP82phwTQP05GgeSD6c8\u002fj3zFNjHKzz95obufGqvPP6LXhT5DjM8\u002fkjzB\u002fK1tzz+O61SPXU\u002fPPzRwX3dUMc8\u002fLII\u002fA5UTzz\u002fJ+LRPIfbOPzv\u002fFkn72M4\u002fLq+crCS8zj9yWLUJn5\u002fOP57dbcNrg84\u002fqLHgEYxnzj+zJ64DAUzOP7jren\u002fLMM4\u002fh6FyRewVzj9szMzwY\u002fvNP2ZIUvky4c0\u002fg8PhtFnHzT98yPFY2K3NP\u002fUQD\u002fyulM0\u002f6PVVl917zT859+UHZGPNP4JwThBCS80\u002fdLDzWXczzT+ow2t2AxzNP\u002fpc0uDlBM0\u002fm18T\u002fx3uzD+6pCsjq9fMPzStX4yMwcw\u002fGQFoaMGrzD+pE5PUSJbMP7CQ3N4hgcw\u002fbAf6hktszD\u002f49Vy\u002fxFfMP5BCKm6MQ8w\u002f+TsnbqEvzD+oQ5yPAhzMP5ZMLZmuCMw\u002fymCoSKT1yz\u002fhZspT4uLLPwJl+mhn0Ms\u002fgoT7LzK+yz\u002fAG5ZKQazLPy0IOFWTmss\u002f96OM5yaJyz\u002f2pAyV+nfLP3kyhu0MZ8s\u002ffIKdfVxWyz\u002fWTEbP50XLP6xjNmqtNcs\u002fNcBR1Kslyz89URCS4RXLP\u002fzY3SZNBss\u002fQiR0Fe32yj9\u002f5i\u002fgv+fKPxeBYAnE2Mo\u002ffP2SE\u002fjJyj\u002fPfdiBWrvKPwxmCNjprMo\u002fin3+mqSeyj8uR9VQiZDKPzXLHIGWgso\u002figsOtcp0yj\u002fqWbt3JGfKP+XDPVaiWco\u002fSMff30JMyj9xfkWmBD\u002fKP75xkj3mMco\u002fnDqNPOYkyj+8H8E8AxjKP9zSndo7C8o\u002fZnOVtY7+yT9b+jhw+vHJPzguU7B95ck\u002fnj8CHxfZyT\u002fxKdBoxczJP5TzyT2HwMk\u002fWOeVUVu0yT\u002fc3IhbQKjJPxKouhY1nMk\u002fmcEZQjiQyT85PH6gSITJPygXvPhkeMk\u002fQP60FYxsyT8uhGnGvGDJP5zlCd71VMk\u002fdl8GNDZJyT8EIx+kfD3JP\u002fvwcw7IMck\u002feGOTVxcmyT8k7oloaRrJP2mZ8C69Dsk\u002f3n77nBEDyT\u002fwCYipZffIPzAAK1C468g\u002fslM+kQjgyD9vwO5xVdTIP701SfydyMg\u002frAtIP+G8yD9jA+BOHrHIP6QRDURUpcg\u002fyPDePIKZyD9+eIVcp43IP8G3XMvCgcg\u002fc834ttN1yD94fDFS2WnIPxp2LdXSXcg\u002fHlZtfb9RyD\u002fOTNaNnkXIP1NvvE5vOcg\u002fJKvsDTEtyD9bVbYe4yDIPy5Q9NmEFMg\u002f4cAVnhUIyD8xTybPlPvHP+jo1dYB78c\u002fewGAJFzixz9JSTIto9XHP1HUsmvWyMc\u002f7qqFYPW7xz+svfGR\u002f67HPxI2BYz0occ\u002foh6Z4NOUxz\u002fcWlQnnYfHP7nqrf1Pesc\u002f43LuBuxsxz\u002fCBDHscF\u002fHP84gY1zeUcc\u002f4u1DDDRExz\u002fvoWK2cTbHP+0VHBuXKMc\u002fu4KXAKQaxz9hYcIymAzHP8BsS4Nz\u002fsY\u002fz8CcyTXwxj\u002f0FNXi3uHGPx8PwLFu08Y\u002fma3NHuXExj\u002fYxggYQrbGP6acDJGFp8Y\u002fSIT5gq+Yxj9goWjsv4nGP\u002f60XtG2esY\u002fYwE+O5Rrxj9VQ7c4WFzGP1vDud0CTcY\u002fhX9iQ5Q9xj+FcuqHDC7GP774k85rHsY\u002fL1iXP7IOxj\u002f6bg4I4P7FP+eL31n17sU\u002fbnana\u002fLexT+Tq6J4187FP+nTlcCkvsU\u002fAXq1h1quxT\u002fbBo0W+Z3FP68K5bmAjcU\u002f49mowvF8xT+HhMuFTGzFP+0wLFyRW8U\u002fSOB5osBKxT8Upha52jnFP81a+gPgKMU\u002f0tGU6tAXxT+YnK\u002fXrQbFP8ViTzl39cQ\u002fa9mUgC3kxD\u002fGYp0h0dLEP+deY5NiwcQ\u002fLzieT+KvxD+KNKLSUJ7EPyEVQJuujMQ\u002fpY6kKvx6xD9aozcEOmnEP1Ppe61oV8Q\u002f9MXtrYhFxD\u002fFqOKOmjPEPwdPaNueIcQ\u002fURkkIJYPxD9ZfTLrgP3DP62bBsxf68M\u002fWwRKUzPZwz9SsbwS\u002fMbDPx5BFZ26tMM\u002fRHnhhW+iwz\u002foGGdhG5DDP9QDhcS+fcM\u002fnM2URFprwz+DrEx37ljDP\u002fDaofJ7RsM\u002fkW+rTAM0wz\u002fmsIUbhSHDP+nsNfUBD8M\u002f4diOb3r8wj+QgBUg7+nCP\u002f\u002fI5ptg18I\u002fF42dd8\u002fEwj\u002fjVzlHPLLCP6zBBZ6nn8I\u002fFHOCDhKNwj\u002f80ksqfHrCPyxiBILmZ8I\u002fI8c+pVFVwj9djmgivkLCP2iftYYsMMI\u002fXmsMXp0dwj+70\u002fIyEQvCP1jNe46I+ME\u002fYb81+APmwT9Bnxn2g9PBP1zKegwJwcE\u002fYp33vZOuwT+gyWqLJJzBP1Bn3fO7icE\u002fusR5dFp3wT9J8X6IAGXBPwgDNamuUsE\u002fWhXiTWVAwT+A\u002f7\u002frJC7BP4zA8vXtG8E\u002fcZ9\u002f3cAJwT+2+0QRnvfAPx3O8v2F5cA\u002fjNQDDnnTwD8AaLepd8HAP+L4CzeCr8A\u002fjS66GZmdwD8cpzCzvIvAP5pTkGLtecA\u002fAW6phCtowD+zA\u002flzd1bAPwgTp4jRRMA\u002f\u002fjWFGDozwD+T1w13sSHAP\u002fLuY\u002fU3EMA\u002f1nqmxJv9vz8PFKIU59q\u002fP\u002feu+m5SuL8\u002fGCBJY96Vvz8PR4N8i3O\u002fP5MkAUFaUb8\u002fxsSCMksvvz8y9DbOXg2\u002fPw=="},"yaxis":"y","type":"scatter"},{"legendgroup":"0","line":{"color":"#636EFA"},"mode":"lines","name":"0 nm","showlegend":false,"x":{"dtype":"i2","bdata":"kAGRAZIBkwGUAZUBlgGXAZgBmQGaAZsBnAGdAZ4BnwGgAaEBogGjAaQBpQGmAacBqAGpAaoBqwGsAa0BrgGvAbABsQGyAbMBtAG1AbYBtwG4AbkBugG7AbwBvQG+Ab8BwAHBAcIBwwHEAcUBxgHHAcgByQHKAcsBzAHNAc4BzwHQAdEB0gHTAdQB1QHWAdcB2AHZAdoB2wHcAd0B3gHfAeAB4QHiAeMB5AHlAeYB5wHoAekB6gHrAewB7QHuAe8B8AHxAfIB8wH0AfUB9gH3AfgB+QH6AfsB\u002fAH9Af4B\u002fwEAAgECAgIDAgQCBQIGAgcCCAIJAgoCCwIMAg0CDgIPAhACEQISAhMCFAIVAhYCFwIYAhkCGgIbAhwCHQIeAh8CIAIhAiICIwIkAiUCJgInAigCKQIqAisCLAItAi4CLwIwAjECMgIzAjQCNQI2AjcCOAI5AjoCOwI8Aj0CPgI\u002fAkACQQJCAkMCRAJFAkYCRwJIAkkCSgJLAkwCTQJOAk8CUAJRAlICUwJUAlUCVgJXAlgCWQJaAlsCXAJdAl4CXwJgAmECYgJjAmQCZQJmAmcCaAJpAmoCawJsAm0CbgJvAnACcQJyAnMCdAJ1AnYCdwJ4AnkCegJ7AnwCfQJ+An8CgAKBAoICgwKEAoUChgKHAogCiQKKAosCjAKNAo4CjwKQApECkgKTApQClQKWApcCmAKZApoCmwKcAp0CngKfAqACoQKiAqMCpAKlAqYCpwKoAqkCqgKrAqwCrQKuAq8CsAKxArICswK0ArUCtgK3ArgCuQK6ArsCvAK9Ar4CvwLAAsECwgLDAsQCxQLGAscCyALJAsoCywLMAs0CzgLPAtAC0QLSAtMC1ALVAtYC1wLYAtkC2gLbAtwC3QLeAt8C4ALhAuIC4wLkAuUC5gLnAugC6QLqAusC7ALtAu4C7wLwAvEC8gLzAvQC9QL2AvcC+AL5AvoC+wL8Av0C\u002fgL\u002fAgADAQMCAwMDBAMFAwYDBwMIAwkDCgMLAwwDDQMOAw8DEAMRAxIDEwMUAxUDFgMXAxgDGQMaAxsDHAMdAx4DHwMgAw=="},"xaxis":"x2","y":{"dtype":"f8","bdata":"SfykYMOyBUCoXAsTQ4oFQKSUMhkjYwVABDFfFGM9BUDOx4QsARkFQCZsz0P69QRAGwYnJkrUBEB50pq067MEQE1UvAzZlARACIIErAt3BEBDmmyPfFoEQMyIbk8kPwRAAsOnOPskBEB3n11h+QsEQDX9I7wW9ANABAvnJ0vdA0B2mpd9jscDQOH7tpvYsgNAuj38byGfA0BuBkn\u002fYIwDQGRcIGyPegNA7afN+6RpA0AcN2YamlkDQG2by11nSgNAA3PRhwU8A0CVm6WHbS4DQA90lnqYIQNAwbdPrH8VA0ABpKOWHAoDQIZ\u002f8+Bo\u002fwJAYz9IX171AkD35SkR9+sCQBZQQiAt4wJAQXPW3vraAkC2jB\u002fGWtMCQOJsjHRHzAJAvNzxq7vFAkDlFLBPsr8CQNpW0mImugJAHPAsBhO1AkCyQn12c7ACQPbWjgpDrAJA9\u002fpnMX2oAkBOBYBwHaUCQCTzAGIfogJAWMoVs36fAkAC5kYiN50CQLUb5X1EmwJAKnqEoqKZAkBvPId5TZgCQBhuufdAlwJAbaT9G3mWAkCNHgvu8ZUCQNiOPX2nlQJAbsZ235WVAkDrchIwuZUCQB0b7I4NlgJAQYN3H4+WAkBQoesHOpcCQINJgHAKmAJA7by+gvyYAkA8ReVoDJoCQDALXk02mwJATFdJWnacAkCcbhu5yJ0CQGc+TpIpnwJALQsnDZWgAkC3V5BPB6ICQHM3CH58owJACz6ju\u002fCkAkB3PCQqYKYCQAj0KOrGpwJATeZrGyGpAkCmXRvdaqoCQCHERU6gqwJAR1Fbjr2sAkCvDMW9vq0CQLATkf6frgJAbAE0dV2vAkDcRF9J868CQFAf7KZdsAJAQ+3avpiwAkDeRmbIoLACQLxqKQJysAJAbUxZswiwAkD6gw8tYa8CQKI+pst3rgJA4jMk+EitAkCtgrcp0asCQEc7PucMqgJA9DvbyPinAkAg5pV5kaUCQLESA7nTogJAQY\u002f1XLyfAkCKTjRTSJwCQDZcNKN0mAJAFYnUbz6UAkBOrRj5oo8CQF5I4p2figJAMDSk3TGFAkBeEQ9aV38CQFkHtNgNeQJArGqbRFNyAkDw2MyvJWsCQDpaxlSDYwJANx7gl2pbAkBfdZoI2lICQB+202LQSQJAItPjj0xAAkABgZunTTYCQOvoJPHSKwJArwnE49sgAkCcEHUnaBUCQH8hZ5V3CQJAOzVSOAr9AUDk7KZMIPABQHpul0C64gFA6Zz4s9jUAUCsOft3fMYBQHC\u002fvI6mtwFAjgSwKlioAUC79t2tkpgBQH4C\u002f6hXiAFAD\u002flt2qh3AUCXh\u002fUsiGYBQJ+Pebb3VAFA6up9tvlCAUBwXYyUkDABQBWre96+HQFATvaZRocKAUDEuLyh7PYAQL7KOOXx4gBAlhDFJJrOAECBfkqQ6LkAQHw4pHHgpABAraJSKoWPAECxPyQx2nkAQEg81w\u002fjYwBAlYa2YKNNAEAGRDXMHjcAQIFtiwZZIABAKURWzVUJAEAidH7KMeT\u002fP\u002fWbVy9Mtf8\u002fa2\u002fxYAKG\u002fz\u002ffQIX3W1b\u002fP77zfIdgJv8\u002ffb1GnRf2\u002fj+BdU+5iMX+P5yXJky7lP4\u002fpb\u002fOsrZj\u002fj+OBj0zgjL+PxVOCfkkAf4\u002fQydREqbP\u002fT8Lqc5sDJ79P4UtJNNebP0\u002f3Ztd6qM6\u002fT\u002fgiacv4gj9P4M5PPYf1\u002fw\u002f9SWGZWOl\u002fD\u002fCjnd3snP8P3oxFvcSQvw\u002fdCM6f4oQ\u002fD\u002fpiH55Ht\u002f7P2C1Yh3Urfs\u002fIBeab7B8+z91KIlBuEv7P4GE7TDwGvs\u002fUR2vp1zq+j8ygtjbAbr6P+oNtM\u002fjifo\u002fHs4LUgZa+j8W6In+bCr6P99ANz4b+\u002fk\u002fAysWSBTM+T+S4dYhW535Pwifo6Dybvk\u002fTSgCat1A+T9MsMj0HRP5PzIHJIq25fg\u002fjBitRqm4+D+zz4sb+Iv4P6eJpc+kX\u002fg\u002fS1TVALEz+D8ATiwlHgj4P4WPOIzt3Pc\u002fByBRYCCy9z9jjOWnt4f3PzXOz0a0Xfc\u002fVEin\u002fxY09z9rtRN14Ar3P7D5HisR4vY\u002fL9+EiKm59j8I2\u002f\u002fXqZH2P5QLkkkSavY\u002fV7XJ8+JC9j8DlwDVGxz2P+V+ldS89fU\u002fyp0fxMXP9T8GI5tgNqr1Pyy+jlMOhfU\u002fkrApNE1g9T9SJ1qI8jv1P8Wi28X9F\u002fU\u002fMTw9U2709D\u002fPp9+IQ9H0P4\u002fX6rF8rvQ\u002f3DA7DRmM9D8yTUbOF2r0Py5H9x14SPQ\u002fqJuCGzkn9D+mrjHdWQb0P5AHJnHZ5fM\u002fzV8U3rbF8z8Xovcj8aXzPw\u002f9uzyHhvM\u002fWDDiHHhn8z9wPBu0wkjzPyek3O1lKvM\u002fQmvtsWAM8z8vBezkse7yP8RkzWhY0fI\u002fj2BVHVO08j\u002fEn4jgoJfyP5JEGI9Ae\u002fI\u002fXInHBDFf8j9yhcsccUPyPzdPJbL\u002fJ\u002fI\u002fPLD2n9sM8j8EoNHBA\u002fLxP2C5AvR21\u002fE\u002fCN7WEzS98T9fOtz\u002fOaPxP1PbHpiHifE\u002fLgdhvhtw8T81iE9W9VbxP0UYskUTPvE\u002fJhqYdHQl8T\u002fnzIHNFw3xP5Ijhj389PA\u002fq2t1tCDd8D916fgkhMXwPwSSr4QlrvA\u002f9QdIzAOX8D+v\u002f5f3HYDwP6UtsQVzafA\u002fteDz+AFT8D8EaR\u002fXyTzwP7VqYKnJJvA\u002fzTldfAAR8D8ruoDA2vbvPzOlgtEezO8\u002fImFXWsuh7z+NeMmQ3nfvPwId37FWTu8\u002fdbrfATIl7z\u002fk\u002f1bMbvzuP4uJFWQL1O4\u002f0FEvIwas7j8LEvhqXYTuP6+1\u002faMPXe4\u002fSgMBPhs27j8BnOyvfg\u002fuP\u002f9wync46e0\u002fpMy3GkfD7T8GC9gkqZ3tP7cdRildeO0\u002fqPIEwmFT7T9S1+6PtS7tP4DuozpXCu0\u002fns13cEXm7D9+Vl7mfsLsP\u002f\u002fg11cCn+w\u002fmMXchs577D8bWsg74ljsP0xyQ0U8Nuw\u002fa3AueNsT7D8N94qvvvHrPydHZczkz+s\u002fTli9tUyu6z9Ytm9Y9YzrP4cvHqfda+s\u002fQ10YmgRL6z\u002fCEUQvaSrrPwGzBWoKCus\u002fUosoU+fp6j83GMf4\u002fsnqPzVeM25Qquo\u002fP0jfy9qK6j+rGUUvnWvqPwD4z7qWTOo\u002fVJLElcYt6j8H6ynsKw\u002fqPylJsu7F8Ok\u002fCVSk0pPS6T9yX8TRlLTpP3\u002fpPSrIluk\u002fik+NHi156T9au2n1wlvpP4lMr\u002fmIPuk\u002fT4BJen4h6T\u002f52B3KogTpP43I9j\u002f15+g\u002fIN9uNnXL6D\u002fHPtwLIq\u002foPxZXPCL7kug\u002f+ucf3\u002f926D+9TperL1voP4ocH\u002fSJP+g\u002frveMKA4k6D\u002fDyPy7uwjoPx8zviSS7ec\u002ftVlC3JDS5z8X8Alft7fnPziYkywFnec\u002fTYxKx3mC5z90lXW0FGjnP2pOJnzVTec\u002fFrIoqbsz5z8W9vLIxhnnP2WwlWv2\u002f+Y\u002f9EesI0rm5j\u002fTr02GwczmP5Fr\u002fSpcs+Y\u002fqN2cqxma5j9Q3lyk+YDmP4eZr7P7Z+Y\u002fgLU6eh9P5j94vsmaZDbmPzzZQLrKHeY\u002fdbmPf1EF5j9L3aST+OzlPxMLYaG\u002f1OU\u002ffRKLVaa85T8PzsNerKTlP01mem3RjOU\u002fBtTgMxV15T9QoeBld13lP8DoD7n3ReU\u002fZZGm5JUu5T9NxnOhURflP\u002f+p06kqAOU\u002fNEOluSDp5D8Xo0COM9LkP8JDbeZiu+Q\u002f+51Ygq6k5D8F9YwjFo7kP+pX6IyZd+Q\u002fxNeTgjhh5D+Y8PrJ8krkP58lwynINOQ\u002fms7Dabge5D9jFv5SwwjkPxMpla\u002fo8uM\u002fNZHGSijd4z\u002f6wuLwgcfjP9HURW\u002f1seM\u002f\u002fmNQlIKc4z+2pGAvKYfjP2idyxDpceM\u002ft4rWCcJc4z9CbbDss0fjP0y\u002fa4y+MuM\u002fgFH4vOEd4z9HTh1THQnjP+hicyRx9OI\u002fqQ1fB93f4j+\u002fDwvTYMviP88CY1\u002f8tuI\u002faxEOha+i4j\u002fq0Gkdeo7iP9Q8hQJceuI\u002fjtIbD1Vm4j8szZAeZVLiP\u002fR\u002f6gyMPuI\u002fSs\u002fNtskq4j\u002fVx3n5HRfiP1FSw7KIA+I\u002fDQQRwQnw4T+5ClcDodzhP5M0E1lOyeE\u002fzRFJohG24T+rMH6\u002f6qLhP0lztpHZj+E\u002ffX1w+t184T+BO6Lb92nhPy+AtRcnV+E\u002fh7qEkWtE4T9TwVcsxTHhP7y14MszH+E\u002fuvo4VLcM4T\u002feQd6pT\u002frgP+Wsr7H85+A\u002fEwPrUL7V4D9H+iltlMPgP3GTX+x+seA\u002fTonVtH2f4D\u002fp0SmtkI3gP4wxTLy3e+A\u002fJN97yfJp4D\u002fQOUW8QVjgPw=="},"yaxis":"y2","type":"scatter"},{"legendgroup":"1","line":{"color":"#EF553B"},"mode":"lines","name":"20 nm","showlegend":false,"x":{"dtype":"i2","bdata":"kAGRAZIBkwGUAZUBlgGXAZgBmQGaAZsBnAGdAZ4BnwGgAaEBogGjAaQBpQGmAacBqAGpAaoBqwGsAa0BrgGvAbABsQGyAbMBtAG1AbYBtwG4AbkBugG7AbwBvQG+Ab8BwAHBAcIBwwHEAcUBxgHHAcgByQHKAcsBzAHNAc4BzwHQAdEB0gHTAdQB1QHWAdcB2AHZAdoB2wHcAd0B3gHfAeAB4QHiAeMB5AHlAeYB5wHoAekB6gHrAewB7QHuAe8B8AHxAfIB8wH0AfUB9gH3AfgB+QH6AfsB\u002fAH9Af4B\u002fwEAAgECAgIDAgQCBQIGAgcCCAIJAgoCCwIMAg0CDgIPAhACEQISAhMCFAIVAhYCFwIYAhkCGgIbAhwCHQIeAh8CIAIhAiICIwIkAiUCJgInAigCKQIqAisCLAItAi4CLwIwAjECMgIzAjQCNQI2AjcCOAI5AjoCOwI8Aj0CPgI\u002fAkACQQJCAkMCRAJFAkYCRwJIAkkCSgJLAkwCTQJOAk8CUAJRAlICUwJUAlUCVgJXAlgCWQJaAlsCXAJdAl4CXwJgAmECYgJjAmQCZQJmAmcCaAJpAmoCawJsAm0CbgJvAnACcQJyAnMCdAJ1AnYCdwJ4AnkCegJ7AnwCfQJ+An8CgAKBAoICgwKEAoUChgKHAogCiQKKAosCjAKNAo4CjwKQApECkgKTApQClQKWApcCmAKZApoCmwKcAp0CngKfAqACoQKiAqMCpAKlAqYCpwKoAqkCqgKrAqwCrQKuAq8CsAKxArICswK0ArUCtgK3ArgCuQK6ArsCvAK9Ar4CvwLAAsECwgLDAsQCxQLGAscCyALJAsoCywLMAs0CzgLPAtAC0QLSAtMC1ALVAtYC1wLYAtkC2gLbAtwC3QLeAt8C4ALhAuIC4wLkAuUC5gLnAugC6QLqAusC7ALtAu4C7wLwAvEC8gLzAvQC9QL2AvcC+AL5AvoC+wL8Av0C\u002fgL\u002fAgADAQMCAwMDBAMFAwYDBwMIAwkDCgMLAwwDDQMOAw8DEAMRAxIDEwMUAxUDFgMXAxgDGQMaAxsDHAMdAx4DHwMgAw=="},"xaxis":"x2","y":{"dtype":"f8","bdata":"73+gTmW4CUD2HkcI+boJQFqwJQf1vAlAAmcm5VG+CUCbalGSCL8JQMb\u002fZlwSvwlAnxR69mi+CUCPmniABr0JQFAUjo7luglAAvpLMAG4CUABDYP3VLQJQIZ9uP7crwlA9NIh75WqCUA48hIGfaQJQCdXyhmQnQlAba+Inc2VCUAdbuKkNI0JQBa1O+bEgwlA9ANhvH55CUB9eTEnY24JQIMUUstzYglAhzfk8LJVCUBetDyBI0gJQGLBmwPJOQlArWfpmKcqCUD1In32wxoJQISF+l8jCglAtqhPoMv4CECe++QBw+YIQJCHEEYQ1AhA4QHhm7rACEAH6FaWyawIQJtsIyJFmAhAKCAGezWDCEDj+uIgo20IQLi+qsyWVwhA9pAvZRlBCECHL\u002f\u002fzMyoIQEVIW5rvEghAcUhnhlX7B0DyeKHobuMHQLV3u+lEywdAMybkoOCyB0CI\u002fpIKS5oHQFt94v+MgQdAjPqELq9oB0CU7lwRuk8HQIdOv+m1NgdAOGBkuaodB0AjPgk9oAQHQPQywued6wZA2y\u002f83qrSBkAK5yn3zbkGQCuJF7ENoQZAmsveN3CIBkA+uHNf+28GQObUwaO0VwZAg29QKKE\u002fBkBBTGS4xScGQG2NlMcmEAZAtnbIcsj4BUDJlpOBruEFQJX25WfcygVACxcGSFW0BUBN08r0G54FQIGYC\u002fQyiAVAidg9gZxyBUA9GzeQWl0FQFKcC9BuSAVAWvcBrtozBUAc+pRYnx8FQDBOfcK9CwVAT0S9pTb4BEDnoqmGCuUEQNvr6rY50gRAMhpzWMS\u002fBED5YWRgqq0EQMb55ZnrmwRA1W\u002fkqIeKBEArersMfnkEQCibxyLOaARA5k\u002feKHdYBEAG1qs\u002feEgEQAPj9WzQOARACO7CnX4pBEBf6WWogRoEQG+Bbk7YCwRApSR+PoH9A0ArQgIWe+8DQBZP1GLE4QNAlUDApFvUA0A3QPJOP8cDQMp0TMltugNAwMilceWtA0DKovKcpKEDQFOOWJiplQNAg9YtqvKJA0CfGeYSfn4DQMna7A1KcwNAYxZv0lRoA0B73BSUnF0DQJ3sq4MfUwNA\u002fEvEz9tIA0Cuxj+lzz4DQGdF1S\u002f5NANAztmImlYrA0AuWhkQ5iEDQDtdZLulGANA41zBx5MPA0DevlRhrgYDQGV3W7Xz\u002fQJAPvJv8mH1AkB+5MhI9+wCQEGhcuqx5AJAXYGDC5DcAkBw50vij9QCQKVfgqevzAJAU1Nslu3EAkCQwAPtR70CQDBeGuy8tQJAho1610quAkAcdAb276YCQDyR1ZGqnwJAxxtR+HiYAkBocE96WZECQLrPLmxKigJAjKnvJUqDAkCzqU4DV3wCQJS43mNvdQJAcRojq5FuAkCB1alAvGcCQMGAJpDtYAJA0ZqNCSRaAkB5gjAhXlMCQK0n2k+aTAJAoofsEtdFAkDZAn\u002fsEj8CQHOYfWNMOAJA6Q\u002fJA4IxAkBLFVhesioCQJVKWQncIwJA+UxWoP0cAkAJq1fEFRYCQKzECRwjDwJALoziUyQIAkATHkgeGAECQGkguDP9+QFALNvvUtLyAUAI9xRBlusBQNnO3slH5AFAMj7Av+XcAUDZ1BH8btUBQMBWPF\u002fizQFAzWzj0D7GAUBMaxBAg74BQJwPXaOutgFABhce+b+uAUDcjo1HtqYBQNm89JyQngFALH\u002fVD06WAUAcARO\u002f7Y0BQEmiGdJuhQFAUe0FedB8AUAqesrsEXQBQOiZVG8yawFABKevSzFiAUBg2CbWDVkBQKBzZWzHTwFABjyVdV1GAUAe\u002fXpizzwBQCoPka0cMwFAdrYf20QpAUDbPFN5Rx8BQLCpTyAkFQFAF\u002fpBctoKAUBXv24bagABQMYJPtLS9QBAs4hEVxTrAEDYyEl1LuAAQHZ+SwEh1QBAQch92uvJAED4W0jqjr4AQASPQCQKswBA\u002fS8ghl2nAEAXKLkXiZsAQJLe5eqMjwBAqll2G2mDAEAXHBrPHXcAQGjARjWragBAOFUbhxFeAEChgUAHUVEAQMt5xQFqRABAIc\u002f5y1w3AEDLKkTEKSoAQHsB9lHRHABALVQc5VMPAEB2kk32sQEAQCZr6QzY5\u002f8\u002fwFszPQXM\u002fz+de06f7K\u002f\u002fPyDAXGSPk\u002f8\u002fx69OzO52\u002fz9wGWElDFr\u002fP+OmlsvoPP8\u002f8pItKIYf\u002fz\u002fnzBGx5QH\u002fP6PWS+gI5P4\u002fMaxsW\u002fHF\u002fj\u002f7BPeioKf+P3xAxmEYif4\u002f1FBzRFpq\u002fj9j+LcAaEv+P9Gr0FRDLP4\u002fjW\u002fdBu4M\u002fj8vAkLkae39P6+oBcG4zf0\u002f+O0yd9yt\u002fT9WqDfm1o39Px2URfKpbf0\u002fHdKzg1dN\u002fT8rl2GG4Sz9P8xVGulJDP0\u002fO6z7nJLr\u002fD9ZWt2Uvcr8P4eDu8TMqfw\u002fhHwjIcKI\u002fD8uYaOen2f8PwWtPDFnRvw\u002f1Avayxol\u002fD9PlshfvAP8P+aoNNxN4vs\u002f94GqLdHA+z\u002fWzpo9SJ\u002f7P+pL4\u002fG0ffs\u002fuJlbLBlc+z\u002fCYmbKdjr7PyTthqTPGPs\u002f+Cz7jSX3+j9zaVpUetX6P6OEOL\u002fPs\u002fo\u002fifDNjyeS+j\u002fHWKSAg3D6P2YHSEXlTvo\u002f8wP+iU4t+j8w7X7zwAv6P7qHth4+6vk\u002f0vqHoMfI+T\u002fLsJYFX6f5P47PE9IFhvk\u002fITiQgb1k+T+H\u002ftKGh0P5PyBEtEtlIvk\u002fZGH8MFgB+T9FRUeOYeD4P17067GCv\u002fg\u002fYAro4Lye+D9sJM9WEX74P10WvkWBXfg\u002fTcxR1g09+D\u002fpuqEnuBz4P7K8PU+B\u002fPc\u002f6j0vWWrc9z9Xk\u002f1HdLz3Py9dtRSgnPc\u002fP9Lyru589z880u78YF33P7icjtv3Pfc\u002f9wp2HrQe9z8XKhyQlv\u002f2P6sU4vGf4PY\u002fA+kr\u002fNDB9j\u002fMu3teKqP2P2Zmjr+shPY\u002fMRB6vVhm9j8HU87tLkj2Pw\u002fdtd0vKvY\u002f8W8ZElwM9j\u002f2IMQHtO71P4C8iDM40fU\u002fcDFoAumz9T9g6LjZxpb1P0rtThfSefU\u002fAdGkEQtd9T8YKwUYckD1P0KjtHIHJPU\u002fcmwcY8sH9T+9GvUjvuv0P9fAcenfz\u002fQ\u002fqT5r4TC09D9XsIszsZj0PxPqeQFhffQ\u002f\u002fu8EZ0Bi9D9\u002fWU96T0f0P3WR+kuOLPQ\u002fK+NR5\u002fwR9D\u002fsR3VSm\u002ffzP+jmg45p3fM\u002fFD3Gl2fD8z\u002fO39dllanzP3jR0Ovyj\u002fM\u002fb11uGIB28z+BcjvWPF3zP\u002f9zuAspRPM\u002fanmCm0Qr8z+A9nlkjxLzPzXE6EEJ+vI\u002fsoanC7Lh8j9GaUKWicnyP9ktHbOPsfI\u002fVoqWMMSZ8j+f0SraJoLyP4rklXi3avI\u002fB2n00XVT8j+rROSpYTzyP9dZpMF6JfI\u002f7IUz2MAO8j+K326qM\u002fjxP\u002fY0L\u002fPS4fE\u002fFspla57L8T9SVjjKlbXxPwhDHMW4n\u002fE\u002fZSvxDweK8T8enhpdgHTxPycjmV0kX\u002fE\u002fPoYiwfJJ8T+MaDk26zTxP5saRGoNIPE\u002fQcGiCVkL8T9xx8S\u002fzfbwP8OfPTdr4vA\u002fi9fYGTHO8D9Gfq0QH7rwP\u002fPkMMQ0pvA\u002f9rZI3HGS8D8YcFwA1n7wP4AyZtdga\u002fA\u002fIgADCBJY8D96WYI46UTwP4tG9Q7mMfA\u002facs8MQgf8D9jzRdFTwzwP4TUYOB18+8\u002fg4xRsJXO7z9apk5F\u002fanvP+Eoxeqrhe8\u002fz8VY7KBh7z\u002fHZ\u002fmV2z3vPzDN9zNbGu8\u002fCTcZEx\u002f37j+yL6qAJtTuP\u002fNzkMpwse4\u002ffwBcP\u002f2O7j9ZTFcuy2zuP0K2lufZSu4\u002fOCoHvCgp7j+5BXz9tgfuP8lAvP6D5u0\u002fceCOE4\u002fF7T\u002fyucaQ16TtP1KLTcxchO0\u002fc24uHR5k7T8urZ\u002fbGkTtP+n6C2FSJO0\u002fBRkbCMQE7T8u67ksb+XsPwgBIixTxuw\u002fEJngZG+n7D+pIt02w4jsP7RCXwNOauw\u002famAULQ9M7D88vhQYBi7sPxEj6CkyEOw\u002f\u002fheKyZLy6z+Pv21fJ9XrP9ZIgVXvt+s\u002fygMxF+qa6z\u002fsGWoRF37rP\u002fvunLJ1Yes\u002fbC2\u002fagVF6z8ggk2rxSjrP34KTee1DOs\u002fkXhMk9Xw6j\u002fW72QlJNXqP9meOhWhueo\u002f5hb920ue6j\u002fGZmf0I4PqP1f5v9ooaOo\u002fkTzYDFpN6j\u002fSEQwKtzLqP9cLQVM\u002fGOo\u002fDHvlavL96T83TO\u002fUz+PpP\u002fa52hbXyek\u002f1dWotwew6T+H6N0\u002fYZbpP4isfznjfOk\u002fLWYTMI1j6T\u002fX2JuwXkrpPwEdl0lXMek\u002f9Ff8inYY6T\u002fHVzkGvP\u002foPw=="},"yaxis":"y2","type":"scatter"},{"legendgroup":"2","line":{"color":"#00CC96"},"mode":"lines","name":"45 nm","showlegend":false,"x":{"dtype":"i2","bdata":"kAGRAZIBkwGUAZUBlgGXAZgBmQGaAZsBnAGdAZ4BnwGgAaEBogGjAaQBpQGmAacBqAGpAaoBqwGsAa0BrgGvAbABsQGyAbMBtAG1AbYBtwG4AbkBugG7AbwBvQG+Ab8BwAHBAcIBwwHEAcUBxgHHAcgByQHKAcsBzAHNAc4BzwHQAdEB0gHTAdQB1QHWAdcB2AHZAdoB2wHcAd0B3gHfAeAB4QHiAeMB5AHlAeYB5wHoAekB6gHrAewB7QHuAe8B8AHxAfIB8wH0AfUB9gH3AfgB+QH6AfsB\u002fAH9Af4B\u002fwEAAgECAgIDAgQCBQIGAgcCCAIJAgoCCwIMAg0CDgIPAhACEQISAhMCFAIVAhYCFwIYAhkCGgIbAhwCHQIeAh8CIAIhAiICIwIkAiUCJgInAigCKQIqAisCLAItAi4CLwIwAjECMgIzAjQCNQI2AjcCOAI5AjoCOwI8Aj0CPgI\u002fAkACQQJCAkMCRAJFAkYCRwJIAkkCSgJLAkwCTQJOAk8CUAJRAlICUwJUAlUCVgJXAlgCWQJaAlsCXAJdAl4CXwJgAmECYgJjAmQCZQJmAmcCaAJpAmoCawJsAm0CbgJvAnACcQJyAnMCdAJ1AnYCdwJ4AnkCegJ7AnwCfQJ+An8CgAKBAoICgwKEAoUChgKHAogCiQKKAosCjAKNAo4CjwKQApECkgKTApQClQKWApcCmAKZApoCmwKcAp0CngKfAqACoQKiAqMCpAKlAqYCpwKoAqkCqgKrAqwCrQKuAq8CsAKxArICswK0ArUCtgK3ArgCuQK6ArsCvAK9Ar4CvwLAAsECwgLDAsQCxQLGAscCyALJAsoCywLMAs0CzgLPAtAC0QLSAtMC1ALVAtYC1wLYAtkC2gLbAtwC3QLeAt8C4ALhAuIC4wLkAuUC5gLnAugC6QLqAusC7ALtAu4C7wLwAvEC8gLzAvQC9QL2AvcC+AL5AvoC+wL8Av0C\u002fgL\u002fAgADAQMCAwMDBAMFAwYDBwMIAwkDCgMLAwwDDQMOAw8DEAMRAxIDEwMUAxUDFgMXAxgDGQMaAxsDHAMdAx4DHwMgAw=="},"xaxis":"x2","y":{"dtype":"f8","bdata":"FHim9HEODUAoY6M6RAoNQP76fBmPBA1Ari+zyFn9DEBlE+r3rfQMQDBl2buX6gxA57AuciXfDEB3i9OcZ9IMQCX0TLVwxAxAzMAk+VS1DEAYoH8wKqUMQEmpJ3AHlAxAJndr2ASCDECr8ztSO28MQEWi70vEWwxA0FwCd7lHDEC2uA2INDMMQDCrEvpOHgxAjMgC1iEJDEAoBkl\u002fxfMLQCCL4YVR3gtAfvtfftzIC0B3pRXge7MLQLyQXulDngtAQND2iUeJC0DGWxlTmHQLQFePD21GYAtADknEkWBMC0BHTN8L9DgLQOGy5LkMJgtAXSzQFLUTC0ApAqQ59gELQFyMZ\u002fXX8ApA\u002fkMX02DgCkBsPxErltAKQFL+kjN8wQpAPW3oERazCkB7e\u002ffrZaUKQN4S3\u002flsmApAMGxrlyuMCkC8WCxVoYAKQDj7AwnNdQpA+XcN3qxrCkARQ8NjPmIKQC\u002flU5x+WQpAMlIaCmpRCkCkSjS8\u002fEkKQB7ENVoyQwpA6hP8LgY9CkDqnKYyczcKQPgmvRN0MgpALt2NPwMuCkCsR87pGioKQN+GixO1JgpAHqd2kcsjCkBDMJoRWCEKQEMbhiBUHwpAXTP\u002fLbkdCkCplz6RgBwKQGWizYyjGwpAhfYJUhsbCkAh21wE4RoKQCpqMLztGgpAOmusiTobCkAqBUR3wBsKQHy+HIx4HApA3JVWzlsdCkBOSzxFYx4KQGRJYvuHHwpAvvS5AMMgCkAlhp5sDSIKQHz1319gIwpAcuHPBrUkCkCdzVObBCYKQBR\u002f\u002f2ZIJwpAvrU5xXkoCkB8+2wlkikKQCO+RQ2LKgpAeW7+Gl4rCkBD5LkHBSwKQMrR66l5LApAdqPO97UsCkB4ueUJtCwKQFaEih1uLApAJaqCl94rCkAd\u002fZwGACsKQMa1UibNKQpA8xBq4UAoCkAXKJdUViYKQMyWF9EIJApA2ERF31MhCkA7eRxBMx4KQKwwsfSiGgpAZZCPNp8WCkAEOQOEJBIKQGQwQZ0vDQpAhRhwh70HCkDjc4qOywEKQP7OFkdX+wlAn8axj170CUAlEmaS3+wJQEPxzsXY5AlA8KEB7kjcCUDj0jodL9MJQHlhTbSKyQlAaBXQYlu\u002fCUCweQgnobQJQMBlkU1cqQlAGEa8cI2dCUAqsqx3NZEJQC1iLpVVhAlAFx1GRu92CUCEvn5QBGkJQL3487+WWglA4Psc5ahLCUBCqVlSPTwJQNBzRdlWLAlAI4DTh\u002fgbCUA5ADilJQsJQD8mo67h+QhAdV7SUzDoCEClx3xzFdYIQDAeoBeVwwhAb3qzcbOwCEBdZMXWdJ0IQIXQirvdiQhAnp1ksPJ1CEAkImFduGEIQIFBP34zTQhAK1143mg4CECNR1ZVXSMIQD8jGsIVDghA9NU4CJf4B0A5abEL5uIHQNpdga0HzQdAeZ46yAC3B0CmW74s1qAHQJ25H5+MigdA9dOw0yh0B0ADMTxsr10HQP5cbPUkRwdApfxi5I0wB0DMRICU7hkHQBJnW0VLAwdAuCTsGKjsBkB8ZuURCdYGQDBkQBJyvwZALJ332eaoBkBNnvAFa5IGQL1TEw8CfAZAHG6NSa9lBkAcMkDkdU8GQILgVuhYOQZAy8EDOVsjBkDixGGTfw0GQO2JeI7I9wVAEaRgmzjiBUBw0IUF0swFQAzfBPOWtwVASgcjZYmiBUDbaNw4q40FQGuAhyf+eAVAumSLx4NkBUCvryaNPVAFQJ8IRcssPAVALFlhtFIoBUCqzHJbsBQFQOLQ4rRGAQVA9GeKlxbuBECUNLW9INsEQMzDKMZlyARACLIuNea1BECXYqB1oqMEQGUb89makQRAkXBDnc9\u002fBEBPA1\u002fkQG4EQD+xy77uXARAUWfLJ9lLBEBY41sHADsEQAzDMTNjKgRAMFWubwIaBEAgtM9w3QkEQLbCGtvz+QNAOrZ+REXqA0AN5zE10doDQFSxhyiXywNA0Tq\u002fjZa8A0BjAcvIzq0DQJwfETM\u002fnwNANz8kHOeQA0B8O3XKxYIDQMt8\u002fXvadANAqh7iZiRnA0Aw+A+6olkDQFik0J1UTANAraxYNDk\u002fA0C\u002f\u002fU6aTzIDQKfPTeeWJQNA8TBdLg4ZA0C+Y2d+tAwDQApAp+KIAANAEs8QY4r0AkA4VbQEuOgCQOb\u002fG8oQ3QJA0G6ks5PRAkCzTtC\u002fP8YCQCk8l+sTuwJA7iSwMg+wAkD7XNePMKUCQMacEP12mgJArRvlc+GPAkB7+p3tboUCQI0ue2MeewJAxx7nzu5wAkABIacp32YCQFMFCW7uXAJAPtsNlxtTAkCIG5KgZUkCQGZfc4fLPwJAJcyzSUw2AkBbWZvm5iwCQHUV116aIwJAc4uWtGUaAkB8aqfrRxECQHSOjwlACAJAKoilFU3\u002fAUBawCcZbvYBQGNRUh+i7QFA2q9zNejkAUA3OwBrP9wBQJzLpNGm0wFAWFNYfR3LAUDfpmyEosIBQDh+nv80ugFAhMEkCtSxAUCYL7\u002fBfqkBQEdvxEY0oQFAmJcvvPOYAUDYPK1HvJABQFQNqBGNiAFAgwlVRWWAAUDuX78QRHgBQC\u002f306QocAFA8KxsNRJoAUBhUVv5\u002f18BQFpldCrxVwFAs6CZBeVPAUDCRcTK2kcBQGhFD73RPwFA5DfBIsk3AUCFLFZFwC8BQI5SiXG2JwFA+Hxe96ofAUDBgSsqnRcBQHR1oWCMDwFA3cLV9HcHAUA7HktEX\u002f8AQGBT+q9B9wBA6exanB7vAEBhs2tx9eYAQNYBu5rF3gBAdu1uh47WAED\u002fPU2qT84AQHkzw3kIxgBA\u002fRXtb7i9AEAJjZ0KX7UAQBi5ZMv7rABAPw2XN46kAEDe41PYFZwAQH\u002fKizqSkwBA3oAG7wKLAEBppmiKZ4IAQHISOaW\u002feQBAmdHl2wpxAEBExcjOSGgAQKjfKyJ5XwBAi\u002fhMfptWAEAINmGPr00AQBIFmAW1RABAyp0dlas7AECvDh32kjIAQIHLweRqKQBAR7s4ITMgAEABwrBv6xYAQEHCWpiTDQBAChNpZysEAEDVzhxaZfX\u002fP01H+HpS4v8\u002fsDzA4R3P\u002fz9Kk8NGx7v\u002fP56GPWpOqP8\u002fopFNFLOU\u002fz\u002ftG+4U9YD\u002fP37o6UMUbf8\u002fVkPQgBBZ\u002fz\u002fm7Oey6UT\u002fP62\u002fIMmfMP8\u002fSRIEujIc\u002fz\u002fb0qODogf\u002fP8BdiCvv8v4\u002fVhCdvhje\u002fj8CmRtRH8n+P6AHdv4CtP4\u002fWJ8\u002f6cOe\u002fj9UcBQ7Yon+P0C6fyTec\u002f4\u002fWR7h3Dde\u002fj8vplCib0j+P8CjgbmFMv4\u002fh3KkbXoc\u002fj\u002feIEcQTgb+P5AHNfkA8P0\u002fqVlVhpPZ\u002fT86tIgbBsP9P8S2hSJZrP0\u002fCq+0Co2V\u002fT8cYQpJon79P1n34VeZZ\u002f0\u002f+yPWtnJQ\u002fT81gJnqLjn9P6E0znzOIf0\u002f2fXc+1EK\u002fT8bY8v6ufL8P4nREREH2\u002fw\u002fBJJw2jnD\u002fD+WvsT2Uqv8P\u002fia3AlTk\u002fw\u002fO5dLuzp7\u002fD\u002fjAD62CmP8P8NvTKnDSvw\u002fo\u002fxORmYy\u002fD9DTjBC8xn8Pw6LwFRrAfw\u002fCzyIOM\u002fo+z\u002flLpuqH9D7P\u002f5ja2pdt\u002fs\u002fTBWcOYme+z8N5NTbo4X7P+83lRaubPs\u002fzd4HsahT+z9\u002f9tZzlDr7PxsvAClyIfs\u002f+2+pm0II+z8r6\u002fWXBu\u002f6P6Oq2+q+1fo\u002fvaH5YWy8+j+OTW7LD6P6P3btrvWpifo\u002fF19frztw+j8tpCrHxVb6P04enAtJPfo\u002fI4b5SsYj+j8BqB1TPgr6P7nrU\u002fGx8Pk\u002fKLA08iHX+T\u002fjf4Ihj735PwEmCEr6o\u002fk\u002fjad3NWSK+T\u002f8J0qszXD5P\u002fy8oHU3V\u002fk\u002ftDQmV6I9+T981PEUDyT5P5IQa3F+Cvk\u002f+UIuLfHw+D83YPIGaNf4PyCvb7vjvfg\u002fVoNHBWWk+D8Y\u002fOyc7Ir4P0HIjjh7cfg\u002fYO8BjBFY+D9aoK1IsD74P00EeB1YJfg\u002fYBW0tgkM+D9QeBC+xfL3P7JWh9qM2fc\u002fLzhPsF\u002fA9z\u002fQ2MzgPqf3Pxj5hQorjvc\u002fByYVySR19z9mdB61LFz3P0AuRWRDQ\u002fc\u002fKmwiaWkq9z+imDxTnxH3P4XY\u002f67l+PY\u002fOFS3BT3g9j9kXYfdpcf2PyZsaLkgr\u002fY\u002f3O8iGa6W9j907Et5Tn72PzViQlMCZvY\u002f2HctHcpN9j+BY\u002ftJpjX2PwUMYUmXHfY\u002fNV7ah50F9j8iT6tuue31P9iG4WPr1fU\u002feK1WyjO+9T9nVbMBk6b1P5d7cmYJj\u002fU\u002f\u002fJnlUZd39T96RTkaPWD1Pw=="},"yaxis":"y2","type":"scatter"}],                        {"legend":{"orientation":"h","title":{"text":"Outer shell"},"y":-0.25},"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.42],"range":[400,800],"title":{"text":"Vacuum wavelength (nm)"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"rangemode":"tozero","title":{"text":"Scattering cross section (\u00b5m\u00b2)"}},"xaxis2":{"anchor":"y2","domain":[0.58,1.0],"range":[400,800],"title":{"text":"Vacuum wavelength (nm)"}},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"rangemode":"tozero","title":{"text":"Scattering efficiency"}}},                        {"responsive": true, "displaylogo": false}                    )                };            </script>        </div><p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.044 seconds)</p>
+<div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-experiment-coreshell-three-layer-spectrum-py">
+<div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
+<p><a class="reference download internal" download="" href="../../../_downloads/fc6e5cbcf44ad3e6408cf782fe94662c/three_layer_spectrum.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">three_layer_spectrum.ipynb</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-python docutils container">
+<p><a class="reference download internal" download="" href="../../../_downloads/ffab56c1124d16adae41da74431f67d6/three_layer_spectrum.py"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Python</span> <span class="pre">source</span> <span class="pre">code:</span> <span class="pre">three_layer_spectrum.py</span></code></a></p>
+</div>
+<div class="sphx-glr-download sphx-glr-download-zip docutils container">
+<p><a class="reference download internal" download="" href="../../../_downloads/67c2572639c6db479b568bc4b4bc9bd5/three_layer_spectrum.zip"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">zipped:</span> <span class="pre">three_layer_spectrum.zip</span></code></a></p>
+</div>
+</div>
+</section>
+
+
+  
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+    <div class="footer-items__center">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Martin Poinsinet de Sivry-Houle.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+</div>
+
+  </footer>
+  </body>
+</html>

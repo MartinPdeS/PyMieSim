@@ -3,7 +3,7 @@
 Particle-size distributions: independent scattering
 ===================================================
 
-PyMieSim can average the response of homogeneous spheres over a **number-based
+PyMieSim can average the response of homogeneous, core-shell and three-layer spheres over a **number-based
 particle-size distribution**, using discrete weights or quadrature for continuous distributions.
 
 .. warning::
@@ -57,10 +57,13 @@ Supply particle counts or number fractions at each diameter::
     experiment = Experiment(scatterer_set=spheres, source_set=source)
     result = experiment.average_size_distribution(
         distribution, Measure.CSCA, Measure.CEXT, Measure.G,
-        as_result=True,
-    )
+    ).as_simulation_result()
     scattering = result["Csca"].to("nanometer ** 2")
     table = scattering.as_labeled_array().as_dataframe()
+
+The default return value is a ``LabeledArray``. Its ``as_simulation_result()`` method
+converts one measure to a ``SimulationResult``, or multiple measures to a
+``SimulationResults`` collection.
 
 For these three wavelengths, each typed result has shape ``(3,)`` after
 removing the diameter axis. Cross sections carry area units and ``g`` is
@@ -74,11 +77,78 @@ of a probability density require integration weights (including bin widths);
 supplying only density values generally gives the wrong average.
 
 The experiment diameter nodes must match ``distribution.diameters`` in the
-same order. The method removes only the diameter axis and optionally singleton
-axes; wavelength, material, medium, and detector sweeps remain separate.
-It applies the same size distribution at every remaining grid point. It does
-not represent a joint distribution of size and material. Sequential parameter
-sets, cylinders, and core-shell particles are currently rejected.
+same order. By default, the method averages over diameter and retains the
+remaining parameter axes. It applies the same size distribution at each point.
+
+Joint populations
+-----------------
+
+To model mixtures of materials correlated with diameter, provide a joint
+number distribution. The first weight axis corresponds to diameter; subsequent
+axes follow the order of the property mapping::
+
+    from PyMieSim import JointParticleDistribution
+
+    population = JointParticleDistribution(
+        diameters=[100, 200] * ureg.nanometer,
+        properties={"material": [1.4, 1.6]},
+        number_weights=[[0.4, 0.1], [0.1, 0.4]],
+    )
+    spheres = SphereSet(
+        diameter=population.diameters,
+        material=population.properties["material"],
+        medium=[1.0],
+    )
+    experiment = Experiment(scatterer_set=spheres, source_set=source)
+    result = experiment.average_size_distribution(
+        population, Measure.CSCA,
+    ).as_simulation_result()
+
+See the :ref:`joint population example <sphx_glr_gallery_experiment_sphere_joint_population.py>`
+for a comparison of correlated and independent material mixtures.
+
+The marginal diameter distribution is derived from the joint weights and is
+available as ``population.size_distribution``. Property values and their order
+must match the experiment axes. For material objects, use the same instances in
+both places; identical names need not describe identical optical properties.
+The distribution accepts length units for geometrical properties such as
+``shell_thickness``.
+
+The weights describe four independent particle types. For coated particles,
+the diameter axis is ``scatterer:core_diameter``; the projected area uses the
+outside diameter, including shell thicknesses. Other particle axes, including
+material and shell thickness, may also be included in the joint distribution.
+Cylinders and sequential sets are not supported.
+
+Cross sections and detector coupling are number-weighted. Efficiencies default
+to the ratio of mean cross section to mean projected area (area-weighted); use
+``efficiency_weighting="number"`` for a number-weighted mean efficiency.
+Anisotropy ``g`` defaults to scattering-cross-section weighting, appropriate
+for an independent ensemble phase function. ``g_weighting="number"`` gives a
+number-weighted statistic. ``g_weighting="detector"`` weights by collected
+power and is a detector-weighted statistic, not bulk ensemble anisotropy.
+A zero total physical weight makes the requested statistic undefined.
+
+Use ``population_convergence`` with at least three experiments built at
+increasing quadrature sample counts to compare the last two refinements::
+
+    from PyMieSim import population_convergence
+
+    distributions = [ParticleSizeDistribution.lognormal(
+        median_diameter=200 * ureg.nanometer, geometric_std=1.3, sampling=n,
+    ) for n in (16, 32, 64)]
+    experiments = [Experiment(source_set=source, scatterer_set=SphereSet(
+        diameter=distribution.diameters, material=[1.5], medium=[1.0],
+    )) for distribution in distributions]
+    diagnostic = population_convergence(
+        experiments=experiments, distributions=distributions,
+        measure=Measure.CSCA, rtol=0.01,
+    )
+    print(diagnostic.converged, diagnostic.max_absolute_changes)
+
+This is an empirical refinement check, not an error bound. Convergence can be
+misleading near narrow resonances; increase sampling further, and keep the
+physical distribution and other parameters fixed across experiments.
 
 Lognormal sizes
 ---------------
@@ -200,8 +270,8 @@ Let :math:`w_i` be normalized number fractions, :math:`d_i` diameters, and
 
 Cross sections ``Csca``, ``Cext``, ``Cabs``, ``Cback``, ``Cforward``, and
 ``Cpr`` are means **per particle**, in area units. Their corresponding
-``Q`` measures divide by mean projected area; they are not arithmetic number
-averages of individual efficiencies. Asymmetry ``g`` is weighted by scattered
+``Q`` measures divide by mean projected area by default. Use
+``efficiency_weighting="number"`` for arithmetic number averages instead. Asymmetry ``g`` is weighted by scattered
 power through ``Csca``; it is undefined when the mean scattering cross section
 is zero, in which case the method raises ``ValueError``.
 
@@ -231,6 +301,9 @@ API
 ---
 
 .. autoclass:: PyMieSim.ParticleSizeDistribution
+   :members:
+
+.. autoclass:: PyMieSim.JointParticleDistribution
    :members:
 
 .. automethod:: PyMieSim.Experiment.average_size_distribution

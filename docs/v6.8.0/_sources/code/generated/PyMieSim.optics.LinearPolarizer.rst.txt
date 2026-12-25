@@ -1,0 +1,12 @@
+﻿:html_theme.sidebar_secondary.remove:
+
+.. rst-class:: reference-page
+
+LinearPolarizer
+===============
+
+.. currentmodule:: PyMieSim.optics
+
+
+.. autoclass:: LinearPolarizer
+   :member-order: bysource

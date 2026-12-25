@@ -83,3 +83,35 @@ Reproducible examples
 * :download:`parameter-grid benchmark <../examples/benchmarks/parameter_grid.py>`
 * :download:`sweep-runtime benchmark <../examples/benchmarks/sweep_runtime.py>`
 * :download:`reproducible sweep benchmark <../examples/benchmarks/reproducible_parameter_sweep.py>`
+
+Streaming, progress and memory
+------------------------------
+
+``Experiment.run`` automatically evaluates large output grids in bounded
+chunks (default 64 MiB per chunk). The final labeled result still occupies
+memory proportional to the complete grid. For results too large to retain,
+consume ``Experiment.iter_chunks`` and write or reduce each chunk immediately::
+
+    for chunk in experiment.iter_chunks("Csca", chunk_size=10000):
+        print(chunk.start, chunk.stop, chunk.grid_shape, chunk.values.shape)
+
+Values are in standard PyMieSim measure units. Their first axis follows the
+requested measure order; the second contains a contiguous row-major segment
+of the flattened grid. ``run`` and ``iter_chunks`` accept a
+``progress(completed, total)`` callback and a ``cancel()`` callback. If the
+latter returns true, ``concurrent.futures.CancelledError`` is raised before
+the next chunk. Cancellation does not interrupt a native calculation already
+underway. Smaller chunks improve responsiveness but can repeat setup work.
+The output chunk size is not an upper bound on all native working memory.
+
+Reproduce the detector-heavy runtime and process peak-memory benchmark from a
+development checkout (run each case in a fresh process)::
+
+    OMP_NUM_THREADS=1 python tools/sweep_scaling.py --mode dense
+    OMP_NUM_THREADS=4 python tools/sweep_scaling.py --mode dense
+    OMP_NUM_THREADS=4 python tools/sweep_scaling.py --mode stream --chunk-size 16
+
+The JSON report includes individual timings, median, peak process RSS, workload,
+thread count, platform and checksum. RSS includes interpreter, libraries,
+warm-up and native allocations; compare fresh processes, and run representative
+parameter sets on the target machine before drawing performance conclusions.

@@ -17,6 +17,7 @@ Choose your starting point
 * Installation failing? Check :doc:`compatibility` and :doc:`troubleshooting`.
 * Preparing a reproducible study? See :doc:`reproducibility` and :doc:`performance`.
 * Comparing sphere solvers? Check :doc:`sphere-comparison`.
+* Checking scientific coverage? Explore the :doc:`validation` gallery.
 
 PyMieSim models isolated-particle scattering. Particle-size averaging assumes
 independent scattering; it does not add interactions between particles.
@@ -29,5 +30,6 @@ See :doc:`workflows/particle_size_distributions` for the averaging assumptions.
    Start <getting_started>
    Guide <guide>
    Examples <examples>
+   Validation <validation>
    API <code/index>
    Resources <resources>
