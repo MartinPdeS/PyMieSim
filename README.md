@@ -5,15 +5,17 @@
 | Name                                          |    Stmts |     Miss |   Branch |   BrPart |      Cover |   Missing |
 |---------------------------------------------- | -------: | -------: | -------: | -------: | ---------: | --------: |
 | PyMieSim/\_native.py                          |       19 |        4 |        2 |        1 |     76.19% |37-38, 58-59 |
-| PyMieSim/experiment/distributions.py          |       67 |        1 |       26 |        1 |     97.85% |        36 |
+| PyMieSim/experiment/convergence.py            |       30 |        5 |       14 |        5 |     77.27% |72, 75, 81, 83, 86 |
+| PyMieSim/experiment/distributions.py          |      127 |       11 |       66 |        9 |     89.64% |39, 46, 48, 52, 67, 74-75, 78, 82, 93, 139 |
 | PyMieSim/experiment/positions.py              |       50 |        4 |       16 |        4 |     87.88% |12, 74, 100, 102 |
-| PyMieSim/experiment/setup.py                  |      125 |        3 |       44 |        3 |     96.45% |224, 231, 333 |
+| PyMieSim/experiment/setup.py                  |      142 |        5 |       52 |        5 |     94.85% |207, 278, 285, 291, 397 |
 | PyMieSim/experiment/utils.py                  |       32 |       32 |       14 |        0 |      0.00% |     1-134 |
 | PyMieSim/materials.py                         |       30 |        0 |       14 |        1 |     97.73% |   45-\>48 |
 | PyMieSim/measures.py                          |       80 |        1 |       18 |        0 |     98.98% |        38 |
 | PyMieSim/optics.py                            |       45 |        3 |       16 |        3 |     90.16% |84, 90, 96 |
+| PyMieSim/population.py                        |       47 |        4 |       16 |        2 |     90.48% |47, 51, 58-59 |
 | PyMieSim/result\_plot.py                      |      129 |       11 |       66 |       12 |     87.18% |75, 80-\>82, 119, 124, 128, 132, 144, 153-\>152, 183, 186, 226-\>239, 240-243 |
-| PyMieSim/results.py                           |       92 |        5 |       18 |        5 |     90.91% |29-\>34, 36, 153, 183, 187, 214 |
+| PyMieSim/results.py                           |      111 |        6 |       28 |        7 |     90.65% |29-\>34, 36, 153, 192, 199-\>201, 212, 216, 246 |
 | PyMieSim/single/api.py                        |       53 |        1 |        4 |        0 |     98.25% |        99 |
 | PyMieSim/single/representations/\_plotting.py |       95 |       10 |       44 |        5 |     86.33% |73-80, 94, 98-101, 143, 145 |
 | PyMieSim/single/representations/farfields.py  |      138 |       30 |       24 |        5 |     75.93% |227-238, 342, 363-375, 403-415, 740, 746, 753-754, 774-780, 797-801 |
@@ -23,7 +25,7 @@
 | PyMieSim/single/representations/spf.py        |       41 |        2 |        4 |        2 |     91.11% |  199, 203 |
 | PyMieSim/single/representations/stokes.py     |       41 |        1 |        2 |        1 |     95.35% |       273 |
 | PyMieSim/single/system\_plot.py               |      123 |        6 |       32 |        3 |     92.90% |40-45, 48, 171-\>173 |
-| **TOTAL**                                     | **1673** |  **178** |  **472** |   **69** | **86.34%** |           |
+| **TOTAL**                                     | **1846** |  **200** |  **560** |   **88** | **86.12%** |           |
 
 7 files skipped due to complete coverage.
 
