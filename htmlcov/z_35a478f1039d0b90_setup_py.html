@@ -67,7 +67,7 @@
             <a id="nextFileLink" class="nav" href="z_35a478f1039d0b90_utils_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-25 14:31 +0000
+            created at 2026-12-25 15:26 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -93,7 +93,7 @@
     <p class="pln"><span class="n"><a id="t9" href="#t9">9</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t10" href="#t10">10</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">units</span> <span class="key">import</span> <span class="nam">ureg</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t11" href="#t11">11</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">single</span><span class="op">.</span><span class="nam">representations</span><span class="op">.</span><span class="nam">mueller</span> <span class="key">import</span> <span class="nam">MuellerMatrix</span><span class="op">,</span> <span class="nam">Normalization</span>&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t12" href="#t12">12</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">experiment</span><span class="op">.</span><span class="nam">scatterer_set</span> <span class="key">import</span> <span class="nam">InfiniteCylinderSet</span><span class="op">,</span> <span class="nam">SphereSet</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t12" href="#t12">12</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">experiment</span><span class="op">.</span><span class="nam">scatterer_set</span> <span class="key">import</span> <span class="nam">CoreShellSet</span><span class="op">,</span> <span class="nam">InfiniteCylinderSet</span><span class="op">,</span> <span class="nam">SphereSet</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t13" href="#t13">13</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">experiment</span><span class="op">.</span><span class="nam">source_set</span> <span class="key">import</span> <span class="nam">GaussianSet</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t14" href="#t14">14</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">experiment</span><span class="op">.</span><span class="nam">_setup</span> <span class="key">import</span> <span class="nam">Setup</span> <span class="key">as</span> <span class="nam">SETUP</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t15" href="#t15">15</a></span><span class="t"><span class="key">from</span> <span class="nam">PyMieSim</span><span class="op">.</span><span class="nam">labeled_array</span> <span class="key">import</span> <span class="nam">LabeledArray</span>&nbsp;</span><span class="r"></span></p>
@@ -394,7 +394,7 @@
     <p class="run run2"><span class="n"><a id="t310" href="#t310">310</a></span><span class="t">            <span class="str">&quot;measures&quot;</span><span class="op">:</span> <span class="nam">tuple</span><span class="op">(</span><span class="nam">measures</span><span class="op">)</span><span class="op">,</span>&nbsp;</span><span class="r"></span></p>
     <p class="run run2"><span class="n"><a id="t311" href="#t311">311</a></span><span class="t">        <span class="op">}</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t312" href="#t312">312</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
-    <p class="run"><span class="n"><a id="t313" href="#t313">313</a></span><span class="t">        <span class="key">if</span> <span class="nam">isinstance</span><span class="op">(</span><span class="nam">self</span><span class="op">.</span><span class="nam">scatterer_set</span><span class="op">,</span> <span class="nam">SphereSet</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
+    <p class="run"><span class="n"><a id="t313" href="#t313">313</a></span><span class="t">        <span class="key">if</span> <span class="nam">isinstance</span><span class="op">(</span><span class="nam">self</span><span class="op">.</span><span class="nam">scatterer_set</span><span class="op">,</span> <span class="op">(</span><span class="nam">SphereSet</span><span class="op">,</span> <span class="nam">CoreShellSet</span><span class="op">)</span><span class="op">)</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t314" href="#t314">314</a></span><span class="t">            <span class="nam">positions</span> <span class="op">=</span> <span class="nam">self</span><span class="op">.</span><span class="nam">scatterer_set</span><span class="op">.</span><span class="nam">position</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t315" href="#t315">315</a></span><span class="t">            <span class="key">if</span> <span class="nam">positions</span> <span class="key">is</span> <span class="key">not</span> <span class="key">None</span><span class="op">:</span>&nbsp;</span><span class="r"></span></p>
     <p class="run"><span class="n"><a id="t316" href="#t316">316</a></span><span class="t">                <span class="nam">attrs</span><span class="op">[</span><span class="str">&quot;positions&quot;</span><span class="op">]</span> <span class="op">=</span> <span class="nam">positions</span>&nbsp;</span><span class="r"></span></p>
@@ -501,7 +501,7 @@
             <a class="nav" href="z_35a478f1039d0b90_utils_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.18.0">coverage.py v7.18.0</a>,
-            created at 2026-12-25 14:31 +0000
+            created at 2026-12-25 15:26 +0000
         </p>
     </div>
 </footer>

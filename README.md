@@ -24,8 +24,8 @@
 | PyMieSim/single/representations/s1s2.py       |       21 |        1 |        4 |        1 |     92.00% |       117 |
 | PyMieSim/single/representations/spf.py        |       41 |        2 |        4 |        2 |     91.11% |  199, 203 |
 | PyMieSim/single/representations/stokes.py     |       41 |        1 |        2 |        1 |     95.35% |       273 |
-| PyMieSim/single/system\_plot.py               |      123 |        6 |       32 |        3 |     92.90% |40-45, 48, 171-\>173 |
-| **TOTAL**                                     | **1846** |  **200** |  **560** |   **88** | **86.12%** |           |
+| PyMieSim/single/system\_plot.py               |      123 |        2 |       32 |        3 |     96.77% |43, 48, 171-\>173 |
+| **TOTAL**                                     | **1846** |  **196** |  **560** |   **88** | **86.37%** |           |
 
 7 files skipped due to complete coverage.
 
