@@ -33,6 +33,17 @@ entire parameter space.
        focal-field linecut.
      - Digitization, experimental noise and differences in beam models limit
        agreement; see the example descriptions and tests for thresholds.
+   * - Focused core-shell sphere
+     - Independently coded `Aden–Kerker coated-sphere coefficients
+       <https://doi.org/10.1063/1.1699834>`__ using SciPy, combined with
+       direct Cartesian integration of the incident plane-wave spectrum.
+       Absorbing and lossless cases at centered and displaced positions,
+       medium indices 1 and 1.33, circular polarization and an asymmetric
+       observation direction.
+     - Five cases, not a measured benchmark. Both complex field components in
+       V/m agree within 2e-8 relative tolerance; separate 24/48/96-point polar
+       quadratures check numerical convergence. The full-sphere detector power
+       is also checked against a solid-angle integral of the computed fields.
    * - Energy and detector consistency
      - :ref:`Energy conservation <sphx_glr_gallery_validation_energy_conservation.py>`
        and :ref:`internal checks <sphx_glr_gallery_validation_internal>`.
@@ -49,6 +60,7 @@ errors can be misleading. Population convergence diagnostics are described in
 Run the reference checks from a development checkout with::
 
     python -m pytest tests/reference
+    python -m pytest tests/physics/test_focused_gaussian_coreshell.py
 
 The examples and source data include the reference citations, units and
 normalization conventions; the test files specify the exact assertions.

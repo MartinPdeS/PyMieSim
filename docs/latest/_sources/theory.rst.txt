@@ -116,8 +116,8 @@ Generalized Lorenz–Mie theory for a Gaussian beam
 Generalized Lorenz–Mie theory (GLMT) expands the incident field in vector
 spherical waves about the particle center. The expansion specifies how
 strongly the beam drives each electric or magnetic multipole. For a
-homogeneous sphere, the response is diagonal in this basis. The ordinary
-Mie coefficients :math:`a_n` and :math:`b_n` still govern the particle response
+homogeneous sphere or concentric core-shell particle, the response is diagonal
+in this basis. The ordinary Mie coefficients :math:`a_n` and :math:`b_n` still govern the particle response
 at each order :math:`n`. See `the vector spherical wave expansion by Moreira et al. <https://arxiv.org/abs/1003.2392>`__.
 
 In PyMieSim, :class:`~PyMieSim.single.source.Gaussian` models an unclipped
@@ -186,8 +186,12 @@ the actual on-axis field follows from the full angular spectrum.
 Far fields and detector power
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-For a sphere at the waist, the Gaussian calculation replaces
-:math:`a_n,b_n` by :math:`g_n a_n,g_n b_n`. Evaluate the angular functions at
+For a homogeneous sphere or a core-shell particle centered at the waist, the
+Gaussian calculation replaces :math:`a_n,b_n` by :math:`g_n a_n,g_n b_n`.
+The core-shell coefficients describe the concentric particle under plane-wave
+illumination; the beam weights depend on the source and host, not the particle
+layers. The core diameter and the radial shell thickness define an outer diameter
+of ``core_diameter + 2 * shell_thickness``. Evaluate the angular functions at
 :math:`\cos\alpha`, where :math:`\alpha` is the observation angle from
 :math:`+z`. Apply the Jones projections and the common radial factor
 :math:`E_{\mathrm{ref}}e^{ik_m r}/(ik_m r)` to obtain the complex transverse
@@ -200,7 +204,7 @@ For a fixed multipole order, :math:`g_n\to1` as :math:`k_m w_0\to\infty`.
 At equal reference field this gives the plane-wave angular pattern. At
 fixed optical power the reference field also falls as :math:`1/w_0`.
 
-For a sphere at ``Sphere.position``, a three-component length quantity
+For a sphere or core-shell particle at ``position``, a three-component length quantity
 :math:`\mathbf r_0=(x,y,z)`, the solver coherently integrates the sphere's
 rotated plane-wave responses over the incident angular spectrum. For an
 incident direction :math:`\hat{\mathbf k}` and an observation direction
@@ -216,13 +220,20 @@ The outgoing phase affects coherent mode overlaps. The radial distance is
 measured from the waist and must be in the far field of the displaced sphere.
 Displaced calculations perform quadrature for each observation direction and
 cost more than centered calculations, especially for dense angular grids.
+``Simulation.plot_system()`` is schematic and depicts the particle centered in
+the beam even when the configured position is displaced.
 
 Use ``Simulation.get_farfields()``, ``Simulation.spf()``, or a detector with
 ``simulation.run(Measure.COUPLING)``. The Gaussian model covers
-far fields and their derived observables. The plane-wave ``get_s1s2()``
+far fields and their derived observables. Both homogeneous spheres and
+core-shell particles support displacement through ``Simulation`` and
+position sweeps through ``GaussianSet`` and ``Experiment``. The plane-wave ``get_s1s2()``
 interface, plane-wave efficiencies, and near fields are outside this model's
-supported API. See the :ref:`side-detector example
-<sphx_glr_gallery_single_focused_gaussian_coupling.py>` and the
+supported API for either particle. See the :ref:`core-shell side-detector example
+<sphx_glr_gallery_single_focused_gaussian_coreshell.py>`, the :ref:`homogeneous sphere side-detector example
+<sphx_glr_gallery_single_focused_gaussian_coupling.py>`, the
+:ref:`core-shell displacement scan
+<sphx_glr_gallery_experiment_coreshell_focused_gaussian_displacement.py>`, and the
 :ref:`normalized phase-function comparison
 <sphx_glr_gallery_interpretation_focused_gaussian_phase_function.py>`.
 
@@ -433,9 +444,10 @@ each shell avoids evaluating the irregular function at the origin.
 Normalizing by the external regular amplitude gives the scattering
 coefficients. The internal fields are reconstructed on demand.
 
-Use ``PlaneWave`` or the plane-wave approximation ``GaussianPlaneWave``.
-Focused Gaussian illumination is limited to homogeneous spheres. For large
-optical thicknesses, check convergence by increasing ``max_order``. Internal
+For three-layer particles, use ``PlaneWave`` or the plane-wave approximation
+``GaussianPlaneWave``. Focused ``Gaussian`` illumination also supports
+core-shell particles and homogeneous spheres. For large optical thicknesses,
+check convergence by increasing ``max_order``. Internal
 coefficients can exceed floating-point range even for finite exterior fields.
 
 * :ref:`sphx_glr_gallery_single_three_layer_nearfield.py`

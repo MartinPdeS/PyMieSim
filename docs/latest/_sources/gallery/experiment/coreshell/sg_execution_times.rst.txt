@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:07.610** total execution time for 5 files **from gallery/experiment/coreshell**:
+**00:06.375** total execution time for 6 files **from gallery/experiment/coreshell**:
 
 .. container::
 
@@ -33,17 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_experiment_coreshell_coupling_vs_na_cache.py` (``coupling_vs_na_cache.py``)
-     - 00:02.611
+     - 00:01.878
      - 0.0
    * - :ref:`sphx_glr_gallery_experiment_coreshell_coupling_vs_corediameter.py` (``coupling_vs_corediameter.py``)
-     - 00:02.466
+     - 00:01.743
      - 0.0
    * - :ref:`sphx_glr_gallery_experiment_coreshell_Qback_vs_corediameter.py` (``Qback_vs_corediameter.py``)
-     - 00:02.462
+     - 00:01.731
+     - 0.0
+   * - :ref:`sphx_glr_gallery_experiment_coreshell_focused_gaussian_displacement.py` (``focused_gaussian_displacement.py``)
+     - 00:00.973
      - 0.0
    * - :ref:`sphx_glr_gallery_experiment_coreshell_three_layer_spectrum.py` (``three_layer_spectrum.py``)
-     - 00:00.044
+     - 00:00.031
      - 0.0
    * - :ref:`sphx_glr_gallery_experiment_coreshell_mueller_coating.py` (``mueller_coating.py``)
-     - 00:00.028
+     - 00:00.020
      - 0.0

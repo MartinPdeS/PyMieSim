@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Experiment Module — The experiment package is used to build large parameter sweeps. It lets you combine sources, scatterers and detectors to explore how scattering…"><meta property="og:title" content="Experiment Module"><meta property="og:description" content="Experiment Module — The experiment package is used to build large parameter sweeps. It lets you combine sources, scatterers and detectors to explore how scattering…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/experiment/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Experiment Module &#8212; PyMieSim 6.8.0 documentation</title>
+    <title>Experiment Module &#8212; PyMieSim 6.8.1 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=a271bbc2"></script>
+    <script src="../../_static/documentation_options.js?v=0b31cfa4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.8.0" />
+  <meta name="docsearch:version" content="6.8.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -524,6 +524,7 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="../single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="../single/coupling.html">Coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/farfields.html">Far-Fields Computation and Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single/focused_gaussian_coreshell.html">Collect focused-beam scattering from a coated sphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/focused_gaussian_coupling.html">Collect side-scattered power from a focused Gaussian beam</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/footprint.html">Scatterer Footprint Calculation and Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></li>
@@ -540,6 +541,7 @@
 <li class="toctree-l3"><a class="reference internal" href="coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coreshell/focused_gaussian_displacement.html">Scan a core-shell sphere through a focused beam</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coreshell/mueller_coating.html">Polarization from an unpolarized beam</a></li>
 <li class="toctree-l3"><a class="reference internal" href="coreshell/three_layer_spectrum.html">How a second coating changes the scattering spectrum</a></li>
 </ul>
@@ -740,6 +742,9 @@ normalization conventions.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Sweep the detector&#x27;s cache numerical aperture from 0 to 0.2 for three silver core diameters at a wavelength of 500 nm."><img alt="" src="../../_images/coupling_vs_na_cache.png" />
 <p><a class="reference internal" href="coreshell/coupling_vs_na_cache.html"><span class="doc">Core-shell scattering with a variable detector aperture</span></a></p>
   <div class="sphx-glr-thumbnail-title">Core-shell scattering with a variable detector aperture</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Move a coated particle through the waist of an unclipped Gaussian beam and calculate power collected by an off-axis photodiode. The positions are ordered particle centers relative to the waist; shell thickness is radial."><img alt="" src="../../_images/sphx_glr_focused_gaussian_displacement_thumb.png" />
+<p><a class="reference internal" href="coreshell/focused_gaussian_displacement.html"><span class="doc">Scan a core-shell sphere through a focused beam</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Scan a core-shell sphere through a focused beam</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Vary the outer coating of a spherical particle. A zero outer thickness gives the one-shell reference. The signed Q/I contrast is positive for preferential parallel scattering and negative for perpendicular scattering."><img alt="" src="../../_images/mueller_coating.png" />
 <p><a class="reference internal" href="coreshell/mueller_coating.html"><span class="doc">Polarization from an unpolarized beam</span></a></p>
   <div class="sphx-glr-thumbnail-title">Polarization from an unpolarized beam</div>

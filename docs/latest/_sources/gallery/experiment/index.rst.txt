@@ -112,6 +112,23 @@ Explore a spherical core surrounded by one or two concentric shells.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Move a coated particle through the waist of an unclipped Gaussian beam and calculate power collected by an off-axis photodiode. The positions are ordered particle centers relative to the waist; shell thickness is radial.">
+
+.. only:: html
+
+  .. image:: /gallery/experiment/coreshell/images/thumb/sphx_glr_focused_gaussian_displacement_thumb.png
+    :alt:
+
+  :doc:`/gallery/experiment/coreshell/focused_gaussian_displacement`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Scan a core-shell sphere through a focused beam</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Vary the outer coating of a spherical particle. A zero outer thickness gives the one-shell reference. The signed Q/I contrast is positive for preferential parallel scattering and negative for perpendicular scattering.">
 
 .. only:: html

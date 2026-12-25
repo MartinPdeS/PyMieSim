@@ -1,0 +1,32 @@
+/* Let the embedded scattering diagram follow the documentation theme switcher. */
+html[data-theme="light"] .mpd-art {
+    color-scheme: light;
+    background: transparent;
+}
+
+html[data-theme="dark"] .mpd-art {
+    color-scheme: dark;
+}
+
+body[data-mpd-layout] .bd-article section > p,
+body[data-mpd-layout] .mpd-intro p {
+    max-width: none;
+}
+
+/* Keep wide Plotly figures scrollable without widening the example text. */
+.bd-article:has(.plotly-graph-div) {
+    width: 100%;
+    min-width: 0;
+}
+
+.bd-article div:has(> .plotly-graph-div) {
+    overflow-x: auto;
+}
+
+.bd-article .plotly-graph-div {
+    margin-inline: auto;
+}
+
+.bd-article .plotly-multipanel {
+    min-width: 44rem;
+}

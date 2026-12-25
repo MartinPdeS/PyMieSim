@@ -6,7 +6,7 @@
 
 Computation times
 =================
-**00:09.767** total execution time for 6 files **from gallery/applications**:
+**00:07.238** total execution time for 6 files **from gallery/applications**:
 
 .. container::
 
@@ -33,20 +33,20 @@ Computation times
      - Time
      - Mem (MB)
    * - :ref:`sphx_glr_gallery_applications_illumination.py` (``illumination.py``)
-     - 00:08.775
+     - 00:06.513
      - 0.0
    * - :ref:`sphx_glr_gallery_applications_distributions.py` (``distributions.py``)
-     - 00:00.769
+     - 00:00.563
      - 0.0
    * - :ref:`sphx_glr_gallery_applications_characterization.py` (``characterization.py``)
-     - 00:00.103
+     - 00:00.076
      - 0.0
    * - :ref:`sphx_glr_gallery_applications_vesicles.py` (``vesicles.py``)
-     - 00:00.047
+     - 00:00.033
      - 0.0
    * - :ref:`sphx_glr_gallery_applications_positioning.py` (``positioning.py``)
-     - 00:00.042
+     - 00:00.030
      - 0.0
    * - :ref:`sphx_glr_gallery_applications_coatings.py` (``coatings.py``)
-     - 00:00.031
+     - 00:00.023
      - 0.0

@@ -57,6 +57,23 @@ interaction can be studied in detail.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Place a concentric core-shell sphere at the waist of an unclipped Gaussian beam and collect its side-scattered light. The shell thickness is radial; the particle&#x27;s outer diameter is the core diameter plus twice this thickness. This calculation describes far fields and detector power, not near fields.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_focused_gaussian_coreshell_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/focused_gaussian_coreshell`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Collect focused-beam scattering from a coated sphere</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Place a 600 nm sphere at the waist of an unclipped beam and collect light with a photodiode oriented at 90 degrees. The waist sets the Gaussian envelope radius (the paraxial 1/e field radius). The optical power is the total incident beam power in the host medium.">
 
 .. only:: html
@@ -220,6 +237,7 @@ interaction can be studied in detail.
 
    /gallery/single/coupling
    /gallery/single/farfields
+   /gallery/single/focused_gaussian_coreshell
    /gallery/single/focused_gaussian_coupling
    /gallery/single/footprint
    /gallery/single/mueller_matrix

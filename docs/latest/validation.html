@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Validation gallery and coverage — The validation examples show published comparisons and internal consistency checks. Comparisons apply only to their specified…"><meta property="og:title" content="Validation gallery and coverage"><meta property="og:description" content="Validation gallery and coverage — The validation examples show published comparisons and internal consistency checks. Comparisons apply only to their specified…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/validation.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Validation gallery and coverage &#8212; PyMieSim 6.8.0 documentation</title>
+    <title>Validation gallery and coverage &#8212; PyMieSim 6.8.1 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=a271bbc2"></script>
+    <script src="_static/documentation_options.js?v=0b31cfa4"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.8.0" />
+  <meta name="docsearch:version" content="6.8.1" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -541,6 +541,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="gallery/single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="gallery/single/coupling.html">Coupling</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/single/farfields.html">Far-Fields Computation and Visualization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="gallery/single/focused_gaussian_coreshell.html">Collect focused-beam scattering from a coated sphere</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/single/focused_gaussian_coupling.html">Collect side-scattered power from a focused Gaussian beam</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/single/footprint.html">Scatterer Footprint Calculation and Visualization</a></li>
 <li class="toctree-l3"><a class="reference internal" href="gallery/single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></li>
@@ -557,6 +558,7 @@
 <li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
+<li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/focused_gaussian_displacement.html">Scan a core-shell sphere through a focused beam</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/mueller_coating.html">Polarization from an unpolarized beam</a></li>
 <li class="toctree-l4"><a class="reference internal" href="gallery/experiment/coreshell/three_layer_spectrum.html">How a second coating changes the scattering spectrum</a></li>
 </ul>
@@ -862,7 +864,18 @@ focal-field linecut.</p></td>
 <td><p>Digitization, experimental noise and differences in beam models limit
 agreement; see the example descriptions and tests for thresholds.</p></td>
 </tr>
-<tr class="row-even"><td><p>Energy and detector consistency</p></td>
+<tr class="row-even"><td><p>Focused core-shell sphere</p></td>
+<td><p>Independently coded <a class="reference external" href="https://doi.org/10.1063/1.1699834">Aden–Kerker coated-sphere coefficients</a> using SciPy, combined with
+direct Cartesian integration of the incident plane-wave spectrum.
+Absorbing and lossless cases at centered and displaced positions,
+medium indices 1 and 1.33, circular polarization and an asymmetric
+observation direction.</p></td>
+<td><p>Five cases, not a measured benchmark. Both complex field components in
+V/m agree within 2e-8 relative tolerance; separate 24/48/96-point polar
+quadratures check numerical convergence. The full-sphere detector power
+is also checked against a solid-angle integral of the computed fields.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Energy and detector consistency</p></td>
 <td><p><a class="reference internal" href="gallery/validation/energy_conservation.html#sphx-glr-gallery-validation-energy-conservation-py"><span class="std std-ref">Energy conservation</span></a>
 and <a class="reference internal" href="gallery/validation/internal/index.html#sphx-glr-gallery-validation-internal"><span class="std std-ref">internal checks</span></a>.</p></td>
 <td><p>Internal consistency only; not independent validation of detector coupling.</p></td>
@@ -879,6 +892,7 @@ errors can be misleading. Population convergence diagnostics are described in
 <a class="reference internal" href="workflows/particle_size_distributions.html"><span class="doc">Particle-size distributions: independent scattering</span></a>.</p>
 <p>Run the reference checks from a development checkout with:</p>
 <div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="o">/</span><span class="n">reference</span>
+<span class="n">python</span> <span class="o">-</span><span class="n">m</span> <span class="n">pytest</span> <span class="n">tests</span><span class="o">/</span><span class="n">physics</span><span class="o">/</span><span class="n">test_focused_gaussian_coreshell</span><span class="o">.</span><span class="n">py</span>
 </pre></div>
 </div>
 <p>The examples and source data include the reference citations, units and

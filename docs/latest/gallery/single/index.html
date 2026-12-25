@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Single Module — The single package focuses on scattering from a single particle. It exposes simple classes for defining a source, a scatterer and a detector so that…"><meta property="og:title" content="Single Module"><meta property="og:description" content="Single Module — The single package focuses on scattering from a single particle. It exposes simple classes for defining a source, a scatterer and a detector so that…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/single/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Single Module &#8212; PyMieSim 6.8.0 documentation</title>
+    <title>Single Module &#8212; PyMieSim 6.8.1 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=a271bbc2"></script>
+    <script src="../../_static/documentation_options.js?v=0b31cfa4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.8.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.8.0" />
+  <meta name="docsearch:version" content="6.8.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -520,6 +520,7 @@
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Single Module</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="coupling.html">Coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="farfields.html">Far-Fields Computation and Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="focused_gaussian_coreshell.html">Collect focused-beam scattering from a coated sphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="focused_gaussian_coupling.html">Collect side-scattered power from a focused Gaussian beam</a></li>
 <li class="toctree-l2"><a class="reference internal" href="footprint.html">Scatterer Footprint Calculation and Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mueller_matrix.html">Polarization conversion by a three-layer sphere</a></li>
@@ -536,6 +537,7 @@
 <li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/Qback_vs_corediameter.html">CoreShell: Qback vs Core Diameter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/coupling_vs_corediameter.html">Core-shell scattering as a function of core diameter</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/coupling_vs_na_cache.html">Core-shell scattering with a variable detector aperture</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/focused_gaussian_displacement.html">Scan a core-shell sphere through a focused beam</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/mueller_coating.html">Polarization from an unpolarized beam</a></li>
 <li class="toctree-l3"><a class="reference internal" href="../experiment/coreshell/three_layer_spectrum.html">How a second coating changes the scattering spectrum</a></li>
 </ul>
@@ -717,6 +719,9 @@ interaction can be studied in detail.</p>
 </div><div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the process of computing and visualizing the far-fields of a scatterer using PyMieSim."><img alt="" src="../../_images/farfields.png" />
 <p><a class="reference internal" href="farfields.html"><span class="doc">Far-Fields Computation and Visualization</span></a></p>
   <div class="sphx-glr-thumbnail-title">Far-Fields Computation and Visualization</div>
+</div><div class="sphx-glr-thumbcontainer" tooltip="Place a concentric core-shell sphere at the waist of an unclipped Gaussian beam and collect its side-scattered light. The shell thickness is radial; the particle&#x27;s outer diameter is the core diameter plus twice this thickness. This calculation describes far fields and detector power, not near fields."><img alt="" src="../../_images/sphx_glr_focused_gaussian_coreshell_thumb.png" />
+<p><a class="reference internal" href="focused_gaussian_coreshell.html"><span class="doc">Collect focused-beam scattering from a coated sphere</span></a></p>
+  <div class="sphx-glr-thumbnail-title">Collect focused-beam scattering from a coated sphere</div>
 </div><div class="sphx-glr-thumbcontainer" tooltip="Place a 600 nm sphere at the waist of an unclipped beam and collect light with a photodiode oriented at 90 degrees. The waist sets the Gaussian envelope radius (the paraxial 1/e field radius). The optical power is the total incident beam power in the host medium."><img alt="" src="../../_images/focused_gaussian_coupling.png" />
 <p><a class="reference internal" href="focused_gaussian_coupling.html"><span class="doc">Collect side-scattered power from a focused Gaussian beam</span></a></p>
   <div class="sphx-glr-thumbnail-title">Collect side-scattered power from a focused Gaussian beam</div>
