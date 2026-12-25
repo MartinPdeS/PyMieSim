@@ -30,7 +30,7 @@ sdist.exclude = [
 
 [project]
 name = "PyMieSim"
-version = "6.8.1"
+version = "6.9.0"
 description = "Simulate Mie scattering, optical fields and detector coupling in Python for spheres, coated particles and cylinders."
 license = { file = "LICENSE" }
 readme = "README.rst"
