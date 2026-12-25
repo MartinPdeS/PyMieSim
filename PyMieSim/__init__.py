@@ -13,6 +13,7 @@ import PyMieSim.material as _
 import PyMieSim.polarization as _
 
 from .single.api import Simulation
+from .single.multipoles import Multipoles
 from .optics import LinearPolarizer, HalfWavePlate, QuarterWavePlate
 from .single.representations import MuellerMatrix
 from .measures import (
@@ -92,6 +93,7 @@ __all__ = [
     "LeftCircular",
     "LabeledArray",
     "MaterialSet",
+    "Multipoles",
     "Measure",
     "MeasureLike",
     "MeasureName",

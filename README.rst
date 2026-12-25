@@ -9,32 +9,30 @@ PyMieSim
    :alt: PyMieSim logo
    :width: 100%
 
-A package for light scattering (Mie) computation.
+Simulate Mie scattering, optical fields and detector coupling in Python for spheres, coated particles and cylinders.
 
 |mps-pypi| |mps-downloads| |mps-pypi-release|
 
 |mps-conda| |mps-conda-downloads| |mps-conda-release|
 
-.. image:: https://raw.githubusercontent.com/MartinPdeS/PyMieSim/HEAD/docs/images/try-pymiesimx.svg
-   :alt: Try online with PyMieSimX
-   :target: https://pymiesim.onrender.com/
+`Open the free online Mie scattering calculator <https://pymiesim.onrender.com/>`__ to try a simulation without installing Python.
 
 Calculate scattering by homogeneous spheres, spheres with one or two concentric shells, and cylinders. Specify the incident
 field, particle geometry, and optical material, then sweep one input to see how
 scattering efficiency or detector coupling changes.
 
-For a homogeneous sphere illuminated by an unclipped Gaussian beam, use
+For a homogeneous or core-shell sphere illuminated by an unclipped Gaussian beam, use
 ``Gaussian(waist=..., optical_power=...)`` to compute complex far fields and
-detector power with generalized Lorenz–Mie theory (GLMT). Use
-``Sphere(position=...)`` to specify the sphere center relative to the beam waist.
-``GaussianPlaneWave(numerical_aperture=..., optical_power=...)`` uses the
-Gaussian peak irradiance with a plane-wave scattering pattern.
+detector power with generalized Lorenz–Mie theory (GLMT). Use the particle's
+``position`` to specify its center relative to the beam waist.
+``GaussianPlaneWave`` instead uses a plane-wave scattering pattern.
 See the `GLMT equations and examples <https://martinpdes.github.io/PyMieSim/docs/latest/theory.html#gaussian-glmt>`__.
 
-See the `usage guide <https://github.com/MartinPdeS/PyMieSim/blob/HEAD/USAGE.rst>`__ for further examples and implementation details.
-Open the `project notebook in Colab <https://colab.research.google.com/github/MartinPdeS/PyMieSim/blob/master/notebook.ipynb>`__.
-
 |mps-docs| |mps-python|
+
+.. figure:: https://raw.githubusercontent.com/MartinPdeS/PyMieSim/HEAD/docs/images/Qsca_diameter.png
+
+   Scattering efficiency as a function of sphere diameter.
 
 Installation
 ------------
@@ -79,10 +77,22 @@ Documentation
 Use the `PyMieSim documentation <https://martinpdes.github.io/PyMieSim/>`__ to work through
 examples and look up the inputs and return values of individual functions.
 
+Next steps
+----------
+
+Explore the `scientific application gallery <https://martinpdes.github.io/PyMieSim/docs/latest/gallery/applications/index.html>`__.
+
+`Sweep the sphere diameter <https://github.com/MartinPdeS/PyMieSim/blob/HEAD/docs/examples/experiment/sphere/Qsca_vs_diameter.py>`__
+or explore `focused Gaussian beams with GLMT <https://martinpdes.github.io/PyMieSim/docs/latest/theory.html#gaussian-glmt>`__.
+See the `usage guide <https://github.com/MartinPdeS/PyMieSim/blob/HEAD/USAGE.rst>`__
+or `open the notebook in Colab <https://colab.research.google.com/github/MartinPdeS/PyMieSim/blob/master/notebook.ipynb>`__.
+
 Citation
 --------
 
-For the scattering model and its validation, cite the `PyMieSim paper in Optics Continuum <https://doi.org/10.1364/OPTCON.473102>`__.
+Cite the `PyMieSim paper in Optics Continuum <https://doi.org/10.1364/OPTCON.473102>`__
+and report the software version. The `Zenodo project DOI <https://doi.org/10.5281/zenodo.4556073>`__
+covers all archived releases.
 
 Contributing
 ------------

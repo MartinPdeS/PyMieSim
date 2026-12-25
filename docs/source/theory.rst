@@ -481,3 +481,40 @@ The mean coupling can be calculated as:
 
 .. math::
    \widetilde{\eta}_{l,m} = \langle \eta_{l,m} (\delta_x, \delta_y) \rangle
+
+Multipole decomposition
+-----------------------
+
+For plane-wave illumination of homogeneous, core-shell and three-layer
+spheres, ``Simulation.multipoles()`` exposes the complex electric ``a_n`` and
+magnetic ``b_n`` coefficients and their per-order contributions to scattering,
+extinction and absorption efficiencies. Efficiencies are normalized by the
+projected area of the outer sphere; multiplying by
+``modes.geometric_cross_section`` gives cross sections. Absorption contributions
+are the difference between extinction and scattering for each mode.
+
+.. code-block:: python
+
+   import numpy as np
+   from PyMieSim import PlaneWave, Simulation, Sphere, ureg
+
+   source = PlaneWave(wavelength=600 * ureg.nm, polarization=0 * ureg.degree,
+                      amplitude=1 * ureg.volt / ureg.meter)
+   sphere = Sphere(diameter=400 * ureg.nm, material=1.6 + 0.04j, medium=1.33)
+   modes = Simulation(source=source, scatterer=sphere).multipoles()
+
+   print(modes.orders, modes.electric, modes.magnetic)
+   print(modes.electric_scattering + modes.magnetic_scattering)
+   print(np.angle(modes.electric))
+   print(modes.electric_scattering * modes.geometric_cross_section)
+
+   angles = np.linspace(0, 180, 181) * ureg.degree
+   s1_orders, s2_orders = modes.angular_amplitudes(angles=angles)
+   intensity_s1 = np.abs(s1_orders.sum(axis=0))**2
+
+Angles are measured from the incident propagation direction. ``s1_orders`` and
+``s2_orders`` have shape ``(multipole_order, angle)`` and are dimensionless.
+Always sum their complex amplitudes before taking an absolute square: angular
+intensities include interference between orders. The additive efficiency
+formula does not apply to focused Gaussian beams. Repeat the simulation at
+different wavelengths or sizes to follow the coefficients and resonances.

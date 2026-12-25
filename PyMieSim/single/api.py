@@ -1,15 +1,17 @@
 """Python-facing API for single-scatterer simulations."""
 
 from typing import Callable, cast, overload
+import numpy as np
 from pint import Quantity
 from plotly.graph_objects import Figure
-from .scatterer import BaseScatterer
-from .source import BaseSource, Gaussian
+from .scatterer import BaseScatterer, Sphere, CoreShell, ThreeLayerSphere
+from .source import BaseSource, Gaussian, PlaneWave, GaussianPlaneWave
 from .detector import BaseDetector
 from ..mesh import FullMesh
 from ..measures import MeasureLike, validate_measures
 from ..results import SimulationResult, SimulationResults
 from .setup import Setup
+from .multipoles import Multipoles
 from .representations import FarFields, Stokes, SPF, S1S2, NearFields, Footprint
 from PyMieSim.units import ureg
 from PyMieSim.single.representations.mueller import MuellerMatrix, Normalization
@@ -52,6 +54,33 @@ class Simulation:
         names = validate_measures(measures, self.available_measures)
         results = {name: SimulationResult(name, self._setup.get(name)) for name in names}
         return next(iter(results.values())) if len(results) == 1 else SimulationResults(results)
+
+    def multipoles(self) -> Multipoles:
+        """Decompose plane-wave scattering by spherical multipole order.
+
+        Returns
+        -------
+        Multipoles
+            Complex coefficients and additive efficiency contributions for
+            a homogeneous, core-shell or three-layer sphere. For angular
+            intensities, sum complex amplitudes before squaring.
+
+        Raises
+        ------
+        ValueError
+            If illumination is focused or the scatterer is not spherical.
+        """
+        if not isinstance(self._setup.source, (PlaneWave, GaussianPlaneWave)) or not isinstance(
+            self._setup.scatterer, (Sphere, CoreShell, ThreeLayerSphere)
+        ):
+            raise ValueError("Multipole efficiencies require a plane wave and a spherical particle.")
+        electric = np.array(self._setup.scatterer.an, dtype=complex, copy=True)
+        magnetic = np.array(self._setup.scatterer.bn, dtype=complex, copy=True)
+        return Multipoles(
+            orders=np.arange(1, electric.size + 1), electric=electric, magnetic=magnetic,
+            size_parameter=float(self._setup.get("size_parameter").magnitude),
+            geometric_cross_section=self._setup.get("cross_section"),
+        )
 
     def farfields(self, *, sampling: int = 200, distance: Quantity = 1.0 * ureg.meter) -> FarFields:
         """Compute the angular far-field representation at the given distance."""

@@ -7,5 +7,6 @@ import PyMieSim.material as _material  # noqa: F401, W292
 import PyMieSim.single.setup as _setup  # noqa: F401, W292
 
 from .api import Simulation
+from .multipoles import Multipoles
 
-__all__ = ["Simulation"]
+__all__ = ["Simulation", "Multipoles"]
