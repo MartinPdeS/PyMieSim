@@ -47,18 +47,7 @@ void register_sphere(py::module_ &module) {
 
                 auto sphere = std::make_shared<Sphere>(diameter_meter, std::move(parsed_material), std::move(parsed_medium), max_order);
 
-                if (!position.is_none()) {
-                    auto coordinates = py::array::ensure(validated_quantity(position, "meter", "position").attr("to")("meter").attr("magnitude"));
-
-                    if (!coordinates || coordinates.ndim() != 1 || coordinates.shape(0) != 3 || coordinates.dtype().kind() == 'c')
-                        throw py::value_error("position must be a real length vector of shape (3,).");
-
-                    sphere->position = coordinates.cast<std::array<double, 3>>();
-
-                    for (double coordinate : sphere->position)
-                        if (!std::isfinite(coordinate))
-                            throw py::value_error("position coordinates must be finite.");
-                }
+                sphere->position = parse_scatterer_position(position);
 
                 return sphere;
             }),

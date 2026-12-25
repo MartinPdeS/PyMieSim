@@ -7,13 +7,7 @@
 
 class CoreShellSet : public ScattererSet {
 public:
-    inline static const std::vector<std::string> attributes = {
-        "core_diameter",
-        "shell_thickness",
-        "core_material",
-        "shell_material",
-        "medium"
-    };
+    inline static const std::vector<std::string> attributes = {"core_diameter", "shell_thickness", "core_material", "shell_material", "medium", "position"};
 
     inline static const std::vector<std::string> available_measure_list = {
         "Qsca",
@@ -42,21 +36,17 @@ public:
 
     std::vector<double> core_diameter;
     std::vector<double> shell_thickness;
+    std::vector<std::array<double, 3>> positions;
     MaterialSet core_material;
     MaterialSet shell_material;
     MediumSet medium;
 
     CoreShellSet() = default;
 
-    CoreShellSet(
-        const std::vector<double>& core_diameter,
-        const std::vector<double>& shell_thickness,
-        const MaterialSet& core_material,
-        const MaterialSet& shell_material,
-        const MediumSet& medium,
-        const bool is_sequential)
-        : ScattererSet(is_sequential), core_diameter(core_diameter), shell_thickness(shell_thickness), core_material(core_material), shell_material(shell_material), medium(medium)
-        {this->update_shape();}
+    CoreShellSet(const std::vector<double> &core_diameter, const std::vector<double> &shell_thickness, const MaterialSet &core_material, const MaterialSet &shell_material, const MediumSet &medium, const bool is_sequential, std::vector<std::array<double, 3>> positions = {})
+        : ScattererSet(is_sequential), core_diameter(core_diameter), shell_thickness(shell_thickness), positions(std::move(positions)), core_material(core_material), shell_material(shell_material), medium(medium) {
+        this->update_shape();
+    }
 
     void update_shape() override;
 

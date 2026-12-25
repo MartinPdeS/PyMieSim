@@ -56,6 +56,8 @@ public:
      */
     std::pair<std::vector<complex128>, std::vector<complex128>> compute_s1s2(const std::vector<double> &phi) const override;
 
+    std::pair<std::vector<complex128>, std::vector<complex128>> compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const override;
+
 protected:
     std::vector<complex128>
     evaluate_field(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source, bool scattered_only, double core_radius, complex128 core_index, std::span<const ShellExpansion> shells) const;

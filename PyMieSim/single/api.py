@@ -140,6 +140,8 @@ class Simulation:
         Directional detectors show a finite interface perpendicular to their axis.
         Rays cross it in a straight line for matched indices and refract for
         different indices. Interface placement and component sizes are schematic.
+        The system plot centers the particle in the beam even when its actual
+        simulation position is displaced; use the configured position for analysis.
 
         Parameters
         ----------

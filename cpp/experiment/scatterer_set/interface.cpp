@@ -392,14 +392,15 @@ PYBIND11_MODULE(scatterer_set, module) {
 
     py::class_<CoreShellSet, ScattererSet, std::shared_ptr<CoreShellSet>>(module, "CoreShellSet")
         .def(
-            py::init([ureg](const py::object &core_diameter, const py::object &shell_thickness, const py::object &core_material, const py::object &shell_material, const py::object &medium) {
+            py::init([parse_positions](const py::object &core_diameter, const py::object &shell_thickness, const py::object &core_material, const py::object &shell_material, const py::object &medium, const py::object &position) {
                 return std::make_shared<CoreShellSet>(
                     Casting::cast_py_to_vector<double>(core_diameter, "meter"),
                     Casting::cast_py_to_vector<double>(shell_thickness, "meter"),
                     Casting::Material::create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(core_material, "core_material"),
                     Casting::Material::create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(shell_material, "shell_material"),
                     Casting::Material::create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium"),
-                    false // is_sequential = false
+                    false,
+                    parse_positions(position)
                 );
             }),
             py::arg("core_diameter"),
@@ -407,25 +408,25 @@ PYBIND11_MODULE(scatterer_set, module) {
             py::arg("core_material"),
             py::arg("shell_material"),
             py::arg("medium"),
+            py::kw_only(),
+            py::arg("position") = py::none(),
             R"pdoc(
-                A data class that represents an infinite cylinder scatterer configuration used in PyMieSim simulations.
-
-                This class provides specific implementations for setting up and binding infinite cylinder scatterers
-                with their material to a simulation environment. It extends the `BaseScatterer` class by
-                adding infinite cylinder-specific attributes and methods for handling simulation setups.
+                Cartesian parameter set for concentric core-shell spheres.
 
                 Parameters
                 ----------
                 core_diameter : Length
-                    Diameter(s) of the core of the infinite cylinder scatterers in meters.
+                    Diameter(s) of the spherical core.
                 shell_thickness : Length
-                    Thickness of the shell of the infinite cylinder scatterers in meters.
+                    Radial thickness(es) of the spherical shell.
                 core_material : List[BaseMaterial] | List[RefractiveIndex]
-                    Refractive index or indices of the core of the infinite cylinder scatterers.
+                    Refractive index or indices of the spherical core.
                 shell_material : List[BaseMaterial] | List[RefractiveIndex]
-                    Refractive index or indices of the shell of the infinite cylinder scatterers.
+                    Refractive index or indices of the spherical shell.
                 medium : List[BaseMaterial] | List[RefractiveIndex], optional
                     BaseMaterial(s) defining the medium, used if `medium_index` is not provided.
+                position : PositionSet or length quantity, optional
+                    Ordered particle centers relative to the focused Gaussian waist.
             )pdoc"
         )
         .def_readonly_static(
@@ -433,7 +434,7 @@ PYBIND11_MODULE(scatterer_set, module) {
             &CoreShellSet::attributes,
             R"pdoc(
                 A list of attribute names corresponding to the properties of the CoreShellSet class.
-                This includes 'core_diameter', 'shell_thickness', 'core_material', 'shell_material', and 'medium',
+                This includes 'core_diameter', 'shell_thickness', 'core_material', 'shell_material', 'medium', and 'position',
                 which represent the key parameters for defining a core-shell scatterer in PyMieSim simulations.
             )pdoc"
         )
@@ -464,6 +465,10 @@ PYBIND11_MODULE(scatterer_set, module) {
                 mapping["scatterer:core_material"] = get_materialset_representation<MaterialSet>(self.core_material);
                 mapping["scatterer:shell_material"] = get_materialset_representation<MaterialSet>(self.shell_material);
                 mapping["scatterer:medium"] = get_materialset_representation<MediumSet>(self.medium);
+
+                if (!self.positions.empty())
+                    mapping.attr("update")(py::module_::import("PyMieSim.experiment.positions").attr("_position_axis")(py::cast(self.positions) * ureg.attr("meter")));
+
                 return mapping;
             },
             R"pdoc(
@@ -473,12 +478,21 @@ PYBIND11_MODULE(scatterer_set, module) {
         )
         .def_property_readonly("core_diameter", [ureg](const CoreShellSet &self) { return py::cast(self.core_diameter) * ureg.attr("meter"); })
         .def_property_readonly("shell_thickness", [ureg](const CoreShellSet &self) { return py::cast(self.shell_thickness) * ureg.attr("meter"); })
+        .def_property_readonly(
+            "position",
+            [ureg](const CoreShellSet &self) -> py::object {
+                if (self.positions.empty())
+                    return py::none();
+
+                return py::cast(self.positions) * ureg.attr("meter");
+            }
+        )
         .def_readonly("core_material", &CoreShellSet::core_material)
         .def_readonly("shell_material", &CoreShellSet::shell_material)
         .def_readonly("medium", &CoreShellSet::medium)
         .def_static(
             "build_sequential",
-            [ureg](const size_t &target_size, const py::object &core_diameter, const py::object &shell_thickness, const py::object &core_material, const py::object &shell_material, const py::object &medium) {
+            [parse_positions](const size_t &target_size, const py::object &core_diameter, const py::object &shell_thickness, const py::object &core_material, const py::object &shell_material, const py::object &medium, const py::object &position) {
                 std::vector<double> core_diameter_value = Casting::cast_py_to_broadcasted_vector<double>("core_diameter", core_diameter, target_size, "meter");
 
                 std::vector<double> shell_thickness_value = Casting::cast_py_to_broadcasted_vector<double>("shell_thickness", shell_thickness, target_size, "meter");
@@ -489,14 +503,7 @@ PYBIND11_MODULE(scatterer_set, module) {
 
                 std::vector<double> medium_value = Casting::cast_py_to_broadcasted_vector<double>("medium", medium, target_size);
 
-                return std::make_shared<CoreShellSet>(
-                    core_diameter_value,
-                    shell_thickness_value,
-                    MaterialSet(core_material_value),
-                    MaterialSet(shell_material_value),
-                    MediumSet(medium_value),
-                    true // is_sequential = true
-                );
+                return std::make_shared<CoreShellSet>(core_diameter_value, shell_thickness_value, MaterialSet(core_material_value), MaterialSet(shell_material_value), MediumSet(medium_value), true, parse_positions(position, target_size));
             },
             py::arg("target_size"),
             py::arg("core_diameter"),
@@ -504,6 +511,8 @@ PYBIND11_MODULE(scatterer_set, module) {
             py::arg("core_material"),
             py::arg("shell_material"),
             py::arg("medium"),
+            py::kw_only(),
+            py::arg("position") = py::none(),
             R"pdoc(
                 Construct a sequential CoreShellSet by broadcasting scalar or single element inputs.
 
@@ -521,6 +530,8 @@ PYBIND11_MODULE(scatterer_set, module) {
                     Refractive index or indices of the shell.
                 medium : List, optional
                     BaseMaterial(s) defining the medium, used if `medium_index` is not provided.
+                position : PositionSet or length quantity, optional
+                    One center to broadcast or one center per paired row.
 
                 Returns
                 -------

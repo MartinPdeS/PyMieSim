@@ -38,7 +38,7 @@ void register_coreshell(py::module_ &module) {
         )pbdoc"
     )
         .def(
-            py::init([ureg](const py::object &core_diameter, const py::object &shell_thickness, const py::object &core_material, const py::object &shell_material, const py::object &medium, const int max_order) {
+            py::init([ureg](const py::object &core_diameter, const py::object &shell_thickness, const py::object &core_material, const py::object &shell_material, const py::object &medium, const int max_order, const py::object &position) {
                 const double core_diameter_meter = validated_quantity(core_diameter, "meter", "core_diameter", true).attr("to")("meter").attr("magnitude").cast<double>();
 
                 const double shell_thickness_meter = validated_quantity(shell_thickness, "meter", "shell_thickness", true).attr("to")("meter").attr("magnitude").cast<double>();
@@ -49,7 +49,9 @@ void register_coreshell(py::module_ &module) {
 
                 const std::shared_ptr<BaseMedium> parsed_medium = parse_medium_object(medium, ureg);
 
-                return std::make_shared<CoreShell>(core_diameter_meter, shell_thickness_meter, std::move(parsed_core_material), std::move(parsed_shell_material), std::move(parsed_medium), max_order);
+                auto particle = std::make_shared<CoreShell>(core_diameter_meter, shell_thickness_meter, std::move(parsed_core_material), std::move(parsed_shell_material), std::move(parsed_medium), max_order);
+                particle->position = parse_scatterer_position(position);
+                return particle;
             }),
             py::arg("core_diameter"),
             py::arg("shell_thickness"),
@@ -57,6 +59,8 @@ void register_coreshell(py::module_ &module) {
             py::arg("shell_material"),
             py::arg("medium"),
             py::arg("max_order") = 0,
+            py::kw_only(),
+            py::arg("position") = py::none(),
             R"pbdoc(
                 Construct a core shell spherical scatterer.
 
@@ -77,6 +81,9 @@ void register_coreshell(py::module_ &module) {
                 max_order : int, optional
                     Maximum multipole order used in the Mie expansion. If zero,
                     the implementation chooses an appropriate truncation order.
+                position : pint.Quantity, optional
+                    Core-shell center [x, y, z] relative to the Gaussian waist.
+                    Defaults to the origin. A nonzero position requires Gaussian.
 
                 Notes
                 -----
@@ -86,6 +93,7 @@ void register_coreshell(py::module_ &module) {
                 physical nanometer scale.
             )pbdoc"
         )
+        .def_property_readonly("position", [ureg](const CoreShell &particle) { return ureg.attr("Quantity")(py::cast(particle.position), "meter"); })
         .def(
             "__repr__",
             [](const CoreShell &self) {

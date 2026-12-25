@@ -35,8 +35,9 @@ class Setup
             bool _debug_mode = false)
             : source(_source), scatterer(_scatterer), detector(_detector), debug_mode(_debug_mode)
         {
-            if (dynamic_cast<Gaussian *>(source.get()) && !dynamic_cast<Sphere *>(scatterer.get()))
-                throw std::invalid_argument("Gaussian requires a homogeneous Sphere.");
+            if (dynamic_cast<Gaussian *>(source.get()) && !dynamic_cast<Sphere *>(scatterer.get()) && !dynamic_cast<CoreShell *>(scatterer.get()))
+                throw std::invalid_argument("Gaussian requires a homogeneous Sphere or a CoreShell.");
+
             scatterer->init(source, 0);  // max_order = 0 for automatic selection
             if (detector) {
                 detector->prepare_mesh(scatterer, source->wavelength);

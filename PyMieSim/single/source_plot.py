@@ -2,7 +2,7 @@
 
 import numpy as np
 from plotly import graph_objects as go
-from .scatterer import BaseScatterer
+from .scatterer import BaseScatterer, CoreShell, Sphere
 from .source import BaseSource, Gaussian
 
 
@@ -149,7 +149,7 @@ def scatterer_center(*, scatterer: BaseScatterer, source: BaseSource, origin_z: 
     A plane wave has no position parameter and uses an on-axis reference point.
     """
     center = np.array([0.0, 0.0, origin_z + length * WAIST_AXIAL_FRACTION])
-    if isinstance(source, Gaussian):
+    if isinstance(source, Gaussian) and isinstance(scatterer, (Sphere, CoreShell)):
         offset = (scatterer.position / source.waist).to("").magnitude
         center += length * WAIST_RADIUS_FRACTION * offset
     return center

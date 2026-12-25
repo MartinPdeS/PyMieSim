@@ -1,8 +1,60 @@
 #include "base_scatterer.h"
+#include <algorithm>
 #include <cstdarg>
+#include <cstdint>
 #include <cstdio>
+#include <single/scatterer/coreshell/coreshell.h>
+#include <single/scatterer/sphere/sphere.h>
 #include <stdexcept>
 #include <utils/gauss_legendre.h>
+
+namespace {
+using Direction = std::array<double, 3>;
+
+template <typename Scalar> Scalar dot(const Direction &direction, const std::array<Scalar, 3> &field) {
+    return direction[0] * field[0] + direction[1] * field[1] + direction[2] * field[2];
+}
+
+struct MieAmplitudeTerm {
+    complex128 electric;
+    complex128 magnetic;
+    double order;
+    double recurrence_ratio;
+};
+
+Direction cross(const Direction &left, const Direction &right) {
+    return {left[1] * right[2] - left[2] * right[1], left[2] * right[0] - left[0] * right[2], left[0] * right[1] - left[1] * right[0]};
+}
+
+std::vector<MieAmplitudeTerm> mie_amplitude_terms(const std::vector<complex128> &electric, const std::vector<complex128> &magnetic, const std::vector<double> &prefactors) {
+    std::vector<MieAmplitudeTerm> terms;
+    terms.reserve(prefactors.size());
+
+    for (size_t index = 0; index < prefactors.size(); ++index) {
+        const double order = static_cast<double>(index + 1);
+        terms.push_back({prefactors[index] * electric[index], prefactors[index] * magnetic[index], order, (order + 1) / order});
+    }
+
+    return terms;
+}
+
+std::pair<complex128, complex128> mie_amplitudes(double mu, const std::vector<MieAmplitudeTerm> &terms) {
+    complex128 perpendicular{}, parallel{};
+    double previous = 0, current = 1;
+
+    for (const auto &[electric, magnetic, order, recurrence_ratio] : terms) {
+        const double projected = mu * current;
+        const double tau = order * projected - (order + 1) * previous;
+        perpendicular += electric * current + magnetic * tau;
+        parallel += electric * tau + magnetic * current;
+        const double next = projected + recurrence_ratio * (projected - previous);
+        previous = current;
+        current = next;
+    }
+
+    return {perpendicular, parallel};
+}
+} // namespace
 
 bool BaseScatterer::is_displaced() const {
     return position != std::array<double, 3>{};
@@ -25,13 +77,94 @@ std::vector<double> BaseScatterer::get_prefactor() const {
 }
 
 std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
-    if (dynamic_cast<const Gaussian *>(illumination))
-        throw std::invalid_argument("Gaussian requires a homogeneous Sphere.");
-    return compute_s1s2(phi);
+    if (!dynamic_cast<const Sphere *>(this)) {
+        if (dynamic_cast<const Gaussian *>(illumination))
+            throw std::invalid_argument("Gaussian requires a homogeneous Sphere or a CoreShell.");
+
+        return compute_s1s2(phi);
+    }
+
+    std::vector<complex128> S1, S2;
+
+    S1.reserve(phi.size());
+    S2.reserve(phi.size());
+
+    std::vector<double> prefactors = get_prefactor();
+
+    if (const Gaussian *beam = dynamic_cast<const Gaussian *>(illumination)) {
+        std::vector<double> coefficients = beam->beam_shape_coefficients(medium->get_refractive_index(), max_order);
+
+        for (size_t order = 0; order < max_order; ++order)
+            prefactors[order] *= coefficients[order];
+    }
+
+    const std::vector<MieAmplitudeTerm> terms = mie_amplitude_terms(an, bn, prefactors);
+
+    for (double elevation : phi) {
+        const auto [perpendicular, parallel] = mie_amplitudes(std::sin(elevation), terms);
+        S1.push_back(perpendicular);
+        S2.push_back(parallel);
+    }
+
+    return std::make_pair(std::move(S1), std::move(S2));
 }
 
-std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::compute_displaced_farfields(const std::vector<double> &, const std::vector<double> &, double, const std::shared_ptr<Gaussian> &) const {
-    throw std::invalid_argument("Gaussian requires a homogeneous Sphere.");
+std::pair<std::vector<complex128>, std::vector<complex128>> BaseScatterer::compute_displaced_farfields(const std::vector<double> &phi, const std::vector<double> &theta, double radius, const std::shared_ptr<Gaussian> &beam) const {
+    if (!dynamic_cast<const Sphere *>(this) && !dynamic_cast<const CoreShell *>(this))
+        throw std::invalid_argument("Displaced Gaussian illumination requires a Sphere or CoreShell.");
+
+    if (phi.empty())
+        return {};
+
+    const double medium_index = medium->get_refractive_index(beam->wavelength);
+    const double wavenumber = medium_index * beam->wavenumber_vacuum;
+    const auto [x, y, z] = position;
+    const Direction phase_displacement{wavenumber * x, wavenumber * y, wavenumber * z};
+
+    if (!std::isfinite(std::hypot(phase_displacement[0], phase_displacement[1], phase_displacement[2])))
+        throw std::invalid_argument("Gaussian displacement phase is outside the numerical range.");
+
+    const std::vector<Gaussian::IncidentSample> samples = beam->displaced_angular_spectrum(medium_index, max_order, position);
+    const std::vector<MieAmplitudeTerm> terms = mie_amplitude_terms(an, bn, get_prefactor());
+    const complex128 propagator = get_propagator(radius, beam);
+    std::vector<complex128> elevation_field(phi.size()), azimuth_field(phi.size());
+
+#pragma omp parallel for if (phi.size() >= 32)
+    for (std::int64_t index = 0; index < static_cast<std::int64_t>(phi.size()); ++index) {
+        const double sin_phi = std::sin(phi[index]), cos_phi = std::cos(phi[index]);
+        const double sin_theta = std::sin(theta[index]), cos_theta = std::cos(theta[index]);
+        const Direction outgoing{cos_phi * cos_theta, cos_phi * sin_theta, sin_phi};
+        const Direction elevation_basis{sin_phi * cos_theta, sin_phi * sin_theta, -cos_phi};
+        const Direction azimuth_basis{sin_theta, -cos_theta, 0};
+        complex128 elevation{}, azimuth{};
+
+        for (const auto &[incoming, weighted_field] : samples) {
+            Direction normal = cross(incoming, outgoing);
+            const double length = std::sqrt(dot(normal, normal));
+
+            if (length > 0) {
+                for (double &component : normal)
+                    component /= length;
+            } else {
+                // Collinear rays have no preferred scattering plane.
+                normal = azimuth_basis;
+            }
+
+            const Direction outgoing_parallel = cross(normal, outgoing);
+            const auto [s1, s2] = mie_amplitudes(std::clamp(dot(incoming, outgoing), -1.0, 1.0), terms);
+            const complex128 perpendicular = s1 * dot(normal, weighted_field);
+            const complex128 parallel = s2 * dot(cross(normal, incoming), weighted_field);
+            elevation += perpendicular * dot(elevation_basis, normal) + parallel * dot(elevation_basis, outgoing_parallel);
+            azimuth += perpendicular * dot(azimuth_basis, normal) + parallel * dot(azimuth_basis, outgoing_parallel);
+        }
+
+        // Refer the outgoing wave to the waist, which remains fixed as the sphere moves.
+        const complex128 translated = propagator * std::exp(complex128(0, -dot(outgoing, phase_displacement)));
+        elevation_field[index] = translated * elevation;
+        azimuth_field[index] = translated * azimuth;
+    }
+
+    return {std::move(elevation_field), std::move(azimuth_field)};
 }
 
 std::tuple<std::vector<complex128>, std::vector<complex128>, FullSteradian> BaseScatterer::get_structured_farfields(const size_t &sampling, const double &radius, const std::shared_ptr<BaseSource> &source) const {

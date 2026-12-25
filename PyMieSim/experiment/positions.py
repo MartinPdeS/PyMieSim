@@ -1,4 +1,4 @@
-"""Ordered paths of sphere centers for focused-beam experiments."""
+"""Ordered paths of spherical particle centers for focused-beam experiments."""
 
 from operator import index
 import numpy as np
@@ -37,7 +37,7 @@ def _position_axis(points):
 
 
 class PositionSet:
-    """An ordered sequence of sphere centers relative to the Gaussian waist.
+    """An ordered sequence of particle centers relative to the Gaussian waist.
 
     Parameters
     ----------

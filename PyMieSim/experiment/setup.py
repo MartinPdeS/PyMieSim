@@ -9,7 +9,7 @@ import numpy as np
 
 from PyMieSim.units import ureg
 from PyMieSim.single.representations.mueller import MuellerMatrix, Normalization
-from PyMieSim.experiment.scatterer_set import InfiniteCylinderSet, SphereSet
+from PyMieSim.experiment.scatterer_set import CoreShellSet, InfiniteCylinderSet, SphereSet
 from PyMieSim.experiment.source_set import GaussianSet
 from PyMieSim.experiment._setup import Setup as SETUP
 from PyMieSim.labeled_array import LabeledArray
@@ -310,7 +310,7 @@ class Experiment(SETUP):
             "measures": tuple(measures),
         }
 
-        if isinstance(self.scatterer_set, SphereSet):
+        if isinstance(self.scatterer_set, (SphereSet, CoreShellSet)):
             positions = self.scatterer_set.position
             if positions is not None:
                 attrs["positions"] = positions

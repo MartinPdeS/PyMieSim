@@ -180,7 +180,7 @@ PYBIND11_MODULE(source_set, module) {
             )pdoc"
         );
 
-    py::class_<FocusedGaussianSourceSet, BaseSourceSet, std::shared_ptr<FocusedGaussianSourceSet>>(module, "GaussianSet", "Waist-defined Gaussian beams for homogeneous-sphere far fields and detector coupling.")
+    py::class_<FocusedGaussianSourceSet, BaseSourceSet, std::shared_ptr<FocusedGaussianSourceSet>>(module, "GaussianSet", "Waist-defined Gaussian beams for spherical and core-shell far fields and detector coupling.")
         .def(py::init([](py::object wavelength, py::object polarization, py::object waist, py::object optical_power) {
             return std::make_shared<FocusedGaussianSourceSet>(
                 Casting::cast_py_to_vector<double>(wavelength, "meter"), Casting::Polarization::cast_py_to_polarization_set(polarization),

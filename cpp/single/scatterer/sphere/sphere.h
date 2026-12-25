@@ -123,8 +123,6 @@ public:
      */
     std::pair<std::vector<complex128>, std::vector<complex128>>
     compute_s1s2(const std::vector<double> &phi) const override;
-    std::pair<std::vector<complex128>, std::vector<complex128>>
-    compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const override;
 
     /**
      * @brief Computes the near-field electromagnetic fields for a sphere.
@@ -145,9 +143,4 @@ public:
 
 public:
     std::string properties_table(int precision) const override;
-
-private:
-    std::pair<std::vector<complex128>, std::vector<complex128>>
-    compute_displaced_farfields(const std::vector<double> &phi, const std::vector<double> &theta, double radius,
-                                const std::shared_ptr<Gaussian> &beam) const override;
 };

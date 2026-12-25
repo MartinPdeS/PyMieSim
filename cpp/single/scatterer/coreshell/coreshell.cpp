@@ -7,6 +7,9 @@
 // ---------------------- Methods ---------------------------------------
 
 void CoreShell::init(const std::shared_ptr<BaseSource> &source, const size_t _max_order) {
+    if (is_displaced() && !dynamic_cast<const Gaussian *>(source.get()))
+        throw std::invalid_argument("Nonzero CoreShell.position requires Gaussian illumination.");
+
     this->core_material->initialize(source->wavelength);
     this->shell_material->initialize(source->wavelength);
     this->medium->initialize(source->wavelength);
@@ -193,6 +196,10 @@ double CoatedSphere::get_g() const {
 }
 
 std::pair<std::vector<complex128>, std::vector<complex128>> CoatedSphere::compute_s1s2(const std::vector<double> &phi) const {
+    return compute_illuminated_s1s2(phi, nullptr);
+}
+
+std::pair<std::vector<complex128>, std::vector<complex128>> CoatedSphere::compute_illuminated_s1s2(const std::vector<double> &phi, const BaseSource *illumination) const {
     std::vector<complex128> S1;
     std::vector<complex128> S2;
 
@@ -202,7 +209,17 @@ std::pair<std::vector<complex128>, std::vector<complex128>> CoatedSphere::comput
     std::vector<double> mu;
     mu.reserve(phi.size());
 
-    const std::vector<double> prefactor = this->get_prefactor();
+    std::vector<double> prefactor = this->get_prefactor();
+
+    if (const Gaussian *beam = dynamic_cast<const Gaussian *>(illumination)) {
+        if (!dynamic_cast<const CoreShell *>(this))
+            throw std::invalid_argument("Gaussian requires a homogeneous Sphere or a CoreShell.");
+
+        const std::vector<double> coefficients = beam->beam_shape_coefficients(medium->get_refractive_index(), max_order);
+
+        for (size_t order = 0; order < max_order; ++order)
+            prefactor[order] *= coefficients[order];
+    }
 
     for (const double angle : phi)
         mu.push_back(std::cos(angle - Constants::PI / 2.0));

@@ -185,7 +185,7 @@ PYBIND11_MODULE(source, module) {
         );
 
     py::class_<Gaussian, BaseSource, std::shared_ptr<Gaussian>>(module, "Gaussian", R"pbdoc(
-            Illuminate a homogeneous sphere with an unclipped Gaussian angular spectrum.
+            Illuminate a sphere or core-shell particle with an unclipped Gaussian angular spectrum.
 
             Parameters
             ----------
