@@ -52,15 +52,13 @@ class Footprint:
     - The footprint provides valuable information about the coupling efficiency between the scattered light and the detector. This is useful in designing experiments where precise control of light detection is important, such as in microscopy, remote sensing, or optical measurements.
     - The interaction between the scattered field and the detector is influenced by factors such as the size, shape, and refractive index of the scatterer, as well as the detector's aperture and positioning.
 
-    Example
-    -------
-    You can use this method to compute the footprint of the scattered light on a detector, helping to visualize how light from the scatterer is spatially distributed on the detector.
+    Examples
+    --------
+    For a simulation configured with a detector, sample the footprint and
+    display the detector-plane intensity.
 
-    Example usage:
-
-    >>> footprint = scatterer.get_footprint(detector=my_detector)
-    >>> print(footprint)
-
+    >>> footprint = simulation.footprint(sampling=128)
+    >>> figure = footprint.plot(show=False)
     """
 
     def __init__(self, setup: object, sampling: int = 200, padding_factor: int = 20):

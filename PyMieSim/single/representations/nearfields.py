@@ -79,35 +79,28 @@ def _make_plane_basis(plane_normal: Sequence[float]) -> Tuple[numpy.ndarray, num
 
 class NearFields:
     r"""
-    Near field visualization for a scatterer.
+    Sample a plane through the near field of a scatterer.
 
-    This class samples fields over an arbitrary plane defined by an origin and a normal.
-    All coordinates are kept as unit aware objects because the C++ wrapper accepts units.
-
-    Important concept
-    -----------------
-    The plot is parameterized by two in plane coordinates (u, v):
-
-        \mathbf{r}(u, v) = \mathbf{r}_0 + u\,\hat{\mathbf{u}} + v\,\hat{\mathbf{v}}.
-
-    The ranges u_range and v_range define the sampled extent in that plane.
-    These replace the old idea of x_range and y_range, because the plane is not necessarily a z slice.
+    Use ``simulation.nearfields()`` to create the representation. For complex
+    Cartesian E and H under structured illumination, use ``simulation.fields``.
 
     Parameters
     ----------
-    scatterer
-        Object exposing compute_total_nearfields, compute_incident_nearfields, compute_scattered_nearfields.
+    setup : object
+        Single-particle setup exposing incident, scattered and total near fields.
+
+    Notes
+    -----
+    The ranges ``u_range`` and ``v_range`` specify lengths in the plane defined
+    by an origin and two orthogonal unit vectors.
+
+    .. math::
+
+        \mathbf{r}(u, v) = \mathbf{r}_0 + u\,\hat{\mathbf{u}} + v\,\hat{\mathbf{v}}.
     """
 
     def __init__(self, setup: object) -> None:
-        """
-        Initialize NearField object.
-
-        Parameters
-        ----------
-        scatterer
-            Object exposing compute_total_nearfields, compute_incident_nearfields, compute_scattered_nearfields.
-        """
+        """Store the single-particle setup for subsequent field sampling."""
         self.setup = setup
 
         self.sampling: int = 200

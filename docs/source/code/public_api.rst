@@ -131,3 +131,24 @@ numerical limits and resonance analysis.
 
 .. autoclass:: PyMieSim.MultipoleSpectrum
    :members:
+
+
+Simulation and illumination reference
+--------------------------------------
+
+.. autoclass:: PyMieSim.Simulation
+   :members: run, convergence, fields, field_convergence, farfields, multipoles, layer_absorption
+
+.. autoclass:: PyMieSim.Sweep
+
+.. autoclass:: PyMieSim.ParticlePopulation
+   :members: average
+
+.. autoclass:: PyMieSim.PlaneWaveSuperposition
+   :members: bessel, standing_wave, from_gaussian, incident_fields
+
+.. autoclass:: PyMieSim.BeamShapeCoefficients
+   :members: from_plane_wave_superposition, to_plane_wave_superposition
+
+.. autoclass:: PyMieSim.ElectromagneticFields
+   :members: plot, plot_streamlines, plot_isosurface, animate
