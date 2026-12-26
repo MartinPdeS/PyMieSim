@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyMieSim.single.representations.footprint &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>PyMieSim.single.representations.footprint &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../../../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../../../../_static/documentation_options.js?v=202b097a"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../../../../_static/searchtools.js"></script>
@@ -209,18 +209,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../code/index.html">
+  <a class="nav-link nav-internal" href="../../../../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../../../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../../../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -382,6 +399,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../../../validation.html">
     Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../../migration-v7.html">
+    Migration to 7.0
   </a>
 </li>
 
@@ -600,15 +624,13 @@
 <span class="sd">    - The footprint provides valuable information about the coupling efficiency between the scattered light and the detector. This is useful in designing experiments where precise control of light detection is important, such as in microscopy, remote sensing, or optical measurements.</span>
 <span class="sd">    - The interaction between the scattered field and the detector is influenced by factors such as the size, shape, and refractive index of the scatterer, as well as the detector's aperture and positioning.</span>
 
-<span class="sd">    Example</span>
-<span class="sd">    -------</span>
-<span class="sd">    You can use this method to compute the footprint of the scattered light on a detector, helping to visualize how light from the scatterer is spatially distributed on the detector.</span>
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    For a simulation configured with a detector, sample the footprint and</span>
+<span class="sd">    display the detector-plane intensity.</span>
 
-<span class="sd">    Example usage:</span>
-
-<span class="sd">    &gt;&gt;&gt; footprint = scatterer.get_footprint(detector=my_detector)</span>
-<span class="sd">    &gt;&gt;&gt; print(footprint)</span>
-
+<span class="sd">    &gt;&gt;&gt; footprint = simulation.footprint(sampling=128)</span>
+<span class="sd">    &gt;&gt;&gt; figure = footprint.plot(show=False)</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">setup</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">sampling</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">200</span><span class="p">,</span> <span class="n">padding_factor</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span><span class="p">):</span>

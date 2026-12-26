@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Visualizing fields — The setup facade exposes the existing plotting and representation helpers. First create a simulation, then request the representation that…"><meta property="og:title" content="Visualizing fields"><meta property="og:description" content="Visualizing fields — The setup facade exposes the existing plotting and representation helpers. First create a simulation, then request the representation that…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/workflows/visualizing_fields.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Visualizing fields &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Visualizing fields &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,18 +46,19 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../_static/documentation_options.js?v=202b097a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/plotly.min.js"></script>
     <script src="../_static/gallery-plots.js?v=d1da927f"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'workflows/visualizing_fields';</script>
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -67,12 +68,12 @@
     <link rel="icon" href="../_static/favicon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Theory" href="../theory.html" />
+    <link rel="next" title="Coupled and layered spheres" href="spherical_waves.html" />
     <link rel="prev" title="Detector coupling" href="detector_coupling.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -212,18 +213,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code/index.html">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -331,6 +349,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -383,6 +405,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../validation.html">
     Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
   </a>
 </li>
 
@@ -515,6 +544,7 @@
 <li class="toctree-l2"><a class="reference internal" href="inverse_fitting.html">Inverse parameter fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detector_coupling.html">Detector coupling</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Visualizing fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spherical_waves.html">Coupled and layered spheres</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -595,24 +625,15 @@ First create a simulation, then request the representation that matches the
 question you want to investigate.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PlaneWave</span><span class="p">,</span>
-    <span class="n">PolarizationState</span><span class="p">,</span>
     <span class="n">Simulation</span><span class="p">,</span>
     <span class="n">Sphere</span><span class="p">,</span>
     <span class="n">ureg</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span>
-    <span class="n">scatterer</span><span class="o">=</span><span class="n">Sphere</span><span class="p">(</span>
-        <span class="n">diameter</span><span class="o">=</span><span class="mi">500</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
-        <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
-        <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
-    <span class="p">),</span>
-    <span class="n">source</span><span class="o">=</span><span class="n">PlaneWave</span><span class="p">(</span>
-        <span class="n">wavelength</span><span class="o">=</span><span class="mi">700</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
-        <span class="n">polarization</span><span class="o">=</span><span class="n">PolarizationState</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">),</span>
-        <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
-    <span class="p">),</span>
-<span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">500</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">PlaneWave</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="mi">700</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+                   <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
 
 <span class="n">simulation</span><span class="o">.</span><span class="n">plot_system</span><span class="p">()</span>
 <span class="n">farfields</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">farfields</span><span class="p">()</span>
@@ -621,6 +642,132 @@ question you want to investigate.</p>
 </div>
 <p>For structured near-fields, far-fields, Stokes parameters, and footprints,
 see the <a class="reference internal" href="../gallery/single/index.html#single-index"><span class="std std-ref">single-particle gallery</span></a>.</p>
+<section id="focused-electric-and-magnetic-fields">
+<h2>Focused electric and magnetic fields<a class="headerlink" href="#focused-electric-and-magnetic-fields" title="Link to this heading">#</a></h2>
+<p>A focused Gaussian or coherent plane-wave superposition can illuminate a
+homogeneous or core-shell sphere. The coordinates and particle position are
+relative to the beam origin. This example computes both complex peak phasors
+on an x-z plane and draws the displaced particle interfaces:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">CoreShell</span><span class="p">,</span> <span class="n">Gaussian</span><span class="p">,</span> <span class="n">LeftCircular</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">beam</span> <span class="o">=</span> <span class="n">Gaussian</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mi">620</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">waist</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">optical_power</span><span class="o">=</span><span class="mi">2</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">milliwatt</span><span class="p">,</span>
+    <span class="n">polarization</span><span class="o">=</span><span class="n">LeftCircular</span><span class="p">(),</span>
+<span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">CoreShell</span><span class="p">(</span>
+    <span class="n">core_diameter</span><span class="o">=</span><span class="mi">220</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">shell_thickness</span><span class="o">=</span><span class="mi">80</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">core_material</span><span class="o">=</span><span class="mf">1.65</span> <span class="o">+</span> <span class="mf">0.02</span><span class="n">j</span><span class="p">,</span>
+    <span class="n">shell_material</span><span class="o">=</span><span class="mf">1.45</span><span class="p">,</span>
+    <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">,</span>
+    <span class="n">position</span><span class="o">=</span><span class="p">[</span><span class="mi">60</span><span class="p">,</span> <span class="o">-</span><span class="mi">35</span><span class="p">,</span> <span class="mi">40</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">beam</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">)</span>
+
+<span class="n">x</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">meshgrid</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">600</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">17</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">600</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">17</span><span class="p">))</span>
+<span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros_like</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">z</span><span class="p">),</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">positions</span><span class="p">,</span> <span class="n">polar_samples</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">azimuth_samples</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fields</span><span class="o">.</span><span class="n">electric</span><span class="p">)</span>  <span class="c1"># complex V/m, shape (17, 17, 3)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fields</span><span class="o">.</span><span class="n">magnetic</span><span class="p">)</span>  <span class="c1"># complex A/m, shape (17, 17, 3)</span>
+<span class="n">fields</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">field</span><span class="o">=</span><span class="s2">"electric"</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"magnitude"</span><span class="p">,</span> <span class="n">vectors</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">phase</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="n">fields</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">field</span><span class="o">=</span><span class="s2">"magnetic"</span><span class="p">,</span> <span class="n">component</span><span class="o">=</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">part</span><span class="o">=</span><span class="s2">"phase"</span><span class="p">)</span>
+
+<span class="c1"># Use a few representative points for an affordable convergence check.</span>
+<span class="n">probe</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">70</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="p">[</span><span class="mi">420</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">150</span><span class="p">]]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">convergence</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">field_convergence</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">probe</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">convergence</span><span class="o">.</span><span class="n">electric_relative_change</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">convergence</span><span class="o">.</span><span class="n">magnetic_relative_change</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Arrows show the real field projected onto the plane at the specified time
+phase; their common scale is chosen for display. The color map uses the
+magnitude of the complex field, not irradiance. Select
+<code class="docutils literal notranslate"><span class="pre">kind=&quot;incident&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">kind=&quot;scattered&quot;</span></code> to inspect those fields;
+scattered fields are defined by this API only outside the particle. Values
+at interfaces have a one-sided convention. For accuracy, repeat with larger
+<code class="docutils literal notranslate"><span class="pre">polar_samples</span></code> and <code class="docutils literal notranslate"><span class="pre">azimuth_samples</span></code> and compare the complex fields at
+representative points; sharp resonances and large displacements may need more
+samples. This implementation sums rotated plane-wave solutions and can be
+computationally expensive for dense grids.</p>
+<p>For arbitrary coherent illumination, define unit propagation directions and
+transverse complex electric amplitudes in V/m at the origin. For example,
+the following counter-propagating waves form a standing wave:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlaneWaveSuperposition</span><span class="p">,</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">ureg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">directions</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]</span>
+<span class="n">amplitudes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span>
+<span class="n">beam</span> <span class="o">=</span> <span class="n">PlaneWaveSuperposition</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mi">600</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">directions</span><span class="o">=</span><span class="n">directions</span><span class="p">,</span>
+    <span class="n">electric_fields</span><span class="o">=</span><span class="n">amplitudes</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">beam</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">)</span>
+<span class="n">positions</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">]]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">positions</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fields</span><span class="o">.</span><span class="n">electric</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">magnetic</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The phasor convention is <span class="math notranslate nohighlight">\(e^{-i\omega t}\)</span> and the incident spatial phase
+is <span class="math notranslate nohighlight">\(e^{+i\mathbf{k}\cdot\mathbf{r}}\)</span>. The host is homogeneous,
+lossless and nonmagnetic. <code class="docutils literal notranslate"><span class="pre">PlaneWaveSuperposition</span></code> supports fields,
+far fields, Stokes parameters and scattering, extinction and absorption powers
+in watts. General regular
+beam-shape coefficients are supported through the separate source below. See <a class="reference internal" href="../validation.html"><span class="doc">Validation gallery and coverage</span></a> for validation coverage and
+<a class="reference internal" href="../theory.html"><span class="doc">Theory</span></a> for the far-field basis conventions.</p>
+</section>
+<section id="beam-shape-coefficients">
+<h2>Beam-shape coefficients<a class="headerlink" href="#beam-shape-coefficients" title="Link to this heading">#</a></h2>
+<p>Regular electric and magnetic multipoles offer a compact way to specify a
+structured incident field. Coefficients are indexed by <code class="docutils literal notranslate"><span class="pre">(n,</span> <span class="pre">m)</span></code> and use the
+normalization given in <a class="reference internal" href="../code/public_api.html#PyMieSim.BeamShapeCoefficients" title="PyMieSim.BeamShapeCoefficients"><code class="xref py py-class docutils literal notranslate"><span class="pre">PyMieSim.BeamShapeCoefficients</span></code></a>; published GLMT
+coefficients may require conversion before use.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">BeamShapeCoefficients</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">electric</span> <span class="o">=</span> <span class="p">{(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span> <span class="mf">0.3</span><span class="n">j</span><span class="p">}</span>
+<span class="n">magnetic</span> <span class="o">=</span> <span class="p">{(</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span> <span class="mf">0.2</span><span class="p">}</span>
+<span class="n">beam</span> <span class="o">=</span> <span class="n">BeamShapeCoefficients</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mi">620</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+    <span class="n">electric</span><span class="o">=</span><span class="n">electric</span><span class="p">,</span>
+    <span class="n">magnetic</span><span class="o">=</span><span class="n">magnetic</span><span class="p">,</span>
+    <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">beam</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">)</span>
+<span class="n">positions</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">]]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">positions</span><span class="p">,</span> <span class="n">polar_samples</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">azimuth_samples</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fields</span><span class="o">.</span><span class="n">electric</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">magnetic</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The coefficients describe regular incident multipoles about the source origin.
+A nonzero azimuthal index can describe vortex-like phase structure. The current
+solver uses the coefficients directly at the origin. It samples their
+angular spectrum for displacement and incident-field reconstruction. Refine
+both angular quadrature and the particle multipole order, especially for
+large displacements and high incident orders.</p>
+<p>You can also project a finite plane-wave spectrum, including a discretized
+Gaussian, into the same coefficient convention:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">BeamShapeCoefficients</span><span class="p">,</span> <span class="n">Gaussian</span><span class="p">,</span> <span class="n">PlaneWaveSuperposition</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">gaussian_beam</span> <span class="o">=</span> <span class="n">Gaussian</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="mi">620</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">waist</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+                         <span class="n">optical_power</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">milliwatt</span><span class="p">,</span> <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">)</span>
+<span class="n">spectrum</span> <span class="o">=</span> <span class="n">PlaneWaveSuperposition</span><span class="o">.</span><span class="n">from_gaussian</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">gaussian_beam</span><span class="p">,</span> <span class="n">medium_index</span><span class="o">=</span><span class="mf">1.33</span><span class="p">)</span>
+<span class="n">coefficients</span> <span class="o">=</span> <span class="n">BeamShapeCoefficients</span><span class="o">.</span><span class="n">from_plane_wave_superposition</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">spectrum</span><span class="p">,</span> <span class="n">max_order</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">coefficients</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">)</span>
+<span class="n">positions</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">300</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">]]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">fields</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="n">positions</span><span class="p">,</span> <span class="n">polar_samples</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">azimuth_samples</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fields</span><span class="o">.</span><span class="n">electric</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">magnetic</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The expansion is truncated; increase <code class="docutils literal notranslate"><span class="pre">max_order</span></code> and the angular quadrature
+until the complex fields converge over the region of interest. A Gaussian
+spectrum’s host index is retained and must match the particle’s host.</p>
+</section>
 </section>
 
 
@@ -635,6 +782,25 @@ see the <a class="reference internal" href="../gallery/single/index.html#single-
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#focused-electric-and-magnetic-fields">Focused electric and magnetic fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#beam-shape-coefficients">Beam-shape coefficients</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

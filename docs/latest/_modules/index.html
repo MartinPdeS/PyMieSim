@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Overview: module code &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Overview: module code &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../_static/documentation_options.js?v=202b097a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -209,18 +209,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code/index.html">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -387,6 +404,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../code/index.html">
     API
   </a>
@@ -541,20 +565,26 @@
   
   
   <h1>All modules for which code is available</h1>
-<ul><li><a href="PyMieSim/distributions.html">PyMieSim.distributions</a></li>
+<ul><li><a href="PyMieSim/beam_shape.html">PyMieSim.beam_shape</a></li>
+<li><a href="PyMieSim/cluster.html">PyMieSim.cluster</a></li>
+<li><a href="PyMieSim/distributions.html">PyMieSim.distributions</a></li>
 <li><a href="PyMieSim/experiment/detector_set.html">PyMieSim.experiment.detector_set</a></li>
 <li><a href="PyMieSim/experiment/polarization_set.html">PyMieSim.experiment.polarization_set</a></li>
 <li><a href="PyMieSim/experiment/positions.html">PyMieSim.experiment.positions</a></li>
 <li><a href="PyMieSim/experiment/scatterer_set.html">PyMieSim.experiment.scatterer_set</a></li>
 <li><a href="PyMieSim/experiment/setup.html">PyMieSim.experiment.setup</a></li>
 <li><a href="PyMieSim/experiment/source_set.html">PyMieSim.experiment.source_set</a></li>
+<li><a href="PyMieSim/fields.html">PyMieSim.fields</a></li>
+<li><a href="PyMieSim/illumination.html">PyMieSim.illumination</a></li>
 <li><a href="PyMieSim/inverse.html">PyMieSim.inverse</a></li>
 <li><a href="PyMieSim/material.html">PyMieSim.material</a></li>
 <li><a href="PyMieSim/materials.html">PyMieSim.materials</a></li>
 <li><a href="PyMieSim/optics.html">PyMieSim.optics</a></li>
 <li><a href="PyMieSim/polarization.html">PyMieSim.polarization</a></li>
 <li><a href="PyMieSim/population.html">PyMieSim.population</a></li>
+<li><a href="PyMieSim/single/api.html">PyMieSim.single.api</a></li>
 <li><a href="PyMieSim/single/detector.html">PyMieSim.single.detector</a></li>
+<li><a href="PyMieSim/single/multipoles.html">PyMieSim.single.multipoles</a></li>
 <li><a href="PyMieSim/single/representations/farfields.html">PyMieSim.single.representations.farfields</a></li>
 <li><a href="PyMieSim/single/representations/footprint.html">PyMieSim.single.representations.footprint</a></li>
 <li><a href="PyMieSim/single/representations/mueller.html">PyMieSim.single.representations.mueller</a></li>
@@ -564,6 +594,8 @@
 <li><a href="PyMieSim/single/representations/stokes.html">PyMieSim.single.representations.stokes</a></li>
 <li><a href="PyMieSim/single/scatterer.html">PyMieSim.single.scatterer</a></li>
 <li><a href="PyMieSim/single/source.html">PyMieSim.single.source</a></li>
+<li><a href="PyMieSim/spherical.html">PyMieSim.spherical</a></li>
+<li><a href="PyMieSim/sweep.html">PyMieSim.sweep</a></li>
 </ul>
 
   

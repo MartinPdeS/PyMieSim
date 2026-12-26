@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="PolarizationState — Polarization state binding for PyMieSim. This class represents the polarization state of the source in PyMieSim. It can be initialized either…"><meta property="og:title" content="PolarizationState"><meta property="og:description" content="PolarizationState — Polarization state binding for PyMieSim. This class represents the polarization state of the source in PyMieSim. It can be initialized either…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/generated/PyMieSim.polarization.PolarizationState.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>PolarizationState &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>PolarizationState &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../../_static/documentation_options.js?v=202b097a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -211,19 +211,36 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="../index.html">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="../index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -383,6 +400,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../validation.html">
     Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration-v7.html">
+    Migration to 7.0
   </a>
 </li>
 
@@ -614,7 +638,7 @@ gives linear polarization at 45 degrees.</p>
 <dd><p>Complex transverse electric field components (x, y).</p>
 </dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/experiment/sphere/size_distribution_phase_function.html">How distribution width changes the scattering phase function</a> · <a class="reference internal" href="../../gallery/extras/HG01.html">Hermite-Gauss 01 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/HG11.html">Hermite-Gauss 31 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LG11.html">Laguerre-Gauss 2-3 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LP01.html">LP01 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LP02.html">LP02 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LP11.html">LP11 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/array_scattering.html">Array-based scattering calculations</a> · <a class="reference internal" href="../../gallery/extras/coupling_vs_NA.html">Sphere: Coupling vs numerical aperture</a> · <a class="reference internal" href="../../gallery/extras/experiment_photodiode_angular_weights.html">Experiment Photodiode Angular Weights</a> · <a class="reference internal" href="../../gallery/extras/integrating_sphere.html">Integrating sphere</a> · <a class="reference internal" href="../../gallery/extras/photodiode.html">Photodiode Detector</a> · <a class="reference internal" href="../../gallery/extras/photodiode_angular_weights.html">Photodiode Angular Weights</a> · <a class="reference internal" href="../../gallery/extras/plot_system.html">Plot the system across a medium interface</a> · <a class="reference internal" href="../../gallery/extras/properties_cylinder.html">Print cylinder properties</a> · <a class="reference internal" href="../../gallery/extras/properties_sphere.html">Print sphere properties</a> · <a class="reference internal" href="../../gallery/interpretation/focused_gaussian_phase_function.html">Compare Gaussian and plane-wave phase functions</a> · <a class="reference internal" href="../../gallery/interpretation/inverse_spectrum_diagnostics.html">Diagnose a sphere fit across several wavelengths</a> · <a class="reference internal" href="../../gallery/interpretation/phase_function_size_regimes.html">See how particle size reshapes angular scattering</a> · <a class="reference internal" href="../../gallery/interpretation/scattering_absorption_resonances.html">Separate scattering and absorption resonances</a> · <a class="reference internal" href="../../gallery/inverse/fit_sphere_scattering.html">Fit an isolated-sphere scattering measurement</a> · <a class="reference internal" href="../../gallery/single/coupling.html">Coupling</a> · <a class="reference internal" href="../../gallery/single/farfields.html">Far-Fields Computation and Visualization</a> · <a class="reference internal" href="../../gallery/single/footprint.html">Scatterer Footprint Calculation and Visualization</a> · <a class="reference internal" href="../../gallery/single/nearfields.html">Near-Field Computation and Visualization</a> · <a class="reference internal" href="../../gallery/single/properties.html">Inspect scalar scattering properties</a> · <a class="reference internal" href="../../gallery/single/s1s2.html">S1 S2 Function Computation</a> · <a class="reference internal" href="../../gallery/single/spf.html">SPF Computation</a> · <a class="reference internal" href="../../gallery/single/stokes.html">Stokes Parameters Computation</a> · <a class="reference internal" href="../../gallery/single/three_layer_nearfield.html">Electric field inside a three-layer sphere</a> · <a class="reference internal" href="../../gallery/validation/bohren_huffman/figure_810.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.10</a> · <a class="reference internal" href="../../gallery/validation/energy_conservation.html">Energy-conservation validation</a> · <a class="reference internal" href="../../gallery/validation/internal/phase_function_detector.html">Goniometric Coupling vs S1 S2 Comparison</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../../gallery/experiment/sphere/size_distribution_phase_function.html">How distribution width changes the scattering phase function</a> · <a class="reference internal" href="../../gallery/extras/HG01.html">Hermite-Gauss 01 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/HG11.html">Hermite-Gauss 31 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LG11.html">Laguerre-Gauss 2-3 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LP01.html">LP01 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LP02.html">LP02 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/LP11.html">LP11 Mode Detector</a> · <a class="reference internal" href="../../gallery/extras/array_scattering.html">Array-based scattering calculations</a> · <a class="reference internal" href="../../gallery/extras/coupling_vs_NA.html">Sphere: Coupling vs numerical aperture</a> · <a class="reference internal" href="../../gallery/extras/experiment_photodiode_angular_weights.html">Experiment Photodiode Angular Weights</a> · <a class="reference internal" href="../../gallery/extras/integrating_sphere.html">Integrating sphere</a> · <a class="reference internal" href="../../gallery/extras/photodiode.html">Photodiode Detector</a> · <a class="reference internal" href="../../gallery/extras/photodiode_angular_weights.html">Photodiode Angular Weights</a> · <a class="reference internal" href="../../gallery/extras/plot_system.html">Plot the system across a medium interface</a> · <a class="reference internal" href="../../gallery/extras/properties_cylinder.html">Print cylinder properties</a> · <a class="reference internal" href="../../gallery/extras/properties_sphere.html">Print sphere properties</a> · <a class="reference internal" href="../../gallery/interpretation/focused_gaussian_phase_function.html">Compare Gaussian and plane-wave phase functions</a> · <a class="reference internal" href="../../gallery/interpretation/inverse_spectrum_diagnostics.html">Diagnose a sphere fit across several wavelengths</a> · <a class="reference internal" href="../../gallery/interpretation/phase_function_size_regimes.html">See how particle size reshapes angular scattering</a> · <a class="reference internal" href="../../gallery/interpretation/scattering_absorption_resonances.html">Separate scattering and absorption resonances</a> · <a class="reference internal" href="../../gallery/inverse/fit_sphere_scattering.html">Fit an isolated-sphere scattering measurement</a> · <a class="reference internal" href="../../gallery/single/coupling.html">Coupling</a> · <a class="reference internal" href="../../gallery/single/farfields.html">Far-Fields Computation and Visualization</a> · <a class="reference internal" href="../../gallery/single/focused_em_fields.html">Focused electromagnetic fields of a displaced coated sphere</a> · <a class="reference internal" href="../../gallery/single/footprint.html">Scatterer Footprint Calculation and Visualization</a> · <a class="reference internal" href="../../gallery/single/nearfields.html">Near-Field Computation and Visualization</a> · <a class="reference internal" href="../../gallery/single/properties.html">Inspect scalar scattering properties</a> · <a class="reference internal" href="../../gallery/single/s1s2.html">S1 S2 Function Computation</a> · <a class="reference internal" href="../../gallery/single/spf.html">SPF Computation</a> · <a class="reference internal" href="../../gallery/single/stokes.html">Stokes Parameters Computation</a> · <a class="reference internal" href="../../gallery/single/three_layer_nearfield.html">Electric field inside a three-layer sphere</a> · <a class="reference internal" href="../../gallery/validation/bohren_huffman/figure_810.html">InfiniteCylinder Scatterer Bohren-Huffman figure 8.10</a> · <a class="reference internal" href="../../gallery/validation/energy_conservation.html">Energy-conservation validation</a> · <a class="reference internal" href="../../gallery/validation/internal/phase_function_detector.html">Goniometric Coupling vs S1 S2 Comparison</a></p>
 </dd></dl>
 
 </section>

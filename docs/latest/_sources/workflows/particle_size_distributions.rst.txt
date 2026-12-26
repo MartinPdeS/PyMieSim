@@ -26,8 +26,8 @@ incorporate interparticle correlations; they are not a general solver for full
 electromagnetic multiple scattering.
 
 Averaging uses the independent-scattering approximation without a mode argument.
-Results record this assumption in their metadata, including when converted to
-typed results or dataframes.
+Results record this assumption in their metadata, including when exported
+to dataframes.
 
 Discrete sizes
 --------------
@@ -57,15 +57,14 @@ Supply particle counts or number fractions at each diameter::
     experiment = Experiment(scatterer_set=spheres, source_set=source)
     result = experiment.average_size_distribution(
         distribution, Measure.CSCA, Measure.CEXT, Measure.G,
-    ).as_simulation_result()
+    )
     scattering = result["Csca"].to("nanometer ** 2")
-    table = scattering.as_labeled_array().as_dataframe()
+    table = scattering.as_dataframe()
 
-The default return value is a ``LabeledArray``. Its ``as_simulation_result()`` method
-converts one measure to a ``SimulationResult``, or multiple measures to a
-``SimulationResults`` collection.
+The return value is a ``LabeledArray``. Select measures by name and convert
+units on the selected array.
 
-For these three wavelengths, each typed result has shape ``(3,)`` after
+For these three wavelengths, each selected measure has shape ``(3,)`` after
 removing the diameter axis. Cross sections carry area units and ``g`` is
 dimensionless. The exported table contains one averaged response per wavelength,
 not a separate response for every diameter.
@@ -102,7 +101,7 @@ axes follow the order of the property mapping::
     experiment = Experiment(scatterer_set=spheres, source_set=source)
     result = experiment.average_size_distribution(
         population, Measure.CSCA,
-    ).as_simulation_result()
+    )
 
 See the :ref:`joint population example <sphx_glr_gallery_experiment_sphere_joint_population.py>`
 for a comparison of correlated and independent material mixtures.
@@ -288,7 +287,7 @@ independent-scattering coefficient; predicting transmitted or detected light
 through a sample requires a suitable propagation model and its own validity
 assessment.
 
-The result's ``attrs`` (or ``metadata`` for typed results) records the
+The result's ``attrs`` dictionary records the
 approximation, assumptions, weighting rule, diameter nodes, and number
 fractions. These records survive unit conversion and labeled-array/dataframe
 export.
@@ -307,3 +306,28 @@ API
    :members:
 
 .. automethod:: PyMieSim.Experiment.average_size_distribution
+
+Convenient homogeneous-sphere populations
+-----------------------------------------
+
+For homogeneous spheres without a detector, ``ParticlePopulation`` builds the
+underlying independent-scattering calculation from the distribution. Define
+source, distribution and population separately:
+
+.. code-block:: python
+
+    from PyMieSim import ParticlePopulation, ParticleSizeDistribution, PlaneWave, ureg
+
+    diameters = [100, 200, 300] * ureg.nm
+    distribution = ParticleSizeDistribution(diameters=diameters, number_weights=[1, 3, 1])
+    source = PlaneWave(wavelength=532 * ureg.nm, polarization=0 * ureg.degree,
+                       amplitude=1 * ureg.volt / ureg.meter)
+    population = ParticlePopulation(diameter=distribution, material=1.5, medium=1.0)
+    result = population.average("Csca", "Qsca", source=source)
+    print(result["Csca"].to("nm**2").quantity)
+
+These are per-particle averages with no interparticle coupling. The ``area``
+and ``number`` efficiency weightings and ``scattering`` and ``number``
+asymmetry weightings retain the meanings described above. A joint distribution
+may also include a correlated ``material`` axis. See
+:ref:`sphx_glr_gallery_applications_population_average.py`.

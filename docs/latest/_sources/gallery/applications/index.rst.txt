@@ -90,6 +90,23 @@ comparing with an instrument.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Construct a number-weighted diameter distribution, then evaluate its average cross sections. Particle positions and multiple scattering are not included.">
+
+.. only:: html
+
+  .. image:: /gallery/applications/images/thumb/sphx_glr_population_average_thumb.png
+    :alt:
+
+  :doc:`/gallery/applications/population_average`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Average an independent population of spherical particles</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Compare 400 and 500 nm spheres of index 1.50 in air under 650 nm illumination. A detector at zero degrees looks forward. Ignore the direct beam and stray light. Rank positions by absolute power difference for an ideal detector with angle-independent additive noise.">
 
 .. only:: html
@@ -136,6 +153,7 @@ comparing with an instrument.
    /gallery/applications/coatings
    /gallery/applications/distributions
    /gallery/applications/illumination
+   /gallery/applications/population_average
    /gallery/applications/positioning
    /gallery/applications/vesicles
 

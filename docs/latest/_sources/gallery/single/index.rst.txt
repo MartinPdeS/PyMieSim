@@ -23,6 +23,40 @@ interaction can be studied in detail.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Specify the electric and magnetic incident multipoles in the documented PyMieSim normalization and inspect the resulting complex fields. Increase the angular sample counts and multipole truncation to check convergence.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_beam_shape_coefficients_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/beam_shape_coefficients`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Regular multipole illumination of a sphere</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Compare the integrated cross sections with a map of the local electric field. The beam propagates along z. Both spheres participate in the coupled solve.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_cluster_geometry_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/cluster_geometry`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Coupled scattering from a dimer</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates the process of computing the coupling efficiency of a scatterer to a detector using PyMieSim.">
 
 .. only:: html
@@ -52,6 +86,23 @@ interaction can be studied in detail.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Far-Fields Computation and Visualization</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The plot shows the complex electric-field magnitude, not irradiance. Increase both quadrature sample counts and compare complex fields for convergence.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_focused_em_fields_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/focused_em_fields`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Focused electromagnetic fields of a displaced coated sphere</div>
     </div>
 
 
@@ -91,6 +142,23 @@ interaction can be studied in detail.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Evaluate the vector angular spectrum on an x-z plane. Intensities here are normalized separately for display. This example shows the illumination in a uniform medium; it does not include scattering by a particle.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_focused_incident_fields_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/focused_incident_fields`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Visualize focused Gaussian incident electric and magnetic fields</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="This example demonstrates how to compute and visualize the footprint of a scatterer using PyMieSim.">
 
 .. only:: html
@@ -120,6 +188,23 @@ interaction can be studied in detail.
 .. raw:: html
 
       <div class="sphx-glr-thumbnail-title">Polarization conversion by a three-layer sphere</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Resolve power deposition from the core outward and follow the two lowest electric and magnetic orders across a vacuum wavelength scan.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_multilayer_resonances_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/multilayer_resonances`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Absorption and resonances in concentric layers</div>
     </div>
 
 
@@ -227,6 +312,23 @@ interaction can be studied in detail.
 
 .. raw:: html
 
+    <div class="sphx-glr-thumbcontainer" tooltip="Use the same simulation API for a scalar sphere or a Cartesian parameter sweep. A Sweep explicitly marks an axis, while ordinary vectors retain their physical meaning. This example calculates the scattering and absorption cross sections of a homogeneous absorbing sphere.">
+
+.. only:: html
+
+  .. image:: /gallery/single/images/thumb/sphx_glr_sweep_diameter_thumb.png
+    :alt:
+
+  :doc:`/gallery/single/sweep_diameter`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Sweep a sphere diameter with one simulation</div>
+    </div>
+
+
+.. raw:: html
+
     <div class="sphx-glr-thumbcontainer" tooltip="Illuminate a high-index core with two dielectric coatings at 600 nm in a medium of refractive index 1.33. The radial boundaries are 100, 125 and 170 nm from the center. Use the total field to see the interior solution. The incident plane wave travels along z and its electric field points along x.">
 
 .. only:: html
@@ -252,17 +354,23 @@ interaction can be studied in detail.
 .. toctree::
    :hidden:
 
+   /gallery/single/beam_shape_coefficients
+   /gallery/single/cluster_geometry
    /gallery/single/coupling
    /gallery/single/farfields
+   /gallery/single/focused_em_fields
    /gallery/single/focused_gaussian_coreshell
    /gallery/single/focused_gaussian_coupling
+   /gallery/single/focused_incident_fields
    /gallery/single/footprint
    /gallery/single/mueller_matrix
+   /gallery/single/multilayer_resonances
    /gallery/single/multipole_resonances
    /gallery/single/nearfields
    /gallery/single/properties
    /gallery/single/s1s2
    /gallery/single/spf
    /gallery/single/stokes
+   /gallery/single/sweep_diameter
    /gallery/single/three_layer_nearfield
 

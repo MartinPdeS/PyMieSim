@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="API Reference — Start with Stable Python API to choose an interface and understand its return values. Simulation configures one particle and illumination;…"><meta property="og:title" content="API Reference"><meta property="og:description" content="API Reference — Start with Stable Python API to choose an interface and understand its return values. Simulation configures one particle and illumination;…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>API Reference &#8212; PyMieSim 6.9.1 documentation</title>
+<meta name="description" content="API Reference — Start with Stable Python API to choose an interface and understand its return values. Use Simulation for a single particle, a coupled sphere…"><meta property="og:title" content="API Reference"><meta property="og:description" content="API Reference — Start with Stable Python API to choose an interface and understand its return values. Use Simulation for a single particle, a coupled sphere…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/code/index.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>API Reference &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../_static/documentation_options.js?v=202b097a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -68,11 +68,11 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Stable Python API" href="public_api.html" />
-    <link rel="prev" title="Validation gallery and coverage" href="../validation.html" />
+    <link rel="prev" title="Migrating from PyMieSim 6 to 7" href="../migration-v7.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -211,19 +211,36 @@
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="#" aria-current="page">
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="#" aria-current="page">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -387,6 +404,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../validation.html">
     Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
   </a>
 </li>
 
@@ -594,7 +618,7 @@
   
   <ul class="nav flex-column compact-api-links">
     
-    <li class="nav-item"><a class="nav-link" href="#classes-and-components">Classes and Components</a></li>
+    <li class="nav-item"><a class="nav-link" href="#choosing-a-model">Choosing a model</a></li>
     
     <li class="nav-item"><a class="nav-link" href="#explore-the-public-interfaces">Explore the public interfaces</a></li>
     
@@ -661,16 +685,18 @@
   <section class="reference-page" id="api-reference">
 <h1>API Reference<a class="headerlink" href="#api-reference" title="Link to this heading">#</a></h1>
 <p>Start with <a class="reference internal" href="public_api.html"><span class="doc">Stable Python API</span></a> to choose an interface and understand its return
-values. <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> configures one particle and illumination; <code class="docutils literal notranslate"><span class="pre">Experiment</span></code>
-evaluates parameter combinations. An experiment is a parameter study, not a
-many-particle electromagnetic solver.</p>
-<section id="classes-and-components">
-<h2>Classes and Components<a class="headerlink" href="#classes-and-components" title="Link to this heading">#</a></h2>
+values. Use <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> for a single particle, a coupled sphere cluster,
+or a parameter sweep. <code class="docutils literal notranslate"><span class="pre">Experiment</span></code> provides lower-level control over sets of
+sources, scatterers and detectors.</p>
+<section id="choosing-a-model">
+<h2>Choosing a model<a class="headerlink" href="#choosing-a-model" title="Link to this heading">#</a></h2>
 <ul class="simple">
-<li><p><strong>Source</strong>: Defines the source of light for the simulation, with options such as <code class="docutils literal notranslate"><span class="pre">PlaneWave</span></code> and <code class="docutils literal notranslate"><span class="pre">Gaussian</span></code>. The source class is responsible for setting the wavelength, polarization, and other beam parameters.</p></li>
-<li><p><strong>Scatterer</strong>: The object that interacts with the light source, producing scattered light. PyMieSim supports various scatterer types, including spheres, cylinders, and core-shell particles.</p></li>
-<li><p><strong>Detector</strong>: Captures the scattered light and measures properties like intensity, polarization, and phase. The detector can be placed at different angles or configured to capture light from specific regions around the scatterer.</p></li>
-<li><p><strong>Experiment</strong>: Combines source, scatterer, and optional detector sets to evaluate a parameter grid.</p></li>
+<li><p>For interacting particles or multiple concentric layers, see
+<a class="reference internal" href="../workflows/spherical_waves.html"><span class="doc">Coupled and layered spheres</span></a>.</p></li>
+<li><p>For independent particles with a distribution of sizes or materials, see
+<a class="reference internal" href="../workflows/particle_size_distributions.html"><span class="doc">Particle-size distributions: independent scattering</span></a>.</p></li>
+<li><p>For Cartesian and paired parameter scans, see <a class="reference internal" href="../workflows/parameter_sweeps.html"><span class="doc">Parameter sweeps</span></a>.</p></li>
+<li><p>For complex E and H, see <a class="reference internal" href="../workflows/visualizing_fields.html"><span class="doc">Visualizing fields</span></a>.</p></li>
 </ul>
 </section>
 <section id="explore-the-public-interfaces">
@@ -754,7 +780,7 @@ Polarization</div>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#classes-and-components">Classes and Components</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#choosing-a-model">Choosing a model</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#explore-the-public-interfaces">Explore the public interfaces</a></li>
 </ul>
   </nav></div>

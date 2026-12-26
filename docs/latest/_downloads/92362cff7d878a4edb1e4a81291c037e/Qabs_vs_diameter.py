@@ -41,7 +41,7 @@ experiment = Experiment(scatterer_set=scatterer, source_set=source)
 result = experiment.run(Measure.QABS, Measure.QSCA, Measure.QEXT)
 
 print("Result dimensions and shape:", result["Qabs"].dims, result["Qabs"].shape)
-print("Measure units:", {name: value.units for name, value in result.items()})
+print("Measure units:", {name: result[name].units for name in result.attrs["measures"]})
 
 # %%
 result["Qabs"].plot(x="scatterer:diameter", y="Qabs")

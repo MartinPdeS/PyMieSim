@@ -35,7 +35,7 @@ power.to("nW").plot(x="scatterer:x", legend=False)
 circle = PositionSet.circle(radius=150 * ureg.nm, plane="xy", samples=36)
 spheres = SphereSet(position=circle, **geometry)
 power = Experiment(source_set=source, scatterer_set=spheres, detector_set=detector).run("coupling")
-xyz = power.metadata["positions"].m_as("nm")
+xyz = power.attrs["positions"].m_as("nm")
 angle = np.rad2deg(np.unwrap(np.arctan2(xyz[:, 1], xyz[:, 0])))
 
 # %%

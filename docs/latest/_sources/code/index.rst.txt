@@ -2,20 +2,19 @@ API Reference
 =============
 
 Start with :doc:`public_api` to choose an interface and understand its return
-values. ``Simulation`` configures one particle and illumination; ``Experiment``
-evaluates parameter combinations. An experiment is a parameter study, not a
-many-particle electromagnetic solver.
+values. Use ``Simulation`` for a single particle, a coupled sphere cluster,
+or a parameter sweep. ``Experiment`` provides lower-level control over sets of
+sources, scatterers and detectors.
 
-Classes and Components
-----------------------
+Choosing a model
+----------------
 
-- **Source**: Defines the source of light for the simulation, with options such as ``PlaneWave`` and ``Gaussian``. The source class is responsible for setting the wavelength, polarization, and other beam parameters.
-
-- **Scatterer**: The object that interacts with the light source, producing scattered light. PyMieSim supports various scatterer types, including spheres, cylinders, and core-shell particles.
-
-- **Detector**: Captures the scattered light and measures properties like intensity, polarization, and phase. The detector can be placed at different angles or configured to capture light from specific regions around the scatterer.
-
-- **Experiment**: Combines source, scatterer, and optional detector sets to evaluate a parameter grid.
+* For interacting particles or multiple concentric layers, see
+  :doc:`../workflows/spherical_waves`.
+* For independent particles with a distribution of sizes or materials, see
+  :doc:`../workflows/particle_size_distributions`.
+* For Cartesian and paired parameter scans, see :doc:`../workflows/parameter_sweeps`.
+* For complex E and H, see :doc:`../workflows/visualizing_fields`.
 
 Explore the public interfaces
 -----------------------------

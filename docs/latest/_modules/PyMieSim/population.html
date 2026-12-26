@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PyMieSim.population &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>PyMieSim.population &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../../_static/documentation_options.js?v=202b097a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -209,18 +209,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../code/index.html">
+  <a class="nav-link nav-internal" href="../../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -382,6 +399,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="../../validation.html">
     Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration-v7.html">
+    Migration to 7.0
   </a>
 </li>
 
@@ -632,6 +656,81 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">number_fractions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">NDArray</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Copy of normalized joint number fractions, with diameter first."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_number_fractions</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span></div>
+
+
+
+<div class="viewcode-block" id="ParticlePopulation">
+<a class="viewcode-back" href="../../code/public_api.html#PyMieSim.ParticlePopulation">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ParticlePopulation</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Independent-scattering population of homogeneous spherical particles.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    diameter : ParticleSizeDistribution or JointParticleDistribution</span>
+<span class="sd">        Number-weighted diameter distribution. A joint distribution may also</span>
+<span class="sd">        include a ``material`` axis, correlated with diameter.</span>
+<span class="sd">    material : complex or material model, optional</span>
+<span class="sd">        Common particle material. Omit when the joint distribution defines</span>
+<span class="sd">        its own material axis.</span>
+<span class="sd">    medium : float or medium model</span>
+<span class="sd">        Shared surrounding medium.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Particles scatter independently. This model does not include particle</span>
+<span class="sd">    positions, interparticle coupling or coherent cross-particle interference.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">diameter</span><span class="p">:</span> <span class="n">ParticleSizeDistribution</span> <span class="o">|</span> <span class="n">JointParticleDistribution</span><span class="p">,</span> <span class="n">medium</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">diameter</span><span class="p">,</span> <span class="p">(</span><span class="n">ParticleSizeDistribution</span><span class="p">,</span> <span class="n">JointParticleDistribution</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"diameter must be a particle size or joint distribution."</span><span class="p">)</span>
+        <span class="n">properties</span> <span class="o">=</span> <span class="n">diameter</span><span class="o">.</span><span class="n">properties</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">diameter</span><span class="p">,</span> <span class="n">JointParticleDistribution</span><span class="p">)</span> <span class="k">else</span> <span class="p">{}</span>
+        <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">properties</span><span class="p">)</span> <span class="o">-</span> <span class="p">{</span><span class="s2">"material"</span><span class="p">}:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Homogeneous sphere populations only support a joint material axis."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"material"</span> <span class="ow">in</span> <span class="n">properties</span> <span class="ow">and</span> <span class="n">material</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Specify material either on the population or in the joint distribution, not both."</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"material"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">properties</span> <span class="ow">and</span> <span class="n">material</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Provide a common material or a joint material axis."</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">diameter</span> <span class="o">=</span> <span class="n">diameter</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">material</span> <span class="o">=</span> <span class="n">material</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">medium</span> <span class="o">=</span> <span class="n">medium</span>
+
+<div class="viewcode-block" id="ParticlePopulation.average">
+<a class="viewcode-back" href="../../code/public_api.html#PyMieSim.ParticlePopulation.average">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">,</span> <span class="n">source</span><span class="p">,</span> <span class="n">efficiency_weighting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"area"</span><span class="p">,</span> <span class="n">g_weighting</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"scattering"</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Compute population-averaged measures using independent scattering.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        *measures : str or Measure</span>
+<span class="sd">            Names of supported cross sections, efficiencies or asymmetry.</span>
+<span class="sd">        source : PlaneWave or GaussianPlaneWave</span>
+<span class="sd">            Illumination; ``Sweep`` axes are allowed. Focused-beam population</span>
+<span class="sd">            measures are not yet available through this interface.</span>
+<span class="sd">        efficiency_weighting : {"area", "number"}</span>
+<span class="sd">            Divide mean cross section by mean area, or average efficiencies.</span>
+<span class="sd">        g_weighting : {"scattering", "number"}</span>
+<span class="sd">            Weight asymmetry by scattering cross section or particle number.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        LabeledArray</span>
+<span class="sd">            Averaged measures with units and independent-scattering metadata.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.single.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Simulation</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.sweep</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">Sweep</span>
+        <span class="k">if</span> <span class="n">g_weighting</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"scattering"</span><span class="p">,</span> <span class="s2">"number"</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Population averaging without a detector requires scattering or number weighting."</span><span class="p">)</span>
+        <span class="n">material</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">material</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">diameter</span><span class="p">,</span> <span class="n">JointParticleDistribution</span><span class="p">)</span> <span class="ow">and</span> <span class="s2">"material"</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">diameter</span><span class="o">.</span><span class="n">properties</span><span class="p">:</span>
+            <span class="n">material</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">diameter</span><span class="o">.</span><span class="n">properties</span><span class="p">[</span><span class="s2">"material"</span><span class="p">])</span>
+        <span class="n">diameters</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">diameter</span><span class="o">.</span><span class="n">diameters</span><span class="p">)</span>
+        <span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="n">diameters</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">material</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">medium</span><span class="p">)</span>
+        <span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">simulation</span><span class="o">.</span><span class="n">_experiment</span><span class="o">.</span><span class="n">average_size_distribution</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">diameter</span><span class="p">,</span> <span class="o">*</span><span class="n">measures</span><span class="p">,</span> <span class="n">efficiency_weighting</span><span class="o">=</span><span class="n">efficiency_weighting</span><span class="p">,</span> <span class="n">g_weighting</span><span class="o">=</span><span class="n">g_weighting</span><span class="p">,</span>
+        <span class="p">)</span></div>
+</div>
 
 </pre></div>
 

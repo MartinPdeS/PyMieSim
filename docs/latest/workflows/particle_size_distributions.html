@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Particle-size distributions: independent scattering — PyMieSim can average the response of homogeneous, core-shell and three-layer spheres over a number-based…"><meta property="og:title" content="Particle-size distributions: independent scattering"><meta property="og:description" content="Particle-size distributions: independent scattering — PyMieSim can average the response of homogeneous, core-shell and three-layer spheres over a number-based…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/workflows/particle_size_distributions.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Particle-size distributions: independent scattering &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Particle-size distributions: independent scattering &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../_static/documentation_options.js?v=202b097a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -73,7 +73,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -213,18 +213,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code/index.html">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -393,6 +410,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../code/index.html">
     API
   </a>
@@ -520,6 +544,7 @@
 <li class="toctree-l2"><a class="reference internal" href="inverse_fitting.html">Inverse parameter fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detector_coupling.html">Detector coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="visualizing_fields.html">Visualizing fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spherical_waves.html">Coupled and layered spheres</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -622,8 +647,8 @@ PyMieSim does not infer or verify whether your sample meets these assumptions.</
 incorporate interparticle correlations; they are not a general solver for full
 electromagnetic multiple scattering.</p>
 <p>Averaging uses the independent-scattering approximation without a mode argument.
-Results record this assumption in their metadata, including when converted to
-typed results or dataframes.</p>
+Results record this assumption in their metadata, including when exported
+to dataframes.</p>
 <section id="discrete-sizes">
 <h2>Discrete sizes<a class="headerlink" href="#discrete-sizes" title="Link to this heading">#</a></h2>
 <p>Supply particle counts or number fractions at each diameter:</p>
@@ -650,15 +675,14 @@ typed results or dataframes.</p>
 <span class="n">experiment</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span><span class="n">scatterer_set</span><span class="o">=</span><span class="n">spheres</span><span class="p">,</span> <span class="n">source_set</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">average_size_distribution</span><span class="p">(</span>
     <span class="n">distribution</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">CSCA</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">CEXT</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">G</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">as_simulation_result</span><span class="p">()</span>
+<span class="p">)</span>
 <span class="n">scattering</span> <span class="o">=</span> <span class="n">result</span><span class="p">[</span><span class="s2">"Csca"</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"nanometer ** 2"</span><span class="p">)</span>
-<span class="n">table</span> <span class="o">=</span> <span class="n">scattering</span><span class="o">.</span><span class="n">as_labeled_array</span><span class="p">()</span><span class="o">.</span><span class="n">as_dataframe</span><span class="p">()</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">scattering</span><span class="o">.</span><span class="n">as_dataframe</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>The default return value is a <code class="docutils literal notranslate"><span class="pre">LabeledArray</span></code>. Its <code class="docutils literal notranslate"><span class="pre">as_simulation_result()</span></code> method
-converts one measure to a <code class="docutils literal notranslate"><span class="pre">SimulationResult</span></code>, or multiple measures to a
-<code class="docutils literal notranslate"><span class="pre">SimulationResults</span></code> collection.</p>
-<p>For these three wavelengths, each typed result has shape <code class="docutils literal notranslate"><span class="pre">(3,)</span></code> after
+<p>The return value is a <code class="docutils literal notranslate"><span class="pre">LabeledArray</span></code>. Select measures by name and convert
+units on the selected array.</p>
+<p>For these three wavelengths, each selected measure has shape <code class="docutils literal notranslate"><span class="pre">(3,)</span></code> after
 removing the diameter axis. Cross sections carry area units and <code class="docutils literal notranslate"><span class="pre">g</span></code> is
 dimensionless. The exported table contains one averaged response per wavelength,
 not a separate response for every diameter.</p>
@@ -691,7 +715,7 @@ axes follow the order of the property mapping:</p>
 <span class="n">experiment</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span><span class="n">scatterer_set</span><span class="o">=</span><span class="n">spheres</span><span class="p">,</span> <span class="n">source_set</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
 <span class="n">result</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">average_size_distribution</span><span class="p">(</span>
     <span class="n">population</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">CSCA</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">as_simulation_result</span><span class="p">()</span>
+<span class="p">)</span>
 </pre></div>
 </div>
 <p>See the <a class="reference internal" href="../gallery/experiment/sphere/joint_population.html#sphx-glr-gallery-experiment-sphere-joint-population-py"><span class="std std-ref">joint population example</span></a>
@@ -876,7 +900,7 @@ inferred. Multiplying a mean cross section by number density gives an
 independent-scattering coefficient; predicting transmitted or detected light
 through a sample requires a suitable propagation model and its own validity
 assessment.</p>
-<p>The result’s <code class="docutils literal notranslate"><span class="pre">attrs</span></code> (or <code class="docutils literal notranslate"><span class="pre">metadata</span></code> for typed results) records the
+<p>The result’s <code class="docutils literal notranslate"><span class="pre">attrs</span></code> dictionary records the
 approximation, assumptions, weighting rule, diameter nodes, and number
 fractions. These records survive unit conversion and labeled-array/dataframe
 export.</p>
@@ -938,7 +962,7 @@ approximation. Refer to PackLab when particle correlations matter.</p>
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">uniform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">minimum_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">maximum_diameter</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sampling</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#PyMieSim.ParticleSizeDistribution" title="PyMieSim.distributions.ParticleSizeDistribution"><span class="pre">PyMieSim.distributions.ParticleSizeDistribution</span></a></span></span><a class="headerlink" href="#PyMieSim.ParticleSizeDistribution.uniform" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
-<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/applications/distributions.html">How does size dispersion change spectral resonances?</a> · <a class="reference internal" href="../gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a> · <a class="reference internal" href="../gallery/experiment/sphere/size_distribution_families.html">Compare size distribution families</a></p>
+<p class="mpd-used-by"><strong>Examples  </strong><a class="reference internal" href="../gallery/applications/distributions.html">How does size dispersion change spectral resonances?</a> · <a class="reference internal" href="../gallery/applications/population_average.html">Average an independent population of spherical particles</a> · <a class="reference internal" href="../gallery/experiment/sphere/independent_size_distribution.html">Size distribution: independent scattering only</a> · <a class="reference internal" href="../gallery/experiment/sphere/size_distribution_families.html">Compare size distribution families</a></p>
 </dd></dl>
 
 <dl class="py class">
@@ -1069,6 +1093,28 @@ multiply scattering sample, nor sums of coherent particle fields.</p>
 </dd></dl>
 
 </section>
+<section id="convenient-homogeneous-sphere-populations">
+<h2>Convenient homogeneous-sphere populations<a class="headerlink" href="#convenient-homogeneous-sphere-populations" title="Link to this heading">#</a></h2>
+<p>For homogeneous spheres without a detector, <code class="docutils literal notranslate"><span class="pre">ParticlePopulation</span></code> builds the
+underlying independent-scattering calculation from the distribution. Define
+source, distribution and population separately:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">ParticlePopulation</span><span class="p">,</span> <span class="n">ParticleSizeDistribution</span><span class="p">,</span> <span class="n">PlaneWave</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">diameters</span> <span class="o">=</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span>
+<span class="n">distribution</span> <span class="o">=</span> <span class="n">ParticleSizeDistribution</span><span class="p">(</span><span class="n">diameters</span><span class="o">=</span><span class="n">diameters</span><span class="p">,</span> <span class="n">number_weights</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">PlaneWave</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="mi">532</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span> <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+                   <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
+<span class="n">population</span> <span class="o">=</span> <span class="n">ParticlePopulation</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="n">distribution</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">population</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="s2">"Csca"</span><span class="p">,</span> <span class="s2">"Qsca"</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s2">"Csca"</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"nm**2"</span><span class="p">)</span><span class="o">.</span><span class="n">quantity</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>These are per-particle averages with no interparticle coupling. The <code class="docutils literal notranslate"><span class="pre">area</span></code>
+and <code class="docutils literal notranslate"><span class="pre">number</span></code> efficiency weightings and <code class="docutils literal notranslate"><span class="pre">scattering</span></code> and <code class="docutils literal notranslate"><span class="pre">number</span></code>
+asymmetry weightings retain the meanings described above. A joint distribution
+may also include a correlated <code class="docutils literal notranslate"><span class="pre">material</span></code> axis. See
+<a class="reference internal" href="../gallery/applications/population_average.html#sphx-glr-gallery-applications-population-average-py"><span class="std std-ref">Average an independent population of spherical particles</span></a>.</p>
+</section>
 </section>
 
 
@@ -1123,6 +1169,7 @@ multiply scattering sample, nor sums of coherent particle fields.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#PyMieSim.Experiment.average_size_distribution"><code class="docutils literal notranslate"><span class="pre">Experiment.average_size_distribution()</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#convenient-homogeneous-sphere-populations">Convenient homogeneous-sphere populations</a></li>
 </ul>
   </nav></div>
 

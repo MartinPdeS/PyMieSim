@@ -50,7 +50,6 @@ supported.
    from PyMieSim import (
        PlaneWave,
        Measure,
-       PolarizationState,
        Simulation,
        Sphere,
        ureg,
@@ -58,7 +57,7 @@ supported.
 
    source = PlaneWave(
        wavelength=633 * ureg.nanometer,
-       polarization=PolarizationState(angle=0 * ureg.degree),
+       polarization=0 * ureg.degree,
        amplitude=1e5 * ureg.volt / ureg.meter,
    )
    sphere = Sphere(
@@ -82,41 +81,27 @@ Inspect the available measures before running a larger study::
 The result also exposes its metadata::
 
    result = simulation.run(Measure.QSCA)
-   print(result.measure, result.quantity, result.units)
+   print(result.name, result.quantity, result.units)
 
 Parameter sweep
 ---------------
 
-Use ``Experiment`` when several parameter dimensions must be evaluated. Scalar
-parameters are broadcast over the grid, and the result has named dimensions, coordinates, and units.
+Wrap each independent axis in ``Sweep``. Scalar parameters stay fixed
+across the grid. See :doc:`workflows/parameter_sweeps` to pair values by row.
 
 .. code-block:: python
 
    import numpy as np
-   from PyMieSim import (
-       Experiment,
-       PlaneWaveSet,
-       PolarizationSet,
-       SphereSet,
-   )
+   from PyMieSim import Sweep
 
-   sweep_source = PlaneWaveSet(
-       wavelength=np.linspace(500, 700, 5) * ureg.nanometer,
-       polarization=PolarizationSet(angles=0 * ureg.degree),
-       amplitude=1e5 * ureg.volt / ureg.meter,
-   )
-   sweep_sphere = SphereSet(
-       diameter=np.linspace(100, 500, 9) * ureg.nanometer,
-       material=1.5,
-       medium=1.0,
-   )
-
-   experiment = Experiment(
-       scatterer_set=sweep_sphere,
-       source_set=sweep_source,
-   )
-   result = experiment.run(Measure.QSCA)
-   result.plot(x="scatterer:diameter", y="Qsca")
+   wavelengths = Sweep(np.linspace(500, 700, 5) * ureg.nanometer)
+   diameters = Sweep(np.linspace(100, 500, 9) * ureg.nanometer)
+   sweep_source = PlaneWave(wavelength=wavelengths, polarization=0 * ureg.degree,
+                            amplitude=1e5 * ureg.volt / ureg.meter)
+   sweep_sphere = Sphere(diameter=diameters, material=1.5, medium=1.0)
+   sweep = Simulation(source=sweep_source, scatterer=sweep_sphere)
+   result = sweep.run(Measure.QSCA)
+   result.plot(x="diameter")
 
 With five wavelengths and nine diameters, the result has shape ``(5, 9)``
 and dimensions ``("source:wavelength", "scatterer:diameter")``. Each plotted

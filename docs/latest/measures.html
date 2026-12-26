@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Measure reference — Measures are available through PyMieSim.Measure or their historical string names. For example, Measure.QSCA and &quot;Qsca&quot; are equivalent."><meta property="og:title" content="Measure reference"><meta property="og:description" content="Measure reference — Measures are available through PyMieSim.Measure or their historical string names. For example, Measure.QSCA and &quot;Qsca&quot; are equivalent."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/measures.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Measure reference &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Measure reference &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="_static/documentation_options.js?v=202b097a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -212,18 +212,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code/index.html">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -392,6 +409,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="code/index.html">
     API
   </a>
@@ -519,6 +543,7 @@
 <li class="toctree-l2"><a class="reference internal" href="workflows/inverse_fitting.html">Inverse parameter fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workflows/detector_coupling.html">Detector coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workflows/visualizing_fields.html">Visualizing fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows/spherical_waves.html">Coupled and layered spheres</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="theory.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -593,6 +618,16 @@
 <h1>Measure reference<a class="headerlink" href="#measure-reference" title="Link to this heading">#</a></h1>
 <p>Measures are available through <code class="docutils literal notranslate"><span class="pre">PyMieSim.Measure</span></code> or their historical string
 names. For example, <code class="docutils literal notranslate"><span class="pre">Measure.QSCA</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;Qsca&quot;</span></code> are equivalent.</p>
+<section id="scattered-absorbed-and-extinguished-power">
+<h2>Scattered, absorbed and extinguished power<a class="headerlink" href="#scattered-absorbed-and-extinguished-power" title="Link to this heading">#</a></h2>
+<p>For a scalar spherical configuration, request <code class="docutils literal notranslate"><span class="pre">Psca</span></code>, <code class="docutils literal notranslate"><span class="pre">Pabs</span></code> or <code class="docutils literal notranslate"><span class="pre">Pext</span></code>
+in watts. These are total powers, independent of any detector. They are
+available for structured illumination, where a single incident irradiance
+may be undefined. For plane waves, divide by the incident irradiance to
+obtain <code class="docutils literal notranslate"><span class="pre">Csca</span></code>, <code class="docutils literal notranslate"><span class="pre">Cabs</span></code> and <code class="docutils literal notranslate"><span class="pre">Cext</span></code> in square metres. Only a single sphere
+has a unique projected area for the corresponding efficiencies.
+See <a class="reference internal" href="workflows/spherical_waves.html"><span class="doc">Coupled and layered spheres</span></a> for normalization and convergence.</p>
+</section>
 <section id="efficiencies-and-dimensionless-quantities">
 <h2>Efficiencies and dimensionless quantities<a class="headerlink" href="#efficiencies-and-dimensionless-quantities" title="Link to this heading">#</a></h2>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -736,6 +771,7 @@ configurations for <code class="docutils literal notranslate"><span class="pre">
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scattered-absorbed-and-extinguished-power">Scattered, absorbed and extinguished power</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#efficiencies-and-dimensionless-quantities">Efficiencies and dimensionless quantities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cross-sections">Cross sections</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coefficient-measures">Coefficient measures</a></li>

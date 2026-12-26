@@ -56,7 +56,7 @@ def ensemble_phase_function(distribution, angles):
             source=source,
             scatterer=Sphere(diameter=diameter, material=PARTICLE_INDEX, medium=MEDIUM_INDEX),
         )
-        s1, s2 = simulation.get_s1s2(evaluation_angles)
+        s1, s2 = simulation.s1s2(angles=evaluation_angles).amplitudes
         intensity = (np.abs(s1.magnitude) ** 2 + np.abs(s2.magnitude) ** 2) / 2
         mean_intensity += fraction * intensity
         scattering_weights.append(fraction * simulation.run(Measure.CSCA).magnitude)

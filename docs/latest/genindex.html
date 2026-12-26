@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Index &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -45,7 +45,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="_static/documentation_options.js?v=202b097a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -56,7 +56,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,7 +69,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -209,18 +209,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code/index.html">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -387,6 +404,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="code/index.html">
     API
   </a>
@@ -528,6 +552,7 @@
  | <a href="#H"><strong>H</strong></a>
  | <a href="#I"><strong>I</strong></a>
  | <a href="#J"><strong>J</strong></a>
+ | <a href="#K"><strong>K</strong></a>
  | <a href="#L"><strong>L</strong></a>
  | <a href="#M"><strong>M</strong></a>
  | <a href="#N"><strong>N</strong></a>
@@ -597,6 +622,8 @@
       </ul></li>
       <li><a href="code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet.amplitude">amplitude (PlaneWaveSet property)</a>
 </li>
+      <li><a href="code/generated/PyMieSim.single.representations.S1S2.html#PyMieSim.single.representations.S1S2.amplitudes">amplitudes (S1S2 property)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell.an">an (CoreShell property)</a>
 
       <ul>
@@ -605,12 +632,16 @@
         <li><a href="code/generated/PyMieSim.single.scatterer.ThreeLayerSphere.html#PyMieSim.single.scatterer.ThreeLayerSphere.an">(ThreeLayerSphere property)</a>
 </li>
       </ul></li>
-      <li><a href="code/generated/PyMieSim.single.representations.MuellerMatrix.html#PyMieSim.single.representations.MuellerMatrix.apply">apply() (MuellerMatrix method)</a>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.anapole_candidates">anapole_candidates() (MultipoleSpectrum method)</a>
 </li>
-      <li><a href="code/generated/PyMieSim.single.source.GaussianPlaneWave.html#PyMieSim.single.source.GaussianPlaneWave.area">area (GaussianPlaneWave attribute)</a>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.animate">animate() (ElectromagneticFields method)</a>
+</li>
+      <li><a href="code/generated/PyMieSim.single.representations.MuellerMatrix.html#PyMieSim.single.representations.MuellerMatrix.apply">apply() (MuellerMatrix method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/generated/PyMieSim.single.source.GaussianPlaneWave.html#PyMieSim.single.source.GaussianPlaneWave.area">area (GaussianPlaneWave attribute)</a>
+</li>
       <li><a href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html#PyMieSim.experiment.detector_set.CoherentModeSet.attributes">attributes (CoherentModeSet attribute)</a>
 
       <ul>
@@ -641,6 +672,10 @@
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.html#PyMieSim.experiment.scatterer_set.ThreeLayerSphereSet.available_measure_list">(ThreeLayerSphereSet attribute)</a>
 </li>
       </ul></li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.available_measures">available_measures (Simulation property)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.ParticlePopulation.average">average() (ParticlePopulation method)</a>
+</li>
       <li><a href="workflows/particle_size_distributions.html#PyMieSim.Experiment.average_size_distribution">average_size_distribution() (Experiment method)</a>
 </li>
   </ul></td>
@@ -653,9 +688,15 @@
 </li>
       <li><a href="code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder.b2n">b2n (InfiniteCylinder property)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.backscatter_interference">backscatter_interference (MultipoleSpectrum property)</a>
+</li>
       <li><a href="code/generated/PyMieSim.material.BaseMaterial.html#PyMieSim.material.BaseMaterial">BaseMaterial (class in PyMieSim.material)</a>
 </li>
       <li><a href="code/generated/PyMieSim.material.BaseMedium.html#PyMieSim.material.BaseMedium">BaseMedium (class in PyMieSim.material)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.BeamShapeCoefficients">BeamShapeCoefficients (class in PyMieSim)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.PlaneWaveSuperposition.bessel">bessel() (PlaneWaveSuperposition class method)</a>
 </li>
       <li><a href="code/generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell.bn">bn (CoreShell property)</a>
 
@@ -665,10 +706,12 @@
         <li><a href="code/generated/PyMieSim.single.scatterer.ThreeLayerSphere.html#PyMieSim.single.scatterer.ThreeLayerSphere.bn">(ThreeLayerSphere property)</a>
 </li>
       </ul></li>
-      <li><a href="workflows/inverse_fitting.html#PyMieSim.FitParameter.bounds">bounds (FitParameter property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.boundaries">boundaries (ElectromagneticFields attribute)</a>
+</li>
+      <li><a href="workflows/inverse_fitting.html#PyMieSim.FitParameter.bounds">bounds (FitParameter property)</a>
+</li>
       <li><a href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html#PyMieSim.experiment.detector_set.CoherentModeSet.build_sequential">build_sequential() (CoherentModeSet static method)</a>
 
       <ul>
@@ -732,6 +775,8 @@
       <li><a href="code/generated/PyMieSim.material.ConstantMaterial.html#PyMieSim.material.ConstantMaterial">ConstantMaterial (class in PyMieSim.material)</a>
 </li>
       <li><a href="code/generated/PyMieSim.material.ConstantMedium.html#PyMieSim.material.ConstantMedium">ConstantMedium (class in PyMieSim.material)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.convergence">convergence() (Simulation method)</a>
 </li>
       <li><a href="code/experiment/scatterer-sets.html#PyMieSim.PositionSet.coordinates">coordinates (PositionSet property)</a>
 </li>
@@ -797,6 +842,18 @@
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.electric">electric (ElectromagneticFields attribute)</a>
+
+      <ul>
+        <li><a href="code/generated/PyMieSim.single.representations.FarFields.html#PyMieSim.single.representations.FarFields.electric">(FarFields property)</a>
+</li>
+        <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.electric">(MultipoleSpectrum attribute)</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields">ElectromagneticFields (class in PyMieSim)</a>
+</li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.ParameterFitResult.evaluations">evaluations (ParameterFitResult property)</a>
 </li>
   </ul></td>
@@ -807,6 +864,12 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/generated/PyMieSim.single.representations.FarFields.html#PyMieSim.single.representations.FarFields">FarFields (class in PyMieSim.single.representations)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.farfields">farfields() (Simulation method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.field_convergence">field_convergence() (Simulation method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.fields">fields() (Simulation method)</a>
+</li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.fit_parameters">fit_parameters() (in module PyMieSim)</a>
 </li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.FitParameter">FitParameter (class in PyMieSim)</a>
@@ -815,12 +878,18 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/generated/PyMieSim.single.representations.Footprint.html#PyMieSim.single.representations.Footprint">Footprint (class in PyMieSim.single.representations)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.footprint">footprint() (Simulation method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.material.SellmeierMaterial.html#PyMieSim.material.SellmeierMaterial.formula_type">formula_type (SellmeierMaterial property)</a>
 
       <ul>
         <li><a href="code/generated/PyMieSim.material.SellmeierMedium.html#PyMieSim.material.SellmeierMedium.formula_type">(SellmeierMedium property)</a>
 </li>
       </ul></li>
+      <li><a href="code/public_api.html#PyMieSim.PlaneWaveSuperposition.from_gaussian">from_gaussian() (PlaneWaveSuperposition class method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.BeamShapeCoefficients.from_plane_wave_superposition">from_plane_wave_superposition() (BeamShapeCoefficients class method)</a>
+</li>
       <li><a href="code/material.html#PyMieSim.from_pyoptik">from_pyoptik() (in module PyMieSim)</a>
 </li>
   </ul></td>
@@ -899,6 +968,8 @@
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.PlaneWaveSuperposition.incident_fields">incident_fields() (PlaneWaveSuperposition method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder">InfiniteCylinder (class in PyMieSim.single.scatterer)</a>
 </li>
       <li><a href="code/generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html#PyMieSim.experiment.scatterer_set.InfiniteCylinderSet">InfiniteCylinderSet (class in PyMieSim.experiment.scatterer_set)</a>
@@ -929,6 +1000,8 @@
       </ul></li>
       <li><a href="code/generated/PyMieSim.single.detector.IntegratingSphere.html#PyMieSim.single.detector.IntegratingSphere">IntegratingSphere (class in PyMieSim.single.detector)</a>
 </li>
+      <li><a href="code/generated/PyMieSim.single.representations.FarFields.html#PyMieSim.single.representations.FarFields.intensity">intensity (FarFields property)</a>
+</li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.ParameterFitResult.iterations">iterations (ParameterFitResult property)</a>
 </li>
   </ul></td>
@@ -946,15 +1019,29 @@
   </ul></td>
 </tr></table>
 
-<h2 id="L">L</h2>
+<h2 id="K">K</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code/generated/PyMieSim.polarization.LeftCircular.html#PyMieSim.polarization.LeftCircular">LeftCircular (class in PyMieSim.polarization)</a>
-</li>
-      <li><a href="code/experiment/scatterer-sets.html#PyMieSim.PositionSet.line">line() (PositionSet class method)</a>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.kerker_mismatch">kerker_mismatch (MultipoleSpectrum property)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.kind">kind (ElectromagneticFields attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.layer_absorption">layer_absorption() (Simulation method)</a>
+</li>
+      <li><a href="code/generated/PyMieSim.polarization.LeftCircular.html#PyMieSim.polarization.LeftCircular">LeftCircular (class in PyMieSim.polarization)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/experiment/scatterer-sets.html#PyMieSim.PositionSet.line">line() (PositionSet class method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.optics.LinearPolarizer.html#PyMieSim.optics.LinearPolarizer">LinearPolarizer (class in PyMieSim.optics)</a>
 </li>
       <li><a href="workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution.lognormal">lognormal() (ParticleSizeDistribution static method)</a>
@@ -965,6 +1052,12 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.magnetic">magnetic (ElectromagneticFields attribute)</a>
+
+      <ul>
+        <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.magnetic">(MultipoleSpectrum attribute)</a>
+</li>
+      </ul></li>
       <li><a href="code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder.material">material (InfiniteCylinder property)</a>
 
       <ul>
@@ -975,6 +1068,8 @@
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.SphereSet.html#PyMieSim.experiment.scatterer_set.SphereSet.material">(SphereSet property)</a>
 </li>
       </ul></li>
+      <li><a href="code/public_api.html#PyMieSim.MultilayerSphere.materials">materials (MultilayerSphere attribute)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.representations.MuellerMatrix.html#PyMieSim.single.representations.MuellerMatrix.matrix">matrix (MuellerMatrix property)</a>
 </li>
       <li><a href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html#PyMieSim.experiment.detector_set.CoherentModeSet.mean_coupling">mean_coupling (CoherentModeSet property)</a>
@@ -984,11 +1079,15 @@
       <li><a href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html#PyMieSim.experiment.detector_set.CoherentModeSet.medium">medium (CoherentModeSet property)</a>
 
       <ul>
+        <li><a href="code/generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell.medium">(CoreShell property)</a>
+</li>
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html#PyMieSim.experiment.scatterer_set.CoreShellSet.medium">(CoreShellSet property)</a>
 </li>
         <li><a href="code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder.medium">(InfiniteCylinder property)</a>
 </li>
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.html#PyMieSim.experiment.scatterer_set.InfiniteCylinderSet.medium">(InfiniteCylinderSet property)</a>
+</li>
+        <li><a href="code/public_api.html#PyMieSim.MultilayerSphere.medium">(MultilayerSphere attribute)</a>
 </li>
         <li><a href="code/generated/PyMieSim.single.scatterer.Sphere.html#PyMieSim.single.scatterer.Sphere.medium">(Sphere property)</a>
 </li>
@@ -1009,7 +1108,15 @@
 </li>
       <li><a href="workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution.monodisperse">monodisperse() (ParticleSizeDistribution static method)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.mueller_matrix">mueller_matrix() (Simulation method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.representations.MuellerMatrix.html#PyMieSim.single.representations.MuellerMatrix">MuellerMatrix (class in PyMieSim.single.representations)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.MultilayerSphere">MultilayerSphere (class in PyMieSim)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.multipoles">multipoles() (Simulation method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum">MultipoleSpectrum (class in PyMieSim)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1031,9 +1138,11 @@
         <li><a href="code/generated/PyMieSim.material.TabulatedMedium.html#PyMieSim.material.TabulatedMedium.name">(TabulatedMedium property)</a>
 </li>
       </ul></li>
+      <li><a href="code/generated/PyMieSim.single.representations.NearFields.html#PyMieSim.single.representations.NearFields">NearFields (class in PyMieSim.single.representations)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="code/generated/PyMieSim.single.representations.NearFields.html#PyMieSim.single.representations.NearFields">NearFields (class in PyMieSim.single.representations)</a>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.nearfields">nearfields() (Simulation method)</a>
 </li>
       <li><a href="workflows/particle_size_distributions.html#PyMieSim.JointParticleDistribution.number_fractions">number_fractions (JointParticleDistribution property)</a>
 
@@ -1095,6 +1204,8 @@
 </li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.ParameterFitResult.parameters">parameters (ParameterFitResult property)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.ParticlePopulation">ParticlePopulation (class in PyMieSim)</a>
+</li>
       <li><a href="workflows/particle_size_distributions.html#PyMieSim.ParticleSizeDistribution">ParticleSizeDistribution (class in PyMieSim)</a>
 </li>
       <li><a href="code/generated/PyMieSim.single.source.GaussianPlaneWave.html#PyMieSim.single.source.GaussianPlaneWave.peak_intensity">peak_intensity (GaussianPlaneWave attribute)</a>
@@ -1113,9 +1224,13 @@
 </li>
       <li><a href="code/generated/PyMieSim.experiment.source_set.PlaneWaveSet.html#PyMieSim.experiment.source_set.PlaneWaveSet">PlaneWaveSet (class in PyMieSim.experiment.source_set)</a>
 </li>
-      <li><a href="code/generated/PyMieSim.single.representations.FarFields.html#PyMieSim.single.representations.FarFields.plot">plot() (FarFields method)</a>
+      <li><a href="code/public_api.html#PyMieSim.PlaneWaveSuperposition">PlaneWaveSuperposition (class in PyMieSim)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.plot">plot() (ElectromagneticFields method)</a>
 
       <ul>
+        <li><a href="code/generated/PyMieSim.single.representations.FarFields.html#PyMieSim.single.representations.FarFields.plot">(FarFields method)</a>
+</li>
         <li><a href="code/generated/PyMieSim.single.representations.Footprint.html#PyMieSim.single.representations.Footprint.plot">(Footprint method)</a>
 </li>
         <li><a href="code/generated/PyMieSim.single.representations.MuellerMatrix.html#PyMieSim.single.representations.MuellerMatrix.plot">(MuellerMatrix method)</a>
@@ -1126,15 +1241,31 @@
 </li>
         <li><a href="code/generated/PyMieSim.single.representations.SPF.html#PyMieSim.single.representations.SPF.plot">(SPF method)</a>
 </li>
+        <li><a href="code/public_api.html#PyMieSim.SphereCluster.plot">(SphereCluster method)</a>
+</li>
         <li><a href="code/generated/PyMieSim.single.representations.Stokes.html#PyMieSim.single.representations.Stokes.plot">(Stokes method)</a>
 </li>
       </ul></li>
+      <li><a href="code/generated/PyMieSim.single.representations.FarFields.html#PyMieSim.single.representations.FarFields.plot_3d">plot_3d() (FarFields method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.plot_argand">plot_argand() (MultipoleSpectrum method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.representations.FarFields.html#PyMieSim.single.representations.FarFields.plot_heatmap">plot_heatmap() (FarFields method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.plot_isosurface">plot_isosurface() (ElectromagneticFields method)</a>
 </li>
       <li><a href="code/generated/PyMieSim.single.representations.MuellerMatrix.html#PyMieSim.single.representations.MuellerMatrix.plot_matrix">plot_matrix() (MuellerMatrix method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.plot_phase">plot_phase() (MultipoleSpectrum method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.plot_spectrum">plot_spectrum() (MultipoleSpectrum method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.plot_streamlines">plot_streamlines() (ElectromagneticFields method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.plot_system">plot_system() (Simulation method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html#PyMieSim.experiment.detector_set.CoherentModeSet.polarization_filter">polarization_filter (CoherentModeSet property)</a>
 </li>
       <li><a href="code/generated/PyMieSim.experiment.polarization_set.PolarizationSet.html#PyMieSim.experiment.polarization_set.PolarizationSet">PolarizationSet (class in PyMieSim.experiment.polarization_set)</a>
@@ -1146,11 +1277,15 @@
       <ul>
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html#PyMieSim.experiment.scatterer_set.CoreShellSet.position">(CoreShellSet property)</a>
 </li>
+        <li><a href="code/public_api.html#PyMieSim.MultilayerSphere.position">(MultilayerSphere attribute)</a>
+</li>
         <li><a href="code/generated/PyMieSim.single.scatterer.Sphere.html#PyMieSim.single.scatterer.Sphere.position">(Sphere property)</a>
 </li>
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.SphereSet.html#PyMieSim.experiment.scatterer_set.SphereSet.position">(SphereSet property)</a>
 </li>
       </ul></li>
+      <li><a href="code/public_api.html#PyMieSim.ElectromagneticFields.positions">positions (ElectromagneticFields attribute)</a>
+</li>
       <li><a href="code/experiment/scatterer-sets.html#PyMieSim.PositionSet">PositionSet (class in PyMieSim)</a>
 </li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.ParameterFitResult.prediction">prediction (ParameterFitResult property)</a>
@@ -1197,6 +1332,8 @@
 <h2 id="R">R</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.MultilayerSphere.radii">radii (MultilayerSphere attribute)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell.radius">radius (CoreShell property)</a>
 
       <ul>
@@ -1223,6 +1360,8 @@
       </ul></li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.ParameterFitResult.residuals">residuals (ParameterFitResult property)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.resonances">resonances() (MultipoleSpectrum method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.polarization.RightCircular.html#PyMieSim.polarization.RightCircular">RightCircular (class in PyMieSim.polarization)</a>
 </li>
       <li><a href="code/generated/PyMieSim.single.detector.CoherentMode.html#PyMieSim.single.detector.CoherentMode.rotation">rotation (CoherentMode property)</a>
@@ -1231,6 +1370,8 @@
         <li><a href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html#PyMieSim.experiment.detector_set.CoherentModeSet.rotation">(CoherentModeSet property)</a>
 </li>
       </ul></li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.run">run() (Simulation method)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -1238,6 +1379,8 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/generated/PyMieSim.single.representations.S1S2.html#PyMieSim.single.representations.S1S2">S1S2 (class in PyMieSim.single.representations)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.s1s2">s1s2() (Simulation method)</a>
 </li>
       <li><a href="code/generated/PyMieSim.experiment.detector_set.CoherentModeSet.html#PyMieSim.experiment.detector_set.CoherentModeSet.sampling">sampling (CoherentModeSet property)</a>
 
@@ -1263,27 +1406,39 @@
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html#PyMieSim.experiment.scatterer_set.CoreShellSet.shell_material">(CoreShellSet property)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell.shell_thickness">shell_thickness (CoreShell property)</a>
 
       <ul>
         <li><a href="code/generated/PyMieSim.experiment.scatterer_set.CoreShellSet.html#PyMieSim.experiment.scatterer_set.CoreShellSet.shell_thickness">(CoreShellSet property)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.Simulation">Simulation (class in PyMieSim)</a>
+</li>
       <li><a href="workflows/particle_size_distributions.html#PyMieSim.JointParticleDistribution.size_distribution">size_distribution (JointParticleDistribution property)</a>
 </li>
       <li><a href="code/generated/PyMieSim.single.representations.SPF.html#PyMieSim.single.representations.SPF">SPF (class in PyMieSim.single.representations)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.spf">spf() (Simulation method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.scatterer.Sphere.html#PyMieSim.single.scatterer.Sphere">Sphere (class in PyMieSim.single.scatterer)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.SphereCluster">SphereCluster (class in PyMieSim)</a>
 </li>
       <li><a href="code/generated/PyMieSim.experiment.scatterer_set.SphereSet.html#PyMieSim.experiment.scatterer_set.SphereSet">SphereSet (class in PyMieSim.experiment.scatterer_set)</a>
 </li>
+      <li><a href="code/public_api.html#PyMieSim.PlaneWaveSuperposition.standing_wave">standing_wave() (PlaneWaveSuperposition class method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.representations.Stokes.html#PyMieSim.single.representations.Stokes">Stokes (class in PyMieSim.single.representations)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Simulation.stokes">stokes() (Simulation method)</a>
 </li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.ParameterFitResult.success">success (ParameterFitResult property)</a>
 </li>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.ParameterFitResult.summary">summary() (ParameterFitResult method)</a>
+</li>
+      <li><a href="code/public_api.html#PyMieSim.Sweep">Sweep (class in PyMieSim)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1301,6 +1456,8 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="code/public_api.html#PyMieSim.BeamShapeCoefficients.to_plane_wave_superposition">to_plane_wave_superposition() (BeamShapeCoefficients method)</a>
+</li>
       <li><a href="code/generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell.total_diameter">total_diameter (CoreShell property)</a>
 
       <ul>
@@ -1330,7 +1487,11 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="workflows/inverse_fitting.html#PyMieSim.MeasuredData.values">values (MeasuredData property)</a>
+
+      <ul>
+        <li><a href="code/generated/PyMieSim.single.representations.Stokes.html#PyMieSim.single.representations.Stokes.values">(Stokes property)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="code/generated/PyMieSim.single.scatterer.CoreShell.html#PyMieSim.single.scatterer.CoreShell.volume">volume (CoreShell property)</a>
@@ -1367,9 +1528,11 @@
         <li><a href="code/generated/PyMieSim.material.SellmeierMedium.html#PyMieSim.material.SellmeierMedium.wavelength_bound">(SellmeierMedium property)</a>
 </li>
       </ul></li>
-      <li><a href="code/generated/PyMieSim.material.TabulatedMaterial.html#PyMieSim.material.TabulatedMaterial.wavelengths">wavelengths (TabulatedMaterial property)</a>
+      <li><a href="code/public_api.html#PyMieSim.MultipoleSpectrum.wavelengths">wavelengths (MultipoleSpectrum attribute)</a>
 
       <ul>
+        <li><a href="code/generated/PyMieSim.material.TabulatedMaterial.html#PyMieSim.material.TabulatedMaterial.wavelengths">(TabulatedMaterial property)</a>
+</li>
         <li><a href="code/generated/PyMieSim.material.TabulatedMedium.html#PyMieSim.material.TabulatedMedium.wavelengths">(TabulatedMedium property)</a>
 </li>
       </ul></li>

@@ -32,8 +32,8 @@ This example demonstrates the process of computing the coupling efficiency of a 
 
  .. code-block:: none
 
-    Side coupling: Collected power (coupling) = 3.409×10⁻⁷ W 
-     Forward coupling: Collected power (coupling) = 9.734×10⁻⁵ W  
+    Side coupling: coupling = 3.409×10⁻⁷ W 
+     Forward coupling: coupling = 9.734×10⁻⁵ W  
      Ratio: 0.35021349517660283 dimensionless %
 
 
@@ -112,7 +112,7 @@ This example demonstrates the process of computing the coupling efficiency of a 
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.004 seconds)
+   **Total running time of the script:** (0 minutes 0.003 seconds)
 
 
 .. _sphx_glr_download_gallery_single_coupling.py:

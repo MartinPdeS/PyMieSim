@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Performance and scaling — See PyMieSim, miepython and PyMieScatt for homogeneous spheres for measurements against miepython and PyMieScatt."><meta property="og:title" content="Performance and scaling"><meta property="og:description" content="Performance and scaling — See PyMieSim, miepython and PyMieScatt for homogeneous spheres for measurements against miepython and PyMieScatt."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/performance.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Performance and scaling &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Performance and scaling &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="_static/documentation_options.js?v=202b097a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -212,18 +212,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code/index.html">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item current active">
-  <a class="nav-link nav-internal" href="resources.html">
+<li class=" current active">
+  <a class="nav-link dropdown-item nav-internal" href="resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -387,6 +404,13 @@
 <li class="nav-item ">
   <a class="nav-link nav-internal" href="validation.html">
     Validation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
   </a>
 </li>
 
@@ -687,6 +711,21 @@ thread count, platform and checksum. RSS includes interpreter, libraries,
 warm-up and native allocations; compare fresh processes, and run representative
 parameter sets on the target machine before drawing performance conclusions.</p>
 </section>
+<section id="focused-electromagnetic-fields">
+<h2>Focused electromagnetic fields<a class="headerlink" href="#focused-electromagnetic-fields" title="Link to this heading">#</a></h2>
+<p>The native field path returns all three E and H components in batches and
+reuses initialized spherical coefficients. It still sums plane-wave solutions
+for each angular direction, so the cost grows with grid size and the product
+of the angular sample counts. The benchmark below reports individual runtimes
+and the peak memory of the full process, including imports:</p>
+<div class="highlight-python3 notranslate"><div class="highlight"><pre><span></span><span class="n">OMP_NUM_THREADS</span><span class="o">=</span><span class="mi">1</span> <span class="n">python</span> <span class="n">tools</span><span class="o">/</span><span class="n">benchmark_focused_fields</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">particle</span> <span class="n">sphere</span> <span class="o">--</span><span class="n">grid</span> <span class="mi">17</span> <span class="o">--</span><span class="n">polar</span> <span class="mi">6</span> <span class="o">--</span><span class="n">azimuth</span> <span class="mi">12</span> <span class="o">--</span><span class="n">repeat</span> <span class="mi">3</span>
+<span class="n">OMP_NUM_THREADS</span><span class="o">=</span><span class="mi">1</span> <span class="n">python</span> <span class="n">tools</span><span class="o">/</span><span class="n">benchmark_focused_fields</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">particle</span> <span class="n">coated</span> <span class="o">--</span><span class="n">grid</span> <span class="mi">17</span> <span class="o">--</span><span class="n">polar</span> <span class="mi">6</span> <span class="o">--</span><span class="n">azimuth</span> <span class="mi">12</span> <span class="o">--</span><span class="n">repeat</span> <span class="mi">3</span>
+</pre></div>
+</div>
+<p>Compare versions on the same machine and environment. Peak memory is not the
+incremental allocation for the calculation alone. Choose samples by checking
+complex-field convergence, not by benchmarking speed alone.</p>
+</section>
 </section>
 
 
@@ -721,6 +760,7 @@ parameter sets on the target machine before drawing performance conclusions.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#far-fields-and-near-fields">Far fields and near fields</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reproducible-examples">Reproducible examples</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#streaming-progress-and-memory">Streaming, progress and memory</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#focused-electromagnetic-fields">Focused electromagnetic fields</a></li>
 </ul>
   </nav></div>
 

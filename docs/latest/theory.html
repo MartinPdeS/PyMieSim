@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:title" content="Theory"><meta property="og:description" content="Theory — Lorenz-Mie Theory (LMT) provides the exact solution for the scattering of a plane wave by a spherical or cylindrical scatterer. The solution is expressed…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/theory.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Theory &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Theory &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="_static/documentation_options.js?v=202b097a"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/sg-tags.js?v=d80f6fa4"></script>
@@ -58,7 +58,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -69,11 +69,11 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Why can Mie scattering efficiency exceed one?" href="scattering-efficiency.html" />
-    <link rel="prev" title="Visualizing fields" href="workflows/visualizing_fields.html" />
+    <link rel="prev" title="Coupled and layered spheres" href="workflows/spherical_waves.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -213,18 +213,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="code/index.html">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -393,6 +410,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="code/index.html">
     API
   </a>
@@ -520,6 +544,7 @@
 <li class="toctree-l2"><a class="reference internal" href="workflows/inverse_fitting.html">Inverse parameter fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workflows/detector_coupling.html">Detector coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="workflows/visualizing_fields.html">Visualizing fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workflows/spherical_waves.html">Coupled and layered spheres</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">Theory</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -668,7 +693,7 @@ the <a class="reference internal" href="code/single.html"><span class="doc">cons
 Zero is forward scattering and <span class="math notranslate nohighlight">\(\pi\)</span> is backward scattering.</span><a class="headerlink" href="#id2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">Simulation.get_s1s2(angles=...)</span></code> accepts unit-bearing scattering angles
+<p><code class="docutils literal notranslate"><span class="pre">Simulation.s1s2(angles=...)</span></code> accepts unit-bearing scattering angles
 <span class="math notranslate nohighlight">\(\alpha\)</span>, for example <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">90,</span> <span class="pre">180]</span> <span class="pre">*</span> <span class="pre">ureg.degree</span></code>. Polarization angle
 sets the incident transverse polarization; it is a separate constructor input.</p>
 <p>Angular field APIs use <code class="docutils literal notranslate"><span class="pre">phi</span></code> and <code class="docutils literal notranslate"><span class="pre">theta</span></code> rather than the one-dimensional
@@ -677,7 +702,14 @@ scattering angle. In the native <code class="docutils literal notranslate"><span
 <div class="math notranslate nohighlight">
 \[x_c=r\cos\phi\cos\theta,\qquad
 y_c=r\cos\phi\sin\theta,\qquad z_c=r\sin\phi.\]</div>
-<p>Thus the polar angle from positive z is <span class="math notranslate nohighlight">\(\alpha=\pi/2-\phi\)</span>.
+<p>The returned components use unit vectors pointing toward increasing elevation
+and increasing azimuth, respectively:</p>
+<div class="math notranslate nohighlight">
+\[\hat e_\phi=(-\sin\phi\cos\theta,-\sin\phi\sin\theta,\cos\phi),
+\qquad \hat e_\theta=(-\sin\theta,\cos\theta,0).\]</div>
+<p>These are the negatives of the conventional polar-angle unit vector and the
+oppositely directed azimuth vector sometimes used in scattering-plane formulas.
+Thus the polar angle from positive z is <span class="math notranslate nohighlight">\(\alpha=\pi/2-\phi\)</span>.
 For a sphere, <span class="math notranslate nohighlight">\(S_2\)</span> multiplies the incident polarization parallel to
 the scattering plane (the elevation field), and <span class="math notranslate nohighlight">\(S_1\)</span> multiplies the
 perpendicular polarization (the azimuth field). The outgoing radial factor
@@ -685,7 +717,7 @@ is <span class="math notranslate nohighlight">\(e^{ik_m r}/(ik_m r)\)</span>, wh
 time dependence is <span class="math notranslate nohighlight">\(e^{-i\omega t}\)</span>.
 Use the returned mesh for structured field arrays: plotting helpers and
 structured meshes can use their own angular layout. Do not substitute a
-<code class="docutils literal notranslate"><span class="pre">get_s1s2</span></code> scattering-angle vector directly for a field mesh coordinate.
+<code class="docutils literal notranslate"><span class="pre">s1s2</span></code> scattering-angle vector directly for a field mesh coordinate.
 Detector <code class="docutils literal notranslate"><span class="pre">phi_offset</span></code> and <code class="docutils literal notranslate"><span class="pre">gamma_offset</span></code> orient the acceptance cone;
 use <code class="docutils literal notranslate"><span class="pre">simulation.plot_system()</span></code> to inspect its orientation.</p>
 </section>
@@ -798,13 +830,12 @@ Displaced calculations perform quadrature for each observation direction and
 cost more than centered calculations, especially for dense angular grids.
 <code class="docutils literal notranslate"><span class="pre">Simulation.plot_system()</span></code> is schematic and depicts the particle centered in
 the beam even when the configured position is displaced.</p>
-<p>Use <code class="docutils literal notranslate"><span class="pre">Simulation.get_farfields()</span></code>, <code class="docutils literal notranslate"><span class="pre">Simulation.spf()</span></code>, or a detector with
-<code class="docutils literal notranslate"><span class="pre">simulation.run(Measure.COUPLING)</span></code>. The Gaussian model covers
-far fields and their derived observables. Both homogeneous spheres and
-core-shell particles support displacement through <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> and
-position sweeps through <code class="docutils literal notranslate"><span class="pre">GaussianSet</span></code> and <code class="docutils literal notranslate"><span class="pre">Experiment</span></code>. The plane-wave <code class="docutils literal notranslate"><span class="pre">get_s1s2()</span></code>
-interface, plane-wave efficiencies, and near fields are outside this model’s
-supported API for either particle. See the <a class="reference internal" href="gallery/single/focused_gaussian_coreshell.html#sphx-glr-gallery-single-focused-gaussian-coreshell-py"><span class="std std-ref">core-shell side-detector example</span></a>, the <a class="reference internal" href="gallery/single/focused_gaussian_coupling.html#sphx-glr-gallery-single-focused-gaussian-coupling-py"><span class="std std-ref">homogeneous sphere side-detector example</span></a>, the
+<p>Use <code class="docutils literal notranslate"><span class="pre">Simulation.farfields()</span></code>, <code class="docutils literal notranslate"><span class="pre">Simulation.spf()</span></code>, or a detector with
+<code class="docutils literal notranslate"><span class="pre">simulation.run(Measure.COUPLING)</span></code> for far-field observables, or
+<code class="docutils literal notranslate"><span class="pre">Simulation.fields()</span></code> for complex near fields. Both homogeneous spheres and
+core-shell particles support displacement through <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> and position
+sweeps through <code class="docutils literal notranslate"><span class="pre">PositionSet</span></code>. The plane-wave <code class="docutils literal notranslate"><span class="pre">s1s2()</span></code> interface and
+plane-wave efficiencies are not defined for focused Gaussian illumination. See the <a class="reference internal" href="gallery/single/focused_gaussian_coreshell.html#sphx-glr-gallery-single-focused-gaussian-coreshell-py"><span class="std std-ref">core-shell side-detector example</span></a>, the <a class="reference internal" href="gallery/single/focused_gaussian_coupling.html#sphx-glr-gallery-single-focused-gaussian-coupling-py"><span class="std std-ref">homogeneous sphere side-detector example</span></a>, the
 <a class="reference internal" href="gallery/experiment/coreshell/focused_gaussian_displacement.html#sphx-glr-gallery-experiment-coreshell-focused-gaussian-displacement-py"><span class="std std-ref">core-shell displacement scan</span></a>, and the
 <a class="reference internal" href="gallery/interpretation/focused_gaussian_phase_function.html#sphx-glr-gallery-interpretation-focused-gaussian-phase-function-py"><span class="std std-ref">normalized phase-function comparison</span></a>.</p>
 <p>The <a class="reference internal" href="gallery/validation/glmt/displaced_gaussian_benchmarks.html#sphx-glr-gallery-validation-glmt-displaced-gaussian-benchmarks-py"><span class="std std-ref">displaced Gaussian scattering example</span></a>
@@ -842,7 +873,7 @@ azimuth <span class="math notranslate nohighlight">\(\beta\)</span>, PyMieSim us
 Q &amp;= |E_\parallel|^2 - |E_\perp|^2 \\
 U &amp;= 2 \operatorname{Re}(E_\parallel E_\perp^*) \\
 V &amp;= -2 \operatorname{Im}(E_\parallel E_\perp^*).\end{split}\]</div>
-<p>The existing <code class="docutils literal notranslate"><span class="pre">get_stokes()</span></code> display values scale intensity to its sampled
+<p>The existing <code class="docutils literal notranslate"><span class="pre">stokes()</span></code> display values scale intensity to its sampled
 peak and divide Q, U and V by local intensity. Supply unnormalized components
 with a common scale to <code class="docutils literal notranslate"><span class="pre">response.apply(stokes=...)</span></code>. For example,
 <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code> represents unpolarized unit intensity. Rotate laboratory
@@ -1045,6 +1076,63 @@ intensities include interference between orders. The additive efficiency
 formula does not apply to focused Gaussian beams. Repeat the simulation at
 different wavelengths or sizes to follow the coefficients and resonances.</p>
 </section>
+<section id="coherent-incident-fields">
+<h2>Coherent incident fields<a class="headerlink" href="#coherent-incident-fields" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">PlaneWaveSuperposition</span></code> describes coherent monochromatic plane waves in a
+uniform nonmagnetic, lossless host. Each direction is a Cartesian unit vector,
+and each complex electric-field vector is transverse to its direction. Its
+amplitude is a peak electric field in V/m at the origin. Fields follow the
+<span class="math notranslate nohighlight">\(e^{-i\omega t}\)</span> convention with spatial phase <span class="math notranslate nohighlight">\(e^{+i\mathbf{k}\cdot\mathbf{r}}\)</span>.
+The returned magnetic field is H in A/m, with host impedance
+<span class="math notranslate nohighlight">\(Z_0/n\)</span>. Relative phases are retained and no power normalization is
+applied to user-supplied waves.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlaneWaveSuperposition</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">standing_wave</span> <span class="o">=</span> <span class="n">PlaneWaveSuperposition</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="mi">600</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">,</span>
+    <span class="n">directions</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]],</span>
+    <span class="n">electric_fields</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="n">fields</span> <span class="o">=</span> <span class="n">standing_wave</span><span class="o">.</span><span class="n">incident_fields</span><span class="p">(</span><span class="n">positions</span><span class="o">=</span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">150</span><span class="p">]]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nm</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fields</span><span class="o">.</span><span class="n">electric</span><span class="p">,</span> <span class="n">fields</span><span class="o">.</span><span class="n">magnetic</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">PlaneWaveSuperposition.from_gaussian(source=beam)</span></code> discretizes the existing
+focused Gaussian’s forward propagating angular spectrum. Set the same host
+index for construction and evaluation, and increase <code class="docutils literal notranslate"><span class="pre">polar_samples</span></code> and
+<code class="docutils literal notranslate"><span class="pre">azimuth_samples</span></code> to check convergence at the coordinates of interest.
+See <a class="reference internal" href="gallery/single/focused_incident_fields.html#sphx-glr-gallery-single-focused-incident-fields-py"><span class="std std-ref">Visualize focused Gaussian incident electric and magnetic fields</span></a>.</p>
+<p>The direct <code class="docutils literal notranslate"><span class="pre">incident_fields</span></code> method excludes the particle. To include a
+homogeneous or core-shell sphere, pass the superposition or regular
+<code class="docutils literal notranslate"><span class="pre">BeamShapeCoefficients</span></code> to <code class="docutils literal notranslate"><span class="pre">Simulation</span></code> and evaluate <code class="docutils literal notranslate"><span class="pre">fields</span></code>. See <a class="reference internal" href="workflows/spherical_waves.html"><span class="doc">Coupled and layered spheres</span></a>
+for power normalization, quadrature and field plots.</p>
+</section>
+<section id="coupled-spherical-waves">
+<h2>Coupled spherical waves<a class="headerlink" href="#coupled-spherical-waves" title="Link to this heading">#</a></h2>
+<p>For non-overlapping homogeneous spheres with regular incident coefficients
+<span class="math notranslate nohighlight">\(g_i\)</span>, the exciting coefficients <span class="math notranslate nohighlight">\(u_i\)</span> satisfy</p>
+<div class="math notranslate nohighlight">
+\[u_i = g_i + \sum_{j\ne i} U_{ij} T_j u_j.\]</div>
+<p>Here <span class="math notranslate nohighlight">\(T_j\)</span> is diagonal with entries <span class="math notranslate nohighlight">\(-a_n,-b_n\)</span> in the
+regular-wave convention of <a class="reference internal" href="code/public_api.html#PyMieSim.BeamShapeCoefficients" title="PyMieSim.BeamShapeCoefficients"><code class="xref py py-class docutils literal notranslate"><span class="pre">PyMieSim.BeamShapeCoefficients</span></code></a>.
+The C++ implementation evaluates outgoing-to-regular translations using
+spherical Hankel functions, spherical harmonics and Wigner 3j symbols.
+It solves the dense complex system by partial pivoting. All retained orders
+interact. Far-field amplitudes include the phase from each particle center
+before summation. The exterior field uses the source origin as phase reference.</p>
+<p>For a lossless nonmagnetic host, write <span class="math notranslate nohighlight">\(v_i=T_i u_i\)</span> and
+<span class="math notranslate nohighlight">\(A=1/(2Zk^2)\)</span>, where <span class="math notranslate nohighlight">\(Z\)</span> is the host impedance.
+With peak phasors in V/m the extinguished power is
+<span class="math notranslate nohighlight">\(-A\operatorname{Re}\sum_i g_i^\dagger v_i\)</span> and the absorbed power is
+<span class="math notranslate nohighlight">\(-A\operatorname{Re}\sum_i(u_i+v_i)^\dagger v_i\)</span>.
+Cluster scattering is their difference. Integrating the coherent far-field
+intensity provides a separate check on the translation and power conventions.</p>
+<p>For concentric layers the solver matches tangential E and H in each parity
+at every boundary. The core is regular at the origin. The exterior regular
+wave has unit amplitude before illumination weighting. Layer absorption is the
+difference between inward and outward boundary fluxes, ordered core first.</p>
+</section>
 </section>
 
 
@@ -1097,6 +1185,8 @@ different wavelengths or sizes to follow the coefficients and resonances.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#generalized-lorenz-mie-theory-glmt">Generalized Lorenz-Mie Theory (GLMT)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupling-mechanisms">Coupling Mechanisms</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multipole-decomposition">Multipole decomposition</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coherent-incident-fields">Coherent incident fields</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#coupled-spherical-waves">Coupled spherical waves</a></li>
 </ul>
   </nav></div>
 

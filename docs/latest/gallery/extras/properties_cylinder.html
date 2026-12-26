@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Print cylinder properties — Initialize the scatterer with a source, then call print_properties(). The printed table uses four decimal places in scientific notation…"><meta property="og:title" content="Print cylinder properties"><meta property="og:description" content="Print cylinder properties — Initialize the scatterer with a source, then call print_properties(). The printed table uses four decimal places in scientific notation…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/extras/properties_cylinder.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Print cylinder properties &#8212; PyMieSim 6.9.1 documentation</title>
+    <title>Print cylinder properties &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../../_static/documentation_options.js?v=202b097a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -212,18 +212,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../code/index.html">
+  <a class="nav-link nav-internal" href="../../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -388,6 +405,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../../code/index.html">
     API
   </a>
@@ -513,23 +537,30 @@
 <li class="toctree-l2"><a class="reference internal" href="../applications/coatings.html">How much of a coating signal comes from increased size?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../applications/distributions.html">How does size dispersion change spectral resonances?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../applications/illumination.html">How sensitive is a Gaussian beam measurement to misalignment?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../applications/population_average.html">Average an independent population of spherical particles</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../applications/positioning.html">Where should a detector sit to separate two particle sizes?</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../applications/vesicles.html">Can a bead calibration predict vesicle detectability?</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../single/index.html">Single Module</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../single/beam_shape_coefficients.html">Regular multipole illumination of a sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single/cluster_geometry.html">Coupled scattering from a dimer</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/coupling.html">Coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/farfields.html">Far-Fields Computation and Visualization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single/focused_em_fields.html">Focused electromagnetic fields of a displaced coated sphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/focused_gaussian_coreshell.html">Collect focused-beam scattering from a coated sphere</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/focused_gaussian_coupling.html">Collect side-scattered power from a focused Gaussian beam</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single/focused_incident_fields.html">Visualize focused Gaussian incident electric and magnetic fields</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/footprint.html">Scatterer Footprint Calculation and Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/mueller_matrix.html">Polarization conversion by a three-layer sphere</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single/multilayer_resonances.html">Absorption and resonances in concentric layers</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/multipole_resonances.html">Identify electric and magnetic scattering resonances</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/nearfields.html">Near-Field Computation and Visualization</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/properties.html">Inspect scalar scattering properties</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/s1s2.html">S1 S2 Function Computation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/spf.html">SPF Computation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/stokes.html">Stokes Parameters Computation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../single/sweep_diameter.html">Sweep a sphere diameter with one simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../single/three_layer_nearfield.html">Electric field inside a three-layer sphere</a></li>
 </ul>
 </details></li>
@@ -748,19 +779,19 @@ Cabs             | 1.0236e-07 | m
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/generated/PyMieSim.polarization.PolarizationState.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">polarization_state</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class reference internal" href="../../code/generated/PyMieSim.polarization.PolarizationState.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">PolarizationState</span></a><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">30</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/generated/PyMieSim.single.source.PlaneWave.html#PyMieSim.single.source.PlaneWave" title="PyMieSim.single.source.PlaneWave"><span class="n">source</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class reference internal" href="../../code/generated/PyMieSim.single.source.PlaneWave.html#PyMieSim.single.source.PlaneWave" title="PyMieSim.single.source.PlaneWave"><span class="n">PlaneWave</span></a><span class="p">(</span><span class="w">
+</span><span class="n">source</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class reference internal" href="../../code/generated/PyMieSim.single.source.PlaneWave.html#PyMieSim.single.source.PlaneWave" title="PyMieSim.single.source.PlaneWave"><span class="n">PlaneWave</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">wavelength</span><span class="o">=</span><span class="mi">750</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
 </span>    <span class="n">polarization</span><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/generated/PyMieSim.polarization.PolarizationState.html#PyMieSim.polarization.PolarizationState" title="PyMieSim.PolarizationState"><span class="n">polarization_state</span></a><span class="p">,</span><span class="w">
 </span>    <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">scatterer</span></a> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class reference internal" href="../../code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">InfiniteCylinder</span></a><span class="p">(</span><span class="w">
+</span><span class="n">scatterer</span> <span class="o">=</span> <a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class reference internal" href="../../code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">InfiniteCylinder</span></a><span class="p">(</span><span class="w">
 </span>    <span class="n">diameter</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span><span class="w">
 </span>    <span class="n">material</span><span class="o">=</span><span class="p">(</span><span class="mf">1.4</span> <span class="o">+</span> <span class="mf">0.1</span><span class="n">j</span><span class="p">)</span><span class="p">,</span><span class="w">
 </span>    <span class="n">medium</span><span class="o">=</span><span class="mf">1.33</span><span class="p">,</span><span class="w">
 </span><span class="p">)</span><span class="w">
 </span><span class="w">
-</span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder" title="PyMieSim.single.scatterer.InfiniteCylinder"><span class="n">scatterer</span></a><span class="o">.</span><span class="n">init</span><span class="p">(</span><a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/generated/PyMieSim.single.source.PlaneWave.html#PyMieSim.single.source.PlaneWave" title="PyMieSim.single.source.PlaneWave"><span class="n">source</span></a><span class="o">=</span><a class="sphx-glr-backref-module-PyMieSim-single-source sphx-glr-backref-type-py-class sphx-glr-backref-instance reference internal" href="../../code/generated/PyMieSim.single.source.PlaneWave.html#PyMieSim.single.source.PlaneWave" title="PyMieSim.single.source.PlaneWave"><span class="n">source</span></a><span class="p">)</span><span class="w">
+</span><span class="n">scatterer</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">)</span><span class="w">
 </span><span class="w">
 </span><a class="sphx-glr-backref-module-PyMieSim-single-scatterer sphx-glr-backref-type-py-method reference internal" href="../../code/generated/PyMieSim.single.scatterer.InfiniteCylinder.html#PyMieSim.single.scatterer.InfiniteCylinder.print_properties" title="PyMieSim.single.scatterer.InfiniteCylinder.print_properties"><span class="n">scatterer</span><span class="o">.</span><span class="n">print_properties</span></a><span class="p">(</span><span class="p">)</span><span class="w">
 </span></pre></div></div>

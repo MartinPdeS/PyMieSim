@@ -39,7 +39,7 @@ setup = Simulation(
 phi = np.linspace(0, np.pi, 150) * ureg.radian
 theta = np.linspace(0, np.pi / 2, 150) * ureg.radian
 
-E_para, E_perp = setup.get_farfields(phi=phi, theta=theta, distance=1 * ureg.meter)
+E_para, E_perp = setup.farfields(phi=phi, theta=theta, distance=1 * ureg.meter).electric
 
 # %%
 figure = make_subplots(rows=1, cols=2, subplot_titles=['Far field E_para', 'Far field E_perp'])
@@ -54,7 +54,7 @@ figure.show()
 
 # %%
 # S1 and S2 scattering amplitudes
-S1, S2 = setup.get_s1s2(angles=phi)
+S1, S2 = setup.s1s2(angles=phi).amplitudes
 
 # %%
 figure = make_subplots(rows=1, cols=2, subplot_titles=['Scattering amplitude S1', 'Scattering amplitude S2'])
@@ -69,7 +69,7 @@ figure.show()
 
 # %%
 # Stokes parameters
-I, Q, U, V = setup.get_stokes(phi=phi, theta=theta, distance=1 * ureg.meter)
+I, Q, U, V = setup.stokes(phi=phi, theta=theta, distance=1 * ureg.meter).values
 
 # %%
 figure = make_subplots(rows=2, cols=2, subplot_titles=['Stokes I', 'Stokes Q', 'Stokes U', 'Stokes V'])

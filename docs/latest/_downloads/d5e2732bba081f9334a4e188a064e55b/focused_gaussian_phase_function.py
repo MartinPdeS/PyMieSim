@@ -26,11 +26,11 @@ angle_degrees = np.rad2deg(angle)
 def phase_function(*, source):
     """Return the solid-angle-normalized angular intensity in inverse steradians."""
     simulation = Simulation(source=source, scatterer=sphere)
-    elevation_field, azimuth_field = simulation.get_farfields(
+    elevation_field, azimuth_field = simulation.farfields(
         phi=(np.pi / 2 - angle) * ureg.radian,
         theta=np.zeros_like(angle) * ureg.radian,
         distance=1 * ureg.meter,
-    )
+    ).electric
     intensity = abs(elevation_field.m_as("volt/meter")) ** 2 + abs(azimuth_field.m_as("volt/meter")) ** 2
     return intensity / (2 * np.pi * np.trapezoid(intensity * np.sin(angle), angle))
 

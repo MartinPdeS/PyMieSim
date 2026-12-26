@@ -6,8 +6,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="Parameter sweeps — Use PyMieSim.Experiment and set classes when several values should be evaluated as a parameter grid."><meta property="og:title" content="Parameter sweeps"><meta property="og:description" content="Parameter sweeps — Use PyMieSim.Experiment and set classes when several values should be evaluated as a parameter grid."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/workflows/parameter_sweeps.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Parameter sweeps &#8212; PyMieSim 6.9.1 documentation</title>
+<meta name="description" content="Parameter sweeps — Use PyMieSim.Sweep to mark an independent Cartesian axis. Define the source and particle separately, then pass them to Simulation."><meta property="og:title" content="Parameter sweeps"><meta property="og:description" content="Parameter sweeps — Use PyMieSim.Sweep to mark an independent Cartesian axis. Define the source and particle separately, then pass them to Simulation."><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/workflows/parameter_sweeps.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+    <title>Parameter sweeps &#8212; PyMieSim 7.0.0 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../_static/documentation_options.js?v=6ffe1fe0"></script>
+    <script src="../_static/documentation_options.js?v=202b097a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,7 +57,7 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '6.9.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="6.9.1" />
+  <meta name="docsearch:version" content="7.0.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -212,18 +212,35 @@
 
 
 <li class="nav-item ">
-  <a class="nav-link nav-internal" href="../code/index.html">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../code/index.html">
     API
   </a>
 </li>
 
 
-<li class="nav-item ">
-  <a class="nav-link nav-internal" href="../resources.html">
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../resources.html">
     Resources
   </a>
 </li>
 
+                </ul>
+            </li>
+            
   </ul>
 </nav></div>
       
@@ -392,6 +409,13 @@
 
 
 <li class="nav-item ">
+  <a class="nav-link nav-internal" href="../migration-v7.html">
+    Migration to 7.0
+  </a>
+</li>
+
+
+<li class="nav-item ">
   <a class="nav-link nav-internal" href="../code/index.html">
     API
   </a>
@@ -519,6 +543,7 @@
 <li class="toctree-l2"><a class="reference internal" href="inverse_fitting.html">Inverse parameter fitting</a></li>
 <li class="toctree-l2"><a class="reference internal" href="detector_coupling.html">Detector coupling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="visualizing_fields.html">Visualizing fields</a></li>
+<li class="toctree-l2"><a class="reference internal" href="spherical_waves.html">Coupled and layered spheres</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../theory.html">Theory</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
@@ -594,34 +619,25 @@
   
   <section id="parameter-sweeps">
 <span id="workflow-parameter-sweeps"></span><h1>Parameter sweeps<a class="headerlink" href="#parameter-sweeps" title="Link to this heading">#</a></h1>
-<p>Use <code class="xref py py-class docutils literal notranslate"><span class="pre">PyMieSim.Experiment</span></code> and set classes when several values should be
-evaluated as a parameter grid.</p>
+<p>Use <a class="reference internal" href="../code/public_api.html#PyMieSim.Sweep" title="PyMieSim.Sweep"><code class="xref py py-class docutils literal notranslate"><span class="pre">PyMieSim.Sweep</span></code></a> to mark an independent Cartesian axis. Define the
+source and particle separately, then pass them to <code class="docutils literal notranslate"><span class="pre">Simulation</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Measure</span><span class="p">,</span> <span class="n">PlaneWave</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">Sweep</span><span class="p">,</span> <span class="n">ureg</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">Measure</span><span class="p">,</span>
-    <span class="n">Experiment</span><span class="p">,</span>
-    <span class="n">PlaneWaveSet</span><span class="p">,</span>
-    <span class="n">PolarizationSet</span><span class="p">,</span>
-    <span class="n">SphereSet</span><span class="p">,</span>
-    <span class="n">ureg</span><span class="p">,</span>
-<span class="p">)</span>
-
-<span class="n">source</span> <span class="o">=</span> <span class="n">PlaneWaveSet</span><span class="p">(</span>
-    <span class="n">wavelength</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
-    <span class="n">polarization</span><span class="o">=</span><span class="n">PolarizationSet</span><span class="p">(</span><span class="n">angles</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">),</span>
+<span class="n">wavelengths</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">800</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">wavelength_sweep</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">(</span><span class="n">wavelengths</span><span class="p">)</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">PlaneWave</span><span class="p">(</span>
+    <span class="n">wavelength</span><span class="o">=</span><span class="n">wavelength_sweep</span><span class="p">,</span>
+    <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
     <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="n">diameters</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span>
+<span class="n">diameter_sweep</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">(</span><span class="n">diameters</span><span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="n">diameter_sweep</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">source</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">)</span>
 
-<span class="n">scatterer</span> <span class="o">=</span> <span class="n">SphereSet</span><span class="p">(</span>
-    <span class="n">diameter</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
-    <span class="n">material</span><span class="o">=</span><span class="p">[</span><span class="mf">1.5</span><span class="p">],</span>
-    <span class="n">medium</span><span class="o">=</span><span class="p">[</span><span class="mf">1.0</span><span class="p">],</span>
-<span class="p">)</span>
-
-<span class="n">experiment</span> <span class="o">=</span> <span class="n">Experiment</span><span class="p">(</span><span class="n">scatterer_set</span><span class="o">=</span><span class="n">scatterer</span><span class="p">,</span> <span class="n">source_set</span><span class="o">=</span><span class="n">source</span><span class="p">)</span>
-<span class="n">result</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Measure</span><span class="o">.</span><span class="n">QSCA</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">QEXT</span><span class="p">)</span>
-<span class="n">result</span><span class="p">[</span><span class="s2">"Qsca"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"source:wavelength"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">"Qsca"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Measure</span><span class="o">.</span><span class="n">QSCA</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">QEXT</span><span class="p">)</span>
+<span class="n">result</span><span class="p">[</span><span class="s2">"Qsca"</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s2">"wavelength"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>This grid contains five wavelengths and ten diameters. The result maps each requested measure to a result whose parameter axes
@@ -632,14 +648,14 @@ in micrometers. Hover over a curve for the full parameter names and values.
 For sweeps with two numerical apertures, the subscripts in
 NA<sub>src</sub> and NA<sub>det</sub> identify the source and detector.
 Display conversions leave the stored result and coordinates unchanged.</p>
-<p>Each entry is a unit-aware <code class="docutils literal notranslate"><span class="pre">SimulationResult</span></code>.  Use <code class="docutils literal notranslate"><span class="pre">.as_numpy()</span></code> when a
+<p>Each selected entry is a unit-aware <code class="docutils literal notranslate"><span class="pre">LabeledArray</span></code>.  Use <code class="docutils literal notranslate"><span class="pre">.as_numpy()</span></code> when a
 raw NumPy array is preferable, <code class="docutils literal notranslate"><span class="pre">.as_dataframe()</span></code> for tabular interoperability,
-or <code class="docutils literal notranslate"><span class="pre">get_sequential</span></code> for aligned sequential configurations.</p>
+or <code class="docutils literal notranslate"><span class="pre">Experiment.get_sequential</span></code> for aligned sequential configurations.</p>
 <section id="extracting-numpy-and-pandas-data">
 <h2>Extracting NumPy and pandas data<a class="headerlink" href="#extracting-numpy-and-pandas-data" title="Link to this heading">#</a></h2>
-<p>The experiment result remains labeled by default. Convert it explicitly when
+<p>The result remains labeled by default. Convert it explicitly when
 using libraries that expect a raw array or a pandas table:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Measure</span><span class="o">.</span><span class="n">QSCA</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Measure</span><span class="o">.</span><span class="n">QSCA</span><span class="p">)</span>
 
 <span class="n">values</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">values</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
@@ -649,17 +665,71 @@ using libraries that expect a raw array or a pandas table:</p>
 </pre></div>
 </div>
 <p>For multiple measures, <code class="docutils literal notranslate"><span class="pre">as_dataframe()</span></code> creates one output column per measure:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">experiment</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Measure</span><span class="o">.</span><span class="n">QEXT</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">QSCA</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">result</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">Measure</span><span class="o">.</span><span class="n">QEXT</span><span class="p">,</span> <span class="n">Measure</span><span class="o">.</span><span class="n">QSCA</span><span class="p">)</span>
 <span class="n">dataframe</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">as_dataframe</span><span class="p">()</span>
 <span class="c1"># Columns: source:wavelength, scatterer:diameter, Qext, Qsca</span>
 </pre></div>
 </div>
 <p>See the <a class="reference internal" href="../gallery/experiment/index.html#experiment-index"><span class="std std-ref">experiment gallery</span></a> for larger
 examples.</p>
-<p>Singleton parameter axes are dropped by default. Pass <code class="docutils literal notranslate"><span class="pre">drop_unique_level=False</span></code>
-to <code class="docutils literal notranslate"><span class="pre">run</span></code> to retain them. Use <code class="docutils literal notranslate"><span class="pre">result[&quot;Qsca&quot;].isel({&quot;source:wavelength&quot;:</span> <span class="pre">0})</span></code>
-to select a position, and inspect <code class="docutils literal notranslate"><span class="pre">dims</span></code>, <code class="docutils literal notranslate"><span class="pre">coords</span></code>, <code class="docutils literal notranslate"><span class="pre">coordinate_units</span></code> and
-<code class="docutils literal notranslate"><span class="pre">units</span></code> before converting or plotting.</p>
+<p>Explicit one-value <code class="docutils literal notranslate"><span class="pre">Sweep</span></code> axes are retained; singleton values that are
+not swept are omitted. Use <code class="docutils literal notranslate"><span class="pre">result[&quot;Qsca&quot;].isel({&quot;source:wavelength&quot;:</span> <span class="pre">0})</span></code>
+to select a position. Inspect <code class="docutils literal notranslate"><span class="pre">dims</span></code>, <code class="docutils literal notranslate"><span class="pre">coords</span></code>, <code class="docutils literal notranslate"><span class="pre">attrs[&quot;coordinate_units&quot;]</span></code>
+and <code class="docutils literal notranslate"><span class="pre">units</span></code> on the selected measure before converting or plotting.</p>
+<p>The unified sweep interface supports spherical and cylindrical particles,
+plane-wave and focused Gaussian sources, and photodiode or coherent-mode
+detectors. A <code class="docutils literal notranslate"><span class="pre">PositionSet</span></code> can be passed as a sphere or core-shell position
+to scan a focused beam. Focused-beam sweep measures currently require a detector
+and are limited to coupling. Set <code class="docutils literal notranslate"><span class="pre">paired=True</span></code> to pair sweep rows; custom
+detector angular weights use their existing experiment interfaces. <code class="docutils literal notranslate"><span class="pre">Experiment.run</span></code> offers
+<code class="docutils literal notranslate"><span class="pre">drop_unique_level</span></code> to control its own singleton axes. See
+<a class="reference internal" href="../gallery/single/sweep_diameter.html#sphx-glr-gallery-single-sweep-diameter-py"><span class="std std-ref">Sweep a sphere diameter with one simulation</span></a>.</p>
+</section>
+<section id="scanning-a-focused-beam-position">
+<h2>Scanning a focused-beam position<a class="headerlink" href="#scanning-a-focused-beam-position" title="Link to this heading">#</a></h2>
+<p>A path is a single ordered sweep axis; it can also be crossed with a
+diameter <code class="docutils literal notranslate"><span class="pre">Sweep</span></code>. The path is relative to the Gaussian waist.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">Gaussian</span><span class="p">,</span> <span class="n">Photodiode</span><span class="p">,</span> <span class="n">PositionSet</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="n">PositionSet</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+                        <span class="n">stop</span><span class="o">=</span><span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">samples</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">beam</span> <span class="o">=</span> <span class="n">Gaussian</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="mi">532</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">waist</span><span class="o">=</span><span class="mi">300</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span>
+                <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">optical_power</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">milliwatt</span><span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="mi">200</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">position</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+<span class="n">detector</span> <span class="o">=</span> <span class="n">Photodiode</span><span class="p">(</span><span class="n">numerical_aperture</span><span class="o">=</span><span class="mf">0.25</span><span class="p">,</span> <span class="n">phi_offset</span><span class="o">=</span><span class="mi">35</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+                      <span class="n">gamma_offset</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span> <span class="n">sampling</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">beam</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">,</span> <span class="n">detector</span><span class="o">=</span><span class="n">detector</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"coupling"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">dims</span><span class="p">,</span> <span class="n">result</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">])</span>
+</pre></div>
+</div>
+</section>
+<section id="paired-parameter-sweeps">
+<h2>Paired parameter sweeps<a class="headerlink" href="#paired-parameter-sweeps" title="Link to this heading">#</a></h2>
+<p>To pair wavelengths and diameters row by row instead of evaluating their full
+Cartesian product, pass <code class="docutils literal notranslate"><span class="pre">paired=True</span></code> to the simulation. Length-one sweeps
+broadcast; other sweep lengths must agree.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">PyMieSim</span><span class="w"> </span><span class="kn">import</span> <span class="n">PlaneWave</span><span class="p">,</span> <span class="n">Simulation</span><span class="p">,</span> <span class="n">Sphere</span><span class="p">,</span> <span class="n">Sweep</span><span class="p">,</span> <span class="n">ureg</span>
+
+<span class="n">wavelengths</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">([</span><span class="mi">500</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">700</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">)</span>
+<span class="n">diameters</span> <span class="o">=</span> <span class="n">Sweep</span><span class="p">([</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">300</span><span class="p">]</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">nanometer</span><span class="p">)</span>
+<span class="n">beam</span> <span class="o">=</span> <span class="n">PlaneWave</span><span class="p">(</span><span class="n">wavelength</span><span class="o">=</span><span class="n">wavelengths</span><span class="p">,</span> <span class="n">polarization</span><span class="o">=</span><span class="mi">0</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">degree</span><span class="p">,</span>
+                 <span class="n">amplitude</span><span class="o">=</span><span class="mi">1</span> <span class="o">*</span> <span class="n">ureg</span><span class="o">.</span><span class="n">volt</span> <span class="o">/</span> <span class="n">ureg</span><span class="o">.</span><span class="n">meter</span><span class="p">)</span>
+<span class="n">particle</span> <span class="o">=</span> <span class="n">Sphere</span><span class="p">(</span><span class="n">diameter</span><span class="o">=</span><span class="n">diameters</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">medium</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+<span class="n">simulation</span> <span class="o">=</span> <span class="n">Simulation</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">beam</span><span class="p">,</span> <span class="n">scatterer</span><span class="o">=</span><span class="n">particle</span><span class="p">,</span> <span class="n">paired</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">simulation</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"Qsca"</span><span class="p">,</span> <span class="s2">"Csca"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">dims</span><span class="p">)</span>  <span class="c1"># ("measure", "sample")</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">attrs</span><span class="p">[</span><span class="s2">"paired_coordinates"</span><span class="p">])</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">as_dataframe</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>The table contains the paired parameter values and their units are recorded in
+<code class="docutils literal notranslate"><span class="pre">table.attrs[&quot;units&quot;]</span></code>. Selecting a sample with <code class="docutils literal notranslate"><span class="pre">isel</span></code> also selects its
+paired coordinates. Paired runs evaluate the requested measures together in
+native chunks. The output buffer per chunk is bounded by <code class="docutils literal notranslate"><span class="pre">max_chunk_bytes</span></code>.
+The returned array still holds all rows. Progress callbacks receive completed
+and total sample counts after each chunk. Cancellation is polled before each
+chunk.</p>
 </section>
 </section>
 
@@ -689,6 +759,8 @@ to select a position, and inspect <code class="docutils literal notranslate"><sp
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#extracting-numpy-and-pandas-data">Extracting NumPy and pandas data</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scanning-a-focused-beam-position">Scanning a focused-beam position</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#paired-parameter-sweeps">Paired parameter sweeps</a></li>
 </ul>
   </nav></div>
 

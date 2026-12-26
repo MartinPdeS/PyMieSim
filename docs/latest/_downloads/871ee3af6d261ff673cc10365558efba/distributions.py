@@ -25,7 +25,7 @@ for width in (1.005, 1.08):
     distribution = ParticleSizeDistribution.lognormal(median_diameter=1500 * ureg.nm, geometric_std=width, sampling=128)
     particles = SphereSet(diameter=distribution.diameters, material=[1.59], medium=[1.0])
     experiment = Experiment(source_set=source, scatterer_set=particles)
-    mean = experiment.average_size_distribution(distribution, "Csca").as_simulation_result()
+    mean = experiment.average_size_distribution(distribution, "Csca")
     figure.add_scatter(x=wavelength, y=mean.to("micrometer**2").magnitude, mode="lines", name=f"Geometric SD {width}")
 figure.update_layout(template="plotly_white", legend=dict(orientation="h", y=-0.25), xaxis_title="Vacuum wavelength (nm)", yaxis_title="Mean cross section per particle (µm²)")
 figure.show()
