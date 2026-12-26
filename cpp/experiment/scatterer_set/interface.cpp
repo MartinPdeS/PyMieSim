@@ -92,7 +92,8 @@ PYBIND11_MODULE(scatterer_set, module) {
             py::arg("diameter"),
             py::arg("material"),
             py::arg("medium"),
-            py::kw_only(), py::arg("position") = py::none(),
+            py::kw_only(),
+            py::arg("position") = py::none(),
             R"pdoc(
                 A data class that represents a spherical scatterer configuration used in PyMieSim simulations.
 
@@ -156,12 +157,15 @@ PYBIND11_MODULE(scatterer_set, module) {
                 The mapping includes keys such as 'scatterer:diameter', 'scatterer:material', and 'scatterer:medium'.
             )pdoc"
         )
-        .def_property_readonly("position", [ureg](const SphereSet &self) -> py::object {
-            if (self.positions.empty())
-                return py::none();
+        .def_property_readonly(
+            "position",
+            [ureg](const SphereSet &self) -> py::object {
+                if (self.positions.empty())
+                    return py::none();
 
-            return py::cast(self.positions) * ureg.attr("meter");
-        })
+                return py::cast(self.positions) * ureg.attr("meter");
+            }
+        )
         .def_property_readonly("diameter", [ureg](const SphereSet &self) { return py::cast(self.diameter) * ureg.attr("meter"); })
         .def_readonly("material", &SphereSet::material)
         .def_readonly("medium", &SphereSet::medium)
@@ -170,22 +174,17 @@ PYBIND11_MODULE(scatterer_set, module) {
             [parse_positions](const size_t &target_size, const py::object &diameter, const py::object &material, const py::object &medium, const py::object &position) {
                 std::vector<double> diameter_values = Casting::cast_py_to_broadcasted_vector<double>("diameter", diameter, target_size, "meter");
 
-                std::vector<complex128> material_values = Casting::cast_py_to_broadcasted_vector<complex128>("material", material, target_size);
+                auto materials = Casting::Material::create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(material, "material", target_size);
+                auto host = Casting::Material::create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium", target_size);
 
-                std::vector<double> medium_values = Casting::cast_py_to_broadcasted_vector<double>("medium", medium, target_size);
-
-                return std::make_shared<SphereSet>(
-                    diameter_values,
-                    MaterialSet(material_values),
-                    MediumSet(medium_values),
-                    true, parse_positions(position, target_size)
-                );
+                return std::make_shared<SphereSet>(diameter_values, materials, host, true, parse_positions(position, target_size));
             },
             py::arg("target_size"),
             py::arg("diameter"),
             py::arg("material"),
             py::arg("medium"),
-            py::kw_only(), py::arg("position") = py::none(),
+            py::kw_only(),
+            py::arg("position") = py::none(),
             R"pdoc(
                 Construct a sequential SphereSet by broadcasting scalar or single element inputs.
 
@@ -287,14 +286,13 @@ PYBIND11_MODULE(scatterer_set, module) {
             [ureg](const size_t &target_size, const py::object &diameter, const py::object &material, const py::object &medium) {
                 std::vector<double> diameter_value = Casting::cast_py_to_broadcasted_vector<double>("diameter", diameter, target_size, "meter");
 
-                std::vector<complex128> material_value = Casting::cast_py_to_broadcasted_vector<complex128>("material", material, target_size);
-
-                std::vector<double> medium_value = Casting::cast_py_to_broadcasted_vector<double>("medium", medium, target_size);
+                auto materials = Casting::Material::create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(material, "material", target_size);
+                auto host = Casting::Material::create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium", target_size);
 
                 return std::make_shared<InfiniteCylinderSet>(
                     diameter_value,
-                    MaterialSet(material_value),
-                    MediumSet(medium_value),
+                    materials,
+                    host,
                     true // is_sequential = true
                 );
             },
@@ -497,13 +495,11 @@ PYBIND11_MODULE(scatterer_set, module) {
 
                 std::vector<double> shell_thickness_value = Casting::cast_py_to_broadcasted_vector<double>("shell_thickness", shell_thickness, target_size, "meter");
 
-                std::vector<complex128> core_material_value = Casting::cast_py_to_broadcasted_vector<complex128>("core_material", core_material, target_size);
+                auto core = Casting::Material::create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(core_material, "core_material", target_size);
+                auto shell = Casting::Material::create_material_set_from_pyobject<MaterialSet, complex128, BaseMaterial, ConstantMaterial>(shell_material, "shell_material", target_size);
+                auto host = Casting::Material::create_material_set_from_pyobject<MediumSet, double, BaseMedium, ConstantMedium>(medium, "medium", target_size);
 
-                std::vector<complex128> shell_material_value = Casting::cast_py_to_broadcasted_vector<complex128>("shell_material", shell_material, target_size);
-
-                std::vector<double> medium_value = Casting::cast_py_to_broadcasted_vector<double>("medium", medium, target_size);
-
-                return std::make_shared<CoreShellSet>(core_diameter_value, shell_thickness_value, MaterialSet(core_material_value), MaterialSet(shell_material_value), MediumSet(medium_value), true, parse_positions(position, target_size));
+                return std::make_shared<CoreShellSet>(core_diameter_value, shell_thickness_value, core, shell, host, true, parse_positions(position, target_size));
             },
             py::arg("target_size"),
             py::arg("core_diameter"),

@@ -5,13 +5,17 @@ type: software
 authors:
   - family-names: "Poinsinet de Sivry-Houle"
     given-names: "Martin"
+    orcid: "https://orcid.org/0000-0002-3637-7673"
     affiliation: "Amsterdam UMC"
 abstract: >
   PyMieSim is an open-source Python package for fast and flexible Mie
   scattering simulations of spherical, cylindrical, and core-shell particles.
 license: "MIT"
 repository-code: "https://github.com/MartinPdeS/PyMieSim"
-doi: "10.1364/OPTCON.473102"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.4556073"
+    description: "Zenodo concept DOI for all archived PyMieSim versions"
 keywords:
   - Mie scattering
   - light scattering
@@ -20,3 +24,23 @@ keywords:
   - Rayleigh scattering
 version: "6.9.1"
 date-released: 2026-12-25
+preferred-citation:
+  type: article
+  title: "PyMieSim: an open-source library for fast and flexible far-field Mie scattering simulations"
+  authors:
+    - family-names: "Poinsinet de Sivry-Houle"
+      given-names: Martin
+      orcid: "https://orcid.org/0000-0002-3637-7673"
+    - family-names: Godbout
+      given-names: Nicolas
+      orcid: "https://orcid.org/0000-0001-9494-1175"
+    - family-names: Boudoux
+      given-names: Caroline
+      orcid: "https://orcid.org/0000-0002-2145-9086"
+  journal: Optics Continuum
+  year: 2023
+  volume: 2
+  issue: 3
+  start: 520
+  end: 534
+  doi: "10.1364/OPTCON.473102"

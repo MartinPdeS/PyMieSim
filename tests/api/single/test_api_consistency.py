@@ -3,6 +3,7 @@
 import numpy as np
 import pytest
 from PyMieSim import (
+    LabeledArray,
     Experiment,
     GaussianPlaneWave,
     GaussianPlaneWaveSet,
@@ -12,8 +13,6 @@ from PyMieSim import (
     PolarizationState,
     PolarizationSet,
     Simulation,
-    SimulationResult,
-    SimulationResults,
     Sphere,
     SphereSet,
     ureg,
@@ -50,12 +49,12 @@ def test_shared_validation(names, message):
 def test_multiple_single_measures_and_sweep_agree():
     simulation, experiment = configurations()
     raw = simulation.run(Measure.QSCA, 'Csca')
-    assert tuple(raw) == ('Qsca', 'Csca')
+    assert tuple(raw.coords['measure']) == ('Qsca', 'Csca')
     single = simulation.run(Measure.QSCA, 'Csca')
     sweep = experiment.run(Measure.QSCA, 'Csca')
-    assert isinstance(single, SimulationResults)
-    assert isinstance(sweep, SimulationResults)
-    for name in raw:
+    assert isinstance(single, LabeledArray)
+    assert isinstance(sweep, LabeledArray)
+    for name in raw.coords["measure"]:
         assert single[name].units == sweep[name].units
         np.testing.assert_allclose(raw[name].magnitude, sweep[name].magnitude[0, 0])
         np.testing.assert_allclose(single[name].magnitude, raw[name].magnitude)
@@ -64,15 +63,15 @@ def test_multiple_single_measures_and_sweep_agree():
 def test_typed_sweep_preserves_coordinates_and_unit_conversion():
     _, experiment = configurations()
     result = experiment.run('Csca')
-    assert isinstance(result, SimulationResult)
+    assert isinstance(result, LabeledArray)
     converted = result.to('nanometer ** 2')
     assert converted.dims == ('source:wavelength', 'scatterer:diameter')
     np.testing.assert_allclose(converted.coords['source:wavelength'], [600e-9, 700e-9])
-    assert converted.coordinate_units['source:wavelength'] == ureg.meter
-    labeled = converted.as_labeled_array()
+    assert converted.attrs['coordinate_units']['source:wavelength'] == ureg.meter
+    labeled = converted
     assert labeled.attrs['units']['Csca'] == ureg.nanometer ** 2
     np.testing.assert_allclose(labeled.as_numpy(), experiment.run('Csca').as_numpy() * 1e18)
-    np.testing.assert_allclose(result.as_labeled_array().as_numpy(), experiment.run('Csca').as_numpy())
+    np.testing.assert_allclose(result.as_numpy(), experiment.run('Csca').as_numpy())
 
 
 def test_typed_results_keep_singleton_axes_when_requested():
@@ -87,27 +86,27 @@ def test_typed_results_keep_singleton_axes_when_requested():
 def test_single_result_exports_scalar_labeled_array():
     simulation, _ = configurations()
     result = simulation.run('Csca').to('nanometer ** 2')
-    labeled = result.as_labeled_array()
+    labeled = result
     assert labeled.shape == ()
     assert labeled.dims == ()
     assert labeled.name == 'Csca'
     np.testing.assert_allclose(labeled.as_numpy(), result.magnitude)
 
 
-@pytest.mark.parametrize('method, field_count', [('get_farfields', 2), ('get_stokes', 4)])
-def test_field_overloads_match_native_return_shapes(method, field_count):
+@pytest.mark.parametrize('method, field_count', [('farfields', 2), ('stokes', 4)])
+def test_field_representations_match_native_return_shapes(method, field_count):
+    """Mesh and sampled representations expose their field values consistently."""
     simulation, _ = configurations()
     structured = getattr(simulation, method)(sampling=4, distance=1 * ureg.meter)
-    assert len(structured) == field_count + 1
-    for field in structured[:-1]:
+    structured_values = structured.electric if method == 'farfields' else structured.values
+    assert len(structured_values) == field_count
+    for field in structured_values:
         assert field.magnitude.shape == (4, 4)
-    sampled = getattr(simulation, method)(
-        phi=np.array([0., 30.]) * ureg.degree,
-        theta=np.array([0., 45.]) * ureg.degree,
-        distance=1 * ureg.meter,
-    )
-    assert len(sampled) == field_count
-    for field in sampled:
+    sampled = getattr(simulation, method)(phi=np.array([0., 30.]) * ureg.degree,
+                                         theta=np.array([0., 45.]) * ureg.degree, distance=1 * ureg.meter)
+    sampled_values = sampled.electric if method == 'farfields' else sampled.values
+    assert len(sampled_values) == field_count
+    for field in sampled_values:
         assert field.magnitude.shape == (2,)
 
 
@@ -153,23 +152,6 @@ def test_public_api_drops_legacy_aliases():
     assert not hasattr(experiment, 'get')
 
 
-def test_multiple_result_export_rejects_mismatched_coordinates():
-    from PyMieSim import SimulationResult, SimulationResults
-
-    first = SimulationResult(
-        measure='Qsca', value=np.array([1.0, 2.0]) * ureg.dimensionless,
-        dims=('diameter',), coords={'diameter': np.array([1.0, 2.0])},
-        coordinate_units={'diameter': ureg.meter},
-    )
-    second = SimulationResult(
-        measure='Qext', value=np.array([1.0, 2.0]) * ureg.dimensionless,
-        dims=('diameter',), coords={'diameter': np.array([1.0, 3.0])},
-        coordinate_units={'diameter': ureg.meter},
-    )
-    with pytest.raises(ValueError, match='same coordinates'):
-        SimulationResults({'Qsca': first, 'Qext': second}).as_labeled_array()
-
-
 @pytest.mark.parametrize("cylinder", [False, True], ids=["sphere-area", "cylinder-width"])
 def test_cross_section_units_and_property_table(cylinder, capsys):
     """Check the printed geometry, typed results, and sweep export against Qsca."""
@@ -201,11 +183,11 @@ def test_cross_section_units_and_property_table(cylinder, capsys):
 def test_result_display_and_invalid_measure_guidance():
     """Scalar and grid summaries and validation hints are specific to the configured API."""
     simulation, experiment = configurations()
-    assert repr(simulation.run("Qsca")).startswith("Scattering efficiency (Qsca) = ")
+    assert repr(simulation.run("Qsca")).startswith("Qsca = ")
     summary = repr(experiment.run("Csca").to("micrometer**2"))
-    assert "µm²" in summary and "(2, 2)" in summary
-    assert "source:wavelength: 600–700 nm (2)" in summary
-    assert "scatterer:diameter: 100–200 nm (2)" in summary
+    assert "(2, 2)" in summary
+    assert "source:wavelength" in summary
+    assert "scatterer:diameter" in summary
     for model, detector in ((simulation, "IntegratingSphere"), (experiment, "PhotodiodeSet")):
         with pytest.raises(ValueError, match=detector):
             model.run("coupling")

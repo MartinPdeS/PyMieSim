@@ -13,6 +13,7 @@ from ._plotting import (
 )
 from typing import Sequence
 from plotly.subplots import make_subplots
+from plotly import graph_objects as go
 from ..source_plot import add_vectors
 import numpy
 from PyMieSim.colormaps import blue_black_red
@@ -39,6 +40,9 @@ class FarFields(AngularPlotMixin):
         setup: object,
         sampling: int = 200,
         distance: Length = 1.0 * ureg.meter,
+        *,
+        phi=None,
+        theta=None,
     ) -> None:
         """Compute far-field components on a structured angular mesh.
 
@@ -50,6 +54,8 @@ class FarFields(AngularPlotMixin):
             Number of angular samples along each mesh direction.
         distance : pint.Quantity, optional
             Observation distance at which the fields are evaluated.
+        phi, theta : pint.Quantity, optional
+            Paired elevation and azimuth angles. If omitted, use the mesh.
 
         Attributes
         ----------
@@ -62,10 +68,37 @@ class FarFields(AngularPlotMixin):
         self.sampling = sampling
         self.distance = distance
 
-        self.E_phi, self.E_theta, self.mesh = self.setup.get_farfields(
-            sampling=self.sampling,
-            distance=self.distance,
-        )
+        self.phi = None
+        self.theta = None
+        if (phi is None) != (theta is None):
+            raise ValueError("Provide both phi and theta for sampled directions.")
+        if phi is None:
+            self.E_phi, self.E_theta, self.mesh = self.setup.get_farfields(sampling=self.sampling, distance=self.distance)
+        else:
+            if not hasattr(phi, "to") or not hasattr(theta, "to"):
+                raise TypeError("phi and theta must have angular units.")
+            phi_values = numpy.atleast_1d(phi.to(ureg.radian).magnitude)
+            theta_values = numpy.atleast_1d(theta.to(ureg.radian).magnitude)
+            if phi_values.ndim != 1 or theta_values.ndim != 1 or phi_values.size == 0 or phi_values.shape != theta_values.shape:
+                raise ValueError("phi and theta must be equally sized nonempty scalar or one-dimensional arrays.")
+            self.phi = phi_values * ureg.radian
+            self.theta = theta_values * ureg.radian
+            self.E_phi, self.E_theta = self.setup.get_farfields(phi=self.phi, theta=self.theta, distance=self.distance)
+            self.mesh = None
+
+    @property
+    def electric(self):
+        """Complex electric components ``(E_phi, E_theta)`` in V/m."""
+        return self.E_phi, self.E_theta
+
+    @property
+    def intensity(self):
+        """Squared electric-field magnitude, in V²/m²; not irradiance."""
+        return abs(self.E_phi)**2 + abs(self.E_theta)**2
+
+    def plot_3d(self, **kwargs):
+        """Draw the angular mesh or paired directions in three dimensions."""
+        return self.plot(**kwargs)
 
     def plot(
         self,
@@ -192,6 +225,23 @@ class FarFields(AngularPlotMixin):
             Plotly figure containing the spherical far-field plot.
         """
         field = field.lower().strip()
+        if self.mesh is None:
+            field_values, field_label, field_type, _ = self._get_field_data(field)
+            if scale not in ("linear", "log"):
+                raise ValueError("scale must be 'linear' or 'log'.")
+            color = field_values
+            if field_type == "intensity" and scale == "log":
+                color = numpy.log10(numpy.maximum(field_values, numpy.finfo(float).tiny))
+                field_label = "log10(" + field_label + ")"
+            phi = self.phi.m_as("radian")
+            theta = self.theta.m_as("radian")
+            figure = StyledFigure(go.Scatter3d(
+                x=numpy.cos(phi) * numpy.cos(theta), y=numpy.cos(phi) * numpy.sin(theta), z=numpy.sin(phi),
+                mode="markers", marker=dict(size=5, color=color, colorscale="Viridis", showscale=show_colorbar, colorbar=dict(title=field_label)),
+                customdata=field_values, hovertemplate="value=%{customdata:.5g}<extra></extra>",
+            ))
+            figure.update_layout(width=100 * unit_size[0], height=100 * unit_size[1], scene=dict(aspectmode="data"))
+            return finish_figure(figure=figure, show=show)
 
         cartesian = self.mesh.spherical_mesh.to_cartesian()
 
@@ -304,6 +354,8 @@ class FarFields(AngularPlotMixin):
         plotly.graph_objects.Figure
             Plotly figure containing the far-field heatmaps.
         """
+        if self.mesh is None:
+            raise ValueError("A heatmap requires structured sampling; use plot() for paired angles.")
         kind = kind.lower().strip()
 
         if kind == "intensity":
@@ -811,9 +863,12 @@ class FarFields(AngularPlotMixin):
         PyVista implementation, where fields were attached to the
         ``StructuredGrid`` as ``field.flatten(order="F")``.
         """
-        return self._as_square_array(
-            self._quantity_to_magnitude_array(value)
-        ).T
+        array = self._quantity_to_magnitude_array(value)
+        if getattr(self, "mesh", object()) is None:
+            return array
+        if getattr(getattr(self, "setup", None), "centers", None) is not None:
+            return self._as_square_array(array)
+        return self._as_square_array(array).T
 
     def _wrap_phase(
         self,

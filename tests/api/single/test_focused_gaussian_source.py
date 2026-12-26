@@ -24,11 +24,11 @@ def parameters():
 def sampled_fields(*, source, diameter_nm=830, medium_index=1.33, position=None):
     """Sample both complex field components in asymmetric directions, in V/m."""
     sphere = Sphere(diameter=diameter_nm * ureg.nanometer, material=1.62, medium=medium_index, position=position)
-    fields = Simulation(source=source, scatterer=sphere).get_farfields(
+    fields = Simulation(source=source, scatterer=sphere).farfields(
         phi=[-17, 28, 63] * ureg.degree,
         theta=[7, 85, 143] * ureg.degree,
         distance=1 * ureg.millimeter,
-    )
+    ).electric
     return np.array([component.m_as("volt/meter") for component in fields])
 
 
@@ -150,7 +150,7 @@ def test_plane_wave_observables_unavailable(parameters):
         with pytest.raises(ValueError, match=measure):
             simulation.run(measure)
     with pytest.raises(ValueError, match="get_farfields"):
-        simulation.get_s1s2(angles=[45] * ureg.degree)
+        simulation.s1s2(angles=[45] * ureg.degree).amplitudes
 
 
 @pytest.mark.parametrize("field_type", ["incident", "scattered", "total"])
@@ -177,9 +177,9 @@ def test_phase_function_matches_angle_sampled_fields(parameters):
     simulation = Simulation(source=Gaussian(**parameters), scatterer=sphere)
     phase_function = simulation.spf(sampling=13).SPF
     # The 13-point mesh spans elevations [-90, 90] and azimuths [-180, 180] in degrees.
-    fields = simulation.get_farfields(
+    fields = simulation.farfields(
         phi=[-30, 15, 60] * ureg.degree, theta=[30, 120, -60] * ureg.degree, distance=1 * ureg.meter
-    )
+    ).electric
     intensity = sum(abs(field.m_as("volt/meter")) ** 2 for field in fields)
     samples = phase_function[[4, 7, 10], [7, 10, 4]]
     np.testing.assert_allclose(samples / samples[0], intensity / intensity[0], rtol=1e-12, atol=0)

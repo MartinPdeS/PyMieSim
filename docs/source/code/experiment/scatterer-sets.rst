@@ -36,7 +36,7 @@ In ``SphereSet.build_sequential``, a single center broadcasts to every row.
 A scan along one Cartesian axis uses ``scatterer:x``, ``scatterer:y`` or
 ``scatterer:z`` as its result dimension. Other paths use the zero-based
 ``scatterer:position`` row index. The ordered Cartesian lengths are available
-in ``result.metadata["positions"]``.
+in ``result.attrs["positions"]``.
 
 .. autoclass:: PyMieSim.PositionSet
    :members: line, circle, coordinates

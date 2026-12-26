@@ -15,6 +15,8 @@ void Sphere::init(const std::shared_ptr<BaseSource> &source, size_t _max_order) 
     this->compute_cross_section();
     this->compute_size_parameter(source);
     this->max_order = (_max_order == 0) ? this->get_wiscombe_criterion(this->size_parameter) : _max_order;
+    this->cn.clear();
+    this->dn.clear();
     this->compute_an_bn(this->max_order);
 }
 
@@ -165,18 +167,20 @@ std::pair<std::vector<complex128>, std::vector<complex128>> Sphere::compute_s1s2
     return compute_illuminated_s1s2(phi, nullptr);
 }
 
-
 std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
-    this->compute_cn_dn(this->max_order);
+    if (this->cn.size() != this->max_order || this->dn.size() != this->max_order)
+        this->compute_cn_dn(this->max_order);
 
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
-        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
+    const bool vector_field = field_type == "__electric_vector" || field_type == "__magnetic_vector";
+    const bool magnetic = field_type == "Hx" || field_type == "Hy" || field_type == "Hz" || field_type == "|H|" || field_type == "__magnetic_vector";
+    if (!magnetic && !vector_field && field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
+        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|, Hx, Hy, Hz, |H|");
 
     const std::size_t number_of_points = x.size();
     if (number_of_points != y.size() || number_of_points != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
 
-    std::vector<complex128> field_values(number_of_points);
+    std::vector<complex128> field_values(vector_field ? number_of_points * 3 : number_of_points);
 
     const double radius_particle = 0.5 * this->diameter;
 
@@ -191,8 +195,8 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
     const complex128 i_unit(0.0, 1.0);
 
     const double amplitude = source->amplitude_in_medium(medium_index);
-    const complex128 E0x = source->polarization.jones_vector[0] * amplitude;
-    const complex128 E0y = source->polarization.jones_vector[1] * amplitude;
+    const complex128 incident_x = source->polarization.jones_vector[0] * amplitude;
+    const complex128 incident_y = source->polarization.jones_vector[1] * amplitude;
 
     auto clamp_m1_p1_local = [](double value) -> double {
         if (value < -1.0)
@@ -249,17 +253,25 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
         const double r_cartesian = std::sqrt(x_position * x_position + y_position * y_position + z_position * z_position);
 
         const bool is_inside = r_cartesian < radius_particle;
+        const complex128 impedance_factor = magnetic ? (is_inside ? particle_refractive_index : complex128(medium_index, 0.0)) / (Constants::MU0 * Constants::LIGHT_SPEED) : complex128(1.0, 0.0);
+        const complex128 E0x = (magnetic ? -incident_y : incident_x) * impedance_factor;
+        const complex128 E0y = (magnetic ? incident_x : incident_y) * impedance_factor;
         const complex128 kr_inside = k_particle * r_cartesian;
 
         if (is_inside && std::abs(kr_inside) < 1e-15) {
             // Only the regular electric dipole survives as k_particle * r tends to zero.
-            const complex128 center_x = dn.front() * E0x;
-            const complex128 center_y = dn.front() * E0y;
-            if (field_type == "Ex")
+            const complex128 center_coefficient = magnetic ? cn.front() : dn.front();
+            const complex128 center_x = center_coefficient * E0x;
+            const complex128 center_y = center_coefficient * E0y;
+            if (vector_field) {
+                field_values[3 * point_index] = center_x;
+                field_values[3 * point_index + 1] = center_y;
+                field_values[3 * point_index + 2] = 0;
+            } else if (field_type == "Ex" || field_type == "Hx")
                 field_values[point_index] = center_x;
-            else if (field_type == "Ey")
+            else if (field_type == "Ey" || field_type == "Hy")
                 field_values[point_index] = center_y;
-            else if (field_type == "|E|")
+            else if (field_type == "|E|" || field_type == "|H|")
                 field_values[point_index] = std::hypot(std::abs(center_x), std::abs(center_y));
             continue;
         }
@@ -295,10 +307,10 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
 
             const complex128 Pn1 = pi_n * complex128(sin_theta, 0.0);
 
-            const complex128 a_n = this->an[n - 1];
-            const complex128 b_n = this->bn[n - 1];
-            const complex128 c_n = this->cn[n - 1];
-            const complex128 d_n = this->dn[n - 1];
+            const complex128 a_n = magnetic ? this->bn[n - 1] : this->an[n - 1];
+            const complex128 b_n = magnetic ? this->an[n - 1] : this->bn[n - 1];
+            const complex128 c_n = magnetic ? this->dn[n - 1] : this->cn[n - 1];
+            const complex128 d_n = magnetic ? this->cn[n - 1] : this->dn[n - 1];
 
             const complex128 nn1 = complex128(nd * (nd + 1.0), 0.0);
 
@@ -397,11 +409,15 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
 
         const complex128 Ez = Er * (cos_theta) + Etheta * (-sin_theta);
 
-        if (field_type == "Ex") {
+        if (vector_field) {
+            field_values[3 * point_index] = Ex;
+            field_values[3 * point_index + 1] = Ey;
+            field_values[3 * point_index + 2] = Ez;
+        } else if (field_type == "Ex" || field_type == "Hx") {
             field_values[point_index] = Ex;
-        } else if (field_type == "Ey") {
+        } else if (field_type == "Ey" || field_type == "Hy") {
             field_values[point_index] = Ey;
-        } else if (field_type == "Ez") {
+        } else if (field_type == "Ez" || field_type == "Hz") {
             field_values[point_index] = Ez;
         } else {
             const double mag = std::sqrt(std::norm(Ex) + std::norm(Ey) + std::norm(Ez));
@@ -413,16 +429,19 @@ std::vector<complex128> Sphere::get_total_nearfields(const std::vector<double> &
 }
 
 std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
-    this->compute_an_bn(this->max_order); // or whatever computes an,bn
+    if (this->an.size() != this->max_order || this->bn.size() != this->max_order)
+        this->compute_an_bn(this->max_order);
 
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
-        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
+    const bool vector_field = field_type == "__electric_vector" || field_type == "__magnetic_vector";
+    const bool magnetic = field_type == "Hx" || field_type == "Hy" || field_type == "Hz" || field_type == "|H|" || field_type == "__magnetic_vector";
+    if (!magnetic && !vector_field && field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
+        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|, Hx, Hy, Hz, |H|");
 
     const std::size_t number_of_points = x.size();
     if (number_of_points != y.size() || number_of_points != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
 
-    std::vector<complex128> field_values(number_of_points);
+    std::vector<complex128> field_values(vector_field ? number_of_points * 3 : number_of_points);
 
     const double radius_particle = 0.5 * this->diameter;
 
@@ -433,8 +452,8 @@ std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<doubl
     const complex128 i_unit(0.0, 1.0);
 
     const double amplitude = source->amplitude_in_medium(medium_index);
-    const complex128 E0x = source->polarization.jones_vector[0] * amplitude;
-    const complex128 E0y = source->polarization.jones_vector[1] * amplitude;
+    const complex128 incident_x = source->polarization.jones_vector[0] * amplitude;
+    const complex128 incident_y = source->polarization.jones_vector[1] * amplitude;
 
     std::function<double(double)> clamp_m1_p1_local = [](double value) -> double {
         if (value < -1.0)
@@ -473,7 +492,10 @@ std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<doubl
     };
 
     // If field_type == "|E|" we need all components to build magnitude
-    const bool need_vector_magnitude = (field_type == "|E|");
+    const bool need_vector_magnitude = (field_type == "|E|" || field_type == "|H|");
+    const double impedance_factor = magnetic ? medium_index / (Constants::MU0 * Constants::LIGHT_SPEED) : 1.0;
+    const complex128 E0x = (magnetic ? -incident_y : incident_x) * impedance_factor;
+    const complex128 E0y = (magnetic ? incident_x : incident_y) * impedance_factor;
 
     for (std::size_t point_index = 0; point_index < number_of_points; ++point_index) {
 
@@ -483,16 +505,12 @@ std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<doubl
 
         const double r_cartesian = std::sqrt(x_position * x_position + y_position * y_position + z_position * z_position);
 
-        if (r_cartesian < 1e-15) {
-            field_values[point_index] = complex128(0.0, 0.0);
+        if (r_cartesian < 1e-15)
             continue;
-        }
 
         const bool is_inside = (r_cartesian < radius_particle);
-        if (is_inside) {
-            field_values[point_index] = complex128(0.0, 0.0);
+        if (is_inside)
             continue;
-        }
 
         const double mu_raw = z_position / r_cartesian;
         const double mu = clamp_m1_p1_local(mu_raw);
@@ -522,8 +540,8 @@ std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<doubl
             const complex128 tau_n = tau_vector[n - 1];
             const complex128 Pn1 = pi_n * complex128(sin_theta, 0.0);
 
-            const complex128 a_n = this->an[n - 1];
-            const complex128 b_n = this->bn[n - 1];
+            const complex128 a_n = magnetic ? this->bn[n - 1] : this->an[n - 1];
+            const complex128 b_n = magnetic ? this->an[n - 1] : this->bn[n - 1];
 
             const complex128 nn1 = complex128(nd * (nd + 1.0), 0.0);
 
@@ -569,10 +587,14 @@ std::vector<complex128> Sphere::get_scattered_nearfields(const std::vector<doubl
 
         const complex128 Ez = Er * (cos_theta) + Etheta * (-sin_theta);
 
-        if (!need_vector_magnitude) {
-            if (field_type == "Ex")
+        if (vector_field) {
+            field_values[3 * point_index] = Ex;
+            field_values[3 * point_index + 1] = Ey;
+            field_values[3 * point_index + 2] = Ez;
+        } else if (!need_vector_magnitude) {
+            if (field_type == "Ex" || field_type == "Hx")
                 field_values[point_index] = Ex;
-            else if (field_type == "Ey")
+            else if (field_type == "Ey" || field_type == "Hy")
                 field_values[point_index] = Ey;
             else
                 field_values[point_index] = Ez;

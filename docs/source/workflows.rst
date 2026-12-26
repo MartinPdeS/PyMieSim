@@ -16,6 +16,7 @@ without importing generated C++ extension modules.
    workflows/inverse_fitting
    workflows/detector_coupling
    workflows/visualizing_fields
+   workflows/spherical_waves
 
 The typical PyMieSim workflow is:
 

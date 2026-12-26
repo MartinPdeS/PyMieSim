@@ -280,7 +280,7 @@ def test_detector_experiment_polarization_filter(
     )
 
     # Get the coupling values for both polarization filters
-    result = setup.run("coupling").as_labeled_array()
+    result = setup.run("coupling")
     coupling_values = result.as_numpy()
 
     # Assert that the coupling values for 0° and 180° polarization are equal

@@ -46,6 +46,26 @@ py::array LabeledArray::as_numpy() const {
     return values_;
 }
 
+py::object LabeledArray::quantity() const {
+    if (!attrs_.contains("measures") || !attrs_.contains("units"))
+        throw std::invalid_argument("Quantity conversion requires measure and unit metadata.");
+    const auto measures = attrs_["measures"].cast<py::sequence>();
+    if (measures.size() != 1)
+        throw std::invalid_argument("Select one measure before accessing its quantity.");
+    const auto units = attrs_["units"].cast<py::dict>();
+    return py::module_::import("PyMieSim.units").attr("ureg").attr("Quantity")(as_numpy(), units[measures[0]]);
+}
+
+LabeledArray LabeledArray::to(py::object unit) const {
+    const py::object converted = quantity().attr("to")(unit);
+    py::dict attributes = attrs_.attr("copy")();
+    const auto measures = attributes["measures"].cast<py::sequence>();
+    py::dict units;
+    units[measures[0]] = converted.attr("units");
+    attributes["units"] = units;
+    return LabeledArray(converted.attr("magnitude"), dims_, coords_, attributes, name_);
+}
+
 py::object LabeledArray::as_dataframe() const {
     py::module_ numpy = py::module_::import("numpy");
     py::object dataframe_type = py::module_::import("pandas").attr("DataFrame");
@@ -82,6 +102,28 @@ py::object LabeledArray::as_dataframe() const {
         columns[py::str(value_name)] = values_.attr("reshape")(-1);
     }
 
+    if (attrs_.contains("paired_coordinates") && std::find(dims_.begin(), dims_.end(), "sample") != dims_.end()) {
+        py::dict paired = attrs_["paired_coordinates"].cast<py::dict>();
+        for (auto item : paired) {
+            py::object coordinate = py::reinterpret_borrow<py::object>(item.second);
+            if (py::hasattr(coordinate, "magnitude"))
+                coordinate = coordinate.attr("magnitude");
+            py::array values = py::array::ensure(coordinate);
+            if (!values)
+                throw std::invalid_argument("Paired coordinates must be array-like.");
+            if (values.ndim() == 1) {
+                columns[item.first] = values;
+            } else if (values.ndim() == 2 && values.shape(1) == 3 && py::str(item.first).cast<std::string>() == "scatterer:position") {
+                for (std::size_t axis = 0; axis < 3; ++axis) {
+                    const std::string name = std::string("scatterer:") + "xyz"[axis];
+                    columns[py::str(name)] = values.attr("__getitem__")(py::make_tuple(py::slice(py::none(), py::none(), py::none()), py::int_(axis)));
+                }
+            } else {
+                throw std::invalid_argument("Paired coordinates must be one-dimensional or Cartesian positions.");
+            }
+        }
+    }
+
     py::object dataframe = dataframe_type(columns);
     py::dict dataframe_attrs = dataframe.attr("attrs").cast<py::dict>();
     for (std::pair<py::handle, py::handle> item : attrs_)
@@ -104,6 +146,7 @@ LabeledArray LabeledArray::isel(py::dict indexers) const {
     std::vector<std::string> new_dims;
     py::dict new_coords;
     py::dict selected_attrs = attrs_.attr("copy")();
+    py::object selected_name = name_;
     py::ssize_t current_axis = 0;
 
     for (std::size_t axis = 0; axis < dims_.size(); ++axis) {
@@ -116,6 +159,14 @@ LabeledArray LabeledArray::isel(py::dict indexers) const {
             continue;
         }
         py::object selector = indexers[dimension];
+
+        if (dims_[axis] == "sample" && selected_attrs.contains("paired_coordinates")) {
+            py::dict coordinates = selected_attrs["paired_coordinates"].cast<py::dict>();
+            py::dict selected;
+            for (auto item : coordinates)
+                selected[item.first] = py::reinterpret_borrow<py::object>(item.second).attr("__getitem__")(selector);
+            selected_attrs["paired_coordinates"] = selected;
+        }
 
         if (selected_attrs.contains("position_dimension") && dimension.equal(selected_attrs["position_dimension"])) {
             auto positions = selected_attrs["positions"].attr("__getitem__")(selector);
@@ -130,6 +181,19 @@ LabeledArray LabeledArray::isel(py::dict indexers) const {
             py::ssize_t index = selector.cast<py::ssize_t>();
             selected_values = numpy.attr("take")(selected_values, index, py::arg("axis") = current_axis);
             selected_coordinate = numpy.attr("take")(coords_[dimension], index);
+            if (dims_[axis] == "measure") {
+                selected_name = py::str(selected_coordinate);
+                selected_attrs["measures"] = py::make_tuple(selected_name);
+                for (const char *key : {"units", "weighting"}) {
+                    if (selected_attrs.contains(key)) {
+                        py::dict source = selected_attrs[key].cast<py::dict>();
+                        py::dict chosen;
+                        if (source.contains(selected_name))
+                            chosen[selected_name] = source[selected_name];
+                        selected_attrs[key] = chosen;
+                    }
+                }
+            }
             continue;
         }
         if (!py::isinstance<py::slice>(selector))
@@ -141,20 +205,39 @@ LabeledArray LabeledArray::isel(py::dict indexers) const {
         selectors[current_axis] = selector;
         selected_values = selected_values.attr("__getitem__")(selectors);
         selected_coordinate = coords_[dimension].attr("__getitem__")(selector);
+        if (dims_[axis] == "measure") {
+            const py::list selected_measures = selected_coordinate.attr("tolist")();
+            selected_attrs["measures"] = py::tuple(selected_measures);
+            for (const char *key : {"units", "weighting"}) {
+                if (selected_attrs.contains(key)) {
+                    const py::dict source = selected_attrs[key].cast<py::dict>();
+                    py::dict chosen;
+                    for (const auto measure : selected_measures)
+                        if (source.contains(measure))
+                            chosen[measure] = source[measure];
+                    selected_attrs[key] = chosen;
+                }
+            }
+        }
         new_dims.push_back(dims_[axis]);
         new_coords[dimension] = selected_coordinate;
         ++current_axis;
     }
 
-    return LabeledArray(selected_values, new_dims, new_coords, selected_attrs, name_);
+    return LabeledArray(selected_values, new_dims, new_coords, selected_attrs, selected_name);
 }
 
 py::object LabeledArray::mean(py::object dimension) const {
     py::module_ numpy = py::module_::import("numpy");
-    if (dimension.is_none())
+    if (dimension.is_none()) {
+        if (std::find(dims_.begin(), dims_.end(), "measure") != dims_.end())
+            throw std::invalid_argument("Select a measure before reducing; different measures may have different units.");
         return numpy.attr("mean")(values_);
+    }
 
     std::string dim = py::cast<std::string>(dimension);
+    if (dim == "measure")
+        throw std::invalid_argument("Select a measure before reducing; different measures may have different units.");
     std::vector<std::string>::const_iterator iterator = std::find(dims_.begin(), dims_.end(), dim);
     if (iterator == dims_.end())
         throw std::invalid_argument("unknown dimension: " + dim);
@@ -192,6 +275,18 @@ py::tuple LabeledArray::shape() const {
 
 std::string LabeledArray::repr() const {
     std::ostringstream stream;
-    stream << "LabeledArray(shape=" << py::str(shape()).cast<std::string>() << ", dims=" << py::str(dims()).cast<std::string>() << ")";
+    if (!name_.is_none() && attrs_.contains("measures") && attrs_.contains("units")) {
+        const auto measures = attrs_["measures"].cast<py::sequence>();
+        const auto units = attrs_["units"].cast<py::dict>();
+        if (measures.size() == 1 && units.contains(measures[0]) && values_.ndim() == 0) {
+            const py::object formatted = py::module_::import("builtins").attr("format")(quantity(), ".5g~P");
+            stream << py::str(name_).cast<std::string>() << " = " << py::str(formatted).cast<std::string>();
+            return stream.str();
+        }
+    }
+    stream << "LabeledArray(";
+    if (!name_.is_none())
+        stream << "name=" << py::repr(name_).cast<std::string>() << ", ";
+    stream << "shape=" << py::str(shape()).cast<std::string>() << ", dims=" << py::str(dims()).cast<std::string>() << ")";
     return stream.str();
 }

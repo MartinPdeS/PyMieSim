@@ -56,34 +56,26 @@ def test_valid_experiment():
     experiment.get_sequential(SphereSet.available_measure_list[0])
 
 
-def test_invalid_medium_refractive_index():
-    """
-    Test that using an invalid medium refractive_index (Material.water) raises a ValueError.
-
-    When medium_refractive_index is defined using Material.water, the configuration should be rejected.
-    """
-    with pytest.raises((AttributeError, RuntimeError, ValueError)):
-        SphereSet.build_sequential(
-            diameter=np.linspace(400, 1400, TOTAL_SIZE) * ureg.nanometer,
-            material=1.4,
-            medium=from_pyoptik(PyOptik.load_material(name="main/H2O/Daimon-19.0C"), medium=True),  # This should trigger an error
-            target_size=TOTAL_SIZE,
-        )
-
-
-def test_invalid_refractive_index():
-    """
-    Test that using an invalid refractive_index (Material.water) for the scatterer raises a ValueError.
-
-    When refractive_index is defined using Material.water, the configuration should be rejected.
-    """
-    with pytest.raises((AttributeError, RuntimeError, ValueError)):
-        SphereSet.build_sequential(
-            diameter=np.linspace(400, 1400, TOTAL_SIZE) * ureg.nanometer,
-            material=from_pyoptik(PyOptik.load_material(name="main/H2O/Daimon-19.0C")),  # This should trigger an error
-            medium=1.0,
-            target_size=TOTAL_SIZE,
-        )
+@pytest.mark.parametrize("role", ["material", "medium"])
+def test_dispersive_material_broadcasts_in_sequential_sweep(role):
+    """Dispersive materials and host media evaluate at each paired wavelength."""
+    water = from_pyoptik(PyOptik.load_material(name="main/H2O/Daimon-19.0C"), medium=role == "medium")
+    particle = SphereSet.build_sequential(
+        diameter=np.linspace(400, 1400, TOTAL_SIZE) * ureg.nanometer,
+        material=water if role == "material" else 1.4,
+        medium=water if role == "medium" else 1.0,
+        target_size=TOTAL_SIZE,
+    )
+    source = GaussianPlaneWaveSet.build_sequential(
+        target_size=TOTAL_SIZE,
+        wavelength=np.linspace(600, 1000, TOTAL_SIZE) * ureg.nanometer,
+        polarization=0 * ureg.degree,
+        optical_power=1e-3 * ureg.watt,
+        numerical_aperture=0.2,
+    )
+    values = Experiment(scatterer_set=particle, source_set=source).get_sequential("Qsca")
+    assert values.shape == (TOTAL_SIZE,)
+    assert np.all(np.isfinite(values))
 
 
 def test_parameter_broadcasting():

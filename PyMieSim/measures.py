@@ -11,6 +11,9 @@ class Measure(str, Enum):
     Enum values intentionally match the historical string API.
     """
 
+    PSCA = "Psca"
+    PABS = "Pabs"
+    PEXT = "Pext"
     QSCA = "Qsca"
     QEXT = "Qext"
     QABS = "Qabs"
@@ -47,19 +50,22 @@ class Measure(str, Enum):
 
         if self.value.startswith("C") or self is Measure.CROSS_SECTION:
             return "area"
-        if self is Measure.COUPLING:
+        if self is Measure.COUPLING or self.value.startswith("P"):
             return "power"
         return "dimensionless"
 
 
 MeasureName = Literal[
-    "Qsca", "Qext", "Qabs", "Qback", "Qforward", "Qratio", "Qpr",
+    "Psca", "Pabs", "Pext", "Qsca", "Qext", "Qabs", "Qback", "Qforward", "Qratio", "Qpr",
     "Csca", "Cext", "Cabs", "Cback", "Cratio", "Cforward", "Cpr",
     "cross_section", "size_parameter", "g", "g_with_farfields", "coupling",
 ]
 MeasureLike = str | Measure
 
 
+Psca: Final[str] = Measure.PSCA.value
+Pabs: Final[str] = Measure.PABS.value
+Pext: Final[str] = Measure.PEXT.value
 Qsca: Final[str] = Measure.QSCA.value
 Qext: Final[str] = Measure.QEXT.value
 Qabs: Final[str] = Measure.QABS.value
@@ -96,7 +102,7 @@ def normalize_measures(measures: Iterable[MeasureLike]) -> list[str]:
 
 
 __all__ = [
-    "ALL_MEASURES", "Cabs", "Cback", "Cext", "Cforward", "Cpr", "Cratio",
+    "Psca", "Pext", "Pabs", "ALL_MEASURES", "Cabs", "Cback", "Cext", "Cforward", "Cpr", "Cratio",
     "Csca", "Measure", "Qabs", "Qback", "Qext", "Qforward", "Qpr", "Qratio",
     "Qsca", "coupling", "cross_section", "g", "g_with_farfields", "MeasureLike", "MeasureName",
     "normalize_measure", "normalize_measures", "size_parameter",

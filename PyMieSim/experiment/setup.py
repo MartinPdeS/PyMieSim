@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-from typing import List, Dict, Iterable, Iterator, Callable, overload, cast
+from typing import List, Dict, Iterable, Iterator, Callable, cast
 from dataclasses import dataclass
 from concurrent.futures import CancelledError
 from pint import Quantity, Unit
@@ -15,7 +15,6 @@ from PyMieSim.experiment._setup import Setup as SETUP
 from PyMieSim.labeled_array import LabeledArray
 from PyMieSim.distributions import ParticleSizeDistribution
 from PyMieSim.population import JointParticleDistribution
-from PyMieSim.results import SimulationResult, SimulationResults, _axis_summary
 from PyMieSim.measures import MeasureLike, Measure, validate_measures
 
 
@@ -88,7 +87,19 @@ class Experiment(SETUP):
         for name, coordinates in values.items():
             axis = np.asarray(coordinates)
             if axis.size > 1 and (not paired or not np.all(axis == axis[0])):
-                lines.append(_axis_summary(name=name, axis=axis, unit=units.get(name)))
+                unit = units.get(name)
+                if axis.dtype.kind in "iuf":
+                    low, high = float(axis.min()), float(axis.max())
+                    suffix = ""
+                    if unit is not None:
+                        scale = max(abs(low), abs(high))
+                        compact = (scale * unit).to_compact().units if np.isfinite(scale) and scale else unit
+                        low, high = (low * unit).to(compact).magnitude, (high * unit).to(compact).magnitude
+                        suffix = f" {compact:~P}".rstrip()
+                    span = f"{low:.5g}" if low == high else f"{low:.5g}–{high:.5g}"
+                    lines.append(f"{name}: {span}{suffix} ({axis.size})")
+                else:
+                    lines.append(f"{name}: {axis.size} values")
         return "\n".join(lines)
 
     def mueller_matrix(
@@ -145,37 +156,14 @@ class Experiment(SETUP):
     # Main public interface
     # ------------------------------------------------------------------
 
-    @overload
-    def run(self, measure: MeasureLike, /, *, drop_unique_level: bool = True, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> SimulationResult: ...
+    def run(self, *measures: MeasureLike, drop_unique_level: bool = True, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> LabeledArray:
+        """Compute measures as a unit-aware labeled array over the parameter grid.
 
-    @overload
-    def run(self, first: MeasureLike, second: MeasureLike, /, *measures: MeasureLike, drop_unique_level: bool = True, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> SimulationResults: ...
-
-    def run(self, *measures: MeasureLike, drop_unique_level: bool = True, max_chunk_bytes: int = 64 * 1024 * 1024, progress: Callable[[int, int], None] | None = None, cancel: Callable[[], bool] | None = None) -> SimulationResult | SimulationResults:
-        """Compute named measures over the parameter grid.
-
-        Singleton axes are removed by default; pass ``drop_unique_level=False``
-        to retain every configured parameter axis. Large sweeps are evaluated
-        in chunks of at most ``max_chunk_bytes`` of numeric output. The final
-        result remains in memory; use :meth:`iter_chunks` to stream it instead.
-        ``progress(completed, total)`` and ``cancel()`` run between chunks;
-        cancellation raises :class:`concurrent.futures.CancelledError`.
+        Singleton axes are removed by default. Large computations are chunked;
+        the final result remains in memory. Use ``iter_chunks`` to stream it.
         """
         names = validate_measures(measures, self.available_measures, experiment=True)
-        labeled = self._build_labeled_array(names, drop_unique_level, max_chunk_bytes=max_chunk_bytes, progress=progress, cancel=cancel)
-        if len(names) == 1:
-            return SimulationResult.from_labeled_array(labeled)
-        results = {}
-        for index, name in enumerate(names):
-            selected = labeled.isel({"measure": index})
-            attrs = {
-                **selected.attrs,
-                "measures": (name,),
-                "units": {name: selected.attrs["units"][name]},
-            }
-            data = LabeledArray(selected.as_numpy(), list(selected.dims), dict(selected.coords), attrs, name)
-            results[name] = SimulationResult.from_labeled_array(data)
-        return SimulationResults(results)
+        return self._build_labeled_array(names, drop_unique_level, max_chunk_bytes=max_chunk_bytes, progress=progress, cancel=cancel)
 
     def iter_chunks(
         self, *measures: MeasureLike, chunk_size: int = 65536,

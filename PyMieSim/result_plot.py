@@ -123,6 +123,14 @@ def plot_result(*, result, x, y, ax, cmap, std, alpha, legend, show):
     if not dims:
         raise ValueError("plot requires at least one parameter dimension")
     x = dims[0] if x is None else x
+    if x not in dims:
+        aliases = {"NA": "numerical_aperture", "cache_NA": "cache_numerical_aperture"}
+        requested = aliases.get(x, x)
+        matches = [dimension for dimension in dims if aliases.get(dimension.rsplit(":", 1)[-1], dimension.rsplit(":", 1)[-1]) == requested]
+        if len(matches) == 1:
+            x = matches[0]
+        elif len(matches) > 1:
+            raise ValueError(f"ambiguous dimension {x!r}; use a qualified dimension name")
     for name in (x, std):
         if name is not None and name not in dims:
             raise ValueError(f"unknown dimension: {name}")

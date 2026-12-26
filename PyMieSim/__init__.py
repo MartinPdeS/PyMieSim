@@ -13,19 +13,23 @@ import PyMieSim.material as _
 import PyMieSim.polarization as _
 
 from .single.api import Simulation
-from .single.multipoles import Multipoles
+from .single.multipoles import Multipoles, MultipoleSpectrum
 from .optics import LinearPolarizer, HalfWavePlate, QuarterWavePlate
+from .cluster import SphereCluster
+from .spherical import MultilayerSphere
+from .illumination import IncidentFields, PlaneWaveSuperposition
+from .fields import ElectromagneticFields, FieldConvergence
+from .beam_shape import BeamShapeCoefficients
 from .single.representations import MuellerMatrix
 from .measures import (
-    Cabs, Cback, Cext, Cforward, Cpr, Cratio, Csca,
+    Psca, Pext, Pabs, Cabs, Cback, Cext, Cforward, Cpr, Cratio, Csca,
     Measure, MeasureLike, MeasureName, Qabs, Qback, Qext, Qforward, Qpr, Qratio, Qsca,
     coupling, cross_section, g, g_with_farfields, size_parameter,
 )
 from .distributions import ParticleSizeDistribution
-from .population import JointParticleDistribution
+from .population import JointParticleDistribution, ParticlePopulation
 from .inverse import FitParameter, MeasuredData, ParameterFitResult, fit_parameters
 from .inverse import FitResult, Observation, Parameter
-from .results import SimulationResult, SimulationResults
 from .coordinates import Cartesian, Spherical, VectorField
 from .experiment.detector_set import CoherentModeSet, PhotodiodeSet
 from .experiment.material_set import MaterialSet, MediumSet
@@ -47,13 +51,23 @@ from .materials import from_pyoptik
 from .mesh import FibonacciMesh, FullMesh
 from .labeled_array import LabeledArray
 from .polarization import LeftCircular, PolarizationState, RightCircular
-from .single.detector import CoherentMode, IntegratingSphere, Photodiode
-from .single.scatterer import CoreShell, InfiniteCylinder, Sphere, ThreeLayerSphere
-from .single.source import FocusedGaussian, Gaussian, GaussianPlaneWave, PlaneWave
+from .single.detector import IntegratingSphere
+from .sweep import CoreShell, InfiniteCylinder, ThreeLayerSphere, Sphere, PlaneWave, Gaussian, GaussianPlaneWave, Photodiode, CoherentMode, Sweep
 from .units import ureg
 
+FocusedGaussian = Gaussian
+
 __all__ = [
+    "IncidentFields",
+    "ElectromagneticFields",
+    "BeamShapeCoefficients",
+    "FieldConvergence",
+    "PlaneWaveSuperposition",
+    "SphereCluster",
+    "MultilayerSphere",
+    "Sweep",
     "JointParticleDistribution",
+    "ParticlePopulation",
     "PopulationConvergence",
     "population_convergence",
     "LinearPolarizer", "HalfWavePlate", "QuarterWavePlate",
@@ -70,6 +84,7 @@ __all__ = [
     "CoherentMode",
     "ConstantMaterial",
     "ConstantMedium",
+    "Psca", "Pext", "Pabs",
     "Cabs",
     "Cback",
     "Cext",
@@ -94,6 +109,7 @@ __all__ = [
     "LabeledArray",
     "MaterialSet",
     "Multipoles",
+    "MultipoleSpectrum",
     "Measure",
     "MeasureLike",
     "MeasureName",
@@ -117,8 +133,6 @@ __all__ = [
     "MuellerMatrix",
     "Sphere",
     "SphereSet",
-    "SimulationResult",
-    "SimulationResults",
     "Spherical",
     "TabulatedMaterial",
     "TabulatedMedium",

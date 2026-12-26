@@ -20,7 +20,7 @@ def test_modes_recover_scattering_extinction_and_amplitudes(particle):
         np.testing.assert_allclose(total, simulation.run(measure).magnitude, atol=1e-13, rtol=1e-12)
     angles = np.array([0, 25, 70, 90, 130, 180]) * ureg.degree
     s1, s2 = modes.angular_amplitudes(angles=angles)
-    reference_s1, reference_s2 = simulation.get_s1s2(angles)
+    reference_s1, reference_s2 = simulation.s1s2(angles=angles).amplitudes
     np.testing.assert_allclose(s1.sum(axis=0), reference_s1.magnitude, atol=1e-12)
     np.testing.assert_allclose(s2.sum(axis=0), reference_s2.magnitude, atol=1e-12)
     assert np.max(np.abs(np.sum(abs(s1)**2, axis=0) - abs(s1.sum(axis=0))**2)) > 1e-4

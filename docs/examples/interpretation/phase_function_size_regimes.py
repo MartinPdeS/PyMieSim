@@ -33,7 +33,7 @@ for diameter in (80, 300, 1000):
         ),
         source=source,
     )
-    s1, s2 = simulation.get_s1s2(angles=angles * ureg.radian)
+    s1, s2 = simulation.s1s2(angles=angles * ureg.radian).amplitudes
     intensity = (np.abs(s1.magnitude) ** 2 + np.abs(s2.magnitude) ** 2) / 2
     normalization = 2 * np.pi * np.trapezoid(intensity * np.sin(angles), angles)
     phase_function = intensity / normalization

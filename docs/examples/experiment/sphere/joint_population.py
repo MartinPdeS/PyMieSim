@@ -30,7 +30,7 @@ figure = go.Figure()
 for label, population in populations.items():
     particles = SphereSet(diameter=population.diameters, material=population.properties["material"], medium=1.0)
     experiment = Experiment(source_set=source, scatterer_set=particles)
-    result = experiment.average_size_distribution(population, Measure.CSCA).as_simulation_result().to("nanometer ** 2")
+    result = experiment.average_size_distribution(population, Measure.CSCA).to("nanometer ** 2")
     figure.add_scatter(x=wavelengths.magnitude, y=result.magnitude, mode="lines+markers", name=label)
 figure.update_layout(template="plotly_white", title="Size–material correlation in independent scattering",
                      xaxis_title="Vacuum wavelength [nm]", yaxis_title="Mean scattering cross section [nm²]")

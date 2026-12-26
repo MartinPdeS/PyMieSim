@@ -38,7 +38,7 @@ def plane_wave_integral(
     incoming_parallel = np.cross(perpendicular, rays)
     outgoing_parallel = np.cross(perpendicular, direction)
     angles = np.arccos(np.clip(rays @ direction, -1, 1))
-    s1, s2 = (component.magnitude.reshape(angles.shape) for component in plane.get_s1s2(angles=angles.ravel() * ureg.radian))
+    s1, s2 = (component.magnitude.reshape(angles.shape) for component in plane.s1s2(angles=angles.ravel() * ureg.radian).amplitudes)
     scattered = (s2 * np.sum(electric * incoming_parallel, axis=-1))[..., None] * outgoing_parallel
     scattered += (s1 * np.sum(electric * perpendicular, axis=-1))[..., None] * perpendicular
 
@@ -68,7 +68,7 @@ def test_complex_farfields_match_angular_spectrum(waist_nm):
     source = Gaussian(wavelength=wavelength, waist=waist, optical_power=power, polarization=LeftCircular())
     simulation = Simulation(source=source, scatterer=sphere)
     elevation, azimuth = 0.26, 0.67
-    actual = simulation.get_farfields(phi=[elevation] * ureg.radian, theta=[azimuth] * ureg.radian, distance=distance)
+    actual = simulation.farfields(phi=[elevation] * ureg.radian, theta=[azimuth] * ureg.radian, distance=distance).electric
     expected = plane_wave_integral(sphere=sphere, wavelength=wavelength, waist=waist, power=power, medium_index=1.33, elevation=elevation, azimuth=azimuth, distance=distance)
     np.testing.assert_allclose([field.m_as("volt/meter")[0] for field in actual], expected, rtol=2e-10)
 
@@ -87,9 +87,9 @@ def test_displaced_fields_match_angular_spectrum(position_nm):
     )
     simulation = Simulation(source=source, scatterer=sphere)
     elevations, azimuths = [0.26, -0.51, np.pi / 2], [0.67, -1.0, 2.0]
-    actual = simulation.get_farfields(
+    actual = simulation.farfields(
         phi=elevations * ureg.radian, theta=azimuths * ureg.radian, distance=distance,
-    )
+    ).electric
     expected = [
         plane_wave_integral(
             sphere=Sphere(**geometry), wavelength=wavelength, waist=waist, power=power, medium_index=1.33,
@@ -113,19 +113,19 @@ def test_displaced_detector_power_matches_farfield_flux():
         detector=IntegratingSphere(sampling=7200),
     )
     distance = 1 * ureg.meter
-    field_phi, field_theta, _ = simulation.get_farfields(sampling=9, distance=distance)
-    direction_phi, direction_theta = simulation.get_farfields(
+    field_phi, field_theta = simulation.farfields(sampling=9, distance=distance).electric
+    direction_phi, direction_theta = simulation.farfields(
         phi=[-45, 0, 67.5] * ureg.degree, theta=[-135, 90, 45] * ureg.degree, distance=distance,
-    )
+    ).electric
     for grid, samples in ((field_phi, direction_phi), (field_theta, direction_theta)):
         np.testing.assert_allclose(grid.m_as("volt/meter")[[2, 4, 7], [1, 6, 5]], samples.m_as("volt/meter"))
 
     nodes, weights = np.polynomial.legendre.leggauss(16)
     azimuths = np.arange(24) * (2 * np.pi / 24)
-    fields = simulation.get_farfields(
+    fields = simulation.farfields(
         phi=np.repeat(np.arcsin(nodes), azimuths.size) * ureg.radian,
         theta=np.tile(azimuths, nodes.size) * ureg.radian, distance=distance,
-    )
+    ).electric
     intensity = sum(abs(field.m_as("volt/meter")) ** 2 for field in fields).reshape(nodes.size, azimuths.size)
     azimuthal_mean = intensity.mean(axis=1)
     expected = 1.33 * 299792458 * 8.854187817e-12 * np.pi * np.dot(weights, azimuthal_mean)
@@ -169,7 +169,7 @@ def test_focused_detector_power_matches_farfield_flux():
         detector=IntegratingSphere(sampling=16000),
     )
     nodes, weights = np.polynomial.legendre.leggauss(40)
-    fields = simulation.get_farfields(phi=np.arcsin(nodes) * ureg.radian, theta=np.zeros_like(nodes) * ureg.radian, distance=1 * ureg.meter)
+    fields = simulation.farfields(phi=np.arcsin(nodes) * ureg.radian, theta=np.zeros_like(nodes) * ureg.radian, distance=1 * ureg.meter).electric
     intensity = sum(abs(field.m_as("volt/meter")) ** 2 for field in fields) * (1.33 * 299792458 * 8.854187817e-12 / 2)
     expected = 2 * np.pi * np.dot(intensity, weights)
     np.testing.assert_allclose(simulation.run("coupling").quantity.m_as("watt"), expected, rtol=2e-3)
@@ -186,6 +186,6 @@ def test_wide_waist_recovers_plane_wave():
     fields = []
     for source in (focused, plane):
         sphere = Sphere(diameter=830 * ureg.nanometer, material=1.62, medium=1.33)
-        result = Simulation(scatterer=sphere, source=source).get_farfields(**directions)
+        result = Simulation(scatterer=sphere, source=source).farfields(**directions).electric
         fields.append([component.m_as("volt/meter") for component in result])
     np.testing.assert_allclose(*fields, rtol=5e-5, atol=0)

@@ -167,6 +167,7 @@ void register_coreshell(py::module_ &module) {
                 Material model of the shell.
             )pbdoc"
         )
+        .def_readonly("medium", &CoreShell::medium, "Shared surrounding medium.")
         .def_readonly_static(
             "property_names",
             &CoreShell::property_names,

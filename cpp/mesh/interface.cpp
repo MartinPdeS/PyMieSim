@@ -197,6 +197,13 @@ PYBIND11_MODULE(mesh, module) {
             )pbdoc"
         );
 
+    module.def("_unit_mesh", [](size_t sampling) {
+        if (sampling < 2 || sampling > 4096)
+            throw std::invalid_argument("Expected 2..4096 angular samples per axis.");
+
+        return FullSteradian(sampling);
+    });
+
     pybind11::class_<FullSteradian, std::shared_ptr<FullSteradian>>(module, "FullMesh")
         .def(
             "__repr__",

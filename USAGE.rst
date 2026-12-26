@@ -20,7 +20,7 @@ dimensionless real or complex values.
 
     source = PlaneWave(
         wavelength=633 * ureg.nanometer,
-        polarization=PolarizationState(angle=0 * ureg.degree),
+        polarization=0 * ureg.degree,
         amplitude=1e5 * ureg.volt / ureg.meter,
     )
 
@@ -46,12 +46,12 @@ Inspect the measures supported by the configured simulation with:
 
    print(simulation.available_measures)
 
-For explicit measure and unit metadata, request a typed result:
+Read the measure name, quantity and units from the labeled array.
 
 .. code-block:: python
 
    result = simulation.run("Qsca")
-   print(result.measure, result.quantity, result.units)
+   print(result.name, result.quantity, result.units)
 
 Focused Gaussian illumination
 -----------------------------
@@ -172,7 +172,7 @@ scatterer property:
 
    single_source = PlaneWave(
        wavelength=633 * ureg.nanometer,
-       polarization=PolarizationState(angle=0 * ureg.degree),
+       polarization=0 * ureg.degree,
        amplitude=1e5 * ureg.volt / ureg.meter,
    )
    single_scatterer = Sphere(

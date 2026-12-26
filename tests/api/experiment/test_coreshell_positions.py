@@ -27,7 +27,7 @@ def test_focused_coreshell_cartesian_position_scan():
             row.append(Simulation(source=Gaussian(**beam), scatterer=particle, detector=Photodiode(**detector)).run("coupling").quantity.m_as("watt"))
         expected.append(row)
     np.testing.assert_allclose(result.quantity.m_as("watt"), expected, rtol=2e-12, atol=0)
-    np.testing.assert_allclose(result.isel({"scatterer:x": slice(1, None)}).metadata["positions"].m_as("nanometer"), points[1:].m_as("nanometer"))
+    np.testing.assert_allclose(result.isel({"scatterer:x": slice(1, None)}).attrs["positions"].m_as("nanometer"), points[1:].m_as("nanometer"))
     streamed = np.concatenate([chunk.values.ravel() for chunk in experiment.iter_chunks("coupling", chunk_size=2)])
     np.testing.assert_allclose(streamed, np.asarray(expected).ravel(), rtol=2e-12, atol=0)
 

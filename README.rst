@@ -17,9 +17,13 @@ Simulate Mie scattering, optical fields and detector coupling in Python for sphe
 
 `Open the free online Mie scattering calculator <https://pymiesim.onrender.com/>`__ to try a simulation without installing Python.
 
-Calculate scattering by homogeneous spheres, spheres with one or two concentric shells, and cylinders. Specify the incident
-field, particle geometry, and optical material, then sweep one input to see how
-scattering efficiency or detector coupling changes.
+Calculate light scattering by spheres, concentric layers, and infinite cylinders.
+Use ``SphereCluster`` for a few interacting spheres or ``ParticlePopulation``
+to average independent particles. Explore the
+`coupled and layered sphere examples <https://martinpdes.github.io/PyMieSim/docs/latest/workflows/spherical_waves.html>`__.
+
+Upgrading from 6.x? The `migration guide <https://martinpdes.github.io/PyMieSim/docs/latest/migration-v7.html>`__
+covers labeled results, paired sweeps, and sampled fields.
 
 For a homogeneous or core-shell sphere illuminated by an unclipped Gaussian beam, use
 ``Gaussian(waist=..., optical_power=...)`` to compute complex far fields and
@@ -58,11 +62,11 @@ A 500 nm sphere of index 1.4 in air at 650 nm has a scattering efficiency of abo
 
 .. code-block:: python
 
-   from PyMieSim import PlaneWave, PolarizationState, Simulation, Sphere, ureg
+   from PyMieSim import PlaneWave, Simulation, Sphere, ureg
 
    source = PlaneWave(
        wavelength=650 * ureg.nanometer,
-       polarization=PolarizationState(angle=0 * ureg.degree),
+       polarization=0 * ureg.degree,
        amplitude=1 * ureg.volt / ureg.meter,
    )
    sphere = Sphere(diameter=500 * ureg.nanometer, material=1.4, medium=1.0)

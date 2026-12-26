@@ -1,6 +1,6 @@
 """Tests for the stable Python-facing API."""
 
-from PyMieSim import Measure, PlaneWave, PolarizationState, Simulation, Sphere, SimulationResult, SimulationResults, Qsca, ureg
+from PyMieSim import LabeledArray, Measure, PlaneWave, PolarizationState, Simulation, Sphere, Qsca, ureg
 
 
 def test_public_api_builds_a_simulation():
@@ -35,8 +35,8 @@ def test_typed_single_result_preserves_units():
 
     result = simulation.run(Measure.QSCA)
 
-    assert isinstance(result, SimulationResult)
-    assert result.measure == "Qsca"
+    assert isinstance(result, LabeledArray)
+    assert result.name == "Qsca"
     assert result.units == ureg.dimensionless
 
 
@@ -52,5 +52,5 @@ def test_typed_single_results_are_mapping_for_multiple_measures():
 
     results = simulation.run(Measure.QSCA, Measure.QEXT)
 
-    assert isinstance(results, SimulationResults)
-    assert tuple(results) == ("Qsca", "Qext")
+    assert isinstance(results, LabeledArray)
+    assert tuple(results.coords["measure"]) == ("Qsca", "Qext")

@@ -5,6 +5,7 @@ from PyMieSim._plot_style import TRANSPARENT, StyledFigure
 from ._plotting import add_field_surface, finish_figure, AngularPlotMixin, resolve_colormap, signed_normalization
 from typing import Sequence
 import numpy
+from plotly import graph_objects as go
 from PyMieSim.colormaps import blue_black_red
 from PyMieSim.units import ureg
 from PyMieSim.mesh import FullMesh  # noqa: F401 - Necessary for loading the class, even if not directly used in this file
@@ -57,6 +58,9 @@ class Stokes(AngularPlotMixin):
         setup: object,
         sampling: int = 200,
         distance: ureg.Quantity = 1.0 * ureg.meter,
+        *,
+        phi=None,
+        theta=None,
     ) -> None:
         """Compute the Stokes parameters on a structured angular mesh.
 
@@ -73,10 +77,28 @@ class Stokes(AngularPlotMixin):
         self.sampling = sampling
         self.distance = distance
 
-        self.I, self.Q, self.U, self.V, self.mesh = self.setup.get_stokes(
-            sampling=self.sampling,
-            distance=self.distance,
-        )
+        self.phi = None
+        self.theta = None
+        if (phi is None) != (theta is None):
+            raise ValueError("Provide both phi and theta for sampled directions.")
+        if phi is None:
+            self.I, self.Q, self.U, self.V, self.mesh = self.setup.get_stokes(sampling=self.sampling, distance=self.distance)
+        else:
+            if not hasattr(phi, "to") or not hasattr(theta, "to"):
+                raise TypeError("phi and theta must have angular units.")
+            phi_values = numpy.atleast_1d(phi.to(ureg.radian).magnitude)
+            theta_values = numpy.atleast_1d(theta.to(ureg.radian).magnitude)
+            if phi_values.ndim != 1 or theta_values.ndim != 1 or phi_values.size == 0 or phi_values.shape != theta_values.shape:
+                raise ValueError("phi and theta must be equally sized nonempty scalar or one-dimensional arrays.")
+            self.phi = phi_values * ureg.radian
+            self.theta = theta_values * ureg.radian
+            self.I, self.Q, self.U, self.V = self.setup.get_stokes(phi=self.phi, theta=self.theta, distance=self.distance)
+            self.mesh = None
+
+    @property
+    def values(self):
+        """Stokes components in ``(I, Q, U, V)`` order."""
+        return self.I, self.Q, self.U, self.V
 
     def plot(
         self,
@@ -167,6 +189,16 @@ class Stokes(AngularPlotMixin):
             Plotly figure containing the selected Stokes parameter.
         """
         field_values, field_label = self._get_field_data(field)
+        if self.mesh is None:
+            phi = self.phi.m_as("radian")
+            theta = self.theta.m_as("radian")
+            figure = StyledFigure(go.Scatter3d(
+                x=numpy.cos(phi) * numpy.cos(theta), y=numpy.cos(phi) * numpy.sin(theta), z=numpy.sin(phi),
+                mode="markers", marker=dict(size=5, color=field_values, colorscale="RdBu", showscale=show_colorbar, colorbar=dict(title=field_label)),
+                customdata=field_values, hovertemplate="value=%{customdata:.5g}<extra></extra>",
+            ))
+            figure.update_layout(width=100 * unit_size[0], height=100 * unit_size[1], scene=dict(aspectmode="data"))
+            return finish_figure(figure=figure, show=show)
 
         cartesian = self.mesh.spherical_mesh.to_cartesian()
 
@@ -293,6 +325,9 @@ class Stokes(AngularPlotMixin):
         PyVista implementation, where fields were attached to the
         ``StructuredGrid`` as ``field.flatten(order="F")``.
         """
-        return self._as_square_array(
-            self._quantity_to_magnitude_array(value)
-        ).T
+        array = self._quantity_to_magnitude_array(value)
+        if getattr(self, "mesh", object()) is None:
+            return array
+        if getattr(getattr(self, "setup", None), "centers", None) is not None:
+            return self._as_square_array(array)
+        return self._as_square_array(array).T

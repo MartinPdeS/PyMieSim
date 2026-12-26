@@ -15,7 +15,7 @@ def test_streamed_chunks_match_dense_across_optical_group_boundaries():
                              phi_offset=0 * ureg.degree, gamma_offset=0 * ureg.degree,
                              optics=[LinearPolarizer(angle=[0, 30, 60] * ureg.degree)])
     experiment = Experiment(source_set=source, scatterer_set=scatterer, detector_set=detector)
-    dense = experiment.run("Qsca", "coupling", drop_unique_level=False).as_labeled_array().as_numpy()
+    dense = experiment.run("Qsca", "coupling", drop_unique_level=False).as_numpy()
     progress = []
     chunks = list(experiment.iter_chunks("Qsca", "coupling", chunk_size=5,
                                          progress=lambda done, total: progress.append((done, total))))
@@ -23,7 +23,7 @@ def test_streamed_chunks_match_dense_across_optical_group_boundaries():
     np.testing.assert_allclose(actual, dense.reshape(2, -1), rtol=1e-12, atol=0)
     assert [chunk.start for chunk in chunks] == [0, 5, 10, 15, 20]
     assert progress[-1] == (24, 24)
-    chunked = experiment.run("Qsca", "coupling", drop_unique_level=False, max_chunk_bytes=80).as_labeled_array().as_numpy()
+    chunked = experiment.run("Qsca", "coupling", drop_unique_level=False, max_chunk_bytes=80).as_numpy()
     np.testing.assert_allclose(chunked, dense, rtol=1e-12, atol=0)
 
 

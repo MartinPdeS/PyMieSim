@@ -13,6 +13,7 @@ void register_base_scatterer(py::module_ &module) {
     py::object ureg = get_shared_ureg();
 
     py::class_<BaseScatterer, std::shared_ptr<BaseScatterer>>(module, "BaseScatterer")
+        .def_readonly("max_order", &BaseScatterer::max_order, "Current multipole truncation order, or zero before automatic initialization.")
         .def(
             "init",
             &BaseScatterer::init,

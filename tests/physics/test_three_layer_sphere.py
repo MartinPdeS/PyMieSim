@@ -156,7 +156,7 @@ def test_absorbing_particle_convergence():
     result = simulation.run("Qsca", "Qabs", "g", "size_parameter")
     assert result["Qabs"].magnitude > 0
     cosine, weights = np.polynomial.legendre.leggauss(64)
-    amplitudes = simulation.get_s1s2(angles=np.arccos(cosine) * ureg.radian)
+    amplitudes = simulation.s1s2(angles=np.arccos(cosine) * ureg.radian).amplitudes
     intensity = sum(abs(component.magnitude)**2 for component in amplitudes)
     integrated = weights @ intensity
     np.testing.assert_allclose(integrated / result["size_parameter"].magnitude**2, result["Qsca"].magnitude, rtol=2e-12)
@@ -164,7 +164,7 @@ def test_absorbing_particle_convergence():
     extended = ThreeLayerSphere(**options, max_order=particle.an.size + 15)
     refined = Simulation(source=source(), scatterer=extended).run("Qsca", "Qabs", "g")
     assert extended.an.size == particle.an.size + 15
-    for name in refined:
+    for name in refined.coords["measure"]:
         np.testing.assert_allclose(refined[name].magnitude, result[name].magnitude, rtol=2e-12)
 
 

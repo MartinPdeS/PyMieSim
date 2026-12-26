@@ -53,12 +53,12 @@ class S1S2:
     Examples
     --------
 
-    >>> s1s2 = scatterer.get_s1s2(sampling=500)
+    >>> s1s2 = simulation.s1s2(sampling=500)
     >>> print(s1s2.S1, s1s2.S2)
 
     """
 
-    def __init__(self, setup, sampling: int = 200):
+    def __init__(self, setup, sampling: int = 200, *, angles=None):
         """
         Initialize the S1/S2 far-field representation.
 
@@ -71,11 +71,25 @@ class S1S2:
         """
         self.setup = setup
         self.sampling = sampling
-        self.phi = numpy.linspace(-numpy.pi, numpy.pi, self.sampling) * ureg.radian
+        if angles is None:
+            self.phi = numpy.linspace(-numpy.pi, numpy.pi, self.sampling) * ureg.radian
+        else:
+            if not hasattr(angles, "to"):
+                raise TypeError("angles must have angular units.")
+            values = numpy.atleast_1d(angles.to(ureg.radian).magnitude)
+            if values.ndim != 1 or values.size == 0:
+                raise ValueError("angles must be a nonempty scalar or one-dimensional quantity.")
+            self.phi = values * ureg.radian
+            self.sampling = len(values)
 
         self.S1, self.S2 = self.setup.get_s1s2(
             angles=self.phi
         )
+
+    @property
+    def amplitudes(self):
+        """Complex ``(S1, S2)`` amplitude functions in the native convention."""
+        return self.S1, self.S2
 
     def plot(
         self,

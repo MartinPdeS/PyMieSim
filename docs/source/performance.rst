@@ -115,3 +115,20 @@ The JSON report includes individual timings, median, peak process RSS, workload,
 thread count, platform and checksum. RSS includes interpreter, libraries,
 warm-up and native allocations; compare fresh processes, and run representative
 parameter sets on the target machine before drawing performance conclusions.
+
+
+Focused electromagnetic fields
+------------------------------
+
+The native field path returns all three E and H components in batches and
+reuses initialized spherical coefficients. It still sums plane-wave solutions
+for each angular direction, so the cost grows with grid size and the product
+of the angular sample counts. The benchmark below reports individual runtimes
+and the peak memory of the full process, including imports::
+
+    OMP_NUM_THREADS=1 python tools/benchmark_focused_fields.py --particle sphere --grid 17 --polar 6 --azimuth 12 --repeat 3
+    OMP_NUM_THREADS=1 python tools/benchmark_focused_fields.py --particle coated --grid 17 --polar 6 --azimuth 12 --repeat 3
+
+Compare versions on the same machine and environment. Peak memory is not the
+incremental allocation for the calculation alone. Choose samples by checking
+complex-field convergence, not by benchmarking speed alone.

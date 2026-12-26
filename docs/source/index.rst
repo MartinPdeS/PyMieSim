@@ -19,9 +19,16 @@ Choose your starting point
 * Comparing sphere solvers? Check :doc:`sphere-comparison`.
 * Checking scientific coverage? Explore the :doc:`validation` gallery.
 
-PyMieSim models isolated-particle scattering. Particle-size averaging assumes
-independent scattering; it does not add interactions between particles.
-See :doc:`workflows/particle_size_distributions` for the averaging assumptions.
+* Upgrading from 6.x? Read :doc:`migration-v7`.
+
+Choose the model that matches your sample
+-----------------------------------------
+
+For a few spheres at known positions, :doc:`workflows/spherical_waves`
+explains how to include multiple scattering and inspect the field between
+particles. For a distribution of independent particles, use
+:doc:`workflows/particle_size_distributions`. The latter averages responses
+without coupling the particles.
 
 .. toctree::
    :maxdepth: 2
@@ -31,5 +38,6 @@ See :doc:`workflows/particle_size_distributions` for the averaging assumptions.
    Guide <guide>
    Examples <examples>
    Validation <validation>
+   Migration to 7.0 <migration-v7>
    API <code/index>
    Resources <resources>

@@ -34,32 +34,32 @@ def _setup():
 
 def test_get_rejects_empty_measure_list():
     with pytest.raises(ValueError, match="At least one measure"):
-        _setup().run().as_labeled_array()
+        _setup().run()
 
 
 def test_get_rejects_unknown_measure():
     with pytest.raises(ValueError, match="Unknown measure"):
-        _setup().run("not_a_measure").as_labeled_array()
+        _setup().run("not_a_measure")
 
 
 def test_labeled_array_as_numpy_preserves_measure_order_and_shape():
     experiment = _setup()
 
-    values = experiment.run("Qext", "Qsca").as_labeled_array().as_numpy()
+    values = experiment.run("Qext", "Qsca").as_numpy()
 
     assert values.shape == (2, 2, 2)
-    np.testing.assert_allclose(values[0], experiment.run("Qext").as_labeled_array().as_numpy())
-    np.testing.assert_allclose(values[1], experiment.run("Qsca").as_labeled_array().as_numpy())
+    np.testing.assert_allclose(values[0], experiment.run("Qext").as_numpy())
+    np.testing.assert_allclose(values[1], experiment.run("Qsca").as_numpy())
 
 
 def test_labeled_array_as_numpy_keeps_simulation_shape():
-    values = _setup().run("Qsca").as_labeled_array().as_numpy()
+    values = _setup().run("Qsca").as_numpy()
 
     assert values.shape == (2, 2)
 
 
 def test_labeled_array_converts_to_numpy_and_dataframe():
-    result = _setup().run("Qsca").as_labeled_array()
+    result = _setup().run("Qsca")
 
     np.testing.assert_allclose(result.as_numpy(), result.to_numpy())
     dataframe = result.as_dataframe()
@@ -74,7 +74,7 @@ def test_labeled_array_converts_to_numpy_and_dataframe():
 
 
 def test_labeled_array_converts_multiple_measures_to_tabular_columns():
-    result = _setup().run("Qext", "Qsca").as_labeled_array()
+    result = _setup().run("Qext", "Qsca")
 
     values = result.as_numpy()
     dataframe = result.as_dataframe()
@@ -102,7 +102,7 @@ def test_get_labeled_array_preserves_grid_coordinates():
     preview = experiment.preview()
     assert "Cartesian (run) — 6 configurations" in preview
     assert "scatterer:diameter: 80–320 nm (3)" in preview
-    result = experiment.run("Qsca").as_labeled_array()
+    result = experiment.run("Qsca")
     assert isinstance(result, LabeledArray)
     assert result.dims == ("source:wavelength", "scatterer:diameter")
     assert result.shape == (2, 3)
@@ -119,7 +119,7 @@ def test_get_labeled_array_preserves_grid_coordinates():
 
 
 def test_labeled_array_repr_is_informative():
-    result = _setup().run("Qsca").as_labeled_array()
+    result = _setup().run("Qsca")
 
     representation = repr(result)
 
@@ -129,7 +129,7 @@ def test_labeled_array_repr_is_informative():
 
 
 def test_get_labeled_array_stacks_measures_on_a_named_dimension():
-    result = _setup().run("Qext", "Qsca").as_labeled_array()
+    result = _setup().run("Qext", "Qsca")
 
     assert result.dims[0] == "measure"
     assert result.shape == (2, 2, 2)
@@ -137,7 +137,7 @@ def test_get_labeled_array_stacks_measures_on_a_named_dimension():
 
 
 def test_labeled_array_supports_indexing_and_reduction():
-    result = _setup().run("Qsca").as_labeled_array()
+    result = _setup().run("Qsca")
 
     selected = result.isel({"source:wavelength": 0})
     reduced = result.mean("source:wavelength")
@@ -164,7 +164,7 @@ def test_plot_material_coordinates(indices):
 
 
 def test_labeled_array_plot_supports_parameter_x_and_measure_y():
-    result = _setup().run("Qsca").as_labeled_array()
+    result = _setup().run("Qsca")
     figure = Figure()
 
     plotted = result.plot(
@@ -183,7 +183,7 @@ def test_labeled_array_plot_supports_parameter_x_and_measure_y():
 
 
 def test_labeled_array_plot_uses_parameter_x_and_measure_y():
-    result = _setup().run("Qsca").as_labeled_array().mean(x="source:wavelength")
+    result = _setup().run("Qsca").mean(x="source:wavelength")
     figure = Figure()
 
     plotted = result.plot(
@@ -199,7 +199,7 @@ def test_labeled_array_plot_uses_parameter_x_and_measure_y():
 
 
 def test_labeled_array_plot_supports_standard_deviation_band():
-    result = _setup().run("Qsca").as_labeled_array()
+    result = _setup().run("Qsca")
     figure = Figure()
 
     plotted = result.plot(
@@ -220,7 +220,7 @@ def test_labeled_array_plot_supports_standard_deviation_band():
 
 
 def test_labeled_array_plot_selects_requested_measure_from_multi_measure_result():
-    result = _setup().run("Qext", "Qsca").as_labeled_array()
+    result = _setup().run("Qext", "Qsca")
     figure = Figure()
 
     plotted = result.plot(
@@ -327,7 +327,7 @@ def test_experiment_exposes_available_measures_and_accepts_enum():
     experiment = _setup()
 
     assert "Qsca" in experiment.available_measures
-    result = experiment.run(Measure.QSCA).as_labeled_array()
+    result = experiment.run(Measure.QSCA)
 
     assert isinstance(result, LabeledArray)
     assert result.name == "Qsca"

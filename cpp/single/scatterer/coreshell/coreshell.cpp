@@ -21,6 +21,8 @@ void CoreShell::init(const std::shared_ptr<BaseSource> &source, const size_t _ma
 
     this->max_order = (_max_order == 0) ? this->get_wiscombe_criterion(this->size_parameter) : _max_order;
 
+    this->cn.clear();
+    this->dn.clear();
     this->compute_an_bn(this->max_order);
 }
 
@@ -327,19 +329,21 @@ void CoreShell::compute_cn_dn(const size_t requested_order) {
 
 std::vector<complex128> CoatedSphere::
     evaluate_field(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source, bool scattered_only, double core_radius, complex128 core_index, std::span<const ShellExpansion> shells) const {
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
-        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
+    const bool vector_field = field_type == "__electric_vector" || field_type == "__magnetic_vector";
+    const bool magnetic = field_type == "Hx" || field_type == "Hy" || field_type == "Hz" || field_type == "|H|" || field_type == "__magnetic_vector";
+    if (!magnetic && !vector_field && field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
+        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|, Hx, Hy, Hz, |H|");
     if (x.size() != y.size() || x.size() != z.size())
         throw std::invalid_argument("x, y, z vectors must have the same length");
 
     const C i_unit{0.0, 1.0};
     const double medium_index = this->medium->get_refractive_index();
     const double amplitude = source->amplitude_in_medium(medium_index);
-    const C e0x = source->polarization.jones_vector[0] * amplitude;
-    const C e0y = source->polarization.jones_vector[1] * amplitude;
+    const C incident_x = source->polarization.jones_vector[0] * amplitude;
+    const C incident_y = source->polarization.jones_vector[1] * amplitude;
     const double k_medium = source->wavenumber_vacuum * medium_index;
     const double outer_radius = shells.back().radius;
-    std::vector<C> values(x.size(), C{0.0, 0.0});
+    std::vector<C> values(vector_field ? x.size() * 3 : x.size(), C{0.0, 0.0});
 
     auto clamp = [](double value) { return std::max(-1.0, std::min(1.0, value)); };
     auto radial = [](size_t n, const C &argument, int kind) {
@@ -361,17 +365,25 @@ std::vector<complex128> CoatedSphere::
         const bool in_core = radius < core_radius;
         const auto shell = std::find_if(shells.begin(), shells.end(), [radius](const auto &layer) { return radius < layer.radius; });
         const C index_at_point = in_core ? core_index : (shell != shells.end() ? shell->index : medium_index);
+        const C impedance_factor = magnetic ? index_at_point / (Constants::MU0 * Constants::LIGHT_SPEED) : C{1.0, 0.0};
+        const C e0x = (magnetic ? -incident_y : incident_x) * impedance_factor;
+        const C e0y = (magnetic ? incident_x : incident_y) * impedance_factor;
         const C argument = source->wavenumber_vacuum * index_at_point * radius;
 
         if (in_core && std::abs(argument) < 1e-15) {
             // The electric dipole coefficient in the core determines the regular field at the origin.
-            const C center_x = this->dn.front() * e0x;
-            const C center_y = this->dn.front() * e0y;
-            if (field_type == "Ex")
+            const C center_coefficient = magnetic ? this->cn.front() : this->dn.front();
+            const C center_x = center_coefficient * e0x;
+            const C center_y = center_coefficient * e0y;
+            if (vector_field) {
+                values[3 * point] = center_x;
+                values[3 * point + 1] = center_y;
+                values[3 * point + 2] = 0;
+            } else if (field_type == "Ex" || field_type == "Hx")
                 values[point] = center_x;
-            else if (field_type == "Ey")
+            else if (field_type == "Ey" || field_type == "Hy")
                 values[point] = center_y;
-            else if (field_type == "|E|")
+            else if (field_type == "|E|" || field_type == "|H|")
                 values[point] = std::hypot(std::abs(center_x), std::abs(center_y));
             continue;
         }
@@ -425,6 +437,13 @@ std::vector<complex128> CoatedSphere::
                 my = mx;
                 ny = nx;
             }
+            // Curl swaps the M and N families; rotate the incident polarization
+            // and scale by the local wave admittance to obtain H from E.
+            if (magnetic) {
+                std::swap(mx, nx);
+                std::swap(my, ny);
+                std::swap(md, ndv);
+            }
             const C mor_t = cp * pi[index] * mx, mor_p = -sp * tau[index] * mx;
             const C mer_t = sp * pi[index] * my, mer_p = cp * tau[index] * my;
             const C ner_r = cp * nn1 * p1 * (nx / argument);
@@ -442,11 +461,15 @@ std::vector<complex128> CoatedSphere::
         const C ex = er * st * cp + et * ct * cp - ep * sp;
         const C ey = er * st * sp + et * ct * sp + ep * cp;
         const C ez = er * ct - et * st;
-        if (field_type == "Ex")
+        if (vector_field) {
+            values[3 * point] = ex;
+            values[3 * point + 1] = ey;
+            values[3 * point + 2] = ez;
+        } else if (field_type == "Ex" || field_type == "Hx")
             values[point] = ex;
-        else if (field_type == "Ey")
+        else if (field_type == "Ey" || field_type == "Hy")
             values[point] = ey;
-        else if (field_type == "Ez")
+        else if (field_type == "Ez" || field_type == "Hz")
             values[point] = ez;
         else
             values[point] = std::sqrt(std::norm(ex) + std::norm(ey) + std::norm(ez));
@@ -455,13 +478,15 @@ std::vector<complex128> CoatedSphere::
 }
 
 std::vector<complex128> CoreShell::get_total_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
-    this->compute_cn_dn(this->max_order);
+    if (this->cn.size() != this->max_order || this->dn.size() != this->max_order)
+        this->compute_cn_dn(this->max_order);
     const ShellExpansion shell{total_diameter / 2, shell_material->get_refractive_index(), shell_m_regular, shell_m_irregular, shell_n_regular, shell_n_irregular, false};
     return evaluate_field(x, y, z, field_type, source, false, core_diameter / 2, core_material->get_refractive_index(), {&shell, 1});
 }
 
 std::vector<complex128> CoreShell::get_scattered_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) {
-    this->compute_an_bn(this->max_order);
+    if (this->an.size() != this->max_order || this->bn.size() != this->max_order)
+        this->compute_an_bn(this->max_order);
     const ShellExpansion shell{total_diameter / 2, shell_material->get_refractive_index(), shell_m_regular, shell_m_irregular, shell_n_regular, shell_n_irregular, false};
     return evaluate_field(x, y, z, field_type, source, true, core_diameter / 2, core_material->get_refractive_index(), {&shell, 1});
 }

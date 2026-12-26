@@ -184,7 +184,8 @@ std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures(const s
 }
 
 std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures_chunk(const std::vector<Getter> &getters, size_t begin, size_t end) {
-    prepare_sweep(false);
+    const bool paired = source_set && source_set->is_sequential;
+    prepare_sweep(paired);
     if (getters.empty() || begin >= end || end > total_iterations)
         throw std::invalid_argument("Invalid measure list or chunk bounds.");
     const bool focused = dynamic_cast<FocusedGaussianSourceSet *>(source_set.get()) != nullptr;
@@ -198,6 +199,21 @@ std::tuple<std::vector<double>, std::vector<size_t>> Setup::get_measures_chunk(c
     if (length > std::vector<double>().max_size() / getters.size())
         throw std::length_error("Requested chunk is too large.");
     std::vector<double> output(length * getters.size());
+    if (paired) {
+        for_each_configuration(length, [&](size_t row) {
+            const size_t index = begin + row;
+            auto source = source_set->get_source_by_index_sequential(index);
+            auto scatterer = scatterer_set->get_scatterer_by_index_sequential(index);
+            scatterer->init(source);
+
+            for (size_t measure = 0; measure < getters.size(); ++measure) {
+                const auto getter = getters[measure];
+                output[measure * length + row] = getter ? std::invoke(getter, *scatterer) : detector_set->get_detector_by_index_sequential(index)->get_coupling(scatterer, source);
+            }
+        });
+        return {std::move(output), {getters.size(), length}};
+    }
+
     const size_t detector_count = detector_set ? detector_set->total_combinations : 1;
     const size_t first_pair = begin / detector_count;
     const size_t last_pair = (end - 1) / detector_count;

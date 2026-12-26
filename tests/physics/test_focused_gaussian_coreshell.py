@@ -108,13 +108,13 @@ def test_coated_focused_field_against_independent_plane_wave_quadrature(waist_nm
                          core_material=core_material, shell_material=shell_material, medium=medium,
                          position=np.asarray(position_nm) * ureg.nanometer)
     source = Gaussian(wavelength=wavelength, waist=waist, optical_power=power, polarization=LeftCircular())
-    fields = Simulation(source=source, scatterer=particle).get_farfields(phi=[elevation] * ureg.radian,
-                                                                         theta=[azimuth] * ureg.radian, distance=distance)
+    fields = Simulation(source=source, scatterer=particle).farfields(phi=[elevation] * ureg.radian,
+                                                                         theta=[azimuth] * ureg.radian, distance=distance).electric
     np.testing.assert_allclose([field.m_as("volt/meter")[0] for field in fields], reference_fields[-1], rtol=2e-8, atol=1e-14)
     if not any(position_nm):
         plane = PlaneWave(wavelength=wavelength, polarization=LeftCircular(), amplitude=source.amplitude / np.sqrt(medium))
-        plane_fields = Simulation(source=plane, scatterer=particle).get_farfields(phi=[elevation] * ureg.radian,
-                                                                                  theta=[azimuth] * ureg.radian, distance=distance)
+        plane_fields = Simulation(source=plane, scatterer=particle).farfields(phi=[elevation] * ureg.radian,
+                                                                                  theta=[azimuth] * ureg.radian, distance=distance).electric
         assert np.linalg.norm([field.m_as("volt/meter")[0] for field in fields] - np.array([field.m_as("volt/meter")[0] for field in plane_fields])) > 0.01 * np.linalg.norm(reference_fields[-1])
 
 
@@ -131,8 +131,8 @@ def test_focused_coated_sphere_limits(shell_thickness, shell_index, sphere_diame
                          core_material=1.61, shell_material=shell_index, medium=1.33)
     sphere = Sphere(diameter=sphere_diameter * ureg.nanometer, material=sphere_index, medium=1.33)
     angles = dict(phi=[-15, 54] * ureg.degree, theta=[7, 85] * ureg.degree, distance=1 * ureg.millimeter)
-    coated_fields = Simulation(source=source, scatterer=particle).get_farfields(**angles)
-    sphere_fields = Simulation(source=source, scatterer=sphere).get_farfields(**angles)
+    coated_fields = Simulation(source=source, scatterer=particle).farfields(**angles).electric
+    sphere_fields = Simulation(source=source, scatterer=sphere).farfields(**angles).electric
     np.testing.assert_allclose([field.m_as("volt/meter") for field in coated_fields],
                                [field.m_as("volt/meter") for field in sphere_fields], rtol=2e-10, atol=1e-14)
 
@@ -147,7 +147,7 @@ def test_coated_focused_wide_beam_recovers_plane_wave():
     for source in (focused, plane):
         particle = CoreShell(core_diameter=380 * ureg.nanometer, shell_thickness=120 * ureg.nanometer,
                              core_material=1.61 + 0.03j, shell_material=1.42 + 0.01j, medium=1.33)
-        fields.append([value.m_as("volt/meter") for value in Simulation(source=source, scatterer=particle).get_farfields(**angles)])
+        fields.append([value.m_as("volt/meter") for value in Simulation(source=source, scatterer=particle).farfields(**angles).electric])
     np.testing.assert_allclose(fields[0], fields[1], rtol=5e-5, atol=1e-14)
 
 
@@ -160,8 +160,8 @@ def test_focused_coated_detector_power_matches_farfield_flux():
     simulation = Simulation(source=source, scatterer=particle, detector=IntegratingSphere(sampling=7200))
     nodes, weights = np.polynomial.legendre.leggauss(16)
     azimuths = np.arange(24) * (2 * np.pi / 24)
-    fields = simulation.get_farfields(phi=np.repeat(np.arcsin(nodes), azimuths.size) * ureg.radian,
-                                      theta=np.tile(azimuths, nodes.size) * ureg.radian, distance=1 * ureg.meter)
+    fields = simulation.farfields(phi=np.repeat(np.arcsin(nodes), azimuths.size) * ureg.radian,
+                                      theta=np.tile(azimuths, nodes.size) * ureg.radian, distance=1 * ureg.meter).electric
     intensity = sum(abs(field.m_as("volt/meter")) ** 2 for field in fields).reshape(nodes.size, azimuths.size)
     expected = 1.33 * 299792458 * 8.854187817e-12 * np.pi * np.dot(weights, intensity.mean(axis=1))
     assert expected > 0
@@ -245,8 +245,8 @@ def test_displaced_coreshell_zero_shell_matches_displaced_sphere():
     coated = Simulation(source=source, scatterer=core_shell, detector=detector)
     bare = Simulation(source=source, scatterer=sphere, detector=detector)
     directions = dict(phi=[-15, 54] * ureg.degree, theta=[7, 85] * ureg.degree, distance=1 * ureg.millimeter)
-    coated_fields = coated.get_farfields(**directions)
-    bare_fields = bare.get_farfields(**directions)
+    coated_fields = coated.farfields(**directions).electric
+    bare_fields = bare.farfields(**directions).electric
     np.testing.assert_allclose([field.m_as("volt/meter") for field in coated_fields],
                                [field.m_as("volt/meter") for field in bare_fields], rtol=3e-10, atol=1e-14)
     np.testing.assert_allclose(coated.run("coupling").quantity.m_as("watt"), bare.run("coupling").quantity.m_as("watt"), rtol=3e-10)
@@ -262,8 +262,8 @@ def test_displaced_coreshell_farfield_phase_and_visualization():
     simulation = Simulation(source=source, scatterer=particle)
     first_distance = 51 * ureg.micrometer
     second_distance = first_distance + 620 / (4 * 1.33) * ureg.nanometer
-    first = simulation.get_farfields(phi=[0.26] * ureg.radian, theta=[0.67] * ureg.radian, distance=first_distance)
-    second = simulation.get_farfields(phi=[0.26] * ureg.radian, theta=[0.67] * ureg.radian, distance=second_distance)
+    first = simulation.farfields(phi=[0.26] * ureg.radian, theta=[0.67] * ureg.radian, distance=first_distance).electric
+    second = simulation.farfields(phi=[0.26] * ureg.radian, theta=[0.67] * ureg.radian, distance=second_distance).electric
     for first_component, second_component in zip(first, second):
         ratio = (second_component / first_component).to("").magnitude[0]
         expected = 1j * (first_distance / second_distance).to("").magnitude
@@ -291,8 +291,8 @@ def test_displaced_coreshell_full_sphere_detector_matches_field_flux():
     simulation = Simulation(source=source, scatterer=particle, detector=IntegratingSphere(sampling=7200))
     nodes, weights = np.polynomial.legendre.leggauss(16)
     azimuths = np.arange(24) * (2 * np.pi / 24)
-    fields = simulation.get_farfields(phi=np.repeat(np.arcsin(nodes), azimuths.size) * ureg.radian,
-                                      theta=np.tile(azimuths, nodes.size) * ureg.radian, distance=1 * ureg.meter)
+    fields = simulation.farfields(phi=np.repeat(np.arcsin(nodes), azimuths.size) * ureg.radian,
+                                      theta=np.tile(azimuths, nodes.size) * ureg.radian, distance=1 * ureg.meter).electric
     intensity = sum(abs(field.m_as("volt/meter")) ** 2 for field in fields).reshape(nodes.size, azimuths.size)
     expected = 1.33 * 299792458 * 8.854187817e-12 * np.pi * np.dot(weights, intensity.mean(axis=1))
     assert expected > 0
@@ -307,8 +307,8 @@ def test_coreshell_displacement_equivalent_length_units():
     for position in ([170, -230, 380] * ureg.nanometer, [0.17, -0.23, 0.38] * ureg.micrometer):
         particle = CoreShell(core_diameter=380 * ureg.nanometer, shell_thickness=120 * ureg.nanometer,
                              core_material=1.61, shell_material=1.42, medium=1.33, position=position)
-        fields = Simulation(source=source, scatterer=particle).get_farfields(phi=[0.26] * ureg.radian,
-                              theta=[0.67] * ureg.radian, distance=51 * ureg.micrometer)
+        fields = Simulation(source=source, scatterer=particle).farfields(phi=[0.26] * ureg.radian,
+                              theta=[0.67] * ureg.radian, distance=51 * ureg.micrometer).electric
         results.append([field.m_as("volt/meter")[0] for field in fields])
     np.testing.assert_allclose(results[0], results[1], rtol=2e-13, atol=1e-14)
 
@@ -322,7 +322,7 @@ def test_displaced_coreshell_field_is_continuous_at_waist():
         particle = CoreShell(core_diameter=380 * ureg.nanometer, shell_thickness=120 * ureg.nanometer,
                              core_material=1.61, shell_material=1.42, medium=1.33,
                              position=np.asarray(position) * ureg.nanometer)
-        values = Simulation(source=source, scatterer=particle).get_farfields(phi=[0.26] * ureg.radian,
-                                 theta=[0.67] * ureg.radian, distance=51 * ureg.micrometer)
+        values = Simulation(source=source, scatterer=particle).farfields(phi=[0.26] * ureg.radian,
+                                 theta=[0.67] * ureg.radian, distance=51 * ureg.micrometer).electric
         fields.append([value.m_as("volt/meter")[0] for value in values])
     np.testing.assert_allclose(fields[0], fields[1], rtol=2e-7, atol=1e-14)

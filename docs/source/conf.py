@@ -103,7 +103,7 @@ globals().update(
         profile="scientific-gallery",
         homepage={
             "eyebrow": "Python documentation",
-            "description": "Simulate light scattering by spheres, core-shell particles and infinite cylinders. Predict detector signals or fit measurements.",
+            "description": "Simulate light scattering by layered spheres, interacting sphere clusters and infinite cylinders. Explore complex fields, resonances and parameter sweeps.",
             "links": {"Get started": "getting_started", "Explore examples": "examples"},
             "install": "pip install PyMieSim",
             "image": "_static/scattering-volume.svg",

@@ -63,7 +63,7 @@ Angles and coordinates
    Scattering angle :math:`\alpha` is measured from the incident direction.
    Zero is forward scattering and :math:`\pi` is backward scattering.
 
-``Simulation.get_s1s2(angles=...)`` accepts unit-bearing scattering angles
+``Simulation.s1s2(angles=...)`` accepts unit-bearing scattering angles
 :math:`\alpha`, for example ``[0, 90, 180] * ureg.degree``. Polarization angle
 sets the incident transverse polarization; it is a separate constructor input.
 
@@ -76,6 +76,16 @@ scattering angle. In the native ``Spherical`` coordinate conversion,
    x_c=r\cos\phi\cos\theta,\qquad
    y_c=r\cos\phi\sin\theta,\qquad z_c=r\sin\phi.
 
+The returned components use unit vectors pointing toward increasing elevation
+and increasing azimuth, respectively:
+
+.. math::
+
+   \hat e_\phi=(-\sin\phi\cos\theta,-\sin\phi\sin\theta,\cos\phi),
+   \qquad \hat e_\theta=(-\sin\theta,\cos\theta,0).
+
+These are the negatives of the conventional polar-angle unit vector and the
+oppositely directed azimuth vector sometimes used in scattering-plane formulas.
 Thus the polar angle from positive z is :math:`\alpha=\pi/2-\phi`.
 For a sphere, :math:`S_2` multiplies the incident polarization parallel to
 the scattering plane (the elevation field), and :math:`S_1` multiplies the
@@ -84,7 +94,7 @@ is :math:`e^{ik_m r}/(ik_m r)`, where :math:`k_m=2\pi n_m/\lambda_0` and the
 time dependence is :math:`e^{-i\omega t}`.
 Use the returned mesh for structured field arrays: plotting helpers and
 structured meshes can use their own angular layout. Do not substitute a
-``get_s1s2`` scattering-angle vector directly for a field mesh coordinate.
+``s1s2`` scattering-angle vector directly for a field mesh coordinate.
 Detector ``phi_offset`` and ``gamma_offset`` orient the acceptance cone;
 use ``simulation.plot_system()`` to inspect its orientation.
 
@@ -223,13 +233,12 @@ cost more than centered calculations, especially for dense angular grids.
 ``Simulation.plot_system()`` is schematic and depicts the particle centered in
 the beam even when the configured position is displaced.
 
-Use ``Simulation.get_farfields()``, ``Simulation.spf()``, or a detector with
-``simulation.run(Measure.COUPLING)``. The Gaussian model covers
-far fields and their derived observables. Both homogeneous spheres and
-core-shell particles support displacement through ``Simulation`` and
-position sweeps through ``GaussianSet`` and ``Experiment``. The plane-wave ``get_s1s2()``
-interface, plane-wave efficiencies, and near fields are outside this model's
-supported API for either particle. See the :ref:`core-shell side-detector example
+Use ``Simulation.farfields()``, ``Simulation.spf()``, or a detector with
+``simulation.run(Measure.COUPLING)`` for far-field observables, or
+``Simulation.fields()`` for complex near fields. Both homogeneous spheres and
+core-shell particles support displacement through ``Simulation`` and position
+sweeps through ``PositionSet``. The plane-wave ``s1s2()`` interface and
+plane-wave efficiencies are not defined for focused Gaussian illumination. See the :ref:`core-shell side-detector example
 <sphx_glr_gallery_single_focused_gaussian_coreshell.py>`, the :ref:`homogeneous sphere side-detector example
 <sphx_glr_gallery_single_focused_gaussian_coupling.py>`, the
 :ref:`core-shell displacement scan
@@ -283,7 +292,7 @@ azimuth :math:`\beta`, PyMieSim uses
    U &= 2 \operatorname{Re}(E_\parallel E_\perp^*) \\
    V &= -2 \operatorname{Im}(E_\parallel E_\perp^*).
 
-The existing ``get_stokes()`` display values scale intensity to its sampled
+The existing ``stokes()`` display values scale intensity to its sampled
 peak and divide Q, U and V by local intensity. Supply unnormalized components
 with a common scale to ``response.apply(stokes=...)``. For example,
 ``[1, 0, 0, 0]`` represents unpolarized unit intensity. Rotate laboratory
@@ -518,3 +527,70 @@ Always sum their complex amplitudes before taking an absolute square: angular
 intensities include interference between orders. The additive efficiency
 formula does not apply to focused Gaussian beams. Repeat the simulation at
 different wavelengths or sizes to follow the coefficients and resonances.
+
+Coherent incident fields
+------------------------
+
+``PlaneWaveSuperposition`` describes coherent monochromatic plane waves in a
+uniform nonmagnetic, lossless host. Each direction is a Cartesian unit vector,
+and each complex electric-field vector is transverse to its direction. Its
+amplitude is a peak electric field in V/m at the origin. Fields follow the
+:math:`e^{-i\omega t}` convention with spatial phase :math:`e^{+i\mathbf{k}\cdot\mathbf{r}}`.
+The returned magnetic field is H in A/m, with host impedance
+:math:`Z_0/n`. Relative phases are retained and no power normalization is
+applied to user-supplied waves.
+
+.. code-block:: python
+
+   import numpy as np
+   from PyMieSim import PlaneWaveSuperposition, ureg
+
+   standing_wave = PlaneWaveSuperposition(
+       wavelength=600 * ureg.nm,
+       directions=[[0, 0, 1], [0, 0, -1]],
+       electric_fields=np.array([[1, 0, 0], [1, 0, 0]]) * ureg.volt / ureg.meter,
+   )
+   fields = standing_wave.incident_fields(positions=[[0, 0, 0], [0, 0, 150]] * ureg.nm)
+   print(fields.electric, fields.magnetic)
+
+``PlaneWaveSuperposition.from_gaussian(source=beam)`` discretizes the existing
+focused Gaussian's forward propagating angular spectrum. Set the same host
+index for construction and evaluation, and increase ``polar_samples`` and
+``azimuth_samples`` to check convergence at the coordinates of interest.
+See :ref:`sphx_glr_gallery_single_focused_incident_fields.py`.
+
+The direct ``incident_fields`` method excludes the particle. To include a
+homogeneous or core-shell sphere, pass the superposition or regular
+``BeamShapeCoefficients`` to ``Simulation`` and evaluate ``fields``. See :doc:`workflows/spherical_waves`
+for power normalization, quadrature and field plots.
+
+Coupled spherical waves
+------------------------
+
+For non-overlapping homogeneous spheres with regular incident coefficients
+:math:`g_i`, the exciting coefficients :math:`u_i` satisfy
+
+.. math::
+
+   u_i = g_i + \sum_{j\ne i} U_{ij} T_j u_j.
+
+Here :math:`T_j` is diagonal with entries :math:`-a_n,-b_n` in the
+regular-wave convention of :class:`PyMieSim.BeamShapeCoefficients`.
+The C++ implementation evaluates outgoing-to-regular translations using
+spherical Hankel functions, spherical harmonics and Wigner 3j symbols.
+It solves the dense complex system by partial pivoting. All retained orders
+interact. Far-field amplitudes include the phase from each particle center
+before summation. The exterior field uses the source origin as phase reference.
+
+For a lossless nonmagnetic host, write :math:`v_i=T_i u_i` and
+:math:`A=1/(2Zk^2)`, where :math:`Z` is the host impedance.
+With peak phasors in V/m the extinguished power is
+:math:`-A\operatorname{Re}\sum_i g_i^\dagger v_i` and the absorbed power is
+:math:`-A\operatorname{Re}\sum_i(u_i+v_i)^\dagger v_i`.
+Cluster scattering is their difference. Integrating the coherent far-field
+intensity provides a separate check on the translation and power conventions.
+
+For concentric layers the solver matches tangential E and H in each parity
+at every boundary. The core is regular at the origin. The exterior regular
+wave has unit amplitude before illumination weighting. Layer absorption is the
+difference between inward and outward boundary fluxes, ordered core first.

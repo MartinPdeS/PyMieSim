@@ -91,9 +91,9 @@ def test_signed_conversion_against_complex_farfields(phase):
     illuminated = Simulation(scatterer=sphere(), source=source(polarization=polarization))
     angles = np.array([43., 79., 128.]) * ureg.degree
     distance = 2 * ureg.mm
-    parallel, perpendicular = illuminated.get_farfields(
+    parallel, perpendicular = illuminated.farfields(
         phi=90 * ureg.degree - angles, theta=np.zeros(3) * ureg.degree, distance=distance,
-    )
+    ).electric
     scale = 2 * np.pi * 1.33 * (distance / (600 * ureg.nm)).m_as("")
     first, second = parallel.magnitude * scale, perpendicular.magnitude * scale
     correlation = first * second.conj()

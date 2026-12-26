@@ -28,10 +28,10 @@ def lock_laven_intensities(*, angles_deg, in_plane):
     sphere = Sphere(diameter=86.6 * ureg.micrometer, material=1.33, medium=1.0,
                     position=([0, 40, 0] if in_plane else [40, 0, 0]) * ureg.micrometer)
     distance = 1 * ureg.meter
-    elevation, azimuth = Simulation(source=source, scatterer=sphere).get_farfields(
+    elevation, azimuth = Simulation(source=source, scatterer=sphere).farfields(
         phi=np.where(angles <= 180, 90 - angles, angles - 270) * ureg.degree,
         theta=np.where(angles <= 180, 90, -90) * ureg.degree, distance=distance,
-    )
+    ).electric
     # In the yz plane the azimuthal analyzer is parallel to x (up to sign).
     scale = 2 * np.pi * distance / (source.wavelength * source.amplitude)
     return abs((azimuth * scale).to("").magnitude)**2, abs((elevation * scale).to("").magnitude)**2
@@ -64,9 +64,9 @@ def probe_field_linecut(*, offsets_nm, waist_nm):
             diameter=2 * ureg.nanometer, material=1.5, medium=1.0,
             position=[offset, 0, 0] * ureg.nanometer,
         )
-        elevation, azimuth = Simulation(source=source, scatterer=sphere).get_farfields(
+        elevation, azimuth = Simulation(source=source, scatterer=sphere).farfields(
             phi=[0] * ureg.degree, theta=[90] * ureg.degree, distance=1 * ureg.meter,
-        )
+        ).electric
         intensities.append([abs(azimuth.m_as("V/m")[0])**2, abs(elevation.m_as("V/m")[0])**2])
     intensities = np.asarray(intensities)
     return intensities[indices[1:]].T / intensities[indices[0], 0]

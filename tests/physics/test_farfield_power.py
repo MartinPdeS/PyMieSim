@@ -36,18 +36,18 @@ def test_farfields_use_parallel_and_perpendicular_mie_amplitudes(structured):
     source = PlaneWave(wavelength=wavelength, polarization=PolarizationState(angle=0 * ureg.degree), amplitude=amplitude)
     simulation = Simulation(scatterer=sphere, source=source)
     perpendicular_amplitude, parallel_amplitude = (
-        values.magnitude[0] for values in simulation.get_s1s2(angles=[60] * ureg.degree)
+        values.magnitude[0] for values in simulation.s1s2(angles=[60] * ureg.degree).amplitudes
     )
 
     if structured:
         # On the 13-point mesh, row 8 is elevation 30°, and columns 6 and 9 are azimuths 0° and 90°.
-        elevation_field, azimuth_field, _ = simulation.get_farfields(sampling=13, distance=distance)
+        elevation_field, azimuth_field = simulation.farfields(sampling=13, distance=distance).electric
         elevation_field = elevation_field[8, [6, 9]]
         azimuth_field = azimuth_field[8, [6, 9]]
     else:
-        elevation_field, azimuth_field = simulation.get_farfields(
+        elevation_field, azimuth_field = simulation.farfields(
             phi=[30, 30] * ureg.degree, theta=[0, 90] * ureg.degree, distance=distance
-        )
+        ).electric
 
     elevation = elevation_field.to("volt/meter").magnitude
     azimuth = azimuth_field.to("volt/meter").magnitude
@@ -78,7 +78,7 @@ def test_farfield_advances_by_quarter_cycle_in_host(medium_index):
     second_radius = first_radius + wavelength / (4 * medium_index)
     scaled_fields = []
     for radius in (first_radius, second_radius):
-        elevation_field, _ = simulation.get_farfields(phi=[30] * ureg.degree, theta=[0] * ureg.degree, distance=radius)
+        elevation_field, _ = simulation.farfields(phi=[30] * ureg.degree, theta=[0] * ureg.degree, distance=radius).electric
         scaled_fields.append((radius * elevation_field[0]).to("volt").magnitude)
 
     np.testing.assert_allclose(scaled_fields[1] / scaled_fields[0], 1j, rtol=0, atol=1e-11)
@@ -161,7 +161,7 @@ def test_experiment_photodiode_power_matches_differential_cross_section(polariza
         ),
     )
     perpendicular_amplitude, parallel_amplitude = (
-        values.magnitude[0] for values in simulation.get_s1s2(angles=[90] * ureg.degree)
+        values.magnitude[0] for values in simulation.s1s2(angles=[90] * ureg.degree).amplitudes
     )
     # The detector is in the x-z plane, so x polarization selects S2 and y selects S1.
     scattering_amplitude = parallel_amplitude if polarization_angle == 0 else perpendicular_amplitude
@@ -301,7 +301,7 @@ def test_coherent_mode_power_uses_host_irradiance(mean_coupling):
         ),
         detector=detector,
     )
-    _, parallel_amplitude = simulation.get_s1s2(angles=[60] * ureg.degree)
+    _, parallel_amplitude = simulation.s1s2(angles=[60] * ureg.degree).amplitudes
     medium_wavenumber = 2 * np.pi * medium_index / wavelength.to("meter").magnitude
     irradiance = 0.5 * medium_index * VACUUM_PERMITTIVITY * SPEED_OF_LIGHT * amplitude.magnitude**2
     power_per_solid_angle = irradiance * abs(parallel_amplitude.magnitude[0] / medium_wavenumber)**2

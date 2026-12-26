@@ -3,8 +3,8 @@ import numpy as np
 import pytest
 
 from PyMieSim import (
-    Experiment, JointParticleDistribution, ParticleSizeDistribution, PlaneWaveSet, PolarizationSet,
-    SphereSet, InfiniteCylinderSet, SimulationResult, SimulationResults, ureg,
+    LabeledArray, Experiment, JointParticleDistribution, ParticleSizeDistribution, PlaneWaveSet, PolarizationSet,
+    SphereSet, InfiniteCylinderSet, ureg,
 )
 
 
@@ -89,8 +89,8 @@ def test_cross_sections_and_asymmetry_use_distinct_physical_weights():
     csca = experiment.run('Csca').as_numpy()
     asymmetry = experiment.run('g').as_numpy()
     weights = distribution.number_fractions
-    results = average(experiment, distribution, 'Csca', 'g', 'Qsca').as_simulation_result()
-    assert isinstance(results, SimulationResults)
+    results = average(experiment, distribution, 'Csca', 'g', 'Qsca')
+    assert isinstance(results, LabeledArray)
     expected_csca = csca @ weights
     expected_g = (csca * asymmetry) @ weights / expected_csca
     expected_area = np.sum(weights * np.pi / 4 * distribution.diameters.magnitude ** 2)
@@ -109,11 +109,11 @@ def test_energy_balance_and_metadata_survive_conversion_and_export():
     assert result.dims == ('measure', 'source:wavelength')
     assert result.attrs['approximation'] == 'independent_scattering'
     assert result.as_dataframe().attrs['approximation'] == 'independent_scattering'
-    typed = average(experiment, distribution, 'Csca').as_simulation_result().to('nanometer ** 2')
-    assert isinstance(typed, SimulationResult)
-    assert typed.metadata['approximation'] == 'independent_scattering'
-    assert typed.as_labeled_array().attrs['assumptions'] == result.attrs['assumptions']
-    assert typed.coordinate_units == {'source:wavelength': ureg.meter}
+    typed = average(experiment, distribution, 'Csca').to('nanometer ** 2')
+    assert isinstance(typed, LabeledArray)
+    assert typed.attrs['approximation'] == 'independent_scattering'
+    assert typed.attrs['assumptions'] == result.attrs['assumptions']
+    assert typed.attrs['coordinate_units'] == {'source:wavelength': ureg.meter}
     np.testing.assert_allclose(typed.coords['source:wavelength'], [500e-9, 700e-9])
 
 
@@ -207,7 +207,7 @@ def test_detector_power_averaging_preserves_detector_axes():
     )
     experiment = Experiment(source_set=experiment.source_set, scatterer_set=experiment.scatterer_set, detector_set=detector)
     raw = experiment.run('coupling')
-    result = average(experiment, distribution, 'coupling').as_simulation_result()
+    result = average(experiment, distribution, 'coupling')
     expected = np.tensordot(raw.as_numpy(), distribution.number_fractions,
                             axes=(raw.dims.index('scatterer:diameter'), 0))
     np.testing.assert_allclose(result.magnitude, expected)
@@ -326,12 +326,12 @@ def test_joint_size_material_population_uses_number_fractions():
     population = JointParticleDistribution(diameters=distribution.diameters, properties={'material': [1.2, 1.5, 1.9]}, number_weights=weights)
     output = experiment.average_size_distribution(
         population, 'Csca', 'Qsca', 'g', efficiency_weighting='number', g_weighting='number',
-    ).as_simulation_result()
+    )
     for measure in ('Csca', 'Qsca', 'g'):
-        data = raw[measure].as_labeled_array()
+        data = raw[measure]
         expected = np.tensordot(data.as_numpy(), weights, axes=((data.dims.index('scatterer:diameter'), data.dims.index('scatterer:material')), (0, 1))).squeeze()
         np.testing.assert_allclose(output[measure].as_numpy(), expected, rtol=1e-12)
-        assert output[measure].metadata['weighting'][measure] == 'number'
+        assert output[measure].attrs['weighting'][measure] == 'number'
 
 
 def test_joint_population_rejects_reordered_materials():
@@ -350,8 +350,8 @@ def test_coated_population_uses_outer_projected_area():
     distribution = ParticleSizeDistribution([100, 300] * ureg.nanometer, [1, 3])
     experiment = experiment_for(distribution)
     experiment.scatterer_set = CoreShellSet(core_diameter=distribution.diameters, shell_thickness=[25, 50] * ureg.nanometer, core_material=[1.6], shell_material=[1.3], medium=[1.0])
-    raw = experiment.run('Csca', drop_unique_level=False).as_labeled_array()
-    output = experiment.average_size_distribution(distribution, 'Csca', 'Qsca').as_simulation_result()
+    raw = experiment.run('Csca', drop_unique_level=False)
+    output = experiment.average_size_distribution(distribution, 'Csca', 'Qsca')
     weights = distribution.number_fractions
     expected_cross = np.tensordot(raw.as_numpy(), weights, axes=((raw.dims.index('scatterer:core_diameter'),), (0,))).squeeze()
     outer = np.array([100, 300])[:, None] + 2 * np.array([25, 50])[None, :]
@@ -369,15 +369,15 @@ def test_detector_weighted_asymmetry_is_not_bulk_anisotropy():
                             gamma_offset=[0] * ureg.degree, medium=[1.0])
     experiment = Experiment(source_set=base.source_set, scatterer_set=base.scatterer_set, detector_set=detector)
     raw = experiment.run('g', 'coupling', drop_unique_level=False)
-    anisotropy = raw['g'].as_labeled_array()
-    power = raw['coupling'].as_labeled_array()
+    anisotropy = raw['g']
+    power = raw['coupling']
     axis = anisotropy.dims.index('scatterer:diameter')
     weights = distribution.number_fractions
     expected = np.tensordot(anisotropy.as_numpy() * power.as_numpy(), weights, axes=((axis,), (0,)))
     expected /= np.tensordot(power.as_numpy(), weights, axes=((axis,), (0,)))
-    result = experiment.average_size_distribution(distribution, 'g', g_weighting='detector').as_simulation_result()
+    result = experiment.average_size_distribution(distribution, 'g', g_weighting='detector')
     np.testing.assert_allclose(result.as_numpy(), expected.squeeze(), rtol=1e-12)
-    assert result.metadata['weighting']['g'] == 'detected_power'
+    assert result.attrs['weighting']['g'] == 'detected_power'
 
 
 def test_population_convergence_reports_level_values_and_status():

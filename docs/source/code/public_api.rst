@@ -6,141 +6,66 @@ Stable Python API
 Choose an interface
 -------------------
 
-.. list-table:: Calculation interfaces
-   :header-rows: 1
-   :widths: 18 28 28 26
-
-   * - Interface
-     - Use it for
-     - Inputs
-     - Default output
-   * - ``Simulation``
-     - One particle and illumination
-     - Source, scatterer, optional detector
-     - ``SimulationResult`` or ``SimulationResults``
-   * - ``Experiment``
-     - Cartesian grids or aligned sequential configurations
-     - Source, scatterer, optional detector sets
-     - ``SimulationResult`` or ``SimulationResults``
-   * - ``fit_parameters``
-     - Estimate parameters from measurements
-     - Model callable, ``MeasuredData``, bounded ``FitParameter`` objects
-     - ``ParameterFitResult``
-
-These minimal examples share a constant-index sphere and a plane wave:
+``Simulation`` calculates a single configuration, Cartesian sweep or paired
+sweep from a source and a scatterer. ``Experiment`` supports existing set-based
+workflows and lower-level configuration. Both return
+``LabeledArray`` results. ``fit_parameters`` estimates bounded parameters from
+observations.
 
 .. code-block:: python
 
-    from PyMieSim import (
-        Experiment, FitParameter, MeasuredData, Measure, PlaneWave,
-        PlaneWaveSet, PolarizationSet, PolarizationState, Simulation,
-        Sphere, SphereSet, fit_parameters, ureg,
-    )
+    from PyMieSim import Measure, PlaneWave, Simulation, Sphere, Sweep, ureg
 
     source = PlaneWave(
         wavelength=532 * ureg.nanometer,
-        polarization=PolarizationState(angle=0 * ureg.degree),
+        polarization=0 * ureg.degree,
         amplitude=1 * ureg.volt / ureg.meter,
     )
-    simulation = Simulation(
-        source=source,
-        scatterer=Sphere(diameter=180 * ureg.nanometer, material=1.59, medium=1.0),
-    )
-    qsca = simulation.run(Measure.QSCA).quantity  # Scalar dimensionless quantity.
+    particle = Sphere(diameter=180 * ureg.nanometer, material=1.59, medium=1.0)
+    simulation = Simulation(source=source, scatterer=particle)
+    scalar = simulation.run(Measure.QSCA)
+    print(scalar.quantity)
 
-    experiment = Experiment(
-        source_set=PlaneWaveSet(
-            wavelength=[450, 550, 650] * ureg.nanometer,
-            polarization=PolarizationSet(angles=0 * ureg.degree),
-            amplitude=1 * ureg.volt / ureg.meter,
-        ),
-        scatterer_set=SphereSet(
-            diameter=[150, 180] * ureg.nanometer,
-            material=1.59,
-            medium=1.0,
-        ),
-    )
-    grid = experiment.run(Measure.QSCA)  # Shape (3, 2), dimensionless values.
+    diameters = [150, 180, 210] * ureg.nanometer
+    diameter_sweep = Sweep(diameters)
+    particles = Sphere(diameter=diameter_sweep, material=1.59, medium=1.0)
+    sweep_simulation = Simulation(source=source, scatterer=particles)
+    results = sweep_simulation.run("Qsca", "Csca")
+    results["Qsca"].plot(x="diameter")
 
-    def model(parameters):
-        return Simulation(
-            source=source,
-            scatterer=Sphere(
-                diameter=parameters["diameter"], material=1.59, medium=1.0,
-            ),
-        ).run(Measure.QSCA).quantity
-
-    fit = fit_parameters(
-        model=model,
-        observation=MeasuredData(values=qsca),
-        parameters=[FitParameter(
-            name="diameter",
-            initial=150 * ureg.nanometer,
-            bounds=(100 * ureg.nanometer, 220 * ureg.nanometer),
-        )],
-    )
-    print(fit.parameters["diameter"])  # Approximately 180 nanometers.
-
-Use ``available_measures`` to inspect what the configured geometry and detector
-support. ``Measure.QSCA`` and the historical string ``"Qsca"`` are equivalent.
-Measure arguments are positional; constructor
-and fitting arguments use keywords in these examples.
-
-API migration
--------------
-
-Use ``Simulation`` or ``Experiment`` and call ``run``. The former public
-``Setup`` entry points, ``get`` alias, ``get_representation`` string dispatcher,
-and ``as_result`` option on ``run`` have been removed. For example, replace
-``simulation.get("Qsca")`` with ``simulation.run("Qsca").quantity`` when a
-Pint quantity is needed, and replace ``simulation.get_representation("spf")``
-with ``simulation.spf()``. For a sweep, select a result by measure name before
-plotting it, or call ``as_labeled_array()`` for the combined measure axis.
+``Sweep`` defines one independent Cartesian axis. A vector such as a particle
+position retains its physical meaning and is not interpreted as a sweep.
+The unified sweep path supports photodiode and coherent-mode detectors.
+Position paths are supported for focused spherical simulations; custom detector
+angular weights use set-based workflows. Custom multipole orders are currently
+available only for scalar simulations.
 
 .. _reading_results:
 
 Read, select, and export results
 --------------------------------
 
-Both ``Simulation.run`` and ``Experiment.run`` return a ``SimulationResult``
-for one measure, or a ``SimulationResults`` mapping for several measures.
-A result exposes its Pint ``quantity``, ``units``, ``dims``, ``coords`` and
-``coordinate_units``. Experiment values carry a Cartesian parameter grid.
+``Simulation.run`` and ``Experiment.run`` return ``LabeledArray`` for both
+single and multiple measures. A multiple-measure result has a ``measure``
+dimension; select a measure before accessing its physical units or converting
+units. Coordinate units are stored in ``attrs["coordinate_units"]``.
 
 .. code-block:: python
 
-    scalar = simulation.run(Measure.CSCA)
-    print(scalar.to("nanometer ** 2").quantity)
-
-    results = experiment.run(Measure.QSCA, Measure.CSCA)
-    grid = results["Qsca"]
-    print(grid.dims, grid.shape, grid.units, grid.coordinate_units)
-    first_wavelength = grid.isel(indexers={"source:wavelength": 0})
-    first_wavelength.plot(x="scatterer:diameter")
-    values = grid.as_numpy()
+    scattering = results["Csca"]
+    print(scattering.to("nanometer ** 2").quantity)
+    print(scattering.dims, scattering.coords)
+    values = scattering.as_numpy()
     table = results.as_dataframe()
-    scattering = results["Csca"].to("nanometer ** 2")
-    labeled = scattering.as_labeled_array()
 
-Singleton dimensions are removed by default; pass ``drop_unique_level=False``
-to ``Experiment.run`` to retain them. Multiple measures are selected by name;
-``as_labeled_array()`` on the collection combines them along a ``measure``
-axis. ``as_numpy()`` returns magnitudes in each measure's current units.
-CSV does not preserve Pint units or dataframe attributes, so record units and
-coordinate units separately. Single simulations have no parameter dimensions.
+``as_numpy()`` returns magnitudes in their current units; each measure may
+have different units. CSV does not preserve units or dataframe attributes, so
+record them separately. Explicit one-value ``Sweep`` axes are retained;
+ordinary singleton configuration axes are omitted in ``Simulation``.
+``Experiment.run`` exposes ``drop_unique_level`` to control its own axes.
 
-Empty requests, unsupported names, and duplicate measures raise ``ValueError``
-before computation. For the meaning of each output, see :doc:`../measures`.
-
-Typing
-------
-
-The simulation interface provides overloads for single and multiple measures,
-typed results, and structured versus angle-sampled fields. Native setup and
-labeled-array interfaces have accompanying ``.pyi`` files. Run ``make typecheck``
-with development dependencies installed to check the Python API. After building
-the native extensions, run ``make stubcheck`` to compare the stubs with the
-installed bindings. Both checks run in CI.
+The native labeled-array interface has a ``.pyi`` file. Run ``make typecheck``
+and ``make stubcheck`` after installing the development dependencies.
 
 Particle-size distributions
 ---------------------------
@@ -161,3 +86,48 @@ Inverse fitting
 The NumPy-only ``fit_parameters`` API fits bounded physical parameters against
 unit-aware observations without adding SciPy as a dependency. See
 :ref:`inverse_fitting` for the forward-model adapter pattern and limitations.
+
+Far-field values
+----------------
+
+``simulation.farfields()`` computes complex components on a spherical mesh.
+For paired directions, supply both elevation ``phi`` and azimuth ``theta``:
+
+.. code-block:: python
+
+    phi = [10, 30, 60] * ureg.degree
+    theta = [0, 45, 80] * ureg.degree
+    fields = simulation.farfields(phi=phi, theta=theta, distance=1 * ureg.meter)
+    electric_phi, electric_theta = fields.electric
+    squared_field = fields.intensity
+    fields.plot()
+
+The electric components are in V/m. ``intensity`` is :math:`|E|^2` in
+V²/m²; it is not irradiance. Sampled directions produce a Plotly scatter plot;
+``plot_heatmap`` requires a structured mesh.
+
+
+Structured electromagnetic fields
+----------------------------------
+
+``Simulation.fields`` returns Cartesian complex electric and magnetic fields
+for spherical particles under plane waves, focused Gaussians, coherent plane-wave
+superpositions, or ``BeamShapeCoefficients``. ``field_convergence`` compares
+successive angular quadratures for focused Gaussians and multipole sources.
+See :ref:`workflow_visualizing_fields` for examples, sampling limitations,
+field units and the vector-harmonic convention.
+
+
+Coupled and layered particles
+------------------------------
+
+See :doc:`../workflows/spherical_waves` for normalization, supported geometry,
+numerical limits and resonance analysis.
+
+.. autoclass:: PyMieSim.MultilayerSphere
+
+.. autoclass:: PyMieSim.SphereCluster
+   :members: plot
+
+.. autoclass:: PyMieSim.MultipoleSpectrum
+   :members:

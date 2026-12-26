@@ -20,6 +20,8 @@ public:
 
     py::array to_numpy() const;
     py::array as_numpy() const;
+    py::object quantity() const;
+    LabeledArray to(py::object unit) const;
     py::object as_dataframe() const;
     LabeledArray isel(py::dict indexers) const;
     py::object mean(py::object dimension = py::none()) const;

@@ -84,3 +84,72 @@ class JointParticleDistribution:
     def number_fractions(self) -> NDArray:
         """Copy of normalized joint number fractions, with diameter first."""
         return self._number_fractions.copy()
+
+
+class ParticlePopulation:
+    """Independent-scattering population of homogeneous spherical particles.
+
+    Parameters
+    ----------
+    diameter : ParticleSizeDistribution or JointParticleDistribution
+        Number-weighted diameter distribution. A joint distribution may also
+        include a ``material`` axis, correlated with diameter.
+    material : complex or material model, optional
+        Common particle material. Omit when the joint distribution defines
+        its own material axis.
+    medium : float or medium model
+        Shared surrounding medium.
+
+    Notes
+    -----
+    Particles scatter independently. This model does not include particle
+    positions, interparticle coupling or coherent cross-particle interference.
+    """
+
+    def __init__(self, *, diameter: ParticleSizeDistribution | JointParticleDistribution, medium, material=None):
+        if not isinstance(diameter, (ParticleSizeDistribution, JointParticleDistribution)):
+            raise TypeError("diameter must be a particle size or joint distribution.")
+        properties = diameter.properties if isinstance(diameter, JointParticleDistribution) else {}
+        if set(properties) - {"material"}:
+            raise ValueError("Homogeneous sphere populations only support a joint material axis.")
+        if "material" in properties and material is not None:
+            raise ValueError("Specify material either on the population or in the joint distribution, not both.")
+        if "material" not in properties and material is None:
+            raise ValueError("Provide a common material or a joint material axis.")
+        self.diameter = diameter
+        self.material = material
+        self.medium = medium
+
+    def average(self, *measures, source, efficiency_weighting: str = "area", g_weighting: str = "scattering"):
+        """Compute population-averaged measures using independent scattering.
+
+        Parameters
+        ----------
+        *measures : str or Measure
+            Names of supported cross sections, efficiencies or asymmetry.
+        source : PlaneWave or GaussianPlaneWave
+            Illumination; ``Sweep`` axes are allowed. Focused-beam population
+            measures are not yet available through this interface.
+        efficiency_weighting : {"area", "number"}
+            Divide mean cross section by mean area, or average efficiencies.
+        g_weighting : {"scattering", "number"}
+            Weight asymmetry by scattering cross section or particle number.
+
+        Returns
+        -------
+        LabeledArray
+            Averaged measures with units and independent-scattering metadata.
+        """
+        from .single.api import Simulation
+        from .sweep import Sphere, Sweep
+        if g_weighting not in ("scattering", "number"):
+            raise ValueError("Population averaging without a detector requires scattering or number weighting.")
+        material = self.material
+        if isinstance(self.diameter, JointParticleDistribution) and "material" in self.diameter.properties:
+            material = Sweep(self.diameter.properties["material"])
+        diameters = Sweep(self.diameter.diameters)
+        particle = Sphere(diameter=diameters, material=material, medium=self.medium)
+        simulation = Simulation(source=source, scatterer=particle)
+        return simulation._experiment.average_size_distribution(
+            self.diameter, *measures, efficiency_weighting=efficiency_weighting, g_weighting=g_weighting,
+        )

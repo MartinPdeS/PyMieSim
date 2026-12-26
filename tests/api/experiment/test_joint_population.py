@@ -18,7 +18,7 @@ def test_coated_joint_population_uses_thickness_units_and_correlations():
     particles = CoreShellSet(core_diameter=population.diameters, shell_thickness=[10, 20] * ureg.nanometer,
                              core_material=[1.4, 1.7], shell_material=1.5, medium=1.0)
     experiment = Experiment(source_set=source, scatterer_set=particles)
-    raw = experiment.run('Csca', drop_unique_level=False).as_labeled_array()
+    raw = experiment.run('Csca', drop_unique_level=False)
     result = experiment.average_size_distribution(population, 'Csca', drop_unique_level=False)
     axes = tuple(raw.dims.index(name) for name in ('scatterer:core_diameter', 'scatterer:shell_thickness', 'scatterer:core_material'))
     expected = np.tensordot(raw.as_numpy(), weights / weights.sum(), axes=(axes, (0, 1, 2)))

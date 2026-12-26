@@ -1,5 +1,6 @@
 #include <pybind11/pybind11.h>
 
+#include <limits>
 #include <sstream>
 
 #include "./setup.h"
@@ -470,7 +471,7 @@ PYBIND11_MODULE(setup, module) {
 
                 py::array_t<complex128> nearfield_array = vector_to_numpy_copy(neafields);
 
-                return nearfield_array * ureg.attr("volt/meter");
+                return nearfield_array * ureg.attr(field_type == "Hx" || field_type == "Hy" || field_type == "Hz" || field_type == "|H|" ? "ampere/meter" : "volt/meter");
             },
             py::arg("x"),
             py::arg("y"),
@@ -527,7 +528,7 @@ PYBIND11_MODULE(setup, module) {
 
                 py::array_t<complex128> field_array = vector_to_numpy_copy(field);
 
-                return field_array * ureg.attr("volt/meter");
+                return field_array * ureg.attr(field_type == "Hx" || field_type == "Hy" || field_type == "Hz" || field_type == "|H|" ? "ampere/meter" : "volt/meter");
             },
             py::arg("x"),
             py::arg("y"),
@@ -570,7 +571,7 @@ PYBIND11_MODULE(setup, module) {
 
                 std::vector<complex128> field = self.get_total_nearfields(x_values, y_values, z_values, field_type);
 
-                return vector_to_numpy_copy(field, {field.size()}) * ureg.attr("volt/meter");
+                return vector_to_numpy_copy(field, {field.size()}) * ureg.attr(field_type == "Hx" || field_type == "Hy" || field_type == "Hz" || field_type == "|H|" ? "ampere/meter" : "volt/meter");
             },
             pybind11::arg("x"),
             pybind11::arg("y"),
@@ -612,6 +613,49 @@ PYBIND11_MODULE(setup, module) {
                 This method requires that cn and dn coefficients have been computed.
                 Currently supports spherical scatterers only. Cylinder support requires
                 implementation of cn/dn coefficients for infinite cylinders.
+            )pbdoc"
+        )
+        .def(
+            "get_electromagnetic_nearfields",
+            [ureg](Setup &self, const py::object &x, const py::object &y, const py::object &z, const std::string &kind) {
+                if (kind != "total" && kind != "scattered")
+                    throw std::invalid_argument("kind must be total or scattered.");
+
+                const std::vector<double> x_values = validated_quantity(x, "meter", "x", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
+                const std::vector<double> y_values = validated_quantity(y, "meter", "y", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
+                const std::vector<double> z_values = validated_quantity(z, "meter", "z", false).attr("to")("meter").attr("magnitude").cast<std::vector<double>>();
+                if (x_values.size() != y_values.size() || x_values.size() != z_values.size())
+                    throw std::invalid_argument("x, y, z vectors must have the same length.");
+
+                const std::size_t count = x_values.size();
+                if (count > std::numeric_limits<std::size_t>::max() / 3)
+                    throw std::length_error("Too many observation points.");
+
+                const auto electric = kind == "total" ? self.get_total_nearfields(x_values, y_values, z_values, "__electric_vector") : self.get_scattered_nearfields(x_values, y_values, z_values, "__electric_vector");
+                const auto magnetic = kind == "total" ? self.get_total_nearfields(x_values, y_values, z_values, "__magnetic_vector") : self.get_scattered_nearfields(x_values, y_values, z_values, "__magnetic_vector");
+                if (electric.size() != count * 3 || magnetic.size() != count * 3)
+                    throw std::invalid_argument("Vector electromagnetic fields require a spherical scatterer.");
+
+                return py::make_tuple(vector_to_numpy_copy(electric, {count, 3}) * ureg.attr("volt/meter"), vector_to_numpy_copy(magnetic, {count, 3}) * ureg.attr("ampere/meter"));
+            },
+            py::arg("x"),
+            py::arg("y"),
+            py::arg("z"),
+            py::arg("kind"),
+            R"pbdoc(
+                Compute all Cartesian E and H components in one native call.
+
+                Parameters
+                ----------
+                x, y, z : pint.Quantity
+                    Equally sized one-dimensional coordinate arrays with length units.
+                kind : str
+                    ``total`` or ``scattered``; scattered fields are valid outside the particle.
+
+                Returns
+                -------
+                tuple of pint.Quantity
+                    Electric field in V/m and magnetic field in A/m, each shape ``(N, 3)``.
             )pbdoc"
         )
         .def(

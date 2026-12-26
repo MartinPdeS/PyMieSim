@@ -2,6 +2,7 @@
 
 #include <pybind11/stl.h>
 
+#include <algorithm>
 #include <stdexcept>
 
 PYBIND11_MODULE(labeled_array, module) {
@@ -12,26 +13,63 @@ PYBIND11_MODULE(labeled_array, module) {
         .def_property_readonly("dims", &LabeledArray::dims)
         .def_readonly("coords", &LabeledArray::coords_)
         .def_readonly("attrs", &LabeledArray::attrs_)
+        .def_property_readonly("diagnostics", [](const LabeledArray &self) { return self.attrs_.attr("get")("diagnostics"); })
         .def_readonly("name", &LabeledArray::name_)
         .def_property_readonly("shape", &LabeledArray::shape)
         .def_property_readonly("ndim", [](const LabeledArray &self) { return self.values_.ndim(); })
         .def("to_numpy", &LabeledArray::to_numpy)
         .def("as_numpy", &LabeledArray::as_numpy)
+        .def_property_readonly("magnitude", &LabeledArray::as_numpy)
+        .def_property_readonly("quantity", &LabeledArray::quantity)
+        .def_property_readonly(
+            "units",
+            [](const LabeledArray &self) -> py::object {
+                const py::object value = self.quantity();
+                return value.attr("units");
+            }
+        )
+        .def("to", &LabeledArray::to, py::arg("unit"))
         .def("as_dataframe", &LabeledArray::as_dataframe)
-        .def(
-            "as_simulation_result",
-            [](py::object self) {
-                const auto results = py::module_::import("PyMieSim.results");
-                const auto attributes = self.attr("attrs").cast<py::dict>();
-                if (!attributes.contains("measures"))
-                    throw std::invalid_argument("Result conversion requires named measure metadata.");
-
-                const auto measures = attributes["measures"].cast<py::sequence>();
-                const auto target = measures.size() == 1 ? results.attr("SimulationResult") : results.attr("SimulationResults");
-                return target.attr("from_labeled_array")(self);
-            },
-            "Convert to a unit-aware SimulationResult or SimulationResults.")
         .def("isel", &LabeledArray::isel, py::arg("indexers"))
+        .def(
+            "__getitem__",
+            [](const LabeledArray &self, const std::string &measure) {
+                if (!self.attrs_.contains("measures"))
+                    throw py::key_error(measure);
+
+                const auto measures = self.attrs_["measures"].cast<py::sequence>();
+                py::ssize_t index = -1;
+                for (py::ssize_t i = 0; i < static_cast<py::ssize_t>(measures.size()); ++i)
+                    if (py::str(measures[i]).cast<std::string>() == measure) {
+                        index = i;
+                        break;
+                    }
+                if (index < 0)
+                    throw py::key_error(measure);
+
+                LabeledArray result = self;
+                if (std::find(self.dims_.begin(), self.dims_.end(), "measure") != self.dims_.end()) {
+                    const py::object coordinates = self.coords_["measure"].attr("tolist")();
+                    if (!coordinates.equal(py::list(measures)))
+                        throw std::invalid_argument("measure coordinates must match measure metadata.");
+                    py::dict selection;
+                    selection["measure"] = index;
+                    result = self.isel(selection);
+                }
+                result.name_ = py::str(measure);
+                result.attrs_ = result.attrs_.attr("copy")();
+                result.attrs_["measures"] = py::make_tuple(measure);
+                if (result.attrs_.contains("units")) {
+                    const py::dict units = result.attrs_["units"].cast<py::dict>();
+                    py::dict selected_units;
+                    if (units.contains(py::str(measure)))
+                        selected_units[py::str(measure)] = units[py::str(measure)];
+                    result.attrs_["units"] = selected_units;
+                }
+                return result;
+            },
+            py::arg("measure")
+        )
         .def(
             "mean",
             [](const LabeledArray &self, py::object dim, py::object x) {
@@ -40,7 +78,8 @@ PYBIND11_MODULE(labeled_array, module) {
                 return self.mean(x.is_none() ? dim : x);
             },
             py::arg("dim") = py::none(),
-            py::arg("x") = py::none())
+            py::arg("x") = py::none()
+        )
         .def("plot", &LabeledArray::plot, py::arg("x") = py::none(), py::arg("y") = py::none(), py::arg("ax") = py::none(), py::arg("cmap") = py::str("viridis"), py::arg("std") = py::none(), py::arg("alpha") = 0.4, py::arg("legend") = true, py::arg("show") = true)
         .def("__repr__", &LabeledArray::repr);
 }

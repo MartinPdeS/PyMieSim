@@ -28,7 +28,7 @@ def test_position_axis_crosses_diameter():
     expected = [[single_power(diameter=d, point=p) for p in points] for d in diameters]
     np.testing.assert_allclose(result.quantity.m_as("W"), expected, rtol=1e-12, atol=0)
     selected = result.isel({"scatterer:x": slice(1, None)})
-    np.testing.assert_allclose(selected.metadata["positions"].m_as("nm"), points[1:].m_as("nm"), atol=0)
+    np.testing.assert_allclose(selected.attrs["positions"].m_as("nm"), points[1:].m_as("nm"), atol=0)
     with pytest.raises(ValueError):
         experiment.run("Qsca")
 
@@ -54,7 +54,7 @@ def test_diagonal_line_and_sequential_rows():
     cartesian = Experiment(source_set=GaussianSet(**beam), scatterer_set=SphereSet(diameter=100 * ureg.nm, position=path, **geometry),
                            detector_set=PhotodiodeSet(**detector)).run("coupling")
     np.testing.assert_array_equal(cartesian.coords["scatterer:position"], [0, 1, 2])
-    np.testing.assert_allclose(cartesian.metadata["positions"].m_as("nm"), path.coordinates.m_as("nm"), atol=0)
+    np.testing.assert_allclose(cartesian.attrs["positions"].m_as("nm"), path.coordinates.m_as("nm"), atol=0)
 
 
 @pytest.mark.parametrize("bad", [[[0, 1]], [], [[0, 1, np.inf]], [[1, 1j, 0]]])

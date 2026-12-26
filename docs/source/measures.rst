@@ -4,6 +4,17 @@ Measure reference
 Measures are available through ``PyMieSim.Measure`` or their historical string
 names. For example, ``Measure.QSCA`` and ``"Qsca"`` are equivalent.
 
+Scattered, absorbed and extinguished power
+-------------------------------------------
+
+For a scalar spherical configuration, request ``Psca``, ``Pabs`` or ``Pext``
+in watts. These are total powers, independent of any detector. They are
+available for structured illumination, where a single incident irradiance
+may be undefined. For plane waves, divide by the incident irradiance to
+obtain ``Csca``, ``Cabs`` and ``Cext`` in square metres. Only a single sphere
+has a unique projected area for the corresponding efficiencies.
+See :doc:`workflows/spherical_waves` for normalization and convergence.
+
 Efficiencies and dimensionless quantities
 -----------------------------------------
 

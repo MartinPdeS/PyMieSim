@@ -490,8 +490,9 @@ std::tuple<std::vector<double>, std::vector<double>, std::vector<double>, std::v
 }
 
 std::vector<complex128> BaseScatterer::compute_incident_nearfields(const std::vector<double> &x, const std::vector<double> &y, const std::vector<double> &z, const std::string &field_type, const std::shared_ptr<BaseSource> &source) const {
-    if (field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
-        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|");
+    const bool magnetic = field_type == "Hx" || field_type == "Hy" || field_type == "Hz" || field_type == "|H|";
+    if (!magnetic && field_type != "Ex" && field_type != "Ey" && field_type != "Ez" && field_type != "|E|")
+        throw std::invalid_argument("Invalid field_type. Must be one of: Ex, Ey, Ez, |E|, Hx, Hy, Hz, |H|");
 
     const std::size_t number_of_points = x.size();
     if (number_of_points != y.size() || number_of_points != z.size())
@@ -504,8 +505,11 @@ std::vector<complex128> BaseScatterer::compute_incident_nearfields(const std::ve
     const double k_medium = k0 * medium_index;
 
     const double amplitude = source->amplitude_in_medium(medium_index);
-    const complex128 E0x = source->polarization.jones_vector[0] * amplitude;
-    const complex128 E0y = source->polarization.jones_vector[1] * amplitude;
+    const complex128 incident_x = source->polarization.jones_vector[0] * amplitude;
+    const complex128 incident_y = source->polarization.jones_vector[1] * amplitude;
+    const double factor = magnetic ? medium_index / (Constants::MU0 * Constants::LIGHT_SPEED) : 1.0;
+    const complex128 E0x = (magnetic ? -incident_y : incident_x) * factor;
+    const complex128 E0y = (magnetic ? incident_x : incident_y) * factor;
 
     const complex128 i_unit(0.0, 1.0);
 
@@ -522,11 +526,11 @@ std::vector<complex128> BaseScatterer::compute_incident_nearfields(const std::ve
         const complex128 Ey_inc = E0y * phase;
         const complex128 Ez_inc(0.0, 0.0);
 
-        if (field_type == "Ex") {
+        if (field_type == "Ex" || field_type == "Hx") {
             field_values[point_index] = Ex_inc;
-        } else if (field_type == "Ey") {
+        } else if (field_type == "Ey" || field_type == "Hy") {
             field_values[point_index] = Ey_inc;
-        } else if (field_type == "Ez") {
+        } else if (field_type == "Ez" || field_type == "Hz") {
             field_values[point_index] = Ez_inc;
         } else {
             const double mag = std::sqrt(std::norm(Ex_inc) + std::norm(Ey_inc) + std::norm(Ez_inc));

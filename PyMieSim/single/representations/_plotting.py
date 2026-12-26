@@ -165,6 +165,8 @@ class AngularPlotMixin:
         """
         Apply common formatting to one 3D axis.
         """
+        if getattr(getattr(self, "setup", None), "centers", None) is not None:
+            show_source_geometry = show_source_vectors = False
         lower, upper = numpy.full(3, -1.15), numpy.full(3, 1.15)
         origin_z, length = (-2.25, 1.1) if show_source_geometry else (-1.05, 0.55)
         if show_source_vectors or show_source_geometry:

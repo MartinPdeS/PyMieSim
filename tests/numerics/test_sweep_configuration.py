@@ -127,10 +127,10 @@ def test_fused_cartesian_measures():
 
     experiment.detector_set = PhotodiodeSet(phi_offset=angles * ureg.degree, **options)
     result = experiment.run("Qabs", "coupling", "Qsca")
-    assert tuple(result) == ("Qabs", "coupling", "Qsca")
+    assert tuple(result.coords["measure"]) == ("Qabs", "coupling", "Qsca")
     np.testing.assert_array_equal(result["coupling"].to("watt").as_numpy(), np.stack(powers, axis=-1))
 
-    for name in efficiencies:
+    for name in efficiencies.coords["measure"]:
         assert result[name].dims == result["coupling"].dims
         assert result[name].units == efficiencies[name].units
         expected = np.broadcast_to(efficiencies[name].as_numpy()[..., None], (2, 2, 3))

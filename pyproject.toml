@@ -120,7 +120,6 @@ test-command = 'python -m pytest {project}/tests --config-file={project}/pytest.
 files = [
     "PyMieSim/single/api.py",
     "PyMieSim/experiment/setup.py",
-    "PyMieSim/results.py",
     "PyMieSim/measures.py",
     "PyMieSim/experiment/distributions.py",
     "tests/api/typing/public_api.py",
