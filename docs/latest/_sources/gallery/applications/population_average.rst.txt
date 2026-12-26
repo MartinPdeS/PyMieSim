@@ -33,7 +33,7 @@ cross sections. Particle positions and multiple scattering are not included.
 
  .. code-block:: none
 
-    24050.129773929624 nanometer ** 2
+    24050.129773929628 nanometer ** 2
     ('Non-interacting particles under the same prescribed illumination.', 'No interparticle electromagnetic coupling or multiple scattering.', 'No positional correlations or interference between different particles.', 'Cross sections and coupled powers are averages per particle, not totals for a sample.')
 
 
@@ -65,7 +65,7 @@ cross sections. Particle positions and multiple scattering are not included.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.003 seconds)
+   **Total running time of the script:** (0 minutes 0.004 seconds)
 
 
 .. _sphx_glr_download_gallery_applications_population_average.py:

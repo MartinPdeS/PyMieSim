@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="description" content="Reproducible parameter-sweep benchmark — Benchmark a fixed PyMieSim parameter grid while recording environment metadata. The script is deterministic; runtime values…"><meta property="og:title" content="Reproducible parameter-sweep benchmark"><meta property="og:description" content="Reproducible parameter-sweep benchmark — Benchmark a fixed PyMieSim parameter grid while recording environment metadata. The script is deterministic; runtime values…"><meta property="og:url" content="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/benchmarks/reproducible_parameter_sweep.html"><meta property="og:image" content="https://martinpdes.github.io/PyMieSim/docs/latest/_static/thumbnail.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
-    <title>Reproducible parameter-sweep benchmark &#8212; PyMieSim 7.0.0 documentation</title>
+    <title>Reproducible parameter-sweep benchmark &#8212; PyMieSim 7.0.1 documentation</title>
   
   
   
@@ -46,7 +46,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="../../_static/documentation_options.js?v=202b097a"></script>
+    <script src="../../_static/documentation_options.js?v=896b7d1c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
@@ -57,14 +57,14 @@
     <script>
         DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://raw.githubusercontent.com/MartinPdeS/PyMieSim/documentation_page/version_switcher.json';
-        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = '7.0.1';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
             true;
         </script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <script src="../../_static/martinpdes_ui.js?v=30bbec54"></script>
     <link rel="canonical" href="https://martinpdes.github.io/PyMieSim/docs/latest/gallery/benchmarks/reproducible_parameter_sweep.html" />
-    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="icon" href="../../_static/favicon.svg"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Runtime scaling with sweep size" href="sweep_runtime.html" />
@@ -72,7 +72,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="7.0.0" />
+  <meta name="docsearch:version" content="7.0.1" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -757,8 +757,8 @@ be compared only under the same environment.</p>
 Platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
 PyMieSim grid: [1, 1, 1, 100, 1, 1]
 Results: 100
-Median runtime: 0.001114 s
-All timings: [0.00114, 0.001114, 0.001131, 0.001106, 0.001106]
+Median runtime: 0.002146 s
+All timings: [0.004108, 0.001384, 0.002146, 0.001379, 0.004124]
 </pre></div>
 </div>
 <div class="line-block">
@@ -804,7 +804,7 @@ All timings: [0.00114, 0.001114, 0.001131, 0.001106, 0.001106]
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">Median runtime: </span><span class="si">{</span><span class="n">statistics</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">timings</span><span class="p">)</span><span class="si">:</span><span class="s2">.6f</span><span class="si">}</span><span class="s2"> s</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="s2">All timings: </span><span class="si">{</span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">timings</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span><span class="w">
 </span></pre></div></div>
-<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.052 seconds)</p>
+<p class="sphx-glr-timing"><strong>Total running time of the script:</strong> (0 minutes 0.033 seconds)</p>
 <div class="sphx-glr-footer sphx-glr-footer-example docutils container" id="sphx-glr-download-gallery-benchmarks-reproducible-parameter-sweep-py">
 <div class="sphx-glr-download sphx-glr-download-jupyter docutils container">
 <p><a class="reference download internal" download="" href="../../_downloads/228407ce86fb98dd683c89984f66bdb0/reproducible_parameter_sweep.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">Jupyter</span> <span class="pre">notebook:</span> <span class="pre">reproducible_parameter_sweep.ipynb</span></code></a></p>

@@ -22,7 +22,7 @@ keywords:
   - nanoparticles
   - phase functions
   - Rayleigh scattering
-version: "7.0.0"
+version: "7.0.1"
 date-released: 2026-12-26
 preferred-citation:
   type: article
