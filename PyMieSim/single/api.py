@@ -297,14 +297,14 @@ class Simulation:
                     raise CancelledError("Cancelled between multipole orders.")
                 current = solution if order == solution.order else SphericalSolution(source=self._field_source, scatterer=self._field_scatterer, order=order)
                 quantities = [current.measures[name] for name in names]
-                values = np.array([q.magnitude for q in quantities])
+                measure_values = np.array([q.magnitude for q in quantities])
                 if previous is not None:
                     # Use extinction as a scale for vanishing absorption.
                     reference = np.array([abs(current.measures[name[0] + "ext"].magnitude) for name in names])
-                    change = np.max(abs(values - previous) / np.maximum(np.maximum(abs(values), reference), np.finfo(float).tiny))
+                    change = np.max(abs(measure_values - previous) / np.maximum(np.maximum(abs(measure_values), reference), np.finfo(float).tiny))
                     history.append((order, float(change)))
                     converged = len(history) >= 2 and max(history[-1][1], history[-2][1]) <= tolerance
-                previous = values
+                previous = measure_values
                 if progress is not None:
                     progress(order - start + 1, limit - start + 1)
                 if converged:
