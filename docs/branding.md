@@ -1,15 +1,15 @@
 # PyMieSim brand assets
 
-The engraved scientific identity depicts a sphere illuminated by incoming
-wavefronts. The illustration is a stylized mark, not a calculated field.
+The dotted sphere and cyan wave illustrate light scattering. The dots and
+wavefronts are stylized and carry no numerical field data.
 
-- `docs/images/logo-light.svg` and `docs/images/logo-dark.svg` are the full
-  wordmarks for light and dark backgrounds. The SVGs embed the corresponding
-  transparent illustrations and use a serif wordmark.
-- `docs/images/icon.png` is the simplified square mark for compact uses.
-- `docs/source/_static/favicon.png` and `favicon.ico` are browser icons derived
-  from the simplified mark. The documentation configuration uses the PNG.
+- `docs/images/logo-light.svg` and `logo-dark.svg` contain the full wordmark
+  and the subtitle “Light scattering simulations”. The lettering is outlined
+  so both versions render without external fonts.
+- `docs/images/icon.svg` is the square application icon. Its 512 px PNG
+  export also lives in the documentation static directory.
+- `docs/source/_static/favicon.svg` switches colors with the browser theme.
+  The PNG and multi-resolution ICO provide fixed-color fallbacks.
 
-The README and documentation select the appropriate full wordmark for the
-reader's color scheme. Keep the two themes and the compact mark consistent
-when updating the identity.
+The README uses GitHub's theme selectors. Sphinx selects the wordmark
+through the documentation theme. Keep both versions on the same viewBox.

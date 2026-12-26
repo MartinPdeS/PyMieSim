@@ -97,7 +97,7 @@ globals().update(
         author="Martin Poinsinet de Sivry-Houle",
         repository=f"MartinPdeS/{package_name}",
         logo="../images/logo-light.svg",
-        favicon="_static/favicon.png",
+        favicon="_static/favicon.svg",
         prefer_installed_package=True,
         docs_root=docs_source,
         profile="scientific-gallery",
