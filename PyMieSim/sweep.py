@@ -22,11 +22,27 @@ class Sweep:
     def __init__(self, values):
         data = np.asarray(values.magnitude if isinstance(values, Quantity) else values)
         if data.ndim != 1 or data.size == 0:
-            raise ValueError("Sweep values must be nonempty and one-dimensional.")
+            hint = " Try values.squeeze()." if data.size and data.squeeze().ndim == 1 else ""
+            raise ValueError(f"Sweep values must be nonempty and one-dimensional. Received shape {data.shape}.{hint}")
         self.values = values.copy() if hasattr(values, "copy") else list(values)
 
     def __repr__(self) -> str:
-        return f"Sweep({self.values!r})"
+        """Summarize the endpoints without printing the entire sweep."""
+        values = self.values
+        data = np.asarray(values.magnitude if isinstance(values, Quantity) else values)
+        if data.dtype.kind in "iuf" and data.size:
+            units = f" {values.units:~}" if isinstance(values, Quantity) else ""
+            endpoints = f"{data[0]:g} … {data[-1]:g}" if data.size > 1 else f"{data[0]:g}"
+            return f"Sweep({endpoints}{units}, {data.size} sample{'s' if data.size != 1 else ''})"
+        return f"Sweep({data.size} samples, dtype={data.dtype})"
+
+
+def _validate_lengths(**lengths) -> None:
+    """Suggest explicit sweep axes for array-valued lengths."""
+    for name, value in lengths.items():
+        if isinstance(value, Quantity) and value.ndim:
+            hint = f" For multiple values, use Sweep({name})." if value.ndim == 1 and value.size else " Provide a scalar or a nonempty 1D Sweep."
+            raise ValueError(f"Expected a scalar {name}, received shape {value.shape}.{hint}")
 
 
 @dataclass(frozen=True)
@@ -44,7 +60,13 @@ class _SweptConfiguration:
 
     def __repr__(self) -> str:
         names = {"sphere": "Sphere", "core_shell": "CoreShell", "three_layer": "ThreeLayerSphere", "cylinder": "InfiniteCylinder", "plane_wave": "PlaneWave", "gaussian": "Gaussian", "gaussian_plane_wave": "GaussianPlaneWave", "photodiode": "Photodiode", "coherent_mode": "CoherentMode"}
-        return f"<{names.get(self.kind, self.kind)} with sweep axes>"
+        arguments = []
+        for name, value in self.parameters.items():
+            if value is None:
+                continue
+            display = "auto" if name == "max_order" and value == 0 else repr(value)
+            arguments.append(f"{name}={display}")
+        return f"{names.get(self.kind, self.kind)}(" + ", ".join(arguments) + ")"
 
 
 class Sphere(NativeSphere):
@@ -68,6 +90,7 @@ class Sphere(NativeSphere):
     """
 
     def __new__(cls, diameter, material, medium, max_order=0, *, position=None):
+        _validate_lengths(diameter=diameter)
         parameters = dict(diameter=diameter, material=material, medium=medium, max_order=max_order, position=position)
         if isinstance(position, PositionSet) or any(isinstance(value, Sweep) for value in parameters.values()):
             return _SweptConfiguration(kind="sphere", parameters=parameters)
@@ -92,6 +115,7 @@ class PlaneWave(NativePlaneWave):
     """
 
     def __new__(cls, wavelength, polarization, amplitude):
+        _validate_lengths(wavelength=wavelength)
         parameters = dict(wavelength=wavelength, polarization=polarization, amplitude=amplitude)
         if any(isinstance(value, Sweep) for value in parameters.values()):
             return _SweptConfiguration(kind="plane_wave", parameters=parameters)
@@ -118,6 +142,7 @@ class Gaussian(NativeGaussian):
     """
 
     def __new__(cls, wavelength, polarization, waist, optical_power):
+        _validate_lengths(wavelength=wavelength, waist=waist)
         parameters = dict(wavelength=wavelength, polarization=polarization, waist=waist, optical_power=optical_power)
         if any(isinstance(value, Sweep) for value in parameters.values()):
             return _SweptConfiguration(kind="gaussian", parameters=parameters)
@@ -144,6 +169,7 @@ class GaussianPlaneWave(NativeGaussianPlaneWave):
     """
 
     def __new__(cls, wavelength, polarization, numerical_aperture, optical_power):
+        _validate_lengths(wavelength=wavelength)
         parameters = dict(wavelength=wavelength, polarization=polarization, numerical_aperture=numerical_aperture, optical_power=optical_power)
         if any(isinstance(value, Sweep) for value in parameters.values()):
             return _SweptConfiguration(kind="gaussian_plane_wave", parameters=parameters)
@@ -174,6 +200,7 @@ class CoreShell(NativeCoreShell):
     """
 
     def __new__(cls, core_diameter, shell_thickness, core_material, shell_material, medium, max_order=0, *, position=None):
+        _validate_lengths(core_diameter=core_diameter, shell_thickness=shell_thickness)
         parameters = dict(core_diameter=core_diameter, shell_thickness=shell_thickness, core_material=core_material, shell_material=shell_material, medium=medium, max_order=max_order, position=position)
         if isinstance(position, PositionSet) or any(isinstance(value, Sweep) for value in parameters.values()):
             return _SweptConfiguration(kind="core_shell", parameters=parameters)
@@ -200,6 +227,7 @@ class InfiniteCylinder(NativeInfiniteCylinder):
     """
 
     def __new__(cls, diameter, material, medium, max_order=0):
+        _validate_lengths(diameter=diameter)
         parameters = dict(diameter=diameter, material=material, medium=medium, max_order=max_order)
         if any(isinstance(value, Sweep) for value in parameters.values()):
             return _SweptConfiguration(kind="cylinder", parameters=parameters)
@@ -226,6 +254,7 @@ class ThreeLayerSphere(NativeThreeLayerSphere):
     """
 
     def __new__(cls, core_diameter, inner_shell_thickness, outer_shell_thickness, core_material, inner_shell_material, outer_shell_material, medium, max_order=0):
+        _validate_lengths(core_diameter=core_diameter, inner_shell_thickness=inner_shell_thickness, outer_shell_thickness=outer_shell_thickness)
         parameters = dict(core_diameter=core_diameter, inner_shell_thickness=inner_shell_thickness, outer_shell_thickness=outer_shell_thickness, core_material=core_material, inner_shell_material=inner_shell_material, outer_shell_material=outer_shell_material, medium=medium, max_order=max_order)
         if any(isinstance(value, Sweep) for value in parameters.values()):
             return _SweptConfiguration(kind="three_layer", parameters=parameters)

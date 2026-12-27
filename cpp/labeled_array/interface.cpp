@@ -17,6 +17,13 @@ PYBIND11_MODULE(labeled_array, module) {
         .def_readonly("name", &LabeledArray::name_)
         .def_property_readonly("shape", &LabeledArray::shape)
         .def_property_readonly("ndim", [](const LabeledArray &self) { return self.values_.ndim(); })
+        .def(
+            "__array__",
+            [](const LabeledArray &self, py::object dtype, py::object copy) { return py::module_::import("numpy").attr("asarray")(self.as_numpy(), py::arg("dtype") = dtype, py::arg("copy") = copy); },
+            py::arg("dtype") = py::none(),
+            py::arg("copy") = py::none(),
+            "Return numeric values without coordinates, dimension labels or units. Storage may be shared unless copy=True."
+        )
         .def("to_numpy", &LabeledArray::to_numpy)
         .def("as_numpy", &LabeledArray::as_numpy)
         .def_property_readonly("magnitude", &LabeledArray::as_numpy)

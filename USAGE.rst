@@ -153,6 +153,12 @@ The experiment grid has five wavelength values and nine diameter values, so
 `parameter sweep guide <https://martinpdes.github.io/PyMieSim/workflows/parameter_sweeps.html>`_
 for multiple measures and plotting.
 
+NumPy functions such as ``np.asarray(result)``, ``np.max(result)`` and
+``np.argmax(result)`` operate on the numeric magnitudes. Conversion drops
+dimension labels, coordinates and units. Select a single measure before
+comparing values with different units. Use ``np.array(result, copy=True)``
+to edit an independent copy.
+
 Detector coupling
 -----------------
 

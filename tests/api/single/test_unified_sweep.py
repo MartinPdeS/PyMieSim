@@ -238,3 +238,36 @@ def test_sampled_stokes_and_s1s2():
     reference_s1, reference_s2 = simulation._single_setup().get_s1s2(angles=phi)
     np.testing.assert_allclose(amplitudes.S1.magnitude, reference_s1.magnitude)
     np.testing.assert_allclose(amplitudes.S2.magnitude, reference_s2.magnitude)
+
+
+def test_sweep_representation_and_scalar_hint():
+    """Report the diameter shape and summarize the corrected configuration."""
+    diameter = np.arange(1, 2001) * ureg.nm
+    with pytest.raises(ValueError, match=r"scalar diameter.*\(2000,\).*Sweep\(diameter\)"):
+        Sphere(diameter=diameter, material=1.5, medium=1.)
+    particle = Sphere(diameter=Sweep(diameter), material=1.5, medium=1.)
+    assert repr(particle) == "Sphere(diameter=Sweep(1 … 2000 nm, 2000 samples), material=1.5, medium=1.0, max_order=auto)"
+    assert repr(Sweep([2])) == "Sweep(2, 1 sample)"
+
+
+@pytest.mark.parametrize("shape", [(), (0,), (1, 1), (2, 1), (2, 3)])
+def test_invalid_sweep_shape(shape):
+    """Suggest squeezing only when it produces a valid sweep axis."""
+    with pytest.raises(ValueError) as error:
+        Sweep(np.empty(shape) * ureg.nm)
+    assert str(shape) in str(error.value)
+    assert ("squeeze()" in str(error.value)) == (shape == (2, 1))
+
+
+def test_numpy_protocol():
+    """Convert labeled values with NumPy's dtype and copy semantics."""
+    values = np.array([[1., 4.], [3., 2.]])
+    result = LabeledArray(values=values, dims=["x", "y"])
+    np.testing.assert_array_equal(np.asarray(result), values)
+    assert np.max(result) == 4.
+    assert np.argmax(result) == 1
+    assert np.asarray(result, dtype=np.float32).dtype == np.float32
+    assert np.shares_memory(np.asarray(result, copy=False), result.values)
+    assert not np.shares_memory(np.array(result, copy=True), result.values)
+    with pytest.raises(ValueError):
+        np.asarray(result, dtype=np.float32, copy=False)
