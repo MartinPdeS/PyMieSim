@@ -22,8 +22,8 @@ keywords:
   - nanoparticles
   - phase functions
   - Rayleigh scattering
-version: "7.0.1"
-date-released: 2026-12-26
+version: "7.0.2"
+date-released: 2026-12-27
 preferred-citation:
   type: article
   title: "PyMieSim: an open-source library for fast and flexible far-field Mie scattering simulations"
