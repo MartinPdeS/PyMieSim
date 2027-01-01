@@ -63,7 +63,7 @@ classifiers = [
 
 dependencies = [
     "TypedUnit>=0.6.0,<0.7",
-    "PyOptik ==3.5.1",
+    "PyOptik ==3.5.21",
     "numpy ==2.2.6; python_version < '3.14'",
     "numpy ==2.3.3; python_version >= '3.14'",
     "plotly >=6,<7",
@@ -93,7 +93,7 @@ dev = ["martinpdes-maintenance[dev]"]
 [tool.cibuildwheel]
 build-frontend = "build"
 test-extras = ["testing"]
-before-test = 'python -m pip install "pint<0.26" PyOptik==3.5.1 && python -m PyOptik setup --no-progress'
+before-test = 'python -m pip install "pint<0.26" PyOptik==3.5.21 && python -m PyOptik setup --no-progress'
 
 [tool.cibuildwheel.linux]
 archs = ["x86_64"]
